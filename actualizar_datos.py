@@ -9,42 +9,106 @@ from google.genai import types
 # Hora actual en Uruguay (UTC-3)
 uy_tz = timezone(timedelta(hours=-3))
 ahora = datetime.now(uy_tz)
+meses_es = [
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+]
 fecha_str = ahora.strftime("%d/%m/%Y")
 hace_7_dias = (ahora - timedelta(days=7)).strftime("%d/%m/%Y")
 en_7_dias = (ahora + timedelta(days=7)).strftime("%d/%m/%Y")
-dia_mes = ahora.strftime("%d de %B")
+dia_mes = f"{ahora.day} de {meses_es[ahora.month - 1]}"
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
-def pedir_json(prompt, nombre_bloque, intentos=3):
-    for intento in range(1, intentos + 1):
-        try:
-            print(f"[{nombre_bloque}] Intento {intento}...")
-            response = client.models.generate_content(
-                model="gemini-3.5-pro",
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    tools=[types.Tool(google_search=types.GoogleSearch())],
-                    temperature=0.2,
-                    max_output_tokens=8192,
-                ),
-            )
-            texto = (response.text or "").strip()
-            # Quitar bloques markdown ```json ... ``` si existen
-            texto = re.sub(r"^```(?:json)?\s*", "", texto)
-            texto = re.sub(r"\s*```$", "", texto)
 
-            match = re.search(r"\{.*\}", texto, re.DOTALL)
-            if not match:
-                raise ValueError("La respuesta no contiene un objeto JSON.")
+def obtener_modelos_ordenados():
+    """Consulta a la API los modelos reales habilitados para esta clave y los ordena de mayor a menor razonamiento."""
+    excluidos = (
+        "embedding", "imagen", "veo", "tts", "audio", "live",
+        "image", "robotics", "computer-use", "aqa", "gemma", "vision"
+    )
+    candidatos = []
 
-            return json.loads(match.group(0))
-        except Exception as e:
-            print(f"[{nombre_bloque}] Error en intento {intento}: {e}")
-            if intento < intentos:
-                time.sleep(15)
-            else:
-                raise
+    try:
+        for m in client.models.list():
+            nombre = (m.name or "").replace("models/", "")
+            acciones = getattr(m, "supported_actions", None) or []
+            if not nombre.startswith("gemini-"):
+                continue
+            if any(x in nombre.lower() for x in excluidos):
+                continue
+            if acciones and "generateContent" not in acciones:
+                continue
+            candidatos.append(nombre)
+    except Exception as e:
+        print(f"No se pudo listar modelos automáticamente: {e}")
+
+    def prioridad(nombre):
+        n = nombre.lower()
+        ver_match = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
+        version = float(ver_match.group(1)) if ver_match else 0.0
+        # Prioridad: Pro (3) > Flash estándar (2) > Flash-Lite (1)
+        if "pro" in n and "lite" not in n:
+            tier = 3
+        elif "flash" in n and "lite" not in n:
+            tier = 2
+        else:
+            tier = 1
+        es_estable = 0 if ("preview" in n or "exp" in n) else 1
+        return (tier, version, es_estable)
+
+    candidatos = sorted(set(candidatos), key=prioridad, reverse=True)
+
+    # Garantizar el respaldo recomendado por la API al final
+    if "gemini-3.5-flash-lite" not in candidatos:
+        candidatos.append("gemini-3.5-flash-lite")
+
+    print("Modelos disponibles detectados (en orden de prioridad):")
+    for c in candidatos[:10]:
+        print(f"  - {c}")
+
+    return candidatos
+
+
+def pedir_json(prompt, nombre_bloque, modelos_candidatos):
+    ultimo_error = None
+    for modelo in modelos_candidatos:
+        for intento in range(1, 3):
+            try:
+                print(f"[{nombre_bloque}] Probando modelo '{modelo}' (intento {intento})...")
+                response = client.models.generate_content(
+                    model=modelo,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        tools=[types.Tool(google_search=types.GoogleSearch())],
+                        temperature=0.2,
+                        max_output_tokens=8192,
+                    ),
+                )
+                texto = (response.text or "").strip()
+                texto = re.sub(r"^```(?:json)?\s*", "", texto)
+                texto = re.sub(r"\s*```$", "", texto)
+
+                match = re.search(r"\{.*\}", texto, re.DOTALL)
+                if not match:
+                    raise ValueError("La respuesta no contiene un objeto JSON.")
+
+                datos = json.loads(match.group(0))
+                print(f"[{nombre_bloque}] OK usando '{modelo}'.")
+                return datos, modelo
+
+            except Exception as e:
+                ultimo_error = e
+                msg = str(e)
+                print(f"[{nombre_bloque}] Falló '{modelo}': {msg[:220]}")
+                # Si el modelo no existe, no está habilitado o no tiene cuota gratuita, pasar directo al siguiente
+                if any(cod in msg for cod in ("404", "NOT_FOUND", "403", "PERMISSION_DENIED", "429", "RESOURCE_EXHAUSTED", "400")):
+                    time.sleep(3)
+                    break
+                time.sleep(8)
+
+    raise RuntimeError(f"Ningún modelo pudo completar [{nombre_bloque}]. Último error: {ultimo_error}")
+
 
 # --- LLAMADA 1: SOLO LANZAMIENTOS Y WISHLISTEADOS ---
 prompt_lanzamientos = f"""
@@ -141,12 +205,17 @@ REGLAS:
 - Todo en español. No uses comillas dobles dentro de los valores de texto (usa comillas simples si necesitas citar algo).
 """
 
-datos_lanzamientos = pedir_json(prompt_lanzamientos, "Lanzamientos")
-time.sleep(10)  # Pausa para no saturar la API gratuita
-datos_actualidad = pedir_json(prompt_actualidad, "Actualidad")
+modelos = obtener_modelos_ordenados()
+datos_lanzamientos, modelo_ganador = pedir_json(prompt_lanzamientos, "Lanzamientos", modelos)
+
+# Reutilizar primero el modelo que ya funcionó
+modelos_actualidad = [modelo_ganador] + [m for m in modelos if m != modelo_ganador]
+time.sleep(10)
+datos_actualidad, _ = pedir_json(prompt_actualidad, "Actualidad", modelos_actualidad)
 
 datos_finales = {
     "actualizado": f"{ahora.strftime('%d/%m/%Y %H:%M')} (UY)",
+    "modelo": modelo_ganador,
     "lanzamientos": datos_lanzamientos.get("lanzamientos", []),
     "wishlisteados": datos_lanzamientos.get("wishlisteados", []),
     "noticias": datos_actualidad.get("noticias", []),
@@ -158,4 +227,7 @@ datos_finales = {
 with open("datos.json", "w", encoding="utf-8") as f:
     json.dump(datos_finales, f, ensure_ascii=False, indent=2)
 
-print(f"Listo: {len(datos_finales['lanzamientos'])} lanzamientos y {len(datos_finales['noticias'])} noticias.")
+print(
+    f"Listo con '{modelo_ganador}': {len(datos_finales['lanzamientos'])} lanzamientos "
+    f"y {len(datos_finales['noticias'])} noticias."
+)
