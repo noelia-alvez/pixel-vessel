@@ -113,20 +113,55 @@ RSS_FEEDS = [
     ("PC Gamer", "https://www.pcgamer.com/rss/"),
 ]
 
+# Consultas enfocadas a calendarios semanales, indies recientes, DLCs y salidas 1.0
+CONSULTAS_LANZAMIENTOS_GNEWS = [
+    (
+        "Calendario ES",
+        '("lanzamientos de la semana" OR "estrenos de la semana" OR "juegos que salen") videojuegos when:10d',
+        "es-419", "UY", "UY:es-419"
+    ),
+    (
+        "DLCs y 1.0 ES",
+        '(DLC OR expansión OR "actualización gratuita" OR "versión 1.0") (lanzamiento OR "se estrena" OR "ya disponible" OR fecha) videojuegos when:10d',
+        "es-419", "UY", "UY:es-419"
+    ),
+    (
+        "Indies ES",
+        '("juego indie" OR "juegos indies" OR metroidvania OR roguelike) ("ya disponible" OR "se estrena" OR lanzamiento) videojuegos when:10d',
+        "es-419", "UY", "UY:es-419"
+    ),
+    (
+        "Calendario EN",
+        '("games out this week" OR "biggest game releases" OR "new game releases") when:10d',
+        "en-US", "US", "US:en"
+    ),
+    (
+        "DLCs y 1.0 EN",
+        '(DLC OR expansion OR "free update" OR "1.0 launch") ("release date" OR "out this week" OR "out now" OR launches) game when:10d',
+        "en-US", "US", "US:en"
+    ),
+    (
+        "Indies EN",
+        '("indie game" OR "indie games" OR metroidvania) ("out now" OR "launches" OR "releases this week") when:10d',
+        "en-US", "US", "US:en"
+    ),
+]
+
+# Consultas enfocadas estrictamente a fechas, horarios y transmisiones de eventos/showcases
 CONSULTAS_EVENTOS_GNEWS = [
     (
         "Eventos Globales",
-        '("The Game Awards" OR "Nintendo Direct" OR "State of Play" OR "Xbox Showcase" OR "Day of the Devs") (schedule OR date OR watch) when:14d',
+        '("The Game Awards" OR "Nintendo Direct" OR "State of Play" OR "Xbox Showcase" OR "Day of the Devs") (schedule OR "how to watch" OR livestream OR "start time") when:14d',
         "en-US", "US", "US:en"
     ),
     (
         "Showcases Indies y Latam",
-        '("Latin American Games Showcase" OR "LAGS Awards" OR "Women-Led Games" OR "Wholesome Snack" OR "Indie World" OR "PC Gaming Show") when:14d',
+        '("Latin American Games Showcase" OR "LAGS Awards" OR "Women-Led Games" OR "Wholesome Snack" OR "Wholesome Direct" OR "Indie World" OR "PC Gaming Show" OR "Devolver Direct" OR "Future Games Show") (schedule OR date OR watch OR stream) when:14d',
         "en-US", "US", "US:en"
     ),
     (
         "Eventos en Español",
-        '("Latin American Games Showcase" OR "LAGS Awards" OR "The Game Awards" OR "Nintendo Direct" OR "State of Play") (fecha OR horario OR ver) when:14d',
+        '("The Game Awards" OR "Nintendo Direct" OR "State of Play" OR "Wholesome" OR "LAGS" OR "showcase") videojuegos (fecha OR horario OR "cómo ver" OR transmisión) when:14d',
         "es-419", "UY", "UY:es-419"
     ),
 ]
@@ -136,7 +171,7 @@ EVENTOS_CONOCIDOS = [
     ("the-game-awards", "The Game Awards", ("the game awards", "tga 202")),
     ("lags", "LAGS / Latin American Games Showcase", ("latin american games showcase", "lags awards", "lags 202")),
     ("women-led", "Women-Led Games Showcase", ("women-led games", "women led games")),
-    ("wholesome", "Wholesome Snack / Direct", ("wholesome snack", "wholesome direct", "wholesome games")),
+    ("wholesome", "Wholesome Snack / Direct", ("wholesome snack", "wholesome direct")),
     ("day-of-the-devs", "Day of the Devs", ("day of the devs",)),
     ("nintendo-direct", "Nintendo Direct", ("nintendo direct", "indie world", "partner showcase")),
     ("state-of-play", "PlayStation State of Play", ("state of play", "playstation showcase")),
@@ -150,14 +185,55 @@ EVENTOS_CONOCIDOS = [
     ("tgs", "Tokyo Game Show", ("tokyo game show",)),
     ("mix-showcase", "The MIX Showcase", ("mix showcase", "the mix")),
     ("guerrilla", "Guerrilla Collective", ("guerrilla collective",)),
+    ("indie-live-expo", "INDIE Live Expo", ("indie live expo",)),
 ]
 
-PALABRAS_EVENTO = (
-    "showcase", "game awards", "lags awards", "latin american games", "women-led",
-    "wholesome snack", "wholesome direct", "day of the devs", "nintendo direct",
-    "indie world", "state of play", "developer direct", "pc gaming show",
-    "future games show", "summer game fest", "gamescom", "tokyo game show",
-    "triple-i", "devolver direct", "livestream", "horario", "cómo ver", "how to watch"
+# Regex con límites de palabra para evitar falsos positivos ('director', 'directo', etc.)
+REGEX_EVENTO_REAL = re.compile(
+    r"\b("
+    r"the game awards|game awards|lags awards|latin american games showcase|"
+    r"women[- ]led games|wholesome snack|wholesome direct|day of the devs|"
+    r"nintendo direct|indie world|partner showcase|state of play|playstation showcase|"
+    r"xbox games showcase|xbox partner preview|developer[_ ]direct|pc gaming show|"
+    r"future games show|summer game fest|triple[- ]i(?: initiative)?|devolver direct|"
+    r"gamescom|opening night live|tokyo game show|guerrilla collective|"
+    r"indie live expo|mix showcase|uploadvr showcase|ign fan fest|"
+    r"(?:indie|games?|gaming)\s+(?:showcase|direct|fest|awards)"
+    r")\b",
+    re.IGNORECASE,
+)
+
+# Exclusiones para evitar que noticias sobre juegos, bundles, rumores o eventos in-game entren en Eventos
+REGEX_NO_ES_EVENTO = re.compile(
+    r"\b("
+    r"nominaciones|nominations|nominees|lidera|leads|"
+    r"tráiler de|trailer de|trailer for|era para|was for|"
+    r"bundle|humble bundle|descuento|ofertas?|rebajas|gratis en epic|"
+    r"rumor|rumour|filtraci[oó]n|filtrado|filtra|leak|leaked|insider|"
+    r"análisis|reseña|review|opinión|guía|guide|"
+    r"parche|patch notes|actualizaci[oó]n|temporada\s*\d|season\s*\d|"
+    r"fortnite|warzone|call of duty|genshin|overwatch|valorant|diablo iv|apex legends|rocket league|"
+    r"pase de batalla|battle pass|skins?|cosméticos?"
+    r")\b",
+    re.IGNORECASE,
+)
+
+REGEX_SENAL_EMISION = re.compile(
+    r"\b("
+    r"fecha|horario|horarios|cómo ver|como ver|dónde ver|donde ver|cuándo|cuando|"
+    r"transmisión|en vivo|en directo|schedule|how to watch|where to watch|"
+    r"start time|livestream|stream|airing|anunciado|confirma fecha|presenta|"
+    r"edition|edición|showcase|gala|ceremonia"
+    r")\b",
+    re.IGNORECASE,
+)
+
+CLAVES_NOTA_LANZAMIENTO = (
+    "out this week", "new games", "new releases", "releases this week", "releasing this week",
+    "eshop", "ps store", "playstation store", "game pass", "lanzamientos", "estrenos de la semana",
+    "ya disponible", "available now", "se estrena", "sale hoy", "launches", "release date",
+    "dlc", "expansión", "expansion", "versión 1.0", "1.0 launch", "1.0 update", "free update",
+    "actualización gratuita", "metroidvania"
 )
 
 PALABRAS_RUMOR = (
@@ -174,6 +250,12 @@ STOPWORDS_SIMILITUD = {
     "the", "a", "an", "of", "in", "on", "for", "to", "with", "and", "or",
     "is", "are", "was", "were", "new", "game", "juegos", "juego", "tras", "se"
 }
+
+REGEX_TAGS_VERSION = re.compile(
+    r"\s*[\(\[]\s*(?:versi[oó]n\s*1\.0|version\s*1\.0|v?1\.0|full release|early access|"
+    r"acceso anticipado|pc|ps5|ps4|switch(?:\s*2)?|xbox|console port|port)\s*[\)\]]",
+    re.IGNORECASE,
+)
 
 
 # =============================================================================
@@ -284,9 +366,9 @@ def es_noticia_vigente(pub_str, max_dias_atras=14):
 
 def parsear_campo_fecha(texto_fecha):
     """
-    Parsea SOLO un campo dedicado de fecha (nunca prosa libre):
-    acepta '2026-12-11', '11 dic', '11 de diciembre', 'Dec 11', '11/12', etc.
-    Devuelve (date_obj, '11 dic') o (None, None).
+    Parsea un campo dedicado de fecha (nunca prosa libre):
+    acepta '2026-12-11', '11 dic', '11 de diciembre', 'Dec 11', '11/12' o '12/11'
+    resolviendo ambigüedad DD/MM vs MM/DD contra la ventana actual.
     """
     t = (texto_fecha or "").strip()
     if not t:
@@ -297,7 +379,7 @@ def parsear_campo_fecha(texto_fecha):
         return d_iso, formatear_fecha_corta(d_iso)
 
     def construir(dia, mes, anio=None):
-        if not (mes and 1 <= dia <= 31):
+        if not (mes and 1 <= mes <= 12 and 1 <= dia <= 31):
             return None, None
         if anio is None:
             anio = hoy_date.year
@@ -325,16 +407,32 @@ def parsear_campo_fecha(texto_fecha):
 
     m_slash = re.search(r"\b(\d{1,2})/(\d{1,2})(?:/(20\d{2}))?\b", t)
     if m_slash:
+        p1, p2 = int(m_slash.group(1)), int(m_slash.group(2))
         anio_opt = int(m_slash.group(3)) if m_slash.group(3) else None
-        res = construir(int(m_slash.group(1)), int(m_slash.group(2)), anio_opt)
-        if res[0]:
-            return res
+        cand_dm = construir(p1, p2, anio_opt)
+        cand_md = construir(p2, p1, anio_opt)
+        if cand_dm[0] and cand_md[0]:
+            # Si una cae dentro de la ventana cercana y la otra no, elegir la coherente con hoy_date
+            if abs((hoy_date - cand_md[0]).days) <= 10 < abs((hoy_date - cand_dm[0]).days):
+                return cand_md
+            return cand_dm
+        return cand_dm if cand_dm[0] else cand_md
 
     return None, None
 
 
 def normalizar_clave(titulo):
     return re.sub(r"\W+", "", (titulo or "").lower())
+
+
+def clave_fusion_lanzamiento(titulo):
+    """
+    Normaliza para fusionar variantes de versión/plataforma (ej. 'Juego (Versión 1.0)' == 'Juego')
+    sin mezclar DLCs o expansiones con subtítulo propio.
+    """
+    base = REGEX_TAGS_VERSION.sub("", (titulo or "").strip()).strip()
+    cl = normalizar_clave(base)
+    return cl or normalizar_clave(titulo)
 
 
 def tokens_relevantes(titulo):
@@ -446,7 +544,7 @@ def es_limpio_steam(info):
 # =============================================================================
 # 3. CAPA BASE: RAWG (GLOBAL + 4 CONSOLAS + INDIES) + STEAM
 # =============================================================================
-def consultar_rawg_plataforma(plat_nombre, plat_id, categoria, fecha_inicio, fecha_fin, limite=15, genre_id=None):
+def consultar_rawg_plataforma(plat_nombre, plat_id, categoria, fecha_inicio, fecha_fin, limite=20, genre_id=None):
     plat_param = f"&platforms={plat_id}" if plat_id else ""
     genre_param = f"&genres={genre_id}" if genre_id else ""
     page_size = min(40, limite + 8)
@@ -499,15 +597,15 @@ def sumar_estrenos_steam(lanzamientos_map):
         return
 
     candidatos = {}
-    for item in ((data.get("new_releases") or {}).get("items") or [])[:16]:
+    for item in ((data.get("new_releases") or {}).get("items") or [])[:20]:
         appid = item.get("id")
         if appid:
             candidatos[appid] = {"name": (item.get("name") or "").strip(), "top_seller": False}
-    for item in ((data.get("coming_soon") or {}).get("items") or [])[:16]:
+    for item in ((data.get("coming_soon") or {}).get("items") or [])[:20]:
         appid = item.get("id")
         if appid and appid not in candidatos:
             candidatos[appid] = {"name": (item.get("name") or "").strip(), "top_seller": False}
-    for item in ((data.get("top_sellers") or {}).get("items") or [])[:12]:
+    for item in ((data.get("top_sellers") or {}).get("items") or [])[:14]:
         appid = item.get("id")
         if appid:
             if appid in candidatos:
@@ -524,7 +622,7 @@ def sumar_estrenos_steam(lanzamientos_map):
             if not info or not es_limpio_steam(info):
                 continue
             titulo = (info.get("name") or meta["name"]).strip()
-            clave = normalizar_clave(titulo)
+            clave = clave_fusion_lanzamiento(titulo)
             if not clave:
                 continue
 
@@ -576,20 +674,20 @@ def construir_lanzamientos_base():
     en_365_iso = (ahora + timedelta(days=365)).strftime("%Y-%m-%d")
 
     rangos_consola = [
-        ("hoy", hoy_iso, hoy_iso, 12),
-        ("semana", manana_iso, en_7_iso, 15),
-        ("reciente", hace_7_iso, ayer_iso, 15),
-        ("wish", en_8_iso, en_365_iso, 8),
-    ]
-    rangos_global = [
-        ("hoy", hoy_iso, hoy_iso, 18),
-        ("semana", manana_iso, en_7_iso, 25),
-        ("reciente", hace_7_iso, ayer_iso, 25),
-    ]
-    rangos_indie = [
-        ("hoy", hoy_iso, hoy_iso, 12),
+        ("hoy", hoy_iso, hoy_iso, 15),
         ("semana", manana_iso, en_7_iso, 20),
         ("reciente", hace_7_iso, ayer_iso, 20),
+        ("wish", en_8_iso, en_365_iso, 10),
+    ]
+    rangos_global = [
+        ("hoy", hoy_iso, hoy_iso, 24),
+        ("semana", manana_iso, en_7_iso, 32),
+        ("reciente", hace_7_iso, ayer_iso, 32),
+    ]
+    rangos_indie = [
+        ("hoy", hoy_iso, hoy_iso, 16),
+        ("semana", manana_iso, en_7_iso, 28),
+        ("reciente", hace_7_iso, ayer_iso, 28),
     ]
 
     tareas = []
@@ -609,7 +707,7 @@ def construir_lanzamientos_base():
     for plat_nombre, cat, juegos in resultados:
         for g in juegos:
             titulo = (g.get("name") or "").strip()
-            clave = normalizar_clave(titulo)
+            clave = clave_fusion_lanzamiento(titulo)
             if not clave:
                 continue
 
@@ -689,9 +787,9 @@ def construir_lanzamientos_base():
 
 
 # =============================================================================
-# 4. CAPA RSS Y EVENTOS DE RESPALDO
+# 4. CAPA RSS, PISTAS DE LANZAMIENTOS Y FILTRO ESTRICTO DE EVENTOS
 # =============================================================================
-def leer_un_rss(fuente, url, max_items=8, filtrar_vigencia=True):
+def leer_un_rss(fuente, url, max_items=15, filtrar_vigencia=True):
     lista_f = []
     try:
         xml_txt = http_get(url, timeout=10, retries=2)
@@ -731,7 +829,7 @@ def leer_un_rss(fuente, url, max_items=8, filtrar_vigencia=True):
 def obtener_rss_noticias():
     resultados_por_fuente = {}
     with ThreadPoolExecutor(max_workers=12) as ex:
-        futuros = [ex.submit(leer_un_rss, fuente, url, 8, True) for fuente, url in RSS_FEEDS]
+        futuros = [ex.submit(leer_un_rss, fuente, url, 15, True) for fuente, url in RSS_FEEDS]
         for fut in as_completed(futuros):
             fuente, lista_f = fut.result()
             if lista_f:
@@ -749,32 +847,47 @@ def obtener_rss_noticias():
     return intercalados
 
 
-def obtener_candidatos_eventos_gnews(rss_items):
+def obtener_gnews_busquedas(lista_consultas, max_por_consulta=10):
     resultados = []
     vistos_url = set()
     with ThreadPoolExecutor(max_workers=4) as ex:
         futuros = []
-        for nombre, query, hl, gl, ceid in CONSULTAS_EVENTOS_GNEWS:
+        for nombre, query, hl, gl, ceid in lista_consultas:
             url = (
                 "https://news.google.com/rss/search?"
                 f"q={urllib.parse.quote_plus(query)}&hl={hl}&gl={gl}&ceid={ceid}"
             )
-            futuros.append(ex.submit(leer_un_rss, nombre, url, 10, False))
+            futuros.append(ex.submit(leer_un_rss, nombre, url, max_por_consulta, False))
         for fut in as_completed(futuros):
             _, lista = fut.result()
             for it in lista:
                 if it["url"] not in vistos_url:
                     vistos_url.add(it["url"])
                     resultados.append(it)
+    return resultados
+
+
+def obtener_pistas_lanzamientos(rss_items):
+    """Recopila calendarios editoriales, notas de estrenos indies y DLCs desde Google News + RSS."""
+    pistas = obtener_gnews_busquedas(CONSULTAS_LANZAMIENTOS_GNEWS, max_por_consulta=8)
+    vistos_url = {p["url"] for p in pistas}
+    vistos_claves = {normalizar_clave(limpiar_titulo_gnews(p["titulo"])) for p in pistas}
 
     for it in rss_items:
+        if it["url"] in vistos_url:
+            continue
         texto = (it["titulo"] + " " + it["resumen"]).lower()
-        if any(p in texto for p in PALABRAS_EVENTO) and it["url"] not in vistos_url:
-            vistos_url.add(it["url"])
-            resultados.append(it)
+        if any(k in texto for k in CLAVES_NOTA_LANZAMIENTO):
+            cl = normalizar_clave(it["titulo"])
+            if cl and cl not in vistos_claves:
+                vistos_url.add(it["url"])
+                vistos_claves.add(cl)
+                pistas.append(it)
+        if len(pistas) >= 48:
+            break
 
-    print(f"[Eventos RSS/GNews] {len(resultados)} notas candidatas.")
-    return resultados
+    print(f"[Pistas Lanzamientos] {len(pistas)} notas de estrenos/DLCs/indies recopiladas.")
+    return pistas
 
 
 def detectar_familia_evento(texto):
@@ -785,35 +898,81 @@ def detectar_familia_evento(texto):
     return None, None
 
 
+def es_candidato_evento_valido(titulo, resumen=""):
+    """Acepta solo notas sobre transmisiones/galas/showcases reales; rechaza noticias y eventos in-game."""
+    tit = limpiar_titulo_gnews(titulo or "")
+    if not tit:
+        return False
+    if REGEX_NO_ES_EVENTO.search(tit):
+        return False
+    if not REGEX_EVENTO_REAL.search(tit):
+        return False
+    # Si no es una familia conocida, exigir señal clara de transmisión/horario/edición
+    slug, _ = detectar_familia_evento(tit)
+    if not slug and not REGEX_SENAL_EMISION.search(f"{tit} {resumen}"):
+        return False
+    return True
+
+
+def es_evento_limpio_post(ev):
+    """Sanidad final para eventos (tanto de Gemini como de respaldo)."""
+    tit = (ev.get("titulo") or "").strip()
+    if not tit or len(tit) > 110:
+        return False
+    if REGEX_NO_ES_EVENTO.search(tit):
+        return False
+    return True
+
+
+def obtener_candidatos_eventos_gnews(rss_items):
+    gnews_ev = obtener_gnews_busquedas(CONSULTAS_EVENTOS_GNEWS, max_por_consulta=10)
+    resultados = []
+    vistos_url = set()
+
+    for it in gnews_ev:
+        if it["url"] not in vistos_url and es_candidato_evento_valido(it["titulo"], it["resumen"]):
+            vistos_url.add(it["url"])
+            resultados.append(it)
+
+    for it in rss_items:
+        if it["url"] not in vistos_url and es_candidato_evento_valido(it["titulo"], it["resumen"]):
+            vistos_url.add(it["url"])
+            resultados.append(it)
+
+    print(f"[Eventos RSS/GNews] {len(resultados)} candidatos limpios de showcases/galas.")
+    return resultados
+
+
 def respaldo_eventos_sin_ia(candidatos_eventos):
     eventos = []
     familias_vistas = set()
-    titulos_vistos = set()
+    vistos_claves = set()
+    vistos_tokens = []
 
     for it in candidatos_eventos:
-        texto = f"{it['titulo']} {it['resumen']}"
-        slug, nombre_evento = detectar_familia_evento(texto)
         titulo_base = limpiar_titulo_gnews(it["titulo"])
+        if not es_candidato_evento_valido(titulo_base, it.get("resumen", "")):
+            continue
 
+        slug, nombre_evento = detectar_familia_evento(titulo_base)
         if slug:
             if slug in familias_vistas:
                 continue
             familias_vistas.add(slug)
             titulo_limpio = nombre_evento
         else:
-            tl = titulo_base.lower()
-            if not any(k in tl for k in ("showcase", "awards", "direct", "fest", "state of play", "evento")):
+            if es_duplicado_por_similitud(titulo_base, vistos_claves, vistos_tokens):
                 continue
-            clave_t = normalizar_clave(titulo_base)[:34]
-            if clave_t in titulos_vistos:
-                continue
-            titulos_vistos.add(clave_t)
             titulo_limpio = titulo_base
 
-        f_pub = parsear_fecha_publicacion(it.get("pub", ""))
-        fecha_ev = f"Nota del {formatear_fecha_corta(f_pub)}" if f_pub else "Por confirmar"
-        resumen_ev = f"{titulo_base} (vía {it['fuente']})." if it.get("fuente") else titulo_base
+        f_menc, f_corta = parsear_campo_fecha(titulo_base)
+        if f_menc:
+            fecha_ev = f_corta
+        else:
+            f_pub = parsear_fecha_publicacion(it.get("pub", ""))
+            fecha_ev = f"Anunciado {formatear_fecha_corta(f_pub)}" if f_pub else "Por confirmar"
 
+        resumen_ev = f"{titulo_base} (vía {it['fuente']})." if it.get("fuente") else titulo_base
         eventos.append({
             "id": f"ev-{len(eventos) + 1}",
             "titulo": titulo_limpio,
@@ -821,7 +980,7 @@ def respaldo_eventos_sin_ia(candidatos_eventos):
             "resumen": resumen_ev[:220],
             "url": it["url"],
         })
-        if len(eventos) >= 8:
+        if len(eventos) >= 6:
             break
 
     return eventos
@@ -868,33 +1027,43 @@ def respaldo_sin_ia(rss_items):
 # =============================================================================
 # 5. GEMINI PASO 1 (CON GOOGLE SEARCH): LANZAMIENTOS, DLCS, INDIES, EVENTOS
 # =============================================================================
-def obtener_modelos_gemini():
+def obtener_modelos_gemini(preferido=None):
     env_models = os.environ.get("GEMINI_MODELS", "").strip()
     if env_models:
-        return [m.strip() for m in env_models.split(",") if m.strip()]
-    return [
-        "gemini-3.8-flash",
-        "gemini-4-hydrogen",
-        "gemini-3.5-flash",
-        "gemini-3.5-flash-lite",
-        "gemini-4-neon",
-    ]
+        base = [m.strip() for m in env_models.split(",") if m.strip()]
+    else:
+        base = [
+            "gemini-3.8-flash",
+            "gemini-4-hydrogen",
+            "gemini-3.5-flash",
+            "gemini-3.5-flash-lite",
+            "gemini-4-neon",
+        ]
+    if preferido:
+        return [preferido] + [m for m in base if m != preferido]
+    return base
 
 
-def buscar_radar_web_con_gemini(candidatos_eventos):
+def buscar_radar_web_con_gemini(pistas_lanzamientos, candidatos_eventos):
     """
-    Usa Google Search Grounding en Gemini para encontrar:
-    - Lanzamientos reales (hoy, últimos 7 días, próximos 7 días), incluyendo DLCs,
-      expansiones, versiones 1.0 e indies destacados que RAWG/Steam omiten.
-    - Eventos/showcases con horario convertido a Uruguay (UTC-3).
+    Usa Google Search Grounding en Gemini para detectar de forma exhaustiva:
+    - Lanzamientos relevantes (AAA, indies, DLCs, expansiones gratuitas, ports y v1.0)
+      en la ventana de 15 días (últimos 7 días + hoy + próximos 7 días).
+    - Eventos/showcases/galas reales con horario convertido a Uruguay (UTC-3).
     - Aniversarios reales del día.
     """
     if not GEMINI_KEY:
         return None, None
 
     client = genai.Client(api_key=GEMINI_KEY)
-    pistas_eventos = "\n".join([
-        f"- {limpiar_titulo_gnews(e['titulo'])} ({e['fuente']}) | {e['url']}"
+
+    bloque_pistas_lan = "\n".join([
+        f"- ({p['fuente']} | {p.get('pub', '')}) {limpiar_titulo_gnews(p['titulo'])} | {p['resumen'][:130]}"
+        for p in pistas_lanzamientos[:28]
+    ]) or "Sin pistas previas."
+
+    bloque_pistas_ev = "\n".join([
+        f"- ({e['fuente']}) {limpiar_titulo_gnews(e['titulo'])} | {e['url']}"
         for e in candidatos_eventos[:14]
     ]) or "Sin pistas previas."
 
@@ -903,22 +1072,26 @@ Hoy es {fecha_str} ({dia_mes}), fecha ISO {hoy_iso}, zona horaria Uruguay (UTC-3
 Ventana exacta de lanzamientos: desde {hace_7_date.strftime('%Y-%m-%d')} hasta {en_7_date.strftime('%Y-%m-%d')}.
 
 USÁ GOOGLE SEARCH ACTIVAMENTE para verificar información real y actualizada de videojuegos en esa ventana exacta.
-Buscá específicamente:
-1. Estrenos destacados de HOY ({hoy_iso}) y de los PRÓXIMOS 7 DÍAS (hasta {en_7_date.strftime('%Y-%m-%d')}) en PC, PS5, Nintendo Switch / Switch 2 y Xbox.
-2. DLCs, expansiones importantes, actualizaciones gratuitas mayores y salidas 1.0 en esta ventana (ej: expansiones de juegos populares, lanzamientos 1.0 de ARPGs/indies).
-3. Juegos INDIES destacados lanzados en los ÚLTIMOS 7 DÍAS (desde {hace_7_date.strftime('%Y-%m-%d')}) o que salen esta semana (metroidvanias, roguelikes, cozy, RPGs, puzles, etc.) consultando medios de videojuegos e indies.
-4. Eventos, showcases y transmisiones de videojuegos de esta semana o los próximos 10 días (ej: The Game Awards, Wholesome Snack, Day of the Devs, LAGS, Nintendo Direct, State of Play, etc.) con fecha y horario exacto en Uruguay (UTC-3; en diciembre PT + 5h = UY, ET + 2h = UY, CET - 4h = UY).
+NO te limites a un puñado de AAA: buscá de forma amplia y exhaustiva en medios generales e indies:
+1. TODOS los lanzamientos relevantes de HOY ({hoy_iso}) y de los PRÓXIMOS 7 DÍAS (hasta {en_7_date.strftime('%Y-%m-%d')}) en PC, PS5, Nintendo Switch / Switch 2 y Xbox.
+2. TODOS los DLCs, expansiones importantes, actualizaciones gratuitas mayores y salidas 1.0 en esa ventana de 15 días (incluyendo expansiones muy esperadas de juegos indies o AAA que las bases automáticas suelen omitir).
+3. TODOS los juegos INDIES destacados (metroidvanias, roguelikes, cozy, RPGs, puzles, terror, acción) lanzados en los ÚLTIMOS 7 DÍAS (desde {hace_7_date.strftime('%Y-%m-%d')}) o que salen esta semana.
+4. Eventos, showcases, transmisiones y galas OFICIALES de videojuegos de esta semana o los próximos 10 días con fecha y horario en Uruguay (UTC-3; en diciembre PT + 5h = UY, ET + 2h = UY, CET - 4h = UY).
+   * MUY IMPORTANTE SOBRE EVENTOS: incluí ÚNICAMENTE transmisiones, galas, ferias o showcases reales (ej: The Game Awards, Wholesome Snack/Direct, Day of the Devs, LAGS, Women-Led Games, Nintendo Direct, State of Play, etc.). NUNCA incluyas noticias sueltas que solo mencionen el evento (como nominaciones, filtraciones de tráilers, bundles o eventos in-game de Fortnite/juegos como servicio).
 5. Entre 4 y 6 aniversarios/efemérides reales de videojuegos ocurridos exactamente un {dia_mes}.
 
-PISTAS DE EVENTOS DETECTADAS EN RSS (verificá fechas/horarios y completá los que falten):
-{pistas_eventos}
+PISTAS RECIENTES DE CALENDARIOS, INDIES Y DLCS EN MEDIOS (verificá sus fechas exactas con Google Search y completá los estrenos importantes que falten):
+{bloque_pistas_lan}
+
+PISTAS DE EVENTOS DETECTADAS EN RSS:
+{bloque_pistas_ev}
 
 Devolvé ÚNICAMENTE un bloque JSON válido (sin texto antes ni después) con esta estructura exacta:
 {{
   "lanzamientos_web": [
     {{
-      "titulo": "Nombre exacto del juego o DLC",
-      "fecha_iso": "YYYY-MM-DD (fecha real verificada en Google Search; si no existe día exacto dejar vacío '')",
+      "titulo": "Nombre exacto del juego (si es DLC/expansión: 'Juego Base — Nombre del DLC')",
+      "fecha_iso": "YYYY-MM-DD (fecha real verificada en Google Search)",
       "fecha": "DD mes (ej: '11 dic', '3 dic')",
       "plataformas": ["PC", "PS5", "Switch", "Xbox"],
       "genero": "Género en español (indicar 'DLC', 'Expansión' o 'v1.0' si corresponde)",
@@ -929,10 +1102,10 @@ Devolvé ÚNICAMENTE un bloque JSON válido (sin texto antes ni después) con es
   ],
   "eventos": [
     {{
-      "titulo": "Nombre oficial del evento o showcase (sin duplicar)",
+      "titulo": "Nombre oficial del evento o showcase (sin duplicar ni incluir noticias)",
       "fecha": "DD mes · HH:MM hs (UY) si tiene horario confirmado",
       "resumen": "Qué presenta y dónde verlo",
-      "url": "URL oficial o de la nota"
+      "url": "URL oficial o de la nota de horarios"
     }}
   ],
   "aniversarios": [
@@ -945,9 +1118,9 @@ Devolvé ÚNICAMENTE un bloque JSON válido (sin texto antes ni después) con es
 }}
 
 REGLAS CRÍTICAS:
-- Incluí entre 14 y 22 ítems en "lanzamientos_web" repartidos entre HOY, PRÓXIMOS 7 DÍAS y ÚLTIMOS 7 DÍAS (al menos 7 deben ser indies o DLCs/expansiones relevantes).
-- Verificá cada fecha con Google Search: NO inventes fechas ni pongas juegos de otros meses.
-- Si es un DLC o actualización grande, incluí el nombre del juego base + nombre del DLC en "titulo".
+- En "lanzamientos_web": incluí TODOS los estrenos, DLCs, salidas 1.0 e indies destacados reales dentro de la ventana {hace_7_date.strftime('%Y-%m-%d')} a {en_7_date.strftime('%Y-%m-%d')} (apuntá a 25–40 ítems bien verificados, cubriendo los últimos 7 días, hoy y próximos 7 días).
+- Verificá cada fecha exacta con Google Search: NO uses la fecha de publicación de una noticia como fecha de estreno del juego ni inventes fechas.
+- No pongas juegos que salgan fuera de esa ventana.
 """
 
     for modelo in obtener_modelos_gemini():
@@ -977,26 +1150,26 @@ REGLAS CRÍTICAS:
 
 
 # =============================================================================
-# 6. FUSIÓN SEGURA DE LANZAMIENTOS WEB + RAWG + STEAM
+# 6. FUSIÓN SEGURA DE LANZAMIENTOS WEB / EDITORIALES + RAWG + STEAM
 # =============================================================================
-def fusionar_lanzamientos_web(lanzamientos_map, lanzamientos_web):
+def fusionar_lanzamientos_web(lanzamientos_map, lanzamientos_extra, origen="web", score_base=950):
     """
-    Integra los lanzamientos verificados por Google Search con el mapa RAWG+Steam:
-    - Si el título ya existe: enriquece resumen, fecha, plataformas e indie.
-    - Si falta (DLCs, expansiones, indies recientes): lo suma con prioridad editorial.
+    Integra lanzamientos verificados por Google Search o rescatados de RSS con RAWG+Steam:
+    - Si ya existe: enriquece título (si aporta versión/DLC), resumen, fecha, plataformas e indie.
+    - Si falta: lo suma con prioridad editorial y loguea si algún ítem se descartó por fecha.
     """
     agregados = 0
     enriquecidos = 0
+    descartados = []
 
-    for idx, item in enumerate(lanzamientos_web or [], 1):
+    for idx, item in enumerate(lanzamientos_extra or [], 1):
         if not isinstance(item, dict):
             continue
         titulo = (item.get("titulo") or "").strip()
-        clave = normalizar_clave(titulo)
+        clave = clave_fusion_lanzamiento(titulo)
         if not titulo or not clave:
             continue
 
-        # 1) Prioridad absoluta a fecha_iso, 2) luego campo dedicado 'fecha' (NUNCA el resumen)
         fecha_obj = parsear_fecha_iso(item.get("fecha_iso"))
         fecha_corta = formatear_fecha_corta(fecha_obj) if fecha_obj else None
         if not fecha_obj:
@@ -1006,14 +1179,14 @@ def fusionar_lanzamientos_web(lanzamientos_map, lanzamientos_web):
             # Tolerancia de 8 días para cubrir desfases horarios UTC/PT vs UY
             cat_real = clasificar_por_fecha_real(fecha_obj, max_dias=8)
             if not cat_real:
+                descartados.append(f"{titulo} ({fecha_obj})")
                 continue
             fecha_final = fecha_corta
         else:
-            # No descartamos un estreno real solo por falta de día exacto
             cat_sug = (item.get("categoria") or "").strip().lower()
             cat_real = cat_sug if cat_sug in ("hoy", "semana", "reciente") else "semana"
             fecha_cruda = (item.get("fecha") or "").strip()
-            fecha_final = fecha_cruda if fecha_cruda and len(fecha_cruda) <= 22 else "Esta semana"
+            fecha_final = fecha_cruda if fecha_cruda and len(fecha_cruda) <= 22 else "Por confirmar"
 
         plats = normalizar_plataformas_lista(item.get("plataformas"))
         indie = bool(item.get("indie", False))
@@ -1025,25 +1198,30 @@ def fusionar_lanzamientos_web(lanzamientos_map, lanzamientos_web):
 
         if clave in lanzamientos_map:
             existente = lanzamientos_map[clave]
+            # Si el título editorial trae detalle útil (ej. 'Versión 1.0'), conservar el más informativo
+            if len(titulo) > len(existente["titulo"]) and REGEX_TAGS_VERSION.search(titulo):
+                existente["titulo"] = titulo
             for p in plats:
                 if p not in existente["plataformas"]:
                     existente["plataformas"].append(p)
             if indie:
                 existente["indie"] = True
-            if resumen:
+            if resumen and (existente.get("_resumen_generico") or origen == "web"):
                 existente["resumen"] = resumen
                 existente["_resumen_generico"] = False
-            if fecha_obj:
+            if fecha_obj and origen == "web":
                 existente["fecha"] = fecha_final
                 existente["categoria"] = cat_real
+            if genero and genero.lower() != "videojuego" and ("dlc" in genero.lower() or "1.0" in genero.lower() or "expansión" in genero.lower()):
+                existente["genero"] = genero
             if url_tienda and "search/?" in (existente.get("urlTienda") or ""):
                 existente["urlTienda"] = url_tienda
-            existente["_score"] = max(existente.get("_score", 0), 950)
+            existente["_score"] = max(existente.get("_score", 0), score_base)
             enriquecidos += 1
         else:
             q = urllib.parse.quote_plus(titulo)
             lanzamientos_map[clave] = {
-                "id": f"web-{cat_real}-{idx}",
+                "id": f"{origen}-{cat_real}-{idx}",
                 "titulo": titulo,
                 "fecha": fecha_final,
                 "categoria": cat_real,
@@ -1054,33 +1232,47 @@ def fusionar_lanzamientos_web(lanzamientos_map, lanzamientos_web):
                 "urlTienda": url_tienda or f"https://store.steampowered.com/search/?term={q}",
                 "urlVandal": f"https://vandal.elespanol.com/buscar?q={q}",
                 "urlTrailer": f"https://www.youtube.com/results?search_query={q}+official+trailer",
-                "_score": 950,
+                "_score": score_base,
                 "_resumen_generico": not bool(resumen),
             }
             agregados += 1
 
-    print(f"[Fusión Web] +{agregados} lanzamientos/DLCs nuevos, {enriquecidos} enriquecidos.")
+    print(
+        f"[Fusión {origen}] +{agregados} nuevos, {enriquecidos} enriquecidos, "
+        f"{len(descartados)} fuera de ventana."
+    )
+    if descartados:
+        print(f"  -> Descartados ({origen}): {', '.join(descartados[:6])}")
 
 
 # =============================================================================
-# 7. GEMINI PASO 2 (JSON ESTRICTO): NOTICIAS RSS, RUMORES Y RESÚMENES
+# 7. GEMINI PASO 2 (JSON ESTRICTO): NOTICIAS, RUMORES, RESÚMENES Y RESCATE RSS
 # =============================================================================
-def curar_rss_y_resumenes_con_gemini(lanzamientos, rss_items):
+def curar_rss_y_resumenes_con_gemini(lanzamientos_map, rss_items, pistas_lanzamientos, modelo_previo=None):
     """
-    Sin Google Search -> puede usar response_mime_type='application/json' sin conflictos.
-    Cura noticias confirmadas, separa rumores y redacta resúmenes breves en español
-    solo para los juegos de RAWG/Steam que aún tengan texto genérico (top 30).
+    Sin Google Search -> usa response_mime_type='application/json' estricto.
+    1) Cura noticias confirmadas y separa rumores.
+    2) Redacta resúmenes en español para juegos RAWG/Steam con texto genérico.
+    3) Rescata cualquier estreno, indie o DLC presente en pistas/RSS que falte en JUEGOS YA DETECTADOS.
     """
     if not GEMINI_KEY:
         return None, None
 
     client = genai.Client(api_key=GEMINI_KEY)
 
-    juegos_a_mejorar = [g for g in lanzamientos if g.get("_resumen_generico")][:30]
-    lista_juegos = "\n".join([
+    todos_actuales = list(lanzamientos_map.values())
+    juegos_a_mejorar = [g for g in todos_actuales if g.get("_resumen_generico")][:40]
+    lista_juegos_mejorar = "\n".join([
         f"- {g['id']}: {g['titulo']} ({g['genero']} | {', '.join(g['plataformas'])})"
         for g in juegos_a_mejorar
     ]) or "Ninguno."
+
+    ya_detectados = ", ".join([g["titulo"] for g in todos_actuales[:70]]) or "Ninguno."
+
+    bloque_pistas_lan = "\n".join([
+        f"- ({p['fuente']} | {p.get('pub', '')}) {limpiar_titulo_gnews(p['titulo'])} | {p['resumen'][:140]}"
+        for p in pistas_lanzamientos[:26]
+    ]) or "Sin notas adicionales."
 
     rumores_rss = [n for n in rss_items if es_texto_rumor(n["titulo"] + " " + n["resumen"])][:12]
     normales_rss = [n for n in rss_items if n not in rumores_rss][:56]
@@ -1092,7 +1284,8 @@ def curar_rss_y_resumenes_con_gemini(lanzamientos, rss_items):
     ])
 
     prompt = f"""
-Hoy es {fecha_str} ({dia_mes}), Uruguay (UTC-3).
+Hoy es {fecha_str} ({dia_mes}), fecha ISO {hoy_iso}, Uruguay (UTC-3).
+Ventana de lanzamientos: desde {hace_7_date.strftime('%Y-%m-%d')} hasta {en_7_date.strftime('%Y-%m-%d')}.
 Actuá como editor jefe de videojuegos en español para Pixel Vessel.
 Con los datos de abajo, devolvé ÚNICAMENTE un JSON válido con esta estructura:
 
@@ -1100,6 +1293,18 @@ Con los datos de abajo, devolvé ÚNICAMENTE un JSON válido con esta estructura
   "resumenes_juegos": {{
     "id_del_juego": "Descripción breve y clara en español (máximo 14 palabras)"
   }},
+  "lanzamientos_rescate": [
+    {{
+      "titulo": "Nombre exacto del juego, indie, DLC o v1.0 que falte en YA DETECTADOS",
+      "fecha_iso": "YYYY-MM-DD si la fecha figura explícita en el texto; si no, ''",
+      "fecha": "DD mes si figura explícita; si no, 'Por confirmar'",
+      "categoria": "hoy | semana | reciente",
+      "plataformas": ["PC", "PS5", "Switch", "Xbox"],
+      "genero": "Género en español (indicar DLC o v1.0 si aplica)",
+      "indie": true,
+      "resumen": "Descripción clara en español (máximo 15 palabras)"
+    }}
+  ],
   "noticias": [
     {{
       "titulo": "Titular claro en español (sin repetir el mismo tema)",
@@ -1120,18 +1325,25 @@ Con los datos de abajo, devolvé ÚNICAMENTE un JSON válido con esta estructura
 }}
 
 REGLAS:
+- "lanzamientos_rescate": revisá NOTAS DE ESTRENOS/DLCS + TITULARES RSS y rescatá cualquier lanzamiento relevante, juego indie, DLC, expansión gratuita o versión 1.0 dentro de la ventana {hace_7_date.strftime('%Y-%m-%d')} a {en_7_date.strftime('%Y-%m-%d')} que NO esté ya en YA DETECTADOS. No uses la fecha de publicación del artículo como fecha de estreno si el texto dice otra fecha o no indica el día.
 - "noticias": seleccioná entre 20 y 24 noticias confirmadas relevantes y variadas de TITULARES RSS (traducí al español las de inglés, conservá la URL exacta, descartá notas repetidas sobre el mismo anuncio e incluí al menos 6 indies).
 - "rumores": separá entre 4 y 8 rumores, filtraciones o reportes de insiders de TITULARES RSS, aclarando siempre que no están confirmados.
-- "resumenes_juegos": redactá en español una descripción breve (máximo 14 palabras) solo para los juegos que conozcas de JUEGOS A MEJORAR.
+- "resumenes_juegos": redactá en español una descripción breve (máximo 14 palabras) para los juegos que conozcas de JUEGOS A MEJORAR.
+
+YA DETECTADOS (no repetir):
+{ya_detectados}
 
 JUEGOS A MEJORAR:
-{lista_juegos}
+{lista_juegos_mejorar}
+
+NOTAS DE ESTRENOS, INDIES Y DLCS:
+{bloque_pistas_lan}
 
 TITULARES RSS:
 {lista_rss}
 """
 
-    for modelo in obtener_modelos_gemini():
+    for modelo in obtener_modelos_gemini(preferido=modelo_previo):
         try:
             print(f"[Gemini RSS] Probando '{modelo}' en modo JSON...")
             resp = client.models.generate_content(
@@ -1176,6 +1388,41 @@ def limpiar_lista_editorial(items, prefix):
     return out
 
 
+def limpiar_eventos(items):
+    """Filtra noticias coladas y deduplica eventos tanto por familia como por similitud."""
+    out = []
+    familias_vistas = set()
+    vistos_claves = set()
+    vistos_tokens = []
+
+    for it in (items or []):
+        if not isinstance(it, dict):
+            continue
+        if not es_evento_limpio_post(it):
+            print(f"[Eventos] Descartada nota no-evento: {it.get('titulo', '')[:80]}")
+            continue
+        tit = (it.get("titulo") or "").strip()
+        fam, _ = detectar_familia_evento(tit)
+        if fam:
+            if fam in familias_vistas:
+                continue
+            familias_vistas.add(fam)
+        elif es_duplicado_por_similitud(tit, vistos_claves, vistos_tokens):
+            continue
+
+        url = (it.get("url") or "").strip()
+        if url and not re.match(r"^https?://", url, re.IGNORECASE):
+            url = ""
+        out.append({
+            "id": f"ev-{len(out) + 1}",
+            "titulo": tit,
+            "fecha": (it.get("fecha") or "Por confirmar").strip(),
+            "resumen": (it.get("resumen") or "").strip(),
+            "url": url,
+        })
+    return out
+
+
 def limpiar_aniversarios(items):
     out = []
     vistos = set()
@@ -1205,46 +1452,58 @@ def limpiar_aniversarios(items):
 # =============================================================================
 lanzamientos_map, wishlisteados = construir_lanzamientos_base()
 rss_items = obtener_rss_noticias()
+pistas_lanzamientos = obtener_pistas_lanzamientos(rss_items)
 candidatos_eventos = obtener_candidatos_eventos_gnews(rss_items)
 
-# Paso 1: Radar web con Google Search (lanzamientos, DLCs, indies, eventos, aniversarios)
-radar_web, modelo_search = buscar_radar_web_con_gemini(candidatos_eventos)
+# Paso 1: Radar web con Google Search (lanzamientos amplios, DLCs, indies, eventos, aniversarios)
+radar_web, modelo_search = buscar_radar_web_con_gemini(pistas_lanzamientos, candidatos_eventos)
 if radar_web:
-    fusionar_lanzamientos_web(lanzamientos_map, radar_web.get("lanzamientos_web"))
-    eventos = limpiar_lista_editorial(radar_web.get("eventos"), "ev")
+    fusionar_lanzamientos_web(
+        lanzamientos_map, radar_web.get("lanzamientos_web"), origen="web", score_base=950
+    )
+    eventos = limpiar_eventos(radar_web.get("eventos"))
     aniversarios = limpiar_aniversarios(radar_web.get("aniversarios"))
 else:
     eventos = respaldo_eventos_sin_ia(candidatos_eventos)
     aniversarios = []
 
-# Ordenar lanzamientos por categoría (hoy -> semana -> reciente) y relevancia
+# Asegurar IDs previos al Paso 2 para mapear resumenes_juegos
+for idx, g in enumerate(lanzamientos_map.values(), 1):
+    if not g.get("id"):
+        g["id"] = f"lan-{g['categoria']}-{idx}"
+
+# Paso 2: Curación RSS (noticias, rumores, resúmenes en español y rescate de lanzamientos)
+curado_rss, modelo_rss = curar_rss_y_resumenes_con_gemini(
+    lanzamientos_map, rss_items, pistas_lanzamientos, modelo_previo=modelo_search
+)
+if curado_rss:
+    resumenes_map = curado_rss.get("resumenes_juegos") or {}
+    for g in lanzamientos_map.values():
+        if g["id"] in resumenes_map and resumenes_map[g["id"]]:
+            g["resumen"] = str(resumenes_map[g["id"]]).strip()
+            g["_resumen_generico"] = False
+
+    fusionar_lanzamientos_web(
+        lanzamientos_map, curado_rss.get("lanzamientos_rescate"), origen="rss", score_base=750
+    )
+    noticias = limpiar_lista_editorial(curado_rss.get("noticias"), "not")
+    rumores = limpiar_lista_editorial(curado_rss.get("rumores"), "rum")
+else:
+    noticias, rumores = respaldo_sin_ia(rss_items)
+
+# Ordenar lanzamientos por categoría (hoy -> semana -> reciente) y relevancia, sin recortar
 orden_cat = {"hoy": 0, "semana": 1, "reciente": 2}
 lanzamientos = sorted(
     lanzamientos_map.values(),
     key=lambda x: (orden_cat.get(x.get("categoria"), 9), -x.get("_score", 0))
 )
 for idx, g in enumerate(lanzamientos, 1):
+    g.pop("_score", None)
+    g.pop("_resumen_generico", None)
     if not g.get("id"):
         g["id"] = f"lan-{g['categoria']}-{idx}"
 
-# Paso 2: Curación RSS (noticias, rumores y resúmenes en español)
-curado_rss, modelo_rss = curar_rss_y_resumenes_con_gemini(lanzamientos, rss_items)
-if curado_rss:
-    resumenes_map = curado_rss.get("resumenes_juegos") or {}
-    for g in lanzamientos:
-        if g["id"] in resumenes_map and resumenes_map[g["id"]]:
-            g["resumen"] = str(resumenes_map[g["id"]]).strip()
-    noticias = limpiar_lista_editorial(curado_rss.get("noticias"), "not")
-    rumores = limpiar_lista_editorial(curado_rss.get("rumores"), "rum")
-else:
-    noticias, rumores = respaldo_sin_ia(rss_items)
-
-# Limpiar claves internas antes de guardar JSON
-for g in lanzamientos:
-    g.pop("_score", None)
-    g.pop("_resumen_generico", None)
-
-# Garantizar volumen mínimo de noticias, rumores y eventos
+# Garantizar volumen mínimo de noticias y rumores si Gemini devolvió pocos
 if len(noticias) < 20 or len(rumores) < 3:
     not_fb, rum_fb = respaldo_sin_ia(rss_items)
     urls_not = {n.get("url") for n in noticias if n.get("url")}
@@ -1260,11 +1519,14 @@ if len(noticias) < 20 or len(rumores) < 3:
             rumores.append(r)
             urls_rum.add(r["url"])
 
-if len(eventos) < 3 and candidatos_eventos:
+# Respaldo de eventos SOLO si quedaron menos de 2, aplicando filtro estricto anti-noticias
+if len(eventos) < 2 and candidatos_eventos:
     ev_fb = respaldo_eventos_sin_ia(candidatos_eventos)
     familias_ya = {detectar_familia_evento(e.get("titulo", ""))[0] for e in eventos}
     titulos_ya = {normalizar_clave(e.get("titulo", ""))[:24] for e in eventos}
     for ev in ev_fb:
+        if not es_evento_limpio_post(ev):
+            continue
         fam, _ = detectar_familia_evento(ev["titulo"])
         cl = normalizar_clave(ev["titulo"])[:24]
         if (fam and fam in familias_ya) or cl in titulos_ya:
@@ -1274,7 +1536,7 @@ if len(eventos) < 3 and candidatos_eventos:
         if fam:
             familias_ya.add(fam)
         titulos_ya.add(cl)
-        if len(eventos) >= 8:
+        if len(eventos) >= 6:
             break
 
 partes_modelo = ["RAWG", "Steam", "RSS"]
