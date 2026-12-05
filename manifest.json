@@ -1,0 +1,26 @@
+{
+  "name": "Pixel Vessel Studio",
+  "short_name": "Pixel Vessel",
+  "description": "Radar gamer, explorador de videojuegos y estudio de placas para Instagram de @pixel.vessel.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#05070a",
+  "theme_color": "#05070a",
+  "lang": "es-UY",
+  "icons": [
+    {
+      "src": "./logo.png.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo.png.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
