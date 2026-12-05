@@ -2,8 +2,8 @@ name: Actualizar Radar Pixel Vessel
 
 on:
   schedule:
-    # 11:30 UTC = 08:30 AM hora de Uruguay (UTC-3)
-    - cron: '30 11 * * *'
+    # 11:30 UTC = 06:00 AM hora de Uruguay (UTC-3)
+    - cron: '0 9 * * *'
   workflow_dispatch: # Permite ejecutarlo manualmente con un botón
 
 permissions:
