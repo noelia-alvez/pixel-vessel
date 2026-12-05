@@ -11,8 +11,8 @@
 
   <!-- PWA & App Icons -->
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./logo.png" />
-  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="icon" type="image/png" href="./logo.png.jpg" />
+  <link rel="apple-touch-icon" href="./logo.png.jpg" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -101,7 +101,7 @@
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-soul via-violetdeep to-violetpv p-[1.5px] shadow-lg shadow-soul/20 shrink-0 overflow-hidden">
             <div class="w-full h-full rounded-[10px] bg-abyss flex items-center justify-center overflow-hidden">
-              <img id="header-logo-img" src="./logo.png" alt="Pixel Vessel" class="w-full h-full object-cover hidden"
+              <img id="header-logo-img" src="./logo.png.jpg" alt="Pixel Vessel" class="w-full h-full object-cover hidden"
                    onload="this.classList.remove('hidden'); document.getElementById('header-logo-fallback').classList.add('hidden');"
                    onerror="this.classList.add('hidden');" />
               <span id="header-logo-fallback" class="font-display font-bold text-lg tracking-wider pv-grad-text">PV</span>
@@ -563,7 +563,7 @@
 
             <div class="p-3 rounded-xl bg-abyss border border-metal space-y-2.5">
               <div class="flex justify-between items-center">
-                <span class="text-xs font-bold text-violetpv">Logo Pixel Vessel (auto ./logo.png o local)</span>
+                <span class="text-xs font-bold text-violetpv">Logo Pixel Vessel (auto ./logo.png.jpg o local)</span>
                 <button id="ig-pvlogo-clear" class="hidden text-[11px] text-rose-300 font-bold">Quitar</button>
               </div>
               <div class="flex flex-wrap items-center gap-2">
@@ -572,7 +572,7 @@
                   <input id="ig-pvlogo-file" type="file" accept="image/*" class="hidden" />
                 </label>
                 <button onclick="loadRepoLogo(true)" class="px-3 py-1.5 rounded-lg bg-slatecard border border-violetpv/40 text-xs font-bold text-purple-200">
-                  🔄 Usar ./logo.png del repo
+                  🔄 Usar ./logo.png.jpg del repo
                 </button>
                 <label class="inline-flex items-center gap-1.5 text-xs text-slate-300">
                   <input id="ig-pvlogo-screen" type="checkbox" checked class="accent-soul" /> Modo Screen (quita negro)
@@ -2118,12 +2118,12 @@
         studio.pvLogo = img;
         document.getElementById('ig-pvlogo-clear').classList.remove('hidden');
         drawCanvas();
-        if (notify) showToast('Logo cargado desde ./logo.png del repositorio', '✦');
+        if (notify) showToast('Logo cargado desde ./logo.png.jpg del repositorio', '✦');
       };
       img.onerror = () => {
-        if (notify) showToast('No se encontró ./logo.png en tu repositorio todavía', 'ℹ️');
+        if (notify) showToast('No se encontró ./logo.png.jpg en tu repositorio todavía', 'ℹ️');
       };
-      img.src = `./logo.png?t=${Date.now()}`;
+      img.src = `./logo.png.jpg?t=${Date.now()}`;
     };
 
     function compressLogoAndSave(file) {
@@ -2678,7 +2678,7 @@
       document.getElementById('rawg-start').value = `${y}-${m}-01`;
       document.getElementById('rawg-end').value = `${y}-${m}-${lastD}`;
 
-      // Recuperar logo guardado o intentar auto-cargar ./logo.png del repositorio
+      // Recuperar logo guardado o intentar auto-cargar ./logo.png.jpg del repositorio
       const slogo = localStorage.getItem(KEYS.LOGO) || localStorage.getItem('pv4_logo');
       if (slogo) {
         const i = new Image();
