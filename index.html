@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#07080d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pixel Vessel" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Pixel Vessel Studio — Radar Gamer &amp; Estudio IG</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts para UI y Canvas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Press+Start+2P&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            pv: {
+              bg: '#07080d',
+              card: '#111422',
+              cardHover: '#171b2e',
+              cyan: '#00e5ff',
+              violet: '#a855f7',
+              magenta: '#ec4899',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #07080d;
+      color: #f1f5f9;
+      background-image:
+        radial-gradient(circle at 10% 4%, rgba(0, 229, 255, 0.08) 0%, transparent 32%),
+        radial-gradient(circle at 90% 8%, rgba(168, 85, 247, 0.09) 0%, transparent 34%),
+        radial-gradient(circle at 50% 96%, rgba(236, 72, 153, 0.06) 0%, transparent 36%);
+      background-attachment: fixed;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #07080d; }
+    ::-webkit-scrollbar-thumb { background: #232842; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #363e66; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pv-grad-text {
+      background: linear-gradient(90deg, #00e5ff 0%, #a855f7 55%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .pv-card-glow {
+      box-shadow: 0 0 0 1px rgba(241, 245, 249, 0.06), 0 12px 28px -12px rgba(0, 229, 255, 0.14);
+    }
+    input[type="range"] { accent-color: #00e5ff; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.2s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-pv-bg text-slate-100 antialiased selection:bg-cyan-400/25 selection:text-cyan-200">
+
+  <!-- ==================== HEADER FIJO ==================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-pv-bg/92 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <!-- Fila superior: Marca + Estado de sincronización + Botones -->
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00e5ff] via-[#a855f7] to-[#ec4899] p-[1.5px] shadow-lg shadow-cyan-500/20 shrink-0">
+            <div class="w-full h-full rounded-[10px] bg-pv-bg flex items-center justify-center">
+              <span class="font-display font-bold text-base tracking-tight pv-grad-text">PV</span>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-display text-lg sm:text-xl font-bold tracking-wide uppercase text-white leading-none">
+                <span class="text-[#00e5ff]">PIXEL</span><span class="text-[#a855f7]">VESSEL</span>
+                <span class="text-slate-400 font-medium text-xs ml-1">Studio</span>
+              </h1>
+              <span id="sync-badge" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-cyan-500/10 text-[#00e5ff] border border-cyan-400/30">
+                Sincronizando...
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-0.5">
+              Última actualización: <span id="last-updated-label" class="text-slate-200 font-medium">—</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-sync" onclick="syncDatosJson(true)"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold bg-pv-card hover:bg-pv-cardHover border border-[#00e5ff]/40 text-[#00e5ff] transition flex items-center gap-1.5 active:scale-95">
+            <span id="sync-icon">🔄</span> Sincronizar
+          </button>
+          <button onclick="openModal()"
+                  class="px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#00e5ff]/20 via-[#a855f7]/25 to-[#ec4899]/25 hover:from-[#00e5ff]/30 hover:to-[#ec4899]/35 border border-purple-400/40 text-white transition active:scale-95">
+            ＋ Manual / Respaldo
+          </button>
+        </div>
+      </div>
+
+      <!-- Aviso discreto de fallback (solo visible si no existe datos.json) -->
+      <div id="fallback-banner" class="hidden mb-2.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 flex items-center justify-between gap-2">
+        <span>ℹ️ Usando datos locales de respaldo (diciembre 2026) hasta que el bot genere <code class="font-mono text-amber-300">datos.json</code>.</span>
+        <button onclick="document.getElementById('fallback-banner').classList.add('hidden')" class="text-amber-300 hover:text-white font-bold px-1">✕</button>
+      </div>
+
+      <!-- Navegación principal (6 pestañas táctiles) -->
+      <nav aria-label="Navegación principal" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5 -mx-1 px-1">
+        <button data-tab="lanzamientos" class="nav-tab whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">🚀 Lanzamientos</button>
+        <button data-tab="wishlisteados" class="nav-tab whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">🔥 Wishlisteados</button>
+        <button data-tab="noticias" class="nav-tab whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">📰 Noticias y Rumores</button>
+        <button data-tab="eventos" class="nav-tab whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">📅 Eventos y Aniversarios</button>
+        <button data-tab="radar" class="nav-tab whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          ⭐ Mi Radar &amp; Planificador
+          <span id="radar-count" class="px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/35">0</span>
+        </button>
+        <button data-tab="estudio" class="nav-tab whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 ml-auto">
+          🎨 Estudio IG
+          <span id="carousel-count" class="px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-[#ec4899]/25 text-pink-200 border border-pink-400/40">1</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6">
+
+    <!-- 1. LANZAMIENTOS -->
+    <section id="sec-lanzamientos" class="tab-section space-y-5 animate-fade">
+      <div class="bg-pv-card border border-slate-800/90 rounded-2xl p-4 sm:p-5 space-y-4 pv-card-glow">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5 bg-pv-bg p-1.5 rounded-xl border border-slate-800">
+            <button data-cat="todos" class="cat-btn px-3 py-2 rounded-lg text-xs font-semibold transition">Todos <span id="cnt-todos" class="opacity-70"></span></button>
+            <button data-cat="hoy" class="cat-btn px-3 py-2 rounded-lg text-xs font-semibold transition">Hoy <span id="cnt-hoy" class="opacity-70"></span></button>
+            <button data-cat="semana" class="cat-btn px-3 py-2 rounded-lg text-xs font-semibold transition">Esta semana <span id="cnt-semana" class="opacity-70"></span></button>
+            <button data-cat="reciente" class="cat-btn px-3 py-2 rounded-lg text-xs font-semibold transition">Últimos 7 días <span id="cnt-reciente" class="opacity-70"></span></button>
+          </div>
+          <div class="relative w-full lg:w-72">
+            <input id="rel-search" type="text" placeholder="Buscar por nombre o género..."
+                   class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-pv-bg border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00e5ff] transition" />
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs">🔍</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button data-plat="Todas" class="plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Todas</button>
+            <button data-plat="PC" class="plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">PC</button>
+            <button data-plat="PS5" class="plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">PS5</button>
+            <button data-plat="Switch" class="plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Switch</button>
+            <button data-plat="Xbox" class="plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Xbox</button>
+          </div>
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none px-3.5 py-2 rounded-xl bg-[#a855f7]/15 border border-[#a855f7]/40 hover:bg-[#a855f7]/20 transition">
+            <input id="rel-indie-only" type="checkbox" class="sr-only peer" />
+            <div class="w-8 h-4 bg-slate-700 rounded-full peer peer-checked:bg-[#a855f7] relative transition after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
+            <span class="text-xs font-bold text-purple-200">Solo Indies</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="releases-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="releases-empty" class="hidden text-center py-12 bg-pv-card border border-slate-800 rounded-2xl text-slate-400 text-sm">
+        No hay lanzamientos que coincidan con esos filtros.
+      </div>
+    </section>
+
+    <!-- 2. WISHLISTEADOS -->
+    <section id="sec-wishlisteados" class="tab-section hidden space-y-5 animate-fade">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">🔥 Más Wishlisteados</h2>
+          <p class="text-sm text-slate-400">Próximos estrenos más deseados filtrables por plataforma.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-1.5 bg-pv-card p-1.5 rounded-2xl border border-slate-800">
+        <button data-wplat="Todas" class="wplat-btn flex-1 min-w-[90px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">Todas</button>
+        <button data-wplat="Steam" class="wplat-btn flex-1 min-w-[90px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">Steam / PC</button>
+        <button data-wplat="PS5" class="wplat-btn flex-1 min-w-[90px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">PS5</button>
+        <button data-wplat="Switch" class="wplat-btn flex-1 min-w-[90px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">Switch</button>
+        <button data-wplat="Xbox" class="wplat-btn flex-1 min-w-[90px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">Xbox</button>
+      </div>
+      <div id="wishlist-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 3. NOTICIAS Y RUMORES -->
+    <section id="sec-noticias" class="tab-section hidden space-y-8 animate-fade">
+      <!-- Bloque Noticias Confirmadas -->
+      <div class="space-y-4">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">📰 Noticias Confirmadas</h2>
+          <p class="text-sm text-slate-400">Actualidad curada sin repeticiones de la industria y escena indie.</p>
+        </div>
+        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Bloque Rumores y Filtraciones -->
+      <div class="rounded-2xl border-2 border-amber-500/50 bg-gradient-to-b from-amber-950/25 to-rose-950/15 p-4 sm:p-6 space-y-5">
+        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/40">
+          <span class="text-amber-400 text-xl leading-none">⚠️</span>
+          <div>
+            <h3 class="font-display text-sm sm:text-base font-extrabold uppercase tracking-wider text-amber-300">
+              RUMORES Y FILTRACIONES — NO CONFIRMADO OFICIALMENTE
+            </h3>
+            <p class="text-xs text-amber-100/80 mt-0.5">Reportes de insiders o filtraciones sin confirmación de los estudios. Al enviarlos al Estudio IG se aplica la etiqueta de rumor automáticamente.</p>
+          </div>
+        </div>
+        <div id="rumors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 4. EVENTOS Y ANIVERSARIOS -->
+    <section id="sec-eventos" class="tab-section hidden space-y-8 animate-fade">
+      <div class="space-y-4">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">📅 Eventos y Showcases</h2>
+          <p class="text-sm text-slate-400">Transmisiones y presentaciones importantes con horario de <span class="text-[#00e5ff] font-semibold">Uruguay (UTC-3)</span>.</p>
+        </div>
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div class="space-y-4 pt-4 border-t border-slate-800/80">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">🎂 Aniversarios e Hitos Históricos</h2>
+          <p class="text-sm text-slate-400">Efemérides destacadas de lanzamientos de juegos, consolas y momentos clave.</p>
+        </div>
+        <div id="anniv-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 5. MI RADAR & PLANIFICADOR -->
+    <section id="sec-radar" class="tab-section hidden space-y-8 animate-fade">
+      <!-- Resumen visual por estado -->
+      <div class="bg-pv-card border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 pv-card-glow">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-white">🗓️ Planificador de Producción</h2>
+            <p class="text-xs sm:text-sm text-slate-400">Controlá de un vistazo qué ideas tenés en cola, cuáles estás editando y qué ya publicaste en @pixel.vessel.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-pv-bg border border-sky-500/35 rounded-xl p-3.5 space-y-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-300 flex justify-between"><span>💡 Idea</span><span id="stat-cnt-idea">0</span></h3>
+            <div id="stat-list-idea" class="space-y-1.5 text-xs text-slate-300 max-h-44 overflow-y-auto"></div>
+          </div>
+          <div class="bg-pv-bg border border-amber-500/35 rounded-xl p-3.5 space-y-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex justify-between"><span>🎬 Editando</span><span id="stat-cnt-editando">0</span></h3>
+            <div id="stat-list-editando" class="space-y-1.5 text-xs text-slate-300 max-h-44 overflow-y-auto"></div>
+          </div>
+          <div class="bg-pv-bg border border-emerald-500/35 rounded-xl p-3.5 space-y-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 flex justify-between"><span>✅ Publicado</span><span id="stat-cnt-publicado">0</span></h3>
+            <div id="stat-list-publicado" class="space-y-1.5 text-xs text-slate-300 max-h-44 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mi Radar -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-white">⭐ Mi Radar Guardado</h2>
+            <p class="text-sm text-slate-400">Tus ítems favoritos con notas personales guardadas en este dispositivo.</p>
+          </div>
+          <div id="radar-actions" class="hidden flex flex-wrap gap-2">
+            <button onclick="generateCarouselFromRadar()"
+                    class="px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-[#00e5ff] via-[#a855f7] to-[#ec4899] text-slate-950 font-extrabold shadow-lg transition active:scale-95">
+              🎨 Generar Carrusel con Mi Radar
+            </button>
+            <button onclick="clearRadar()"
+                    class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 transition">
+              Vaciar Radar
+            </button>
+          </div>
+        </div>
+
+        <div id="radar-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div id="radar-empty" class="hidden text-center py-12 bg-pv-card border border-slate-800 rounded-2xl space-y-2">
+          <p class="text-3xl">⭐</p>
+          <p class="text-sm font-bold text-white">Todavía no guardaste ítems en Mi Radar</p>
+          <p class="text-xs text-slate-400">Tocá la estrella ⭐ en cualquier lanzamiento, wishlisteado, noticia o rumor.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ESTUDIO IG (@pixel.vessel) -->
+    <section id="sec-estudio" class="tab-section hidden space-y-5 animate-fade">
+      <!-- Barra superior de Carrusel -->
+      <div class="bg-pv-card border border-slate-800 rounded-2xl p-4 space-y-3 pv-card-glow">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-sm uppercase tracking-wider pv-grad-text">Estudio IG · Modo Carrusel</span>
+            <span id="slide-indicator" class="text-xs text-slate-400">Placa 1 de 1</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="addSlide('lanzamiento')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-pv-bg hover:bg-pv-cardHover border border-slate-700 text-[#00e5ff] transition">＋ Placa</button>
+            <button onclick="duplicateSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-pv-bg hover:bg-pv-cardHover border border-slate-700 text-slate-200 transition">Duplicar</button>
+            <button onclick="moveSlide(-1)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-pv-bg hover:bg-pv-cardHover border border-slate-700 text-slate-200 transition" title="Mover izquierda">◀</button>
+            <button onclick="moveSlide(1)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-pv-bg hover:bg-pv-cardHover border border-slate-700 text-slate-200 transition" title="Mover derecha">▶</button>
+            <button onclick="addCtaSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#ec4899]/20 hover:bg-[#ec4899]/30 border border-pink-400/40 text-pink-200 transition">＋ Cierre CTA</button>
+            <button onclick="deleteSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 transition">Eliminar</button>
+          </div>
+        </div>
+        <div id="slides-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- CONTROLES IZQUIERDA (4 SUBPESTAÑAS) -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-pv-card border border-slate-800 rounded-2xl p-2 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <button data-igtab="contenido" class="ig-subtab py-2.5 px-2 rounded-xl text-xs font-bold transition">1. Contenido</button>
+            <button data-igtab="tipografia" class="ig-subtab py-2.5 px-2 rounded-xl text-xs font-bold transition">2. Tipografía y Color</button>
+            <button data-igtab="imagen" class="ig-subtab py-2.5 px-2 rounded-xl text-xs font-bold transition">3. Imagen y Logo</button>
+            <button data-igtab="efectos" class="ig-subtab py-2.5 px-2 rounded-xl text-xs font-bold transition">4. Efectos y Marca</button>
+          </div>
+
+          <!-- SUBPESTAÑA 1: CONTENIDO -->
+          <div id="igpanel-contenido" class="ig-panel bg-pv-card border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#00e5ff]">Formato de Exportación</span>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35">
+                <input id="ig-safe-zones" type="checkbox" class="w-3.5 h-3.5 accent-amber-400" />
+                <span class="text-[11px] font-bold text-amber-200">Ver Zonas Seguras IG</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button data-fmt="4:5" class="fmt-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition">4:5 Feed<br><span class="text-[10px] font-normal opacity-75">1080×1350</span></button>
+              <button data-fmt="1:1" class="fmt-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition">1:1 Cuadrado<br><span class="text-[10px] font-normal opacity-75">1080×1080</span></button>
+              <button data-fmt="9:16" class="fmt-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition">9:16 Story/Reel<br><span class="text-[10px] font-normal opacity-75">1080×1920</span></button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Etiqueta de Categoría (arriba)</label>
+                <input id="ig-badge" type="text" placeholder="Ej: LANZAMIENTO, NOTICIA, RUMOR..."
+                       class="w-full px-3 py-2 rounded-xl bg-pv-bg border border-slate-800 text-xs text-white focus:outline-none focus:border-[#00e5ff]" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Fecha / Año / Fuente</label>
+                <input id="ig-date" type="text"
+                       class="w-full px-3 py-2 rounded-xl bg-pv-bg border border-slate-800 text-xs text-white focus:outline-none focus:border-[#00e5ff]" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Título Principal</label>
+              <input id="ig-title" type="text"
+                     class="w-full px-3 py-2 rounded-xl bg-pv-bg border border-slate-800 text-sm font-semibold text-white focus:outline-none focus:border-[#00e5ff]" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Subtítulo / Resumen</label>
+              <textarea id="ig-subtitle" rows="2"
+                        class="w-full px-3 py-2 rounded-xl bg-pv-bg border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-[#00e5ff]"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Plataformas / Tags (separados por coma)</label>
+              <input id="ig-tags" type="text"
+                     class="w-full px-3 py-2 rounded-xl bg-pv-bg border border-slate-800 text-xs text-white focus:outline-none focus:border-[#00e5ff]" />
+            </div>
+
+            <div class="space-y-2 pt-2 border-t border-slate-800">
+              <span class="block text-[11px] font-bold uppercase text-[#a855f7]">Sellos rápidos activables</span>
+              <div id="stamps-container" class="flex flex-wrap gap-1.5"></div>
+              <input id="ig-stamp-custom" type="text" placeholder="O escribí un sello personalizado..."
+                     class="w-full px-3 py-2 rounded-xl bg-pv-bg border border-slate-800 text-xs text-white placeholder-slate-500" />
+            </div>
+
+            <!-- Generador Caption SEO -->
+            <div class="pt-3 border-t border-slate-800 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#00e5ff]">Caption SEO + Hashtags</span>
+                <div class="flex gap-1.5">
+                  <button onclick="generateCaption(true)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-pv-bg border border-slate-700 text-slate-200">🔄 Variar</button>
+                  <button onclick="copyCaption()" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-[#00e5ff]/20 border border-[#00e5ff]/40 text-[#00e5ff]">📋 Copiar</button>
+                </div>
+              </div>
+              <textarea id="ig-caption" rows="5" class="w-full px-3 py-2 rounded-xl bg-pv-bg border border-slate-800 text-xs text-slate-200 leading-relaxed focus:outline-none focus:border-[#00e5ff]"></textarea>
+            </div>
+          </div>
+
+          <!-- SUBPESTAÑA 2: TIPOGRAFÍA Y COLOR -->
+          <div id="igpanel-tipografia" class="ig-panel hidden bg-pv-card border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-[#00e5ff] mb-1.5">Fuente del Título (Google Fonts)</label>
+              <select id="ig-font" class="w-full px-3 py-2.5 rounded-xl bg-pv-bg border border-slate-800 text-xs font-semibold text-white">
+                <option value="Space Grotesk">Space Grotesk (Moderno Gamer)</option>
+                <option value="Orbitron">Orbitron (Sci-Fi Tech)</option>
+                <option value="Rajdhani">Rajdhani (Editorial Gaming)</option>
+                <option value="Bebas Neue">Bebas Neue (Impacto Condensado)</option>
+                <option value="Press Start 2P">Press Start 2P (Retro Pixel)</option>
+                <option value="Inter">Inter (Minimalista Limpio)</option>
+              </select>
+            </div>
+
+            <div class="text-xs text-slate-300">
+              <label class="flex justify-between mb-1"><span>Tamaño del Título</span><span id="v-tsize" class="text-[#00e5ff] font-bold">64px</span></label>
+              <input id="ig-title-size" type="range" min="32" max="110" value="64" class="w-full" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <span class="block text-[11px] font-semibold uppercase text-slate-400 mb-1.5">Alineación</span>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button data-align="left" class="align-btn py-2 rounded-lg text-xs font-bold border">Izq</button>
+                  <button data-align="center" class="align-btn py-2 rounded-lg text-xs font-bold border">Centro</button>
+                  <button data-align="right" class="align-btn py-2 rounded-lg text-xs font-bold border">Der</button>
+                </div>
+              </div>
+              <div>
+                <span class="block text-[11px] font-semibold uppercase text-slate-400 mb-1.5">Posición Vertical</span>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button data-vpos="top" class="vpos-btn py-2 rounded-lg text-xs font-bold border">Arriba</button>
+                  <button data-vpos="middle" class="vpos-btn py-2 rounded-lg text-xs font-bold border">Centro</button>
+                  <button data-vpos="bottom" class="vpos-btn py-2 rounded-lg text-xs font-bold border">Abajo</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800 space-y-3">
+              <span class="block text-xs font-bold uppercase text-[#a855f7]">4 Paletas de Pixel Vessel</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="applyPalette('classic')" class="py-2 px-2.5 rounded-xl bg-pv-bg border border-[#00e5ff]/45 text-xs font-bold text-[#00e5ff] hover:bg-pv-cardHover">Cian + Violeta</button>
+                <button onclick="applyPalette('magenta')" class="py-2 px-2.5 rounded-xl bg-pv-bg border border-[#ec4899]/45 text-xs font-bold text-pink-300 hover:bg-pv-cardHover">Violeta + Magenta</button>
+                <button onclick="applyPalette('ice')" class="py-2 px-2.5 rounded-xl bg-pv-bg border border-sky-400/45 text-xs font-bold text-sky-300 hover:bg-pv-cardHover">Abismo Eléctrico</button>
+                <button onclick="applyPalette('rumor')" class="py-2 px-2.5 rounded-xl bg-pv-bg border border-amber-400/45 text-xs font-bold text-amber-300 hover:bg-pv-cardHover">Alerta Rumor</button>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 pt-1">
+                <label class="flex flex-col gap-1 text-[11px] text-slate-300 font-semibold">
+                  Acento
+                  <input id="ig-col-accent" type="color" value="#00e5ff" class="w-full h-9 rounded-lg bg-pv-bg border border-slate-700 cursor-pointer p-0.5" />
+                </label>
+                <label class="flex flex-col gap-1 text-[11px] text-slate-300 font-semibold">
+                  Texto
+                  <input id="ig-col-text" type="color" value="#f1f5f9" class="w-full h-9 rounded-lg bg-pv-bg border border-slate-700 cursor-pointer p-0.5" />
+                </label>
+                <label class="flex flex-col gap-1 text-[11px] text-slate-300 font-semibold">
+                  Fondo
+                  <input id="ig-col-bg" type="color" value="#07080d" class="w-full h-9 rounded-lg bg-pv-bg border border-slate-700 cursor-pointer p-0.5" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBPESTAÑA 3: IMAGEN Y LOGO -->
+          <div id="igpanel-imagen" class="ig-panel hidden bg-pv-card border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+            <!-- Imagen de fondo -->
+            <div class="p-3.5 rounded-xl bg-pv-bg border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#00e5ff]">Imagen de Fondo (Juego / Noticia)</span>
+                <button id="ig-bg-clear" class="hidden text-[11px] text-rose-300 hover:underline">Quitar</button>
+              </div>
+              <label class="block text-center cursor-pointer py-3 px-3 rounded-xl border border-dashed border-slate-700 hover:border-[#00e5ff] text-xs text-slate-300 transition">
+                📁 Tocá para subir imagen de fondo (JPG/PNG/WebP)
+                <input id="ig-bg-file" type="file" accept="image/*" class="hidden" />
+              </label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-[11px] text-slate-400">
+                <label>Zoom (<span id="v-zoom">100</span>%) <input id="ig-bg-zoom" type="range" min="100" max="220" value="100" class="w-full" /></label>
+                <label>Pos X (<span id="v-bgx">0</span>%) <input id="ig-bg-x" type="range" min="-100" max="100" value="0" class="w-full" /></label>
+                <label>Pos Y (<span id="v-bgy">0</span>%) <input id="ig-bg-y" type="range" min="-100" max="100" value="0" class="w-full" /></label>
+                <label>Oscuridad (<span id="v-dark">72</span>%) <input id="ig-bg-dark" type="range" min="0" max="92" value="72" class="w-full" /></label>
+                <label>Desenfoque (<span id="v-blur">0</span>px) <input id="ig-bg-blur" type="range" min="0" max="15" value="0" class="w-full" /></label>
+              </div>
+            </div>
+
+            <!-- Logo del juego PNG -->
+            <div class="p-3.5 rounded-xl bg-pv-bg border border-slate-800 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-200">Logo del Juego en PNG (SteamGridDB)</span>
+                <button id="ig-gamelogo-clear" class="hidden text-[11px] text-rose-300 hover:underline">Quitar</button>
+              </div>
+              <label class="block text-center cursor-pointer py-2.5 px-3 rounded-lg border border-dashed border-slate-700 hover:border-[#a855f7] text-xs text-slate-300">
+                🏷️ Subir logo del juego (PNG)
+                <input id="ig-gamelogo-file" type="file" accept="image/*" class="hidden" />
+              </label>
+              <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-400">
+                <label>Tamaño <input id="ig-gamelogo-size" type="range" min="150" max="760" value="420" class="w-full" /></label>
+                <label>Posición Y <input id="ig-gamelogo-y" type="range" min="14" max="75" value="32" class="w-full" /></label>
+              </div>
+            </div>
+
+            <!-- Logo de Pixel Vessel -->
+            <div class="p-3.5 rounded-xl bg-pv-bg border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#a855f7]">Logo de Pixel Vessel (guardado automático)</span>
+                <button id="ig-pvlogo-clear" class="hidden text-[11px] text-rose-300 hover:underline">Quitar logo</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="cursor-pointer px-3 py-2 rounded-lg bg-pv-card hover:bg-pv-cardHover border border-slate-700 text-xs font-semibold text-[#00e5ff]">
+                  📁 Subir tu logo
+                  <input id="ig-pvlogo-file" type="file" accept="image/*" class="hidden" />
+                </label>
+                <label class="inline-flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
+                  <input id="ig-pvlogo-screen" type="checkbox" checked class="accent-[#00e5ff]" />
+                  Modo Screen (funde fondo negro)
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 text-[11px] text-slate-400">
+                <label>Posición
+                  <select id="ig-pvlogo-pos" class="w-full mt-1 px-2 py-1.5 rounded bg-pv-card border border-slate-700 text-xs text-white">
+                    <option value="top-right">Arriba Derecha</option>
+                    <option value="bottom-right">Abajo Derecha</option>
+                    <option value="top-center">Centro Arriba</option>
+                    <option value="hidden">Oculto</option>
+                  </select>
+                </label>
+                <label>Tamaño (<span id="v-pvsize">175</span>px)
+                  <input id="ig-pvlogo-size" type="range" min="80" max="400" value="175" class="w-full mt-2" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBPESTAÑA 4: EFECTOS Y MARCA -->
+          <div id="igpanel-efectos" class="ig-panel hidden bg-pv-card border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="space-y-3">
+              <span class="block text-xs font-bold uppercase text-[#00e5ff]">Marca en Pie de Placa</span>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Usuario en el pie de todas las placas</label>
+                <input id="ig-handle" type="text" value="@pixel.vessel"
+                       class="w-full px-3 py-2 rounded-xl bg-pv-bg border border-slate-800 text-sm font-bold text-[#00e5ff] focus:outline-none focus:border-[#00e5ff]" />
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800 space-y-3">
+              <span class="block text-xs font-bold uppercase text-[#a855f7]">Efectos Visuales Gamer</span>
+              <div class="flex flex-wrap gap-4">
+                <label class="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+                  <input id="ig-hud-corners" type="checkbox" checked class="accent-[#00e5ff]" /> Esquinas HUD gamer
+                </label>
+                <label class="inline-flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+                  <input id="ig-scanlines" type="checkbox" checked class="accent-[#a855f7]" /> Scanlines retro
+                </label>
+              </div>
+              <div class="text-xs text-slate-300">
+                <label class="flex justify-between mb-1"><span>Brillo neón</span><span id="v-glow">65%</span></label>
+                <input id="ig-glow" type="range" min="0" max="100" value="65" class="w-full" />
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800 flex flex-wrap gap-2">
+              <button onclick="saveStylePrefs()" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-[#00e5ff] via-[#a855f7] to-[#ec4899] text-slate-950 font-extrabold shadow transition">
+                💾 Guardar mi estilo
+              </button>
+              <button onclick="resetStylePrefs()" class="py-2.5 px-4 rounded-xl text-xs font-bold bg-pv-bg hover:bg-pv-cardHover border border-slate-700 text-slate-300 transition">
+                ↺ Restablecer
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PREVIEW + EXPORTACIÓN DERECHA -->
+        <div class="lg:col-span-6 space-y-4 lg:sticky lg:top-28">
+          <div class="bg-pv-card border border-slate-800 rounded-2xl p-4 space-y-3 pv-card-glow">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-slate-300">Vista Previa en Vivo</span>
+              <span id="ig-res-label" class="text-[11px] font-mono text-[#00e5ff] bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-400/25">1080 × 1350 px</span>
+            </div>
+            <div class="w-full flex justify-center bg-pv-bg rounded-xl p-3 border border-slate-800 overflow-hidden">
+              <canvas id="ig-canvas" width="1080" height="1350" class="max-w-full max-h-[540px] w-auto h-auto rounded-lg shadow-2xl border border-slate-800"></canvas>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button onclick="downloadCurrentPNG()" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-[#00e5ff] via-[#a855f7] to-[#ec4899] text-slate-950 shadow-lg transition active:scale-95">
+                ⬇ Descargar Placa (PNG)
+              </button>
+              <button onclick="downloadAllCarouselPNGs()" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-pv-bg hover:bg-pv-cardHover text-[#00e5ff] border border-[#00e5ff]/40 transition active:scale-95">
+                📦 Descargar Todo el Carrusel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL + CARGA MANUAL / RESPALDO ==================== -->
+  <div id="manual-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-pv-card border border-slate-700 rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h2 class="font-display text-lg sm:text-xl font-bold text-white">＋ Carga Manual y Respaldo</h2>
+        <button onclick="closeModal()" class="p-1.5 rounded-lg bg-pv-bg text-slate-400 hover:text-white">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 bg-pv-bg p-1 rounded-xl border border-slate-800">
+        <button data-mtab="manual" class="m-tab py-2 rounded-lg text-xs font-bold transition">Agregar ítem manual</button>
+        <button data-mtab="backup" class="m-tab py-2 rounded-lg text-xs font-bold transition">Respaldo JSON</button>
+      </div>
+
+      <!-- Tab Manual -->
+      <form id="manual-form" class="m-panel space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Sección</label>
+            <select id="m-type" class="w-full px-3 py-2 rounded-xl bg-pv-bg border border-slate-800 text-xs text-white">
+              <option value="lanzamientos">Lanzamiento</option>
+              <option value="noticias">Noticia Confirmada</option>
+              <option value="rumores">Rumor / Filtración</option>
+              <option value="eventos">Evento / Showcase</option>
+              <option value="aniversarios">Aniversario</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Fecha / Año / Horario</label>
+            <input id="m-date" type="text" required placeholder="Ej: 15 dic / 1998 / 21:00 UY" class="w-full px-3 py-2 rounded-xl bg-pv-bg border border-slate-800 text-xs text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Título</label>
+          <input id="m-title" type="text" required placeholder="Nombre del juego, noticia o evento" class="w-full px-3 py-2 rounded-xl bg-pv-bg border border-slate-800 text-sm text-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Plataformas o Fuente</label>
+            <input id="m-meta" type="text" placeholder="Ej: PC, PS5, Switch (o Vandal)" class="w-full px-3 py-2 rounded-xl bg-pv-bg border border-slate-800 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Género o URL (opcional)</label>
+            <input id="m-extra" type="text" placeholder="Ej: Metroidvania o https://..." class="w-full px-3 py-2 rounded-xl bg-pv-bg border border-slate-800 text-xs text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Resumen</label>
+          <textarea id="m-desc" rows="2" class="w-full px-3 py-2 rounded-xl bg-pv-bg border border-slate-800 text-xs text-white"></textarea>
+        </div>
+        <label class="inline-flex items-center gap-2 text-xs text-purple-300 cursor-pointer">
+          <input id="m-indie" type="checkbox" checked class="accent-[#a855f7]" /> Marcar como Indie (si es lanzamiento)
+        </label>
+        <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-[#00e5ff] via-[#a855f7] to-[#ec4899] text-slate-950">Guardar ítem manual</button>
+      </form>
+
+      <!-- Tab Backup -->
+      <div id="backup-panel" class="m-panel hidden space-y-4">
+        <p class="text-xs text-slate-300">Exportá o restaurá un respaldo JSON con tu <strong>Mi Radar</strong>, notas personales, estados de producción, ítems manuales y estilo del Estudio IG.</p>
+        <button onclick="exportBackup()" class="w-full py-2.5 rounded-xl text-sm font-bold bg-pv-bg hover:bg-pv-cardHover border border-[#00e5ff]/40 text-[#00e5ff] transition">⬇ Exportar respaldo (.json)</button>
+        <label class="block text-center cursor-pointer py-3 px-4 rounded-xl border border-dashed border-slate-700 hover:border-[#a855f7] text-xs font-semibold text-purple-200 transition">
+          📂 Importar respaldo (.json)
+          <input id="backup-file-input" type="file" accept=".json" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 bg-pv-card border border-[#00e5ff]/50 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2">
+    <span id="toast-icon" class="text-[#00e5ff]">✦</span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATOS DE RESPALDO (FALLBACK DICIEMBRE 2026 — ESQUEMA EXACTAMENTE IGUAL A actualizar_datos.py)
+    // =========================================================================
+    const FALLBACK_DATA = {
+      actualizado: "05/12/2026 08:30 (UY · Respaldo local)",
+      lanzamientos: [
+        { id: "fb-1", titulo: "Tiny Bookshop - Arts and Crafts", fecha: "5 dic", categoria: "hoy", plataformas: ["PC"], genero: "Simulación cozy (DLC)", indie: true, resumen: "Expansión centrada en arte y manualidades para el acogedor simulador de librería ambulante.", urlTienda: "https://store.steampowered.com/search/?term=Tiny+Bookshop", urlVandal: "https://vandal.elespanol.com/buscar?q=Tiny+Bookshop", urlTrailer: "https://www.youtube.com/results?search_query=Tiny+Bookshop+trailer" },
+        { id: "fb-2", titulo: "Heroes of the Forgotten Land", fecha: "5 dic", categoria: "hoy", plataformas: ["PC"], genero: "Aventura / Fantasía", indie: true, resumen: "Aventura indie de exploración y combates en un reino olvidado.", urlTienda: "https://store.steampowered.com/search/?term=Heroes+of+the+Forgotten+Land", urlVandal: "https://vandal.elespanol.com/buscar?q=Heroes+of+the+Forgotten+Land", urlTrailer: "https://www.youtube.com/results?search_query=Heroes+of+the+Forgotten+Land+trailer" },
+        { id: "fb-3", titulo: "Professor Layton and the New World of Steam", fecha: "9 dic", categoria: "semana", plataformas: ["Switch", "PC"], genero: "Aventura / Puzles", indie: false, resumen: "El esperado regreso del Profesor Layton y Luke en la ciudad a vapor de Steam Bison.", urlTienda: "https://www.nintendo.com/es-es/Buscar/Buscar-299117.html?q=Professor+Layton", urlVandal: "https://vandal.elespanol.com/buscar?q=Professor+Layton+New+World+of+Steam", urlTrailer: "https://www.youtube.com/results?search_query=Professor+Layton+New+World+of+Steam+trailer" },
+        { id: "fb-4", titulo: "Hollow Knight: Silksong — Sea of Sorrow", fecha: "11 dic", categoria: "semana", plataformas: ["PC", "PS5", "Switch", "Xbox"], genero: "Metroidvania (DLC gratis)", indie: true, resumen: "Primera gran actualización gratuita de expansión para Hollow Knight: Silksong.", urlTienda: "https://store.steampowered.com/search/?term=Hollow+Knight+Silksong", urlVandal: "https://vandal.elespanol.com/buscar?q=Hollow+Knight+Silksong", urlTrailer: "https://www.youtube.com/results?search_query=Hollow+Knight+Silksong+Sea+of+Sorrow+trailer" },
+        { id: "fb-5", titulo: "Path of Exile 2 (Versión 1.0)", fecha: "11 dic", categoria: "semana", plataformas: ["PC", "PS5", "Xbox"], genero: "Action RPG Free-to-Play", indie: false, resumen: "Lanzamiento completo 1.0 con los actos finales y nueva liga.", urlTienda: "https://store.steampowered.com/search/?term=Path+of+Exile+2", urlVandal: "https://vandal.elespanol.com/buscar?q=Path+of+Exile+2", urlTrailer: "https://www.youtube.com/results?search_query=Path+of+Exile+2+trailer" },
+        { id: "fb-6", titulo: "Stage Tour", fecha: "10 dic", categoria: "semana", plataformas: ["PC", "PS5", "Switch", "Xbox"], genero: "Ritmo / Roguelite musical", indie: true, resumen: "Sucesor espiritual de Guitar Hero con modo Tour roguelite.", urlTienda: "https://store.steampowered.com/search/?term=Stage+Tour", urlVandal: "https://vandal.elespanol.com/buscar?q=Stage+Tour", urlTrailer: "https://www.youtube.com/results?search_query=Stage+Tour+game+trailer" },
+        { id: "fb-7", titulo: "Aeterna Lucis", fecha: "4 dic", categoria: "reciente", plataformas: ["PC", "PS5", "Switch", "Xbox"], genero: "Metroidvania", indie: true, resumen: "Secuela de Aeterna Noctis con gran mapa interconectado y dirección de arte inspirada en vitrales.", urlTienda: "https://store.steampowered.com/search/?term=Aeterna+Lucis", urlVandal: "https://vandal.elespanol.com/buscar?q=Aeterna+Lucis", urlTrailer: "https://www.youtube.com/results?search_query=Aeterna+Lucis+trailer" },
+        { id: "fb-8", titulo: "Warhammer 40,000: Dawn of War IV", fecha: "3 dic", categoria: "reciente", plataformas: ["PC"], genero: "Estrategia RTS", indie: false, resumen: "Esperado regreso de la saga RTS con cuatro facciones y campañas propias.", urlTienda: "https://store.steampowered.com/search/?term=Dawn+of+War+IV", urlVandal: "https://vandal.elespanol.com/buscar?q=Dawn+of+War+IV", urlTrailer: "https://www.youtube.com/results?search_query=Dawn+of+War+IV+trailer" }
+      ],
+      wishlisteados: [
+        { id: "fw-1", titulo: "Deadlock", plataforma: "Steam", fecha: "TBA", indie: false, resumen: "MOBA Shooter de Valve liderando las listas de deseados en SteamDB.", urlTienda: "https://store.steampowered.com/search/?term=Deadlock" },
+        { id: "fw-2", titulo: "Witchbrook", plataforma: "Steam", fecha: "Ene 2027", indie: true, resumen: "Simulación escolar mágica acogedora en pixel art de Chucklefish.", urlTienda: "https://store.steampowered.com/search/?term=Witchbrook" },
+        { id: "fw-3", titulo: "Marvel's Wolverine", plataforma: "PS5", fecha: "Próximamente", indie: false, resumen: "Esperada aventura de acción de Insomniac Games para PS5.", urlTienda: "https://store.playstation.com/es-uy/search/Wolverine" },
+        { id: "fw-4", titulo: "The Duskbloods", plataforma: "Switch", fecha: "2027", indie: false, resumen: "Nuevo proyecto de FromSoftware para Nintendo Switch 2.", urlTienda: "https://www.nintendo.com/es-es/Buscar/Buscar-299117.html?q=Duskbloods" },
+        { id: "fw-5", titulo: "Fable", plataforma: "Xbox", fecha: "Feb 2027", indie: false, resumen: "El gran regreso del Action RPG de Playground Games, Día 1 en Game Pass.", urlTienda: "https://www.xbox.com/es-UY/Search/Results?q=Fable" }
+      ],
+      noticias: [
+        { id: "fn-1", titulo: "El tráiler de Iron Man de EA era para The Game Awards", tipo: "Industria", resumen: "Tras filtrarse, se confirmó que el primer avance estaba reservado como World Premiere para la gala del jueves.", fuente: "Kotaku", url: "https://kotaku.com/" },
+        { id: "fn-2", titulo: "Game Informer negocia recomprar su archivo histórico a GameStop", tipo: "Industria", resumen: "El equipo busca preservar 35 años de historia del videojuego y convertirlo en un museo accesible.", fuente: "Time Extension", url: "https://www.timeextension.com/" },
+        { id: "fn-3", titulo: "Wholesome Snack 2026: Showcase Bundle disponible en Humble Bundle", tipo: "Indie", resumen: "Paquete solidario a beneficio de RAINN con indies destacados como Flock, A Short Hike y Station to Station.", fuente: "Humble Bundle", url: "https://www.humblebundle.com/" }
+      ],
+      rumores: [
+        { id: "fr-1", titulo: "Ghostlights: supuesto soulslike con mechas de FromSoftware", resumen: "Filtración señala una nueva IP dirigida por Masaru Yamamura que combinaría combate a pie y armaduras mecha.", fuente: "VICE", url: "https://www.vice.com/" },
+        { id: "fr-2", titulo: "Fortnite Infinite: posible fin del formato de Capítulos e isla", resumen: "Reportes apuntan a que Epic pasaría a un mapa continental que se desbloquearía progresivamente.", fuente: "Game Informer", url: "https://gameinformer.com/" }
+      ],
+      eventos: [
+        { id: "fe-1", titulo: "Wholesome Snack: The Game Awards Edition", fecha: "5 dic · 14:00 hs (UY)", resumen: "Más de 25 juegos indies cozy, estrenos mundiales y demos en YouTube y Steam.", url: "https://store.steampowered.com/" },
+        { id: "fe-2", titulo: "The Game Awards 2026", fecha: "10 dic · 21:30 hs (UY)", resumen: "Ceremonia anual de premiación y estrenos mundiales (también en vivo por Disney+).", url: "https://thegameawards.com/" }
+      ],
+      aniversarios: [
+        { id: "fa-1", anio: 1995, titulo: "Warcraft II: Tides of Darkness", resumen: "Clásico fundamental de la estrategia en tiempo real de Blizzard (5 de diciembre)." },
+        { id: "fa-2", anio: 2006, titulo: "Castlevania: Portrait of Ruin", resumen: "Lanzamiento en Nintendo DS en Norteamérica (5 de diciembre)." },
+        { id: "fa-3", anio: 2014, titulo: "Edición inaugural de The Game Awards", resumen: "Primera ceremonia celebrada en Las Vegas (5 de diciembre)." },
+        { id: "fa-4", anio: 2023, titulo: "Primer tráiler oficial de GTA VI", resumen: "Rockstar publicó el histórico primer adelanto (5 de diciembre)." }
+      ]
+    };
+
+    // =========================================================================
+    // 2. ESTADO Y PERSISTENCIA EN LOCALSTORAGE
+    // =========================================================================
+    const KEYS = {
+      RADAR: 'pv_gh_radar_v1',
+      STATUS: 'pv_gh_status_v1',
+      MANUAL: 'pv_gh_manual_v1',
+      STYLE: 'pv_gh_style_v1',
+      LOGO: 'pv_gh_logo_v1'
+    };
+
+    let remoteData = structuredClone(FALLBACK_DATA);
+    let radarMap = JSON.parse(localStorage.getItem(KEYS.RADAR) || '{}');
+    let statusMap = JSON.parse(localStorage.getItem(KEYS.STATUS) || '{}');
+    let manualData = JSON.parse(localStorage.getItem(KEYS.MANUAL) || '{"lanzamientos":[],"noticias":[],"rumores":[],"eventos":[],"aniversarios":[]}');
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(KEYS.RADAR, JSON.stringify(radarMap));
+        localStorage.setItem(KEYS.STATUS, JSON.stringify(statusMap));
+        localStorage.setItem(KEYS.MANUAL, JSON.stringify(manualData));
+      } catch (e) {}
+      document.getElementById('radar-count').textContent = Object.keys(radarMap).length;
+    }
+
+    function getMerged(key) {
+      return [...(manualData[key] || []), ...(remoteData[key] || [])];
+    }
+
+    let toastTimer;
+    function showToast(msg, icon = '✦') {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      t.classList.remove('opacity-0', 'translate-y-3');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-3');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 3. SINCRONIZACIÓN AUTOMÁTICA CON ./datos.json
+    // =========================================================================
+    async function syncDatosJson(isManualClick = false) {
+      const badge = document.getElementById('sync-badge');
+      const icon = document.getElementById('sync-icon');
+      const banner = document.getElementById('fallback-banner');
+      if (icon) icon.classList.add('animate-spin');
+      badge.textContent = 'Sincronizando...';
+
+      try {
+        const res = await fetch('./datos.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        if (!json || typeof json !== 'object') throw new Error('JSON inválido');
+
+        remoteData = {
+          actualizado: json.actualizado || new Date().toLocaleString('es-UY'),
+          lanzamientos: Array.isArray(json.lanzamientos) ? json.lanzamientos : [],
+          wishlisteados: Array.isArray(json.wishlisteados) ? json.wishlisteados : [],
+          noticias: Array.isArray(json.noticias) ? json.noticias : [],
+          rumores: Array.isArray(json.rumores) ? json.rumores : [],
+          eventos: Array.isArray(json.eventos) ? json.eventos : [],
+          aniversarios: Array.isArray(json.aniversarios) ? json.aniversarios : []
+        };
+
+        document.getElementById('last-updated-label').textContent = remoteData.actualizado;
+        badge.textContent = 'En línea · datos.json';
+        badge.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35';
+        banner.classList.add('hidden');
+        renderAll();
+        if (isManualClick) showToast('Datos sincronizados desde datos.json', '🔄');
+      } catch (err) {
+        remoteData = structuredClone(FALLBACK_DATA);
+        document.getElementById('last-updated-label').textContent = remoteData.actualizado;
+        badge.textContent = 'Respaldo local';
+        badge.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/35';
+        banner.classList.remove('hidden');
+        renderAll();
+        if (isManualClick) showToast('No se encontró datos.json aún (usando respaldo local)', 'ℹ️');
+      } finally {
+        if (icon) icon.classList.remove('animate-spin');
+      }
+    }
+
+    // =========================================================================
+    // 4. ENLACES, FILTROS Y RENDERIZADORES
+    // =========================================================================
+    const autoLinks = {
+      sgdb: (t) => `https://www.steamgriddb.com/search/grids?term=${encodeURIComponent(t)}`,
+      igdb: (t) => `https://www.igdb.com/search?q=${encodeURIComponent(t)}`,
+      store: (t, url) => url && url.startsWith('http') ? url : `https://store.steampowered.com/search/?term=${encodeURIComponent(t)}`,
+      vandal: (t, url) => url && url.startsWith('http') ? url : `https://vandal.elespanol.com/buscar?q=${encodeURIComponent(t)}`,
+      trailer: (t, url) => url && url.startsWith('http') ? url : `https://www.youtube.com/results?search_query=${encodeURIComponent(t + ' official trailer')}`
+    };
+
+    const ui = { tab: 'lanzamientos', cat: 'todos', plat: 'Todas', indieOnly: false, search: '', wPlat: 'Todas', igSubTab: 'contenido' };
+
+    function statusSelect(id) {
+      const v = statusMap[id] || 'none';
+      const cls = v === 'idea' ? 'border-sky-400/50 text-sky-300 bg-sky-500/10'
+        : v === 'editando' ? 'border-amber-400/50 text-amber-300 bg-amber-500/10'
+        : v === 'publicado' ? 'border-emerald-400/50 text-emerald-300 bg-emerald-500/10'
+        : 'border-slate-700 text-slate-400 bg-pv-bg';
+      return `<select onchange="setStatus('${id}', this.value)" class="px-2 py-1 rounded-lg text-[11px] font-bold border focus:outline-none ${cls}">
+        <option value="none" ${v==='none'?'selected':''}>Sin estado</option>
+        <option value="idea" ${v==='idea'?'selected':''}>💡 Idea</option>
+        <option value="editando" ${v==='editando'?'selected':''}>🎬 Editando</option>
+        <option value="publicado" ${v==='publicado'?'selected':''}>✅ Publicado</option>
+      </select>`;
+    }
+
+    window.setStatus = function(id, val) {
+      if (val === 'none') delete statusMap[id];
+      else statusMap[id] = val;
+      saveLocal();
+      renderAll();
+      showToast('Estado guardado', '📌');
+    };
+
+    function switchTab(name) {
+      ui.tab = name;
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        const active = b.dataset.tab === name;
+        const isEst = b.dataset.tab === 'estudio';
+        b.className = `nav-tab whitespace-nowrap px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 ${isEst ? 'ml-auto ' : ''}${
+          active
+            ? (isEst ? 'bg-gradient-to-r from-[#00e5ff]/25 via-[#a855f7]/25 to-[#ec4899]/25 text-white border border-[#00e5ff]/50' : 'bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/45')
+            : 'text-slate-400 hover:text-white hover:bg-pv-card border border-transparent'
+        }`;
+      });
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('hidden', s.id !== `sec-${name}`));
+      if (name === 'radar') renderRadar();
+      if (name === 'estudio') drawCanvas();
+    }
+
+    function renderReleases() {
+      const list = getMerged('lanzamientos');
+      document.getElementById('cnt-todos').textContent = `(${list.length})`;
+      document.getElementById('cnt-hoy').textContent = `(${list.filter(x => x.categoria === 'hoy').length})`;
+      document.getElementById('cnt-semana').textContent = `(${list.filter(x => x.categoria === 'semana').length})`;
+      document.getElementById('cnt-reciente').textContent = `(${list.filter(x => x.categoria === 'reciente').length})`;
+
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = `cat-btn px-3 py-2 rounded-lg text-xs font-semibold transition ${
+          b.dataset.cat === ui.cat ? 'bg-gradient-to-r from-[#00e5ff] to-[#a855f7] text-slate-950 font-extrabold' : 'text-slate-400 hover:text-white'
+        }`;
+      });
+      document.querySelectorAll('.plat-btn').forEach(b => {
+        b.className = `plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition border ${
+          b.dataset.plat === ui.plat ? 'bg-[#00e5ff]/20 text-[#00e5ff] border-[#00e5ff]/50' : 'bg-pv-bg text-slate-400 border-slate-800 hover:text-white'
+        }`;
+      });
+
+      const q = ui.search.trim().toLowerCase();
+      const filtered = list.filter(g => {
+        if (ui.cat !== 'todos' && g.categoria !== ui.cat) return false;
+        if (ui.indieOnly && !g.indie) return false;
+        if (ui.plat !== 'Todas') {
+          const p = (g.plataformas || []).join(' ').toLowerCase();
+          if (ui.plat === 'PC' && !p.includes('pc') && !p.includes('steam')) return false;
+          if (ui.plat === 'PS5' && !p.includes('ps5')) return false;
+          if (ui.plat === 'Switch' && !p.includes('switch')) return false;
+          if (ui.plat === 'Xbox' && !p.includes('xbox')) return false;
+        }
+        if (q && !(g.titulo || '').toLowerCase().includes(q) && !(g.genero || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('releases-grid');
+      const empty = document.getElementById('releases-empty');
+      if (!filtered.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(g => {
+        const saved = !!radarMap[g.id];
+        return `
+          <article class="bg-pv-card hover:bg-pv-cardHover border border-slate-800 hover:border-[#00e5ff]/40 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/30">${g.fecha || ''}</span>
+                  ${g.indie ? `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded bg-[#a855f7]/20 text-purple-300 border border-[#a855f7]/40">INDIE</span>` : ''}
+                </div>
+                ${statusSelect(g.id)}
+              </div>
+              <div>
+                <h3 class="font-display text-base font-bold text-white leading-snug">${g.titulo}</h3>
+                <p class="text-[11px] font-semibold text-[#00e5ff]/80">${g.genero || ''}</p>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">${g.resumen || ''}</p>
+              <div class="flex flex-wrap gap-1">
+                ${(g.plataformas || []).map(p => `<span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-pv-bg border border-slate-700 text-slate-300">${p}</span>`).join('')}
+              </div>
+            </div>
+            <div class="space-y-2 pt-2.5 border-t border-slate-800/80">
+              <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                <a href="${autoLinks.store(g.titulo, g.urlTienda)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-pv-bg border border-slate-800 text-[#00e5ff]">Tienda ↗</a>
+                <a href="${autoLinks.vandal(g.titulo, g.urlVandal)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-pv-bg border border-slate-800 text-slate-300">Vandal ↗</a>
+                <a href="${autoLinks.trailer(g.titulo, g.urlTrailer)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-pv-bg border border-slate-800 text-pink-300">Tráiler ↗</a>
+                <a href="${autoLinks.sgdb(g.titulo)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-pv-bg border border-slate-800 text-purple-300">SteamGridDB ↗</a>
+                <a href="${autoLinks.igdb(g.titulo)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-pv-bg border border-slate-800 text-emerald-300">IGDB ↗</a>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
+                <button onclick="toggleRadar('lanzamientos','${g.id}')" class="py-2 rounded-lg border transition ${saved ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-pv-bg border-slate-800 text-slate-300'}">${saved ? '★ Radar' : '⭐ Radar'}</button>
+                <button onclick="sendToStudio('lanzamientos','${g.id}', false)" class="py-2 rounded-lg bg-[#00e5ff]/15 border border-[#00e5ff]/40 text-[#00e5ff]">🎨 Placa IG</button>
+                <button onclick="sendToStudio('lanzamientos','${g.id}', true)" class="py-2 rounded-lg bg-[#a855f7]/20 border border-[#a855f7]/40 text-purple-200">➕ Carrusel</button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function renderWishlist() {
+      document.querySelectorAll('.wplat-btn').forEach(b => {
+        b.className = `wplat-btn flex-1 min-w-[90px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition ${
+          b.dataset.wplat === ui.wPlat ? 'bg-gradient-to-r from-[#00e5ff] to-[#a855f7] text-slate-950 font-extrabold' : 'text-slate-400 hover:text-white'
+        }`;
+      });
+      const list = (remoteData.wishlisteados || []).filter(w => {
+        if (ui.wPlat === 'Todas') return true;
+        return (w.plataforma || '').toLowerCase().includes(ui.wPlat.toLowerCase());
+      });
+      document.getElementById('wishlist-grid').innerHTML = list.map(w => {
+        const saved = !!radarMap[w.id];
+        return `
+          <article class="bg-pv-card border border-slate-800 hover:border-[#00e5ff]/40 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/30">${w.plataforma || ''}</span>
+                  <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-slate-800 text-slate-300">${w.fecha || ''}</span>
+                  ${w.indie ? `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-[#a855f7]/20 text-purple-300">INDIE</span>` : ''}
+                </div>
+                ${statusSelect(w.id)}
+              </div>
+              <h3 class="font-display text-base font-bold text-white">${w.titulo}</h3>
+              <p class="text-xs text-slate-300">${w.resumen || ''}</p>
+            </div>
+            <div class="space-y-2 pt-2.5 border-t border-slate-800/80">
+              <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                <a href="${autoLinks.store(w.titulo, w.urlTienda)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-pv-bg border border-slate-800 text-[#00e5ff]">Tienda ↗</a>
+                <a href="${autoLinks.sgdb(w.titulo)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-pv-bg border border-slate-800 text-purple-300">SteamGridDB ↗</a>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
+                <button onclick="toggleRadar('wishlisteados','${w.id}')" class="py-2 rounded-lg border ${saved ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-pv-bg border-slate-800 text-slate-300'}">${saved ? '★ Radar' : '⭐ Radar'}</button>
+                <button onclick="sendToStudio('wishlisteados','${w.id}', false)" class="py-2 rounded-lg bg-[#00e5ff]/15 border border-[#00e5ff]/40 text-[#00e5ff]">🎨 Placa IG</button>
+                <button onclick="sendToStudio('wishlisteados','${w.id}', true)" class="py-2 rounded-lg bg-[#a855f7]/20 border border-[#a855f7]/40 text-purple-200">➕ Carrusel</button>
+              </div>
+            </div>
+          </article>`;
+      }).join('') || `<p class="text-sm text-slate-400 col-span-full">No hay títulos en esta plataforma.</p>`;
+    }
+
+    function renderNewsAndRumors() {
+      document.getElementById('news-grid').innerHTML = getMerged('noticias').map(n => {
+        const saved = !!radarMap[n.id];
+        return `
+          <article class="bg-pv-card border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded ${n.tipo === 'Indie' ? 'bg-[#a855f7]/20 text-purple-300 border border-[#a855f7]/35' : 'bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/30'}">${n.tipo || 'Industria'}</span>
+                ${statusSelect(n.id)}
+              </div>
+              <h3 class="font-display text-sm sm:text-base font-bold text-white leading-snug">${n.titulo}</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">${n.resumen || ''}</p>
+            </div>
+            <div class="space-y-2 pt-2.5 border-t border-slate-800/80">
+              <a href="${n.url || '#'}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-[#00e5ff] hover:underline">Fuente: ${n.fuente || 'Web'} ↗</a>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
+                <button onclick="toggleRadar('noticias','${n.id}')" class="py-2 rounded-lg border ${saved ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-pv-bg border-slate-800 text-slate-300'}">${saved ? '★ Radar' : '⭐ Radar'}</button>
+                <button onclick="sendToStudio('noticias','${n.id}', false)" class="py-2 rounded-lg bg-[#00e5ff]/15 border border-[#00e5ff]/40 text-[#00e5ff]">🎨 Placa IG</button>
+                <button onclick="sendToStudio('noticias','${n.id}', true)" class="py-2 rounded-lg bg-[#a855f7]/20 border border-[#a855f7]/40 text-purple-200">➕ Carrusel</button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+
+      document.getElementById('rumors-grid').innerHTML = getMerged('rumores').map(r => {
+        const saved = !!radarMap[r.id];
+        return `
+          <article class="bg-pv-bg/90 border border-amber-500/35 rounded-xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded bg-amber-500/20 text-amber-300">RUMOR</span>
+                ${statusSelect(r.id)}
+              </div>
+              <h3 class="font-display text-sm font-bold text-amber-100 leading-snug">${r.titulo}</h3>
+              <p class="text-xs text-slate-300">${r.resumen || ''}</p>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-amber-500/20">
+              <a href="${r.url || '#'}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-amber-300 hover:underline">Fuente: ${r.fuente || 'Rumor'} ↗</a>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
+                <button onclick="toggleRadar('rumores','${r.id}')" class="py-2 rounded-lg border ${saved ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-pv-card border-slate-800 text-slate-300'}">${saved ? '★ Radar' : '⭐ Radar'}</button>
+                <button onclick="sendToStudio('rumores','${r.id}', false)" class="py-2 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200">🎨 Placa IG</button>
+                <button onclick="sendToStudio('rumores','${r.id}', true)" class="py-2 rounded-lg bg-[#a855f7]/20 border border-[#a855f7]/40 text-purple-200">➕ Carrusel</button>
+              </div>
+            </div>
+          </article>`;
+      }).join('') || `<p class="text-xs text-amber-200/70">Sin rumores relevantes registrados.</p>`;
+    }
+
+    function renderEventsAndAnniv() {
+      document.getElementById('events-grid').innerHTML = getMerged('eventos').map(ev => `
+        <article class="bg-pv-card border border-slate-800 hover:border-[#a855f7]/45 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-extrabold bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/30">${ev.fecha || ''}</span>
+            <h3 class="font-display text-base font-bold text-white">${ev.titulo}</h3>
+            <p class="text-xs text-slate-300">${ev.resumen || ''}</p>
+          </div>
+          <div class="space-y-2 pt-2.5 border-t border-slate-800/80">
+            ${ev.url ? `<a href="${ev.url}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-[#00e5ff] hover:underline">Ver enlace oficial ↗</a>` : ''}
+            <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
+              <button onclick="sendToStudio('eventos','${ev.id}', false)" class="py-2 rounded-lg bg-[#00e5ff]/15 border border-[#00e5ff]/40 text-[#00e5ff]">🎨 Placa IG</button>
+              <button onclick="sendToStudio('eventos','${ev.id}', true)" class="py-2 rounded-lg bg-[#a855f7]/20 border border-[#a855f7]/40 text-purple-200">➕ Carrusel</button>
+            </div>
+          </div>
+        </article>`).join('');
+
+      document.getElementById('anniv-grid').innerHTML = getMerged('aniversarios').map(a => `
+        <article class="bg-pv-card border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <span class="font-display text-2xl font-black pv-grad-text">${a.anio || ''}</span>
+            <h3 class="font-display text-sm sm:text-base font-bold text-white">${a.titulo}</h3>
+            <p class="text-xs text-slate-300">${a.resumen || ''}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold pt-2.5 border-t border-slate-800/80">
+            <button onclick="sendToStudio('aniversarios','${a.id}', false)" class="py-2 rounded-lg bg-[#00e5ff]/15 border border-[#00e5ff]/40 text-[#00e5ff]">🎨 Placa IG</button>
+            <button onclick="sendToStudio('aniversarios','${a.id}', true)" class="py-2 rounded-lg bg-[#a855f7]/20 border border-[#a855f7]/40 text-purple-200">➕ Carrusel</button>
+          </div>
+        </article>`).join('');
+    }
+
+    function findItem(section, id) {
+      if (section === 'wishlisteados') return (remoteData.wishlisteados || []).find(x => x.id === id);
+      return getMerged(section).find(x => x.id === id);
+    }
+
+    window.toggleRadar = function(section, id) {
+      if (radarMap[id]) {
+        delete radarMap[id];
+        showToast('Quitado de Mi Radar', '✕');
+      } else {
+        const it = findItem(section, id);
+        if (!it) return;
+        radarMap[id] = {
+          id, section,
+          titulo: it.titulo,
+          fecha: it.fecha || (it.anio ? String(it.anio) : ''),
+          resumen: it.resumen || '',
+          plataformas: it.plataformas || (it.plataforma ? [it.plataforma] : []),
+          indie: !!it.indie,
+          nota: ''
+        };
+        showToast(`Guardado en Mi Radar: ${it.titulo}`, '⭐');
+      }
+      saveLocal();
+      renderAll();
+    };
+
+    function renderRadar() {
+      const all = [...getMerged('lanzamientos'), ...(remoteData.wishlisteados || []), ...getMerged('noticias'), ...getMerged('rumores')];
+      const buckets = { idea: [], editando: [], publicado: [] };
+      all.forEach(x => { const st = statusMap[x.id]; if (st && buckets[st]) buckets[st].push(x); });
+      ['idea', 'editando', 'publicado'].forEach(k => {
+        document.getElementById(`stat-cnt-${k}`).textContent = buckets[k].length;
+        document.getElementById(`stat-list-${k}`).innerHTML = buckets[k].length
+          ? buckets[k].map(x => `<div class="px-2.5 py-1.5 rounded-lg bg-pv-card border border-slate-800 truncate">• ${x.titulo}</div>`).join('')
+          : `<p class="text-slate-500 italic">Sin fichas</p>`;
+      });
+
+      const items = Object.values(radarMap);
+      const grid = document.getElementById('radar-grid');
+      const empty = document.getElementById('radar-empty');
+      const actions = document.getElementById('radar-actions');
+      if (!items.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); actions.classList.add('hidden'); return; }
+      empty.classList.add('hidden'); actions.classList.remove('hidden');
+
+      grid.innerHTML = items.map(it => `
+        <article class="bg-pv-card border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-[#00e5ff]/15 text-[#00e5ff] uppercase">${it.section} ${it.fecha ? '· ' + it.fecha : ''}</span>
+              <h3 class="font-display text-base font-bold text-white mt-1">${it.titulo}</h3>
+            </div>
+            <button onclick="removeRadar('${it.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">Quitar</button>
+          </div>
+          <input type="text" value="${(it.nota || '').replace(/"/g, '&quot;')}"
+                 oninput="updateRadarNote('${it.id}', this.value)"
+                 placeholder="Nota personal (ej: bajar arte en SteamGridDB, etiquetar estudio)..."
+                 class="w-full px-3 py-2 rounded-xl bg-pv-bg border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-[#00e5ff]" />
+        </article>`).join('');
+    }
+    window.removeRadar = (id) => { delete radarMap[id]; saveLocal(); renderAll(); };
+    window.updateRadarNote = (id, v) => { if (radarMap[id]) { radarMap[id].nota = v; saveLocal(); } };
+    window.clearRadar = () => { radarMap = {}; saveLocal(); renderAll(); showToast('Mi Radar vaciado', '✕'); };
+
+    function renderAll() {
+      renderReleases();
+      renderWishlist();
+      renderNewsAndRumors();
+      renderEventsAndAnniv();
+      if (ui.tab === 'radar') renderRadar();
+    }
+
+    // =========================================================================
+    // 5. ESTUDIO IG (@pixel.vessel) — CANVAS 1080px + CARRUSEL + ZONAS SEGURAS
+    // =========================================================================
+    const QUICK_STAMPS = [
+      'DESLIZÁ PARA VER EL TRÁILER ➡️',
+      'INDIE DESTACADO',
+      'SALE HOY',
+      'RUMOR',
+      'ACTUALIZACIÓN GRATIS'
+    ];
+
+    const PALETTES = {
+      classic: { accent: '#00e5ff', accent2: '#a855f7', text: '#f1f5f9', bg: '#07080d' },
+      magenta: { accent: '#a855f7', accent2: '#ec4899', text: '#fdf4ff', bg: '#0c0714' },
+      ice:     { accent: '#38bdf8', accent2: '#00e5ff', text: '#f8fafc', bg: '#050b16' },
+      rumor:   { accent: '#f59e0b', accent2: '#ec4899', text: '#fffbeb', bg: '#12080a' }
+    };
+
+    const DEFAULT_STYLE = {
+      font: 'Space Grotesk',
+      titleSize: 64,
+      align: 'left',
+      vpos: 'bottom',
+      colAccent: '#00e5ff',
+      colAccent2: '#a855f7',
+      colText: '#f1f5f9',
+      colBg: '#07080d',
+      handle: '@pixel.vessel',
+      hudCorners: true,
+      scanlines: true,
+      glow: 65,
+      pvLogoScreen: true,
+      pvLogoPos: 'top-right',
+      pvLogoSize: 175
+    };
+
+    let stylePrefs = (() => {
+      try {
+        const s = localStorage.getItem(KEYS.STYLE);
+        return s ? { ...DEFAULT_STYLE, ...JSON.parse(s) } : { ...DEFAULT_STYLE };
+      } catch (e) { return { ...DEFAULT_STYLE }; }
+    })();
+
+    function makeSlide(over = {}) {
+      return {
+        badge: 'LANZAMIENTO',
+        date: '11 DIC 2026',
+        title: 'Hollow Knight: Silksong — Sea of Sorrow',
+        subtitle: 'Primera gran actualización gratuita de expansión para Hollow Knight: Silksong.',
+        tags: 'PC, PS5, Switch, Xbox',
+        stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️',
+        isCta: false,
+        bgImg: null,
+        bgZoom: 100,
+        bgX: 0,
+        bgY: 0,
+        bgDark: 72,
+        bgBlur: 0,
+        gameLogoImg: null,
+        gameLogoSize: 420,
+        gameLogoY: 32,
+        ...over
+      };
+    }
+
+    const studio = {
+      format: '4:5',
+      showSafeZones: false,
+      pvLogoImg: null,
+      slides: [makeSlide()],
+      idx: 0
+    };
+
+    function curSlide() { return studio.slides[studio.idx]; }
+
+    function switchIgSubTab(name) {
+      ui.igSubTab = name;
+      document.querySelectorAll('.ig-subtab').forEach(b => {
+        b.className = `ig-subtab py-2.5 px-2 rounded-xl text-xs font-bold transition ${
+          b.dataset.igtab === name ? 'bg-gradient-to-r from-[#00e5ff] to-[#a855f7] text-slate-950 font-extrabold' : 'text-slate-400 hover:text-white'
+        }`;
+      });
+      document.querySelectorAll('.ig-panel').forEach(p => p.classList.toggle('hidden', p.id !== `igpanel-${name}`));
+    }
+
+    function syncStyleUI() {
+      document.getElementById('ig-font').value = stylePrefs.font;
+      document.getElementById('ig-title-size').value = stylePrefs.titleSize;
+      document.getElementById('v-tsize').textContent = stylePrefs.titleSize + 'px';
+      document.getElementById('ig-col-accent').value = stylePrefs.colAccent;
+      document.getElementById('ig-col-text').value = stylePrefs.colText;
+      document.getElementById('ig-col-bg').value = stylePrefs.colBg;
+      document.getElementById('ig-handle').value = stylePrefs.handle;
+      document.getElementById('ig-hud-corners').checked = stylePrefs.hudCorners;
+      document.getElementById('ig-scanlines').checked = stylePrefs.scanlines;
+      document.getElementById('ig-glow').value = stylePrefs.glow;
+      document.getElementById('v-glow').textContent = stylePrefs.glow + '%';
+      document.getElementById('ig-pvlogo-screen').checked = stylePrefs.pvLogoScreen;
+      document.getElementById('ig-pvlogo-pos').value = stylePrefs.pvLogoPos;
+      document.getElementById('ig-pvlogo-size').value = stylePrefs.pvLogoSize;
+      document.getElementById('v-pvsize').textContent = stylePrefs.pvLogoSize;
+
+      document.querySelectorAll('.align-btn').forEach(b => {
+        b.className = `align-btn py-2 rounded-lg text-xs font-bold border ${
+          b.dataset.align === stylePrefs.align ? 'bg-[#00e5ff]/20 border-[#00e5ff] text-white' : 'bg-pv-bg border-slate-800 text-slate-400'
+        }`;
+      });
+      document.querySelectorAll('.vpos-btn').forEach(b => {
+        b.className = `vpos-btn py-2 rounded-lg text-xs font-bold border ${
+          b.dataset.vpos === stylePrefs.vpos ? 'bg-[#a855f7]/25 border-[#a855f7] text-white' : 'bg-pv-bg border-slate-800 text-slate-400'
+        }`;
+      });
+    }
+
+    function syncSlideUI() {
+      const s = curSlide();
+      document.getElementById('ig-badge').value = s.badge;
+      document.getElementById('ig-date').value = s.date;
+      document.getElementById('ig-title').value = s.title;
+      document.getElementById('ig-subtitle').value = s.subtitle;
+      document.getElementById('ig-tags').value = s.tags;
+      document.getElementById('ig-stamp-custom').value = s.stamp;
+      document.getElementById('ig-bg-zoom').value = s.bgZoom;
+      document.getElementById('v-zoom').textContent = s.bgZoom;
+      document.getElementById('ig-bg-x').value = s.bgX;
+      document.getElementById('v-bgx').textContent = s.bgX;
+      document.getElementById('ig-bg-y').value = s.bgY;
+      document.getElementById('v-bgy').textContent = s.bgY;
+      document.getElementById('ig-bg-dark').value = s.bgDark;
+      document.getElementById('v-dark').textContent = s.bgDark;
+      document.getElementById('ig-bg-blur').value = s.bgBlur;
+      document.getElementById('v-blur').textContent = s.bgBlur;
+      document.getElementById('ig-gamelogo-size').value = s.gameLogoSize;
+      document.getElementById('ig-gamelogo-y').value = s.gameLogoY;
+      document.getElementById('ig-bg-clear').classList.toggle('hidden', !s.bgImg);
+      document.getElementById('ig-gamelogo-clear').classList.toggle('hidden', !s.gameLogoImg);
+      renderSlidesBar();
+      renderStamps();
+      drawCanvas();
+      generateCaption(false);
+    }
+
+    function renderSlidesBar() {
+      document.getElementById('carousel-count').textContent = studio.slides.length;
+      document.getElementById('slide-indicator').textContent = `Placa ${studio.idx + 1} de ${studio.slides.length}`;
+      document.getElementById('slides-bar').innerHTML = studio.slides.map((sl, i) => `
+        <button onclick="selectSlide(${i})" class="shrink-0 px-3 py-2 rounded-xl text-xs font-bold border transition max-w-[175px] truncate ${
+          i === studio.idx ? 'bg-[#00e5ff]/20 border-[#00e5ff] text-white' : 'bg-pv-bg border-slate-800 text-slate-400 hover:text-white'
+        }"><span class="text-[#00e5ff] mr-1">#${i + 1}</span>${sl.title || sl.badge}</button>`).join('');
+    }
+
+    function renderStamps() {
+      const s = curSlide();
+      document.getElementById('stamps-container').innerHTML = QUICK_STAMPS.map(st => `
+        <button onclick="toggleStamp('${st.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold border transition ${
+          s.stamp === st ? 'bg-[#a855f7]/30 border-[#a855f7] text-white' : 'bg-pv-bg border-slate-800 text-slate-400 hover:text-white'
+        }">${st}</button>`).join('');
+    }
+
+    window.selectSlide = (i) => { studio.idx = i; syncSlideUI(); };
+    window.toggleStamp = (st) => { const s = curSlide(); s.stamp = s.stamp === st ? '' : st; document.getElementById('ig-stamp-custom').value = s.stamp; renderStamps(); drawCanvas(); };
+    window.addSlide = () => { studio.slides.push(makeSlide({ title: 'Nueva Placa' })); studio.idx = studio.slides.length - 1; syncSlideUI(); };
+    window.duplicateSlide = () => { studio.slides.splice(studio.idx + 1, 0, { ...curSlide() }); studio.idx++; syncSlideUI(); };
+    window.moveSlide = (d) => {
+      const ni = studio.idx + d;
+      if (ni < 0 || ni >= studio.slides.length) return;
+      const [m] = studio.slides.splice(studio.idx, 1);
+      studio.slides.splice(ni, 0, m);
+      studio.idx = ni;
+      syncSlideUI();
+    };
+    window.deleteSlide = () => {
+      if (studio.slides.length <= 1) { showToast('Debe quedar al menos 1 placa', '⚠️'); return; }
+      studio.slides.splice(studio.idx, 1);
+      studio.idx = Math.max(0, studio.idx - 1);
+      syncSlideUI();
+    };
+    window.addCtaSlide = () => {
+      studio.slides.push(makeSlide({
+        badge: 'COMUNIDAD', date: '', stamp: '', isCta: true,
+        title: '¿Cuál vas a jugar esta semana?',
+        subtitle: 'Guardá este post, compartilo con tu squad y seguinos en @pixel.vessel para más lanzamientos y noticias.',
+        tags: 'Guardar, Compartir, Seguir'
+      }));
+      studio.idx = studio.slides.length - 1;
+      syncSlideUI();
+      showToast('Placa Cierre CTA agregada', '✨');
+    };
+
+    window.applyPalette = function(k) {
+      const p = PALETTES[k]; if (!p) return;
+      stylePrefs.colAccent = p.accent; stylePrefs.colAccent2 = p.accent2; stylePrefs.colText = p.text; stylePrefs.colBg = p.bg;
+      syncStyleUI(); drawCanvas();
+    };
+    window.saveStylePrefs = function() {
+      try { localStorage.setItem(KEYS.STYLE, JSON.stringify(stylePrefs)); } catch (e) {}
+      showToast('Tu estilo quedó guardado', '💾');
+    };
+    window.resetStylePrefs = function() {
+      stylePrefs = { ...DEFAULT_STYLE }; localStorage.removeItem(KEYS.STYLE);
+      syncStyleUI(); drawCanvas(); showToast('Estilo restablecido', '↺');
+    };
+
+    function itemToSlide(section, it) {
+      if (section === 'rumores') return makeSlide({ badge: 'RUMOR', date: `FUENTE: ${it.fuente || ''}`, title: it.titulo, subtitle: it.resumen, tags: 'Rumor, No Confirmado', stamp: 'RUMOR' });
+      if (section === 'noticias') return makeSlide({ badge: it.tipo === 'Indie' ? 'INDIE DESTACADO' : 'NOTICIA', date: `FUENTE: ${it.fuente || ''}`, title: it.titulo, subtitle: it.resumen, tags: it.tipo || 'Gaming', stamp: '' });
+      if (section === 'eventos') return makeSlide({ badge: 'EVENTO', date: it.fecha || '', title: it.titulo, subtitle: it.resumen, tags: 'En Vivo, Uruguay UTC-3', stamp: '' });
+      if (section === 'aniversarios') return makeSlide({ badge: 'EFEMÉRIDE', date: String(it.anio || ''), title: it.titulo, subtitle: it.resumen, tags: 'Aniversario, Historia Gamer', stamp: '' });
+      return makeSlide({
+        badge: it.indie ? 'INDIE DESTACADO' : 'LANZAMIENTO',
+        date: it.fecha || '',
+        title: it.titulo,
+        subtitle: it.resumen || '',
+        tags: (it.plataformas || (it.plataforma ? [it.plataforma] : [])).join(', '),
+        stamp: it.indie ? 'INDIE DESTACADO' : 'DESLIZÁ PARA VER EL TRÁILER ➡️'
+      });
+    }
+
+    window.sendToStudio = function(section, id, append) {
+      const it = findItem(section, id);
+      if (!it) return;
+      const sl = itemToSlide(section, it);
+      if (append) {
+        studio.slides.push(sl);
+        studio.idx = studio.slides.length - 1;
+        renderSlidesBar();
+        showToast(`Agregado al Carrusel (#${studio.slides.length})`, '➕');
+      } else {
+        studio.slides[studio.idx] = sl;
+        switchTab('estudio');
+        syncSlideUI();
+        showToast(`Cargado en Estudio IG: ${it.titulo}`, '🎨');
+      }
+    };
+
+    window.generateCarouselFromRadar = function() {
+      const items = Object.values(radarMap);
+      if (!items.length) return;
+      studio.slides = [
+        makeSlide({ badge: 'LANZAMIENTOS', date: remoteData.actualizado.split(' ')[0] || '', title: `${items[0].titulo} y ${Math.max(1, items.length - 1)} imperdibles`, subtitle: 'Deslizá para ver cada título, plataformas y detalles clave.', tags: 'Lanzamientos, Indies, Gaming', stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️' }),
+        ...items.map(it => itemToSlide(it.section, it)),
+        makeSlide({ badge: 'COMUNIDAD', date: '', isCta: true, title: '¿Cuál sumás a tu lista?', subtitle: 'Guardá este carrusel y seguinos en @pixel.vessel para no perderte nada.', tags: 'Guardar, Compartir, Seguir', stamp: '' })
+      ];
+      studio.idx = 0;
+      switchTab('estudio');
+      syncSlideUI();
+      showToast(`Carrusel creado con ${studio.slides.length} placas`, '🎨');
+    };
+
+    // --- MOTOR CANVAS 1080px ---
+    function getDims() {
+      if (studio.format === '1:1') return { w: 1080, h: 1080 };
+      if (studio.format === '9:16') return { w: 1080, h: 1920 };
+      return { w: 1080, h: 1350 };
+    }
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    }
+    function wrapLines(ctx, text, maxW) {
+      const words = (text || '').split(/\s+/).filter(Boolean);
+      const lines = []; let cur = '';
+      for (const w of words) {
+        const t = cur ? cur + ' ' + w : w;
+        if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; }
+        else cur = t;
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function drawCanvas(includeSafe = studio.showSafeZones) {
+      const canvas = document.getElementById('ig-canvas');
+      if (!canvas) return;
+      const { w, h } = getDims();
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      document.getElementById('ig-res-label').textContent = `${w} × ${h} px`;
+
+      const ctx = canvas.getContext('2d');
+      const s = curSlide();
+      const isRumor = (s.badge || '').toUpperCase().includes('RUMOR') || (s.stamp || '').toUpperCase().includes('RUMOR');
+      const c1 = isRumor ? '#f59e0b' : stylePrefs.colAccent;
+      const c2 = stylePrefs.colAccent2 || '#a855f7';
+
+      // 1. Fondo base
+      ctx.fillStyle = stylePrefs.colBg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Resplandores neón
+      const rg1 = ctx.createRadialGradient(w * 0.14, h * 0.14, 20, w * 0.14, h * 0.14, w * 0.65);
+      rg1.addColorStop(0, c1 + '30'); rg1.addColorStop(1, 'transparent');
+      ctx.fillStyle = rg1; ctx.fillRect(0, 0, w, h);
+
+      const rg2 = ctx.createRadialGradient(w * 0.86, h * 0.24, 20, w * 0.86, h * 0.24, w * 0.6);
+      rg2.addColorStop(0, c2 + '2e'); rg2.addColorStop(1, 'transparent');
+      ctx.fillStyle = rg2; ctx.fillRect(0, 0, w, h);
+
+      // 2. Imagen de fondo
+      if (s.bgImg) {
+        ctx.save();
+        if (s.bgBlur > 0) ctx.filter = `blur(${s.bgBlur}px)`;
+        const baseScale = Math.max(w / s.bgImg.width, h / s.bgImg.height);
+        const sc = baseScale * (s.bgZoom / 100);
+        const dw = s.bgImg.width * sc, dh = s.bgImg.height * sc;
+        const dx = (w - dw) / 2 + (s.bgX / 100) * (w * 0.4);
+        const dy = (h - dh) / 2 + (s.bgY / 100) * (h * 0.4);
+        ctx.drawImage(s.bgImg, dx, dy, dw, dh);
+        ctx.restore();
+      }
+
+      // 3. Degradado oscuro de legibilidad
+      const da = s.bgDark / 100;
+      const ov = ctx.createLinearGradient(0, 0, 0, h);
+      ov.addColorStop(0, `rgba(7, 8, 13, ${da * 0.45})`);
+      ov.addColorStop(0.4, `rgba(7, 8, 13, ${da * 0.28})`);
+      ov.addColorStop(0.72, `rgba(7, 8, 13, ${Math.min(0.95, da + 0.14)})`);
+      ov.addColorStop(1, 'rgba(7, 8, 13, 0.98)');
+      ctx.fillStyle = ov;
+      ctx.fillRect(0, 0, w, h);
+
+      // 4. Scanlines retro
+      if (stylePrefs.scanlines) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+        ctx.lineWidth = 1;
+        for (let y = 0; y < h; y += 8) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 5. Marco neón exterior
+      const pad = 38;
+      const fg = ctx.createLinearGradient(pad, pad, w - pad, h - pad);
+      fg.addColorStop(0, c1); fg.addColorStop(0.5, c2); fg.addColorStop(1, '#ec4899');
+      ctx.save();
+      ctx.strokeStyle = fg;
+      ctx.lineWidth = 3.5;
+      if (stylePrefs.glow > 0) { ctx.shadowColor = c1; ctx.shadowBlur = (stylePrefs.glow / 100) * 28; }
+      roundRect(ctx, pad, pad, w - pad * 2, h - pad * 2, 26);
+      ctx.stroke();
+      ctx.restore();
+
+      // 6. Esquinas HUD gamer
+      if (stylePrefs.hudCorners) {
+        const m = 58, len = 44;
+        ctx.save();
+        ctx.strokeStyle = c1;
+        ctx.lineWidth = 5;
+        if (stylePrefs.glow > 0) { ctx.shadowColor = c1; ctx.shadowBlur = (stylePrefs.glow / 100) * 18; }
+        ctx.beginPath(); ctx.moveTo(m, m + len); ctx.lineTo(m, m); ctx.lineTo(m + len, m); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w - m - len, m); ctx.lineTo(w - m, m); ctx.lineTo(w - m, m + len); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(m, h - m - len); ctx.lineTo(m, h - m); ctx.lineTo(m + len, h - m); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w - m - len, h - m); ctx.lineTo(w - m, h - m); ctx.lineTo(w - m, h - m - len); ctx.stroke();
+        ctx.restore();
+      }
+
+      // 7. Arriba Izquierda: SOLO etiqueta de categoría editable (SIN repetir "PIXEL VESSEL")
+      const topY = studio.format === '9:16' ? 190 : 80;
+      if (s.badge) {
+        ctx.save();
+        ctx.font = '800 22px Inter, sans-serif';
+        const bt = s.badge.toUpperCase();
+        const bw = ctx.measureText(bt).width + 36, bh = 46;
+        ctx.fillStyle = 'rgba(17, 20, 34, 0.9)';
+        roundRect(ctx, 76, topY, bw, bh, 12);
+        ctx.fill();
+        ctx.strokeStyle = c1; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.fillStyle = c1;
+        ctx.fillText(bt, 94, topY + 30);
+        ctx.restore();
+      }
+
+      // 8. Logo de Pixel Vessel (solo si la usuaria subió su imagen)
+      if (studio.pvLogoImg && stylePrefs.pvLogoPos !== 'hidden') {
+        const img = studio.pvLogoImg;
+        const tw = stylePrefs.pvLogoSize;
+        const th = (img.height / img.width) * tw;
+        let lx = w - tw - 76, ly = topY - 8;
+        if (stylePrefs.pvLogoPos === 'top-center') { lx = (w - tw) / 2; ly = topY; }
+        else if (stylePrefs.pvLogoPos === 'bottom-right') { lx = w - tw - 76; ly = h - th - 125; }
+        ctx.save();
+        if (stylePrefs.pvLogoScreen) ctx.globalCompositeOperation = 'screen';
+        ctx.drawImage(img, lx, ly, tw, th);
+        ctx.restore();
+      }
+
+      // 9. Logo PNG del juego opcional
+      if (s.gameLogoImg) {
+        const gw = s.gameLogoSize;
+        const gh = (s.gameLogoImg.height / s.gameLogoImg.width) * gw;
+        ctx.drawImage(s.gameLogoImg, (w - gw) / 2, (h * (s.gameLogoY / 100)) - gh / 2, gw, gh);
+      }
+
+      // 10. Sello rápido activable
+      if (s.stamp) {
+        ctx.save();
+        ctx.font = '800 20px Inter, sans-serif';
+        const stTxt = s.stamp.toUpperCase();
+        const sw = Math.min(w - 160, ctx.measureText(stTxt).width + 36);
+        const sx = w - sw - 76;
+        const sy = (studio.pvLogoImg && stylePrefs.pvLogoPos === 'top-right') ? topY + 120 : topY;
+        ctx.fillStyle = 'rgba(17, 20, 34, 0.92)';
+        roundRect(ctx, sx, sy, sw, 44, 22);
+        ctx.fill();
+        ctx.strokeStyle = c2; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillText(stTxt, sx + 18, sy + 29, sw - 36);
+        ctx.restore();
+      }
+
+      // 11. Bloque de texto principal
+      const mx = 80, maxW = w - mx * 2;
+      const tSize = stylePrefs.titleSize;
+      const bSize = 30;
+      const fontName = stylePrefs.font || 'Space Grotesk';
+
+      ctx.font = `900 ${tSize}px "${fontName}", Inter, sans-serif`;
+      const titleLines = wrapLines(ctx, s.title, maxW).slice(0, 4);
+      ctx.font = '500 30px Inter, sans-serif';
+      const subLines = wrapLines(ctx, s.subtitle, maxW).slice(0, 4);
+      const tags = (s.tags || '').split(',').map(x => x.trim()).filter(Boolean);
+
+      const blockH = (s.date ? 38 : 0) + (titleLines.length * tSize * 1.18) + 18 + (subLines.length * 40) + (tags.length ? 64 : 0);
+      let startY = h - (studio.format === '9:16' ? 270 : 150) - blockH;
+      if (stylePrefs.vpos === 'top') startY = topY + 95;
+      else if (stylePrefs.vpos === 'middle') startY = (h - blockH) / 2;
+
+      const textX = stylePrefs.align === 'center' ? w / 2 : (stylePrefs.align === 'right' ? w - mx : mx);
+      ctx.save();
+      ctx.textAlign = stylePrefs.align;
+
+      let y = startY;
+      if (s.date) {
+        ctx.font = '700 22px Inter, sans-serif';
+        ctx.fillStyle = c1;
+        ctx.fillText(s.date.toUpperCase(), textX, y + 22);
+        y += 40;
+      }
+
+      ctx.font = `900 ${tSize}px "${fontName}", Inter, sans-serif`;
+      ctx.fillStyle = stylePrefs.colText;
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 18;
+      titleLines.forEach(line => { y += tSize * 1.18; ctx.fillText(line, textX, y); });
+      ctx.shadowBlur = 0;
+      y += 18;
+
+      ctx.font = '500 30px Inter, sans-serif';
+      ctx.fillStyle = '#cbd5e1';
+      subLines.forEach(line => { y += 40; ctx.fillText(line, textX, y); });
+      ctx.restore();
+
+      if (tags.length) {
+        y += 28;
+        ctx.save();
+        ctx.font = '700 21px Inter, sans-serif';
+        const widths = tags.slice(0, 6).map(t => ctx.measureText(t).width + 30);
+        const totalW = widths.reduce((a, b) => a + b + 10, -10);
+        let tx = stylePrefs.align === 'center' ? (w - totalW) / 2 : (stylePrefs.align === 'right' ? w - mx - totalW : mx);
+        if (tx < mx) tx = mx;
+        tags.slice(0, 6).forEach((tag, idx) => {
+          const pw = widths[idx];
+          if (tx + pw > w - mx) return;
+          ctx.fillStyle = 'rgba(17, 20, 34, 0.9)';
+          roundRect(ctx, tx, y, pw, 40, 10);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(241, 245, 249, 0.28)';
+          ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = '#f1f5f9';
+          ctx.fillText(tag, tx + 15, y + 27);
+          tx += pw + 10;
+        });
+        ctx.restore();
+      }
+
+      // 12. PIE DE PLACA SIEMPRE ABAJO (@pixel.vessel + contador carrusel)
+      const footY = h - (studio.format === '9:16' ? 190 : 78);
+      const lineGrad = ctx.createLinearGradient(mx, footY - 38, w - mx, footY - 38);
+      lineGrad.addColorStop(0, c1); lineGrad.addColorStop(1, '#ec4899');
+      ctx.fillStyle = lineGrad;
+      ctx.fillRect(mx, footY - 38, maxW, 2.5);
+
+      ctx.save();
+      ctx.font = '800 24px Inter, sans-serif';
+      ctx.fillStyle = '#f1f5f9';
+      ctx.textAlign = 'left';
+      ctx.fillText(stylePrefs.handle || '@pixel.vessel', mx, footY);
+
+      if (studio.slides.length > 1) {
+        ctx.textAlign = 'right';
+        ctx.fillStyle = c1;
+        ctx.fillText(`${String(studio.idx + 1).padStart(2, '0')} / ${String(studio.slides.length).padStart(2, '0')}  ·  DESLIZÁ →`, w - mx, footY);
+      }
+      ctx.restore();
+
+      // 13. GUÍAS DE ZONAS SEGURAS IG (NO SE EXPORTAN)
+      if (includeSafe) {
+        ctx.save();
+        ctx.setLineDash([12, 8]);
+        ctx.lineWidth = 3;
+        if (studio.format === '9:16') {
+          ctx.fillStyle = 'rgba(236, 72, 153, 0.2)';
+          ctx.fillRect(0, 0, w, 250);
+          ctx.fillRect(0, h - 380, w, 380);
+          ctx.fillRect(w - 150, h * 0.45, 150, h * 0.35);
+          ctx.strokeStyle = '#f472b6';
+          ctx.strokeRect(60, 250, w - 210, h - 630);
+          ctx.fillStyle = '#fbcfe8';
+          ctx.font = '800 22px Inter, sans-serif';
+          ctx.fillText('ZONA SEGURA 9:16 (Guía no exportada)', 80, 286);
+        } else if (studio.format === '4:5') {
+          const cropX = (w - (h * 0.75)) / 2;
+          ctx.strokeStyle = '#fbbf24';
+          ctx.strokeRect(cropX, 0, w - cropX * 2, h);
+          ctx.fillStyle = '#fde68a';
+          ctx.font = '800 20px Inter, sans-serif';
+          ctx.fillText('RECORTE PERFIL 3:4 (No se exporta)', cropX + 16, 36);
+        } else {
+          ctx.strokeStyle = '#00e5ff';
+          ctx.strokeRect(65, 65, w - 130, h - 130);
+        }
+        ctx.restore();
+      }
+    }
+
+    window.downloadCurrentPNG = function() {
+      drawCanvas(false);
+      const a = document.createElement('a');
+      const num = String(studio.idx + 1).padStart(2, '0');
+      a.download = `pixel-vessel-${num}.png`;
+      a.href = document.getElementById('ig-canvas').toDataURL('image/png');
+      a.click();
+      drawCanvas(studio.showSafeZones);
+      showToast(`Exportada pixel-vessel-${num}.png`, '⬇');
+    };
+
+    window.downloadAllCarouselPNGs = function() {
+      const prev = studio.idx;
+      studio.slides.forEach((_, i) => {
+        setTimeout(() => {
+          studio.idx = i;
+          drawCanvas(false);
+          const a = document.createElement('a');
+          const num = String(i + 1).padStart(2, '0');
+          a.download = `pixel-vessel-${num}.png`;
+          a.href = document.getElementById('ig-canvas').toDataURL('image/png');
+          a.click();
+          if (i === studio.slides.length - 1) {
+            studio.idx = prev;
+            drawCanvas(studio.showSafeZones);
+            showToast(`Carrusel exportado (${studio.slides.length} PNGs)`, '📦');
+          }
+        }, i * 280);
+      });
+    };
+
+    const HOOKS = ['🔥 ¿Ya lo tenés en tu radar?', '🎮 Ojo con esto que llega al mundo gamer:', '✨ Guardá este post para no perderte nada:', '⚡ Lo más destacado de hoy en videojuegos:'];
+    let hIdx = 0;
+    window.generateCaption = function(rotate = false) {
+      if (rotate) hIdx = (hIdx + 1) % HOOKS.length;
+      const s = curSlide();
+      const cap = `${HOOKS[hIdx]}\n\n📌 ${s.title}\n${s.subtitle}\n\n📅 ${s.date}${s.tags ? `\n🕹️ ${s.tags}` : ''}\n\n👉 ¿Lo vas a jugar o lo dejás pasar? Te leemos en comentarios.\nSeguinos en ${stylePrefs.handle || '@pixel.vessel'}\n\n#PixelVessel #Videojuegos #Gaming #IndieGames #Lanzamientos #NoticiasGamer`;
+      document.getElementById('ig-caption').value = cap;
+    };
+    window.copyCaption = function() {
+      const ta = document.getElementById('ig-caption');
+      ta.select(); document.execCommand('copy');
+      showToast('Caption copiado al portapapeles', '📋');
+    };
+
+    // =========================================================================
+    // 6. MODAL MANUAL Y RESPALDO
+    // =========================================================================
+    window.openModal = function() { document.getElementById('manual-modal').classList.remove('hidden'); switchMTab('manual'); };
+    window.closeModal = function() { document.getElementById('manual-modal').classList.add('hidden'); };
+    function switchMTab(name) {
+      document.querySelectorAll('.m-tab').forEach(b => {
+        b.className = `m-tab py-2 rounded-lg text-xs font-bold transition ${
+          b.dataset.mtab === name ? 'bg-[#00e5ff] text-slate-950' : 'text-slate-400 hover:text-white'
+        }`;
+      });
+      document.getElementById('manual-form').classList.toggle('hidden', name !== 'manual');
+      document.getElementById('backup-panel').classList.toggle('hidden', name !== 'backup');
+    }
+
+    window.exportBackup = function() {
+      const payload = { radarMap, statusMap, manualData, stylePrefs, logo: localStorage.getItem(KEYS.LOGO) || null };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'pixel-vessel-respaldo.json';
+      a.click();
+      showToast('Respaldo JSON descargado', '⬇');
+    };
+
+    // =========================================================================
+    // 7. INICIALIZACIÓN
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      saveLocal();
+
+      // Recuperar logo guardado
+      const savedLogo = localStorage.getItem(KEYS.LOGO);
+      if (savedLogo) {
+        const img = new Image();
+        img.onload = () => { studio.pvLogoImg = img; document.getElementById('ig-pvlogo-clear').classList.remove('hidden'); drawCanvas(); };
+        img.src = savedLogo;
+      }
+
+      // Navegación principal y subpestañas
+      document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.querySelectorAll('.ig-subtab').forEach(b => b.addEventListener('click', () => switchIgSubTab(b.dataset.igtab)));
+      document.querySelectorAll('.m-tab').forEach(b => b.addEventListener('click', () => switchMTab(b.dataset.mtab)));
+
+      // Filtros Lanzamientos y Wishlisteados
+      document.querySelectorAll('.cat-btn').forEach(b => b.addEventListener('click', () => { ui.cat = b.dataset.cat; renderReleases(); }));
+      document.querySelectorAll('.plat-btn').forEach(b => b.addEventListener('click', () => { ui.plat = b.dataset.plat; renderReleases(); }));
+      document.getElementById('rel-indie-only').addEventListener('change', e => { ui.indieOnly = e.target.checked; renderReleases(); });
+      document.getElementById('rel-search').addEventListener('input', e => { ui.search = e.target.value; renderReleases(); });
+      document.querySelectorAll('.wplat-btn').forEach(b => b.addEventListener('click', () => { ui.wPlat = b.dataset.wplat; renderWishlist(); }));
+
+      // Formulario Manual
+      document.getElementById('manual-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const type = document.getElementById('m-type').value;
+        const titulo = document.getElementById('m-title').value.trim();
+        const fecha = document.getElementById('m-date').value.trim();
+        const meta = document.getElementById('m-meta').value.trim();
+        const extra = document.getElementById('m-extra').value.trim();
+        const resumen = document.getElementById('m-desc').value.trim();
+        const indie = document.getElementById('m-indie').checked;
+        const id = 'man-' + Date.now();
+
+        if (type === 'lanzamientos') {
+          manualData.lanzamientos.unshift({ id, titulo, fecha, categoria: 'semana', plataformas: meta ? meta.split(',').map(x => x.trim()) : ['PC'], genero: extra || 'Indie', indie, resumen, urlTienda: '', urlVandal: '', urlTrailer: '' });
+        } else if (type === 'noticias') {
+          manualData.noticias.unshift({ id, titulo, tipo: indie ? 'Indie' : 'Industria', resumen, fuente: meta || 'Manual', url: extra.startsWith('http') ? extra : '' });
+        } else if (type === 'rumores') {
+          manualData.rumores.unshift({ id, titulo, resumen, fuente: meta || 'Rumor', url: extra.startsWith('http') ? extra : '' });
+        } else if (type === 'eventos') {
+          manualData.eventos.unshift({ id, titulo, fecha, resumen, url: extra.startsWith('http') ? extra : '' });
+        } else if (type === 'aniversarios') {
+          manualData.aniversarios.unshift({ id, anio: fecha, titulo, resumen });
+        }
+        saveLocal(); renderAll(); e.target.reset(); closeModal();
+        showToast(`Agregado: ${titulo}`, '✅');
+      });
+
+      // Importar respaldo
+      document.getElementById('backup-file-input').addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            const d = JSON.parse(ev.target.result);
+            if (d.radarMap) radarMap = d.radarMap;
+            if (d.statusMap) statusMap = d.statusMap;
+            if (d.manualData) manualData = d.manualData;
+            if (d.stylePrefs) stylePrefs = { ...DEFAULT_STYLE, ...d.stylePrefs };
+            if (d.logo) localStorage.setItem(KEYS.LOGO, d.logo);
+            saveLocal(); saveStylePrefs(); syncStyleUI(); renderAll(); closeModal();
+            showToast('Respaldo restaurado correctamente', '✅');
+          } catch (err) { showToast('Archivo JSON inválido', '⚠️'); }
+        };
+        r.readAsText(f);
+      });
+
+      // Estudio IG: Formatos y controles
+      function updateFmtBtns() {
+        document.querySelectorAll('.fmt-btn').forEach(b => {
+          b.className = `fmt-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition ${
+            b.dataset.fmt === studio.format ? 'bg-[#00e5ff]/20 text-[#00e5ff] border-[#00e5ff]' : 'bg-pv-bg text-slate-400 border-slate-800 hover:text-white'
+          }`;
+        });
+      }
+      document.querySelectorAll('.fmt-btn').forEach(b => b.addEventListener('click', () => { studio.format = b.dataset.fmt; updateFmtBtns(); drawCanvas(); }));
+      updateFmtBtns();
+
+      document.getElementById('ig-safe-zones').addEventListener('change', e => { studio.showSafeZones = e.target.checked; drawCanvas(); });
+      document.getElementById('ig-stamp-custom').addEventListener('input', e => { curSlide().stamp = e.target.value; renderStamps(); drawCanvas(); });
+      ['badge', 'date', 'title', 'subtitle', 'tags'].forEach(k => {
+        document.getElementById(`ig-${k}`).addEventListener('input', e => {
+          curSlide()[k] = e.target.value;
+          if (k === 'title') renderSlidesBar();
+          drawCanvas(); generateCaption(false);
+        });
+      });
+
+      // Tipografía y Color
+      document.getElementById('ig-font').addEventListener('change', e => { stylePrefs.font = e.target.value; drawCanvas(); });
+      document.getElementById('ig-title-size').addEventListener('input', e => { stylePrefs.titleSize = +e.target.value; document.getElementById('v-tsize').textContent = stylePrefs.titleSize + 'px'; drawCanvas(); });
+      document.querySelectorAll('.align-btn').forEach(b => b.addEventListener('click', () => { stylePrefs.align = b.dataset.align; syncStyleUI(); drawCanvas(); }));
+      document.querySelectorAll('.vpos-btn').forEach(b => b.addEventListener('click', () => { stylePrefs.vpos = b.dataset.vpos; syncStyleUI(); drawCanvas(); }));
+      document.getElementById('ig-col-accent').addEventListener('input', e => { stylePrefs.colAccent = e.target.value; drawCanvas(); });
+      document.getElementById('ig-col-text').addEventListener('input', e => { stylePrefs.colText = e.target.value; drawCanvas(); });
+      document.getElementById('ig-col-bg').addEventListener('input', e => { stylePrefs.colBg = e.target.value; drawCanvas(); });
+
+      // Imagen de fondo y logo juego
+      document.getElementById('ig-bg-file').addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => { const img = new Image(); img.onload = () => { curSlide().bgImg = img; document.getElementById('ig-bg-clear').classList.remove('hidden'); drawCanvas(); }; img.src = ev.target.result; };
+        r.readAsDataURL(f);
+      });
+      document.getElementById('ig-bg-clear').addEventListener('click', () => { curSlide().bgImg = null; document.getElementById('ig-bg-clear').classList.add('hidden'); drawCanvas(); });
+      [['bg-zoom','bgZoom','v-zoom'],['bg-x','bgX','v-bgx'],['bg-y','bgY','v-bgy'],['bg-dark','bgDark','v-dark'],['bg-blur','bgBlur','v-blur']].forEach(([id, prop, lbl]) => {
+        document.getElementById(`ig-${id}`).addEventListener('input', e => { curSlide()[prop] = +e.target.value; document.getElementById(lbl).textContent = e.target.value; drawCanvas(); });
+      });
+
+      document.getElementById('ig-gamelogo-file').addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => { const img = new Image(); img.onload = () => { curSlide().gameLogoImg = img; document.getElementById('ig-gamelogo-clear').classList.remove('hidden'); drawCanvas(); }; img.src = ev.target.result; };
+        r.readAsDataURL(f);
+      });
+      document.getElementById('ig-gamelogo-clear').addEventListener('click', () => { curSlide().gameLogoImg = null; document.getElementById('ig-gamelogo-clear').classList.add('hidden'); drawCanvas(); });
+      document.getElementById('ig-gamelogo-size').addEventListener('input', e => { curSlide().gameLogoSize = +e.target.value; drawCanvas(); });
+      document.getElementById('ig-gamelogo-y').addEventListener('input', e => { curSlide().gameLogoY = +e.target.value; drawCanvas(); });
+
+      // Logo Pixel Vessel
+      document.getElementById('ig-pvlogo-file').addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            studio.pvLogoImg = img;
+            try { localStorage.setItem(KEYS.LOGO, ev.target.result); } catch (err) {}
+            document.getElementById('ig-pvlogo-clear').classList.remove('hidden');
+            drawCanvas();
+            showToast('Logo de Pixel Vessel guardado', '✦');
+          };
+          img.src = ev.target.result;
+        };
+        r.readAsDataURL(f);
+      });
+      document.getElementById('ig-pvlogo-clear').addEventListener('click', () => { studio.pvLogoImg = null; localStorage.removeItem(KEYS.LOGO); document.getElementById('ig-pvlogo-clear').classList.add('hidden'); drawCanvas(); });
+      document.getElementById('ig-pvlogo-screen').addEventListener('change', e => { stylePrefs.pvLogoScreen = e.target.checked; drawCanvas(); });
+      document.getElementById('ig-pvlogo-pos').addEventListener('change', e => { stylePrefs.pvLogoPos = e.target.value; drawCanvas(); });
+      document.getElementById('ig-pvlogo-size').addEventListener('input', e => { stylePrefs.pvLogoSize = +e.target.value; document.getElementById('v-pvsize').textContent = stylePrefs.pvLogoSize; drawCanvas(); });
+
+      // Efectos y Marca
+      document.getElementById('ig-handle').addEventListener('input', e => { stylePrefs.handle = e.target.value; drawCanvas(); generateCaption(false); });
+      document.getElementById('ig-hud-corners').addEventListener('change', e => { stylePrefs.hudCorners = e.target.checked; drawCanvas(); });
+      document.getElementById('ig-scanlines').addEventListener('change', e => { stylePrefs.scanlines = e.target.checked; drawCanvas(); });
+      document.getElementById('ig-glow').addEventListener('input', e => { stylePrefs.glow = +e.target.value; document.getElementById('v-glow').textContent = stylePrefs.glow + '%'; drawCanvas(); });
+
+      // Inicio
+      switchTab('lanzamientos');
+      switchIgSubTab('contenido');
+      syncStyleUI();
+      syncSlideUI();
+      syncDatosJson(false);
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => drawCanvas());
+      }
+    });
+  </script>
+</body>
+</html>
