@@ -103,7 +103,7 @@
             <div class="w-full h-full rounded-[10px] bg-abyss flex items-center justify-center overflow-hidden">
               <img id="header-logo-img" src="./logo.png.jpg" alt="Pixel Vessel" class="w-full h-full object-cover hidden"
                    onload="this.classList.remove('hidden'); document.getElementById('header-logo-fallback').classList.add('hidden');"
-                   onerror="this.classList.add('hidden');" />  
+                   onerror="if(!this.dataset.fb){this.dataset.fb='1'; this.src='./logo.png';}else{this.classList.add('hidden');}" />
               <span id="header-logo-fallback" class="font-display font-bold text-lg tracking-wider pv-grad-text">PV</span>
             </div>
           </div>
@@ -394,6 +394,7 @@
           </div>
           <div class="flex flex-wrap gap-1.5">
             <button onclick="addSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-soul hover:border-soul">＋ Placa</button>
+            <button onclick="addVitrinaSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-soul/15 border border-soul/45 text-soul hover:bg-soul/25">＋ Multi-Juegos</button>
             <button onclick="duplicateSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-slate-200">Duplicar</button>
             <button onclick="moveSlide(-1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-slate-200">◀</button>
             <button onclick="moveSlide(1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-slate-200">▶</button>
@@ -440,6 +441,7 @@
                   <option value="portada">Portada Carrusel</option>
                   <option value="cta">Cierre CTA</option>
                   <option value="resena">⭐ Mini-Reseña</option>
+                  <option value="vitrina">🎮 Multi-Juegos / Evento</option>
                 </select>
               </div>
               <div>
@@ -461,13 +463,36 @@
             </div>
 
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Título Principal</label>
+              <label class="block text-[11px] text-slate-400 mb-1">Título Principal (o Encabezado de Evento)</label>
               <input id="ig-title" type="text" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-sm font-semibold text-white" />
             </div>
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">Subtítulo / Veredicto / Resumen</label>
               <textarea id="ig-sub" rows="2" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-xs text-slate-200"></textarea>
             </div>
+
+            <!-- PANEL MULTI-JUEGOS / EVENTO (solo visible en plantilla 'vitrina') -->
+            <div id="ig-vitrina-wrap" class="hidden p-3.5 rounded-2xl bg-abyss border border-soul/40 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-soul">🎮 Juegos en esta Placa</span>
+                  <span id="vitrina-count-badge" class="ml-1.5 text-[10px] font-bold text-slate-400">(0 / 6)</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="setVitrinaLayout('list')" data-vlay="list" class="vlay-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">☰ Lista (2-4)</button>
+                  <button type="button" onclick="setVitrinaLayout('grid')" data-vlay="grid" class="vlay-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">⊞ Grilla 2 col</button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="addVitrinaItem()" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-soul/20 hover:bg-soul/30 border border-soul/45 text-soul">＋ Agregar juego</button>
+                <button type="button" onclick="importRadarToVitrina()" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-violetpv/20 hover:bg-violetpv/30 border border-violetpv/45 text-purple-200">⚡ Importar desde Mi Radar</button>
+                <button type="button" onclick="switchMainTab('explorador')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slatecard hover:bg-slatehover border border-metal text-slate-200">🔍 Buscar en RAWG</button>
+              </div>
+
+              <div id="ig-vitrina-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-[11px] text-slate-400 mb-1">Fecha / Año / Fuente</label>
@@ -572,7 +597,7 @@
                   <input id="ig-pvlogo-file" type="file" accept="image/*" class="hidden" />
                 </label>
                 <button onclick="loadRepoLogo(true)" class="px-3 py-1.5 rounded-lg bg-slatecard border border-violetpv/40 text-xs font-bold text-purple-200">
-                  🔄 Usar ./logo.png.jpg del repo
+                  🔄 Usar logo del repo
                 </button>
                 <label class="inline-flex items-center gap-1.5 text-xs text-slate-300">
                   <input id="ig-pvlogo-screen" type="checkbox" checked class="accent-soul" /> Modo Screen (quita negro)
@@ -624,9 +649,12 @@
 
           <!-- CAPTION SEO -->
           <div class="bg-slatecard border border-metal rounded-2xl p-4 space-y-2.5">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-extrabold uppercase tracking-wider text-soul">Caption SEO + Hashtags Dinámicos</span>
-              <div class="flex gap-1.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer px-2 py-1 rounded-lg bg-abyss border border-metal text-[11px] text-slate-300" title="Dibuja un extracto de este texto sobre la placa">
+                  <input id="ig-show-post" type="checkbox" class="accent-soul" /> Mostrar en placa
+                </label>
                 <button onclick="buildCaption(true)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-abyss border border-metal text-slate-200">🔄 Variar</button>
                 <button onclick="copyCaption()" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-soul/20 border border-soul/40 text-soul">📋 Copiar</button>
               </div>
@@ -645,7 +673,7 @@
 
             <!-- Advertencia CORS si alguna imagen externa no permitió descarga -->
             <div id="ig-tainted-warning" class="hidden p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/50 text-[11px] text-amber-200">
-              ⚠️ Esta imagen externa bloqueó la exportación por seguridad del servidor (CORS). Si falla la descarga, subila desde tu dispositivo en <strong>3. Imagen y Logo</strong>.
+              ⚠️ Una imagen externa de esta placa bloqueó la exportación por seguridad del servidor (CORS). Si falla la descarga, subila desde tu dispositivo.
             </div>
 
             <div class="w-full flex justify-center bg-abyss rounded-xl p-3 border border-metal overflow-hidden">
@@ -776,7 +804,7 @@
         { id: 'f2', titulo: 'Professor Layton and the New World of Steam', fecha: '9 dic', categoria: 'semana', plataformas: ['Switch', 'PC'], genero: 'Aventura / Puzles', indie: false, resumen: 'El esperado regreso del Profesor Layton y Luke en la ciudad a vapor de Steam Bison.' },
         { id: 'f3', titulo: 'Attack on Titan 3', fecha: '10 dic', categoria: 'semana', plataformas: ['PS5', 'Switch', 'Xbox', 'PC'], genero: 'Acción', indie: false, resumen: 'Nueva entrega de acción basada en el popular anime.' },
         { id: 'f4', titulo: 'Path of Exile 2 (Versión 1.0)', fecha: '11 dic', categoria: 'semana', plataformas: ['PC', 'PS5', 'Xbox'], genero: 'Action RPG', indie: false, resumen: 'Lanzamiento completo 1.0 con actos finales y nueva liga.' },
-        { id: 'f5', titulo: 'Aeterna Lucis', fecha: '4 dic', categoria: 'reciente', plataformas: ['PC', 'PS5', 'Switch', 'Xbox'], genero: 'Metroidvania', indie: true, resumen: 'Secuela de Aeterna Noctis con mapa interconectado y estética de vitrales.' },
+        { id: 'f5', titulo: 'Aeterna Lucis', fecha: '3 dic', categoria: 'reciente', plataformas: ['PC', 'PS5', 'Switch', 'Xbox'], genero: 'Metroidvania', indie: true, resumen: 'Secuela de Aeterna Noctis con mapa interconectado y estética de vitrales.' },
         { id: 'f6', titulo: 'Tiny Bookshop - Arts and Crafts', fecha: '5 dic', categoria: 'hoy', plataformas: ['PC'], genero: 'Simulación cozy (DLC)', indie: true, resumen: 'Expansión acogedora de arte y manualidades.' }
       ],
       wishlisteados: [
@@ -821,6 +849,20 @@
         .slice(0, 48) || 'item';
     }
 
+    function triggerDownloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 2000);
+    }
+
     function loadWithMigration(newKey, legacyKey, fallback) {
       try {
         const raw = localStorage.getItem(newKey);
@@ -844,7 +886,6 @@
     let profileDB = loadWithMigration(KEYS.PROFILE, 'pv4_profile', {});
     let manualItems = loadWithMigration(KEYS.MANUAL, null, []);
 
-    // Normalizar statusMap legacy (strings -> objetos persistentes)
     function normalizeStatusMap() {
       let changed = false;
       Object.keys(statusMap).forEach(k => {
@@ -918,12 +959,14 @@
         aniversarios: []
       };
 
+      // ID estable basado en sección + título (y año solo en aniversarios) para que cambios de fecha no rompan Mi Radar
       const makeUniqueId = (sec, item) => {
         if (item._manual && item.id) {
           usedIds.add(item.id);
           return item.id;
         }
-        const base = `${sec.slice(0, 3)}-${slugify(item.titulo || item.name || 'item')}-${slugify(item.fecha || item.anio || '')}`.replace(/-+$/, '');
+        const suffix = sec === 'aniversarios' && item.anio ? `-${slugify(item.anio)}` : '';
+        const base = `${sec.slice(0, 3)}-${slugify(item.titulo || item.name || 'item')}${suffix}`.replace(/-+$/, '');
         let uid = base;
         let idx = 2;
         while (usedIds.has(uid)) {
@@ -1118,7 +1161,7 @@
       if (name === 'explorador' && !rawgLoadedOnce) { rawgLoadedOnce = true; exploreRAWG(); }
       if (name === 'rss' && !rssLoadedOnce) { rssLoadedOnce = true; loadAllRSS(false); }
       if (name === 'mi-perfil') renderProfileSection();
-      if (name === 'estudio') drawCanvas();
+      if (name === 'estudio') syncSlideUI();
     }
 
     function statusSelectHTML(sec, id) {
@@ -1167,7 +1210,6 @@
       igdb: (t) => `https://www.igdb.com/search?q=${encodeURIComponent(t)}`
     };
 
-    // Puente directo: Radar -> Explorador RAWG
     window.searchInRAWGFromRadar = (sec, id) => {
       const it = (datos[sec] || []).find(x => x.id === id);
       if (!it) return;
@@ -1422,6 +1464,7 @@
       if (!append) { grid.innerHTML = ''; status.textContent = 'Buscando en RAWG...'; moreWrap.classList.add('hidden'); }
       try {
         const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         rawgNextUrl = data.next;
         const limpios = filtrarJuegosInapropiados(data.results);
@@ -1446,7 +1489,7 @@
         else grid.innerHTML = html;
         moreWrap.classList.toggle('hidden', !rawgNextUrl);
       } catch (e) {
-        status.textContent = 'Error de conexión con RAWG.';
+        status.textContent = 'Error de conexión con RAWG. Intentá nuevamente en unos segundos.';
       }
     }
 
@@ -1510,8 +1553,9 @@
           fetch(`https://api.rawg.io/api/games/${id}?key=${RAWG_KEY}`),
           fetch(`https://api.rawg.io/api/games/${id}/screenshots?key=${RAWG_KEY}`)
         ]);
+        if (!gRes.ok) throw new Error('HTTP ' + gRes.status);
         const g = await gRes.json();
-        const sc = await sRes.json();
+        const sc = sRes.ok ? await sRes.json() : { results: [] };
         expGame = g;
         expScreens = (sc.results || []).map(x => x.image);
         if (g.background_image) expScreens.unshift(g.background_image);
@@ -1521,8 +1565,10 @@
         if (g.description_raw) {
           try {
             const tr = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=es&dt=t&q=${encodeURIComponent(g.description_raw.slice(0, 850))}`);
-            const td = await tr.json();
-            if (Array.isArray(td?.[0])) sinopsis = td[0].map(x => x[0]).join('');
+            if (tr.ok) {
+              const td = await tr.json();
+              if (Array.isArray(td?.[0])) sinopsis = td[0].map(x => x[0]).join('');
+            }
           } catch (e) {}
         }
         expSinopsis = sinopsis;
@@ -1540,10 +1586,13 @@
             ` : ''}
             <div class="absolute bottom-3 right-3 left-3 flex flex-wrap justify-end gap-2">
               <button onclick="useExpScreenshotOnly()" class="px-3 py-2 rounded-xl text-xs font-bold bg-abyss/90 hover:bg-slatehover text-soul border border-soul/50 shadow-xl transition">
-                🖼️ Solo usar esta captura de fondo
+                🖼️ Solo fondo
+              </button>
+              <button onclick="addExpToVitrina()" class="px-3 py-2 rounded-xl text-xs font-bold bg-violetpv/90 hover:bg-violetpv text-white border border-purple-300/40 shadow-xl transition">
+                ➕ Sumar a Multi-Juegos
               </button>
               <button onclick="createFullPlateFromExp()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-soul to-violetpv text-abyss shadow-xl transition">
-                🎨 Crear Placa con este juego
+                🎨 Crear Placa
               </button>
             </div>
           </div>
@@ -1671,7 +1720,6 @@
         stamp: isIndie ? 'INDIE DESTACADO' : 'DESLIZÁ PARA VER EL TRÁILER ➡️'
       });
       switchMainTab('estudio');
-      syncSlideUI();
       if (imgUrl) loadBgUrlDirect(imgUrl);
       showToast(`Placa creada para "${expGame.name}"`, '🎨');
     };
@@ -1692,9 +1740,52 @@
         stamp: 'RECOMENDADO'
       });
       switchMainTab('estudio');
-      syncSlideUI();
       if (imgUrl) loadBgUrlDirect(imgUrl);
       showToast('Placa de Mini-Reseña lista en Estudio IG', '⭐');
+    };
+
+    window.addExpToVitrina = () => {
+      if (!expGame) return;
+      const imgUrl = expScreens[expSlideIdx] || expGame.background_image || '';
+      const shortDesc = (expSinopsis || '').replace(/\s+/g, ' ').trim().slice(0, 95) + ((expSinopsis || '').length > 95 ? '...' : '');
+      const plats = (expGame.parent_platforms || expGame.platforms || []).map(p => p.platform.name).slice(0, 4).join(', ');
+
+      let target = cur();
+      if (target.tpl !== 'vitrina') {
+        target.tpl = 'vitrina';
+        target.badge = 'RESUMEN EVENTO';
+        if (!target.title || target.title.includes('Hollow Knight: Silksong')) {
+          target.title = 'Anuncios Destacados';
+          target.sub = 'Lo mejor revelado en el evento.';
+        }
+        target.vitrinaItems = [];
+      } else if (target.vitrinaItems.length >= 6) {
+        studio.slides.push(makeSlide({
+          tpl: 'vitrina',
+          badge: target.badge || 'RESUMEN EVENTO',
+          title: target.title || 'Más Anuncios',
+          sub: target.sub || '',
+          vitrinaLayout: target.vitrinaLayout || 'list',
+          vitrinaItems: []
+        }));
+        studio.idx = studio.slides.length - 1;
+        target = cur();
+      }
+
+      const newItem = makeVitrinaItem({
+        title: expGame.name,
+        desc: shortDesc || 'Nuevo anuncio destacado.',
+        date: expGame.released || 'TBA',
+        plats: plats || 'Multiplataforma',
+        imgUrl
+      });
+      target.vitrinaItems.push(newItem);
+      if (target.vitrinaItems.length > 4) target.vitrinaLayout = 'grid';
+
+      closeExpediente();
+      switchMainTab('estudio');
+      if (imgUrl) loadVitrinaItemImage(target, newItem, imgUrl);
+      showToast(`"${expGame.name}" sumado a Multi-Juegos (${target.vitrinaItems.length}/6)`, '🎮');
     };
 
     // =========================================================================
@@ -1722,6 +1813,7 @@
       await Promise.all(RSS_FEEDS.map(async src => {
         try {
           const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}`);
+          if (!res.ok) return;
           const data = await res.json();
           if (data.status === 'ok' && Array.isArray(data.items)) {
             collected.push(...data.items.slice(0, 8).map((it) => {
@@ -1874,12 +1966,7 @@
         stPrefs
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `pixel-vessel-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      triggerDownloadBlob(blob, `pixel-vessel-backup-${new Date().toISOString().slice(0, 10)}.json`);
       showToast('Backup JSON descargado', '💾');
     };
 
@@ -1920,12 +2007,12 @@
         sub: g.review || 'Un juegazo que vale la pena probar.',
         rating: g.rating || 4, date: '', tags: (g.platforms || []).slice(0, 4).join(', '), stamp: 'RECOMENDADO'
       });
-      switchMainTab('estudio'); syncSlideUI();
+      switchMainTab('estudio');
       if (g.image) loadBgUrlDirect(g.image);
     };
 
     // =========================================================================
-    // 8. ESTUDIO IG — PIXEL VESSEL (CANVAS 1080px, CORS-SAFE, ZIP)
+    // 8. ESTUDIO IG — PIXEL VESSEL (CANVAS 1080px, MULTI-JUEGOS, CORS-SAFE, ZIP)
     // =========================================================================
     const STAMPS = ['DESLIZÁ PARA VER EL TRÁILER ➡️', 'INDIE DESTACADO', 'SALE HOY', 'RUMOR', 'ACTUALIZACIÓN GRATIS', 'RECOMENDADO'];
     const PRESETS = {
@@ -1938,12 +2025,28 @@
     const DEF_STYLE = { font: 'Rajdhani', tsize: 64, align: 'left', vpos: 'bottom', acc: '#32e0ff', acc2: '#9d4edd', txt: '#d4e1f5', bg: '#05070a', handle: '@pixel.vessel', hud: true, scan: true, glow: 65, pvScreen: true, pvPos: 'top-right', pvSize: 170 };
     let stPrefs = { ...DEF_STYLE, ...loadWithMigration(KEYS.STYLE, 'pv4_style', {}) };
 
+    function makeVitrinaItem(o = {}) {
+      return {
+        id: 'vi-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+        title: 'Nuevo Anuncio',
+        desc: 'Breve descripción del juego o tráiler revelado.',
+        date: '2026',
+        plats: 'PC, PS5, Switch',
+        img: null,
+        imgUrl: '',
+        tainted: false,
+        ...o
+      };
+    }
+
     function makeSlide(o = {}) {
       return {
         tpl: 'lanzamiento', badge: 'LANZAMIENTO', title: 'Hollow Knight: Silksong — Sea of Sorrow',
         sub: 'Primera gran actualización gratuita de expansión para Hollow Knight: Silksong.',
         date: '11 DIC 2026', tags: 'PC, PS5, Switch, Xbox', stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️',
-        rating: 4, postText: o.postText ?? '', bgImg: null, bgTainted: false, zoom: 100, panx: 0, pany: 0, blur: 0, dark: 72, gameLogo: null, ...o
+        rating: 4, postText: '', showPostText: false, captionManual: false,
+        vitrinaLayout: 'list', vitrinaItems: [],
+        bgImg: null, bgTainted: false, zoom: 100, panx: 0, pany: 0, blur: 0, dark: 72, gameLogo: null, ...o
       };
     }
 
@@ -1966,7 +2069,7 @@
       const it = (datos[sec] || []).find(x => x.id === id); if (!it) return;
       const sl = itemToSlide(sec, it);
       if (append) { studio.slides.push(sl); studio.idx = studio.slides.length - 1; renderSlidesStrip(); showToast('Agregado al Carrusel', '➕'); }
-      else { studio.slides[studio.idx] = sl; switchMainTab('estudio'); syncSlideUI(); showToast('Cargado en Estudio IG', '🎨'); }
+      else { studio.slides[studio.idx] = sl; switchMainTab('estudio'); showToast('Cargado en Estudio IG', '🎨'); }
     };
 
     window.sendStoredToIG = (id, append) => {
@@ -1974,14 +2077,14 @@
       if (!it) return;
       const sl = itemToSlide(it.sec || it._sec || 'lanzamientos', it);
       if (append) { studio.slides.push(sl); studio.idx = studio.slides.length - 1; renderSlidesStrip(); showToast('Agregado al Carrusel', '➕'); }
-      else { studio.slides[studio.idx] = sl; switchMainTab('estudio'); syncSlideUI(); showToast('Cargado en Estudio IG', '🎨'); }
+      else { studio.slides[studio.idx] = sl; switchMainTab('estudio'); showToast('Cargado en Estudio IG', '🎨'); }
     };
 
     window.sendRSSToIG = (idx, append) => {
       const it = rssItems[idx]; if (!it) return;
       const sl = makeSlide({ tpl: 'noticia', badge: 'NOTICIA', title: it.title, sub: it.desc, date: `FUENTE: ${it.source}`, tags: it.source, stamp: '' });
       if (append) { studio.slides.push(sl); studio.idx = studio.slides.length - 1; renderSlidesStrip(); showToast('Noticia agregada al Carrusel', '➕'); }
-      else { studio.slides[studio.idx] = sl; switchMainTab('estudio'); syncSlideUI(); showToast('Noticia cargada en Estudio IG', '🎨'); }
+      else { studio.slides[studio.idx] = sl; switchMainTab('estudio'); showToast('Noticia cargada en Estudio IG', '🎨'); }
     };
 
     window.generateWeeklyCarousel = () => {
@@ -1992,8 +2095,178 @@
         ...items.map(it => itemToSlide(it.sec || 'lanzamientos', it)),
         makeSlide({ tpl: 'cta', badge: 'COMUNIDAD', title: '¿Cuál vas a jugar?', sub: 'Guardá este carrusel y seguinos en @pixel.vessel para estar al día.', date: '', tags: 'Guardar, Compartir', stamp: '' })
       ];
-      studio.idx = 0; switchMainTab('estudio'); syncSlideUI(); showToast('Carrusel semanal creado', '🎨');
+      studio.idx = 0; switchMainTab('estudio'); showToast('Carrusel semanal creado', '🎨');
     };
+
+    // --- CONTROLES MULTI-JUEGOS / EVENTO ---
+    function ensureVitrinaDefaults(slide) {
+      if (!Array.isArray(slide.vitrinaItems)) slide.vitrinaItems = [];
+      if (slide.tpl === 'vitrina' && slide.vitrinaItems.length === 0) {
+        slide.vitrinaItems.push(
+          makeVitrinaItem({ title: 'Anuncio Destacado #1', desc: 'World Premiere con gameplay inédito.', date: '2026', plats: 'PC, PS5, Xbox' }),
+          makeVitrinaItem({ title: 'Anuncio Destacado #2', desc: 'Nuevo indie anunciado con demo disponible.', date: '11 DIC', plats: 'PC, Switch' })
+        );
+      }
+    }
+
+    window.setVitrinaLayout = (lay) => {
+      cur().vitrinaLayout = lay;
+      renderVitrinaControls();
+      drawCanvas();
+    };
+
+    window.addVitrinaItem = () => {
+      const s = cur();
+      if (s.vitrinaItems.length >= 6) {
+        showToast('Máximo 6 juegos por placa. Creá otra placa para seguir el carrusel.', 'ℹ️');
+        return;
+      }
+      s.vitrinaItems.push(makeVitrinaItem({ title: `Juego #${s.vitrinaItems.length + 1}` }));
+      if (s.vitrinaItems.length > 4) s.vitrinaLayout = 'grid';
+      renderVitrinaControls();
+      drawCanvas();
+      buildCaption(false);
+    };
+
+    window.removeVitrinaItem = (idx) => {
+      const s = cur();
+      if (s.vitrinaItems.length <= 1) {
+        showToast('Debe quedar al menos 1 juego en la placa.', 'ℹ️');
+        return;
+      }
+      s.vitrinaItems.splice(idx, 1);
+      renderVitrinaControls();
+      updateTaintedBanner();
+      drawCanvas();
+      buildCaption(false);
+    };
+
+    window.moveVitrinaItem = (idx, delta) => {
+      const arr = cur().vitrinaItems;
+      const n = idx + delta;
+      if (n < 0 || n >= arr.length) return;
+      const [moved] = arr.splice(idx, 1);
+      arr.splice(n, 0, moved);
+      renderVitrinaControls();
+      drawCanvas();
+      buildCaption(false);
+    };
+
+    window.updateVitrinaField = (idx, field, val) => {
+      const it = cur().vitrinaItems[idx];
+      if (!it) return;
+      it[field] = val;
+      drawCanvas();
+      buildCaption(false);
+    };
+
+    window.uploadVitrinaImage = (idx, inputEl) => {
+      const file = inputEl.files?.[0];
+      if (!file) return;
+      const targetSlide = cur();
+      const targetItem = targetSlide.vitrinaItems[idx];
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          targetItem.img = img;
+          targetItem.tainted = false;
+          if (targetSlide === cur()) {
+            renderVitrinaControls();
+            updateTaintedBanner();
+            drawCanvas();
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      inputEl.value = '';
+    };
+
+    window.loadVitrinaUrlFromInput = (idx) => {
+      const inp = document.getElementById(`vi-url-${idx}`);
+      const url = inp?.value.trim();
+      if (!url) return;
+      const targetSlide = cur();
+      const targetItem = targetSlide.vitrinaItems[idx];
+      targetItem.imgUrl = url;
+      loadVitrinaItemImage(targetSlide, targetItem, url);
+    };
+
+    window.clearVitrinaImage = (idx) => {
+      const it = cur().vitrinaItems[idx];
+      if (!it) return;
+      it.img = null;
+      it.imgUrl = '';
+      it.tainted = false;
+      renderVitrinaControls();
+      updateTaintedBanner();
+      drawCanvas();
+    };
+
+    window.importRadarToVitrina = () => {
+      const items = Object.values(radarMap);
+      if (!items.length) {
+        showToast('Tu Radar está vacío. Guardá juegos con ⭐ Radar primero.', '⚠️');
+        return;
+      }
+      const s = cur();
+      s.vitrinaItems = items.slice(0, 6).map(it => makeVitrinaItem({
+        title: it.titulo,
+        desc: (it.nota || it.resumen || '').slice(0, 95),
+        date: it.fecha || 'Pronto',
+        plats: (it.plataformas || []).join(', ') || 'Multiplataforma'
+      }));
+      s.vitrinaLayout = s.vitrinaItems.length > 4 ? 'grid' : 'list';
+      renderVitrinaControls();
+      drawCanvas();
+      buildCaption(false);
+      showToast(`Importados ${s.vitrinaItems.length} juegos desde Mi Radar`, '⚡');
+    };
+
+    function renderVitrinaControls() {
+      const s = cur();
+      const wrap = document.getElementById('ig-vitrina-wrap');
+      const isV = s.tpl === 'vitrina';
+      wrap.classList.toggle('hidden', !isV);
+      if (!isV) return;
+
+      document.getElementById('vitrina-count-badge').textContent = `(${s.vitrinaItems.length} / 6)`;
+      document.querySelectorAll('.vlay-btn').forEach(b => {
+        b.className = `vlay-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
+          b.dataset.vlay === s.vitrinaLayout ? 'bg-soul/20 border-soul text-white' : 'bg-slatecard border-metal text-slate-400'
+        }`;
+      });
+
+      const listEl = document.getElementById('ig-vitrina-list');
+      listEl.innerHTML = s.vitrinaItems.map((it, idx) => `
+        <div class="p-2.5 rounded-xl bg-slatecard border border-metal space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold text-soul">#${idx + 1} · Juego</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="moveVitrinaItem(${idx},-1)" class="px-1.5 py-0.5 rounded bg-abyss border border-metal text-[10px] text-slate-300">▲</button>
+              <button type="button" onclick="moveVitrinaItem(${idx},1)" class="px-1.5 py-0.5 rounded bg-abyss border border-metal text-[10px] text-slate-300">▼</button>
+              <button type="button" onclick="removeVitrinaItem(${idx})" class="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/35 text-[10px] text-rose-300 font-bold">✕</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+            <input type="text" value="${escHtml(it.title)}" oninput="updateVitrinaField(${idx},'title',this.value)" placeholder="Título del juego" class="sm:col-span-2 px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-xs font-semibold text-white" />
+            <input type="text" value="${escHtml(it.date)}" oninput="updateVitrinaField(${idx},'date',this.value)" placeholder="Fecha (ej: 11 dic)" class="px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-xs text-soul" />
+          </div>
+          <input type="text" value="${escHtml(it.desc)}" oninput="updateVitrinaField(${idx},'desc',this.value)" placeholder="Breve descripción del anuncio..." class="w-full px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-xs text-slate-200" />
+          <input type="text" value="${escHtml(it.plats)}" oninput="updateVitrinaField(${idx},'plats',this.value)" placeholder="Plataformas (ej: PC, PS5, Switch)" class="w-full px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-xs text-slate-300" />
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-abyss hover:border-soul border border-metal text-[11px] font-bold text-soul shrink-0">
+              📁 Foto
+              <input type="file" accept="image/*" class="hidden" onchange="uploadVitrinaImage(${idx}, this)" />
+            </label>
+            <input id="vi-url-${idx}" type="url" value="${escHtml(it.imgUrl || '')}" placeholder="o URL de imagen..." class="flex-1 min-w-[120px] px-2 py-1 rounded-lg bg-abyss border border-metal text-[11px] text-white" />
+            <button type="button" onclick="loadVitrinaUrlFromInput(${idx})" class="px-2.5 py-1 rounded-lg bg-soul/15 border border-soul/40 text-[11px] font-bold text-soul">Cargar</button>
+            ${it.img ? `<button type="button" onclick="clearVitrinaImage(${idx})" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[10px] font-bold">Quitar</button>` : ''}
+            ${it.img ? `<span class="text-[10px] ${it.tainted ? 'text-amber-300' : 'text-emerald-300'} font-bold">${it.tainted ? '⚠️ Sin CORS' : '✓ Foto lista'}</span>` : ''}
+          </div>
+        </div>`).join('');
+    }
 
     function syncStyleUI() {
       document.getElementById('ig-font').value = stPrefs.font;
@@ -2015,12 +2288,15 @@
     }
 
     function updateTaintedBanner() {
+      const s = cur();
+      const anyVitrinaTainted = s.tpl === 'vitrina' && (s.vitrinaItems || []).some(it => it.tainted);
       const warn = document.getElementById('ig-tainted-warning');
-      if (warn) warn.classList.toggle('hidden', !cur().bgTainted);
+      if (warn) warn.classList.toggle('hidden', !(s.bgTainted || anyVitrinaTainted));
     }
 
     function syncSlideUI() {
       const s = cur();
+      ensureVitrinaDefaults(s);
       document.getElementById('ig-tpl').value = s.tpl;
       document.getElementById('ig-badge').value = s.badge;
       document.getElementById('ig-title').value = s.title;
@@ -2030,6 +2306,7 @@
       document.getElementById('ig-stamp-txt').value = s.stamp;
       document.getElementById('ig-rating').value = s.rating || 4;
       document.getElementById('ig-rating-wrap').classList.toggle('hidden', s.tpl !== 'resena');
+      document.getElementById('ig-show-post').checked = !!s.showPostText;
       document.getElementById('ig-zoom').value = s.zoom;
       document.getElementById('ig-panx').value = s.panx;
       document.getElementById('ig-pany').value = s.pany;
@@ -2037,16 +2314,24 @@
       document.getElementById('ig-dark').value = s.dark;
       document.getElementById('ig-bg-clear').classList.toggle('hidden', !s.bgImg);
       document.getElementById('ig-gamelogo-clear').classList.toggle('hidden', !s.gameLogo);
+      renderVitrinaControls();
       updateTaintedBanner();
-      renderSlidesStrip(); renderStamps(); drawCanvas(); buildCaption(false);
+      renderSlidesStrip();
+      renderStamps();
+      if (s.captionManual && s.postText) {
+        document.getElementById('ig-caption').value = s.postText;
+      } else {
+        buildCaption(false);
+      }
+      drawCanvas();
     }
 
     function renderSlidesStrip() {
       document.getElementById('slides-badge').textContent = studio.slides.length;
       document.getElementById('slide-counter').textContent = `Placa ${studio.idx + 1} de ${studio.slides.length}`;
       document.getElementById('slides-strip').innerHTML = studio.slides.map((sl, i) => `
-        <button onclick="studio.idx=${i}; syncSlideUI();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border max-w-[175px] truncate ${i===studio.idx?'bg-soul/20 border-soul text-white':'bg-abyss border-metal text-slate-400'}">
-          <span class="text-soul mr-1">#${i+1}</span>${escHtml(sl.title || sl.badge)}
+        <button onclick="studio.idx=${i}; syncSlideUI();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border max-w-[185px] truncate ${i===studio.idx?'bg-soul/20 border-soul text-white':'bg-abyss border-metal text-slate-400'}">
+          <span class="text-soul mr-1">#${i+1}</span>${sl.tpl==='vitrina' ? '🎮 ' : ''}${escHtml(sl.title || sl.badge)}
         </button>`).join('');
     }
 
@@ -2066,18 +2351,37 @@
     };
 
     window.addSlide = () => { studio.slides.push(makeSlide({ title: 'Nueva Placa' })); studio.idx = studio.slides.length - 1; syncSlideUI(); };
-    window.duplicateSlide = () => { studio.slides.splice(studio.idx + 1, 0, { ...cur() }); studio.idx++; syncSlideUI(); };
+    window.addVitrinaSlide = () => {
+      const sl = makeSlide({
+        tpl: 'vitrina',
+        badge: 'RESUMEN EVENTO',
+        title: 'Anuncios Destacados',
+        sub: 'Los títulos más importantes revelados en el showcase.',
+        date: '',
+        tags: '',
+        stamp: ''
+      });
+      ensureVitrinaDefaults(sl);
+      studio.slides.push(sl);
+      studio.idx = studio.slides.length - 1;
+      syncSlideUI();
+    };
+    window.duplicateSlide = () => {
+      const s = cur();
+      const copy = { ...s, vitrinaItems: (s.vitrinaItems || []).map(it => ({ ...it })) };
+      studio.slides.splice(studio.idx + 1, 0, copy);
+      studio.idx++;
+      syncSlideUI();
+    };
     window.moveSlide = (d) => { const n = studio.idx + d; if (n < 0 || n >= studio.slides.length) return; const [m] = studio.slides.splice(studio.idx, 1); studio.slides.splice(n, 0, m); studio.idx = n; syncSlideUI(); };
     window.deleteSlide = () => { if (studio.slides.length <= 1) return; studio.slides.splice(studio.idx, 1); studio.idx = Math.max(0, studio.idx - 1); syncSlideUI(); };
     window.addCtaSlide = () => { studio.slides.push(makeSlide({ tpl: 'cta', badge: 'COMUNIDAD', title: '¿Cuál vas a jugar?', sub: 'Guardá este post y seguinos en @pixel.vessel.', date: '', tags: 'Guardar, Compartir', stamp: '' })); studio.idx = studio.slides.length - 1; syncSlideUI(); };
     window.applyPreset = (k) => { const p = PRESETS[k]; if (!p) return; stPrefs.acc = p.acc; stPrefs.acc2 = p.acc2; stPrefs.txt = p.txt; stPrefs.bg = p.bg; syncStyleUI(); drawCanvas(); };
     window.saveStyle = () => { try { localStorage.setItem(KEYS.STYLE, JSON.stringify(stPrefs)); } catch (e) {} showToast('Estilo guardado', '💾'); };
 
-    // CORS-safe loader: intenta proxy wsrv.nl -> directo CORS -> fallback directo (marcando bgTainted)
-    function loadBgUrlDirect(url) {
-      const targetSlide = cur();
+    // Cargador CORS-safe reutilizable (para fondo principal y miniaturas Multi-Juegos)
+    function loadExternalImageCorsSafe(url) {
       const proxied = `https://wsrv.nl/?url=${encodeURIComponent(url)}&output=png`;
-
       const tryImg = (src, useCors) => new Promise((resolve, reject) => {
         const img = new Image();
         if (useCors) img.crossOrigin = 'anonymous';
@@ -2085,45 +2389,62 @@
         img.onerror = () => reject(new Error('load failed'));
         img.src = src;
       });
+      return tryImg(url, true)
+        .then(img => ({ img, tainted: false }))
+        .catch(() => tryImg(proxied, true).then(img => ({ img, tainted: false })))
+        .catch(() => tryImg(url, false).then(img => ({ img, tainted: true })));
+    }
 
-      tryImg(url, true)
-        .catch(() => tryImg(proxied, true))
-        .then((img) => {
+    function loadBgUrlDirect(url) {
+      const targetSlide = cur();
+      loadExternalImageCorsSafe(url)
+        .then(({ img, tainted }) => {
           targetSlide.bgImg = img;
-          targetSlide.bgTainted = false;
-          document.getElementById('ig-bg-clear').classList.remove('hidden');
-          updateTaintedBanner();
-          drawCanvas();
+          targetSlide.bgTainted = tainted;
+          if (targetSlide === cur()) {
+            document.getElementById('ig-bg-clear').classList.remove('hidden');
+            updateTaintedBanner();
+            drawCanvas();
+          }
+          if (tainted) showToast('Cargada sin CORS: si falla la descarga, subila local', '⚠️');
         })
-        .catch(() => {
-          tryImg(url, false)
-            .then((img) => {
-              targetSlide.bgImg = img;
-              targetSlide.bgTainted = true;
-              document.getElementById('ig-bg-clear').classList.remove('hidden');
-              updateTaintedBanner();
-              drawCanvas();
-              showToast('Cargada sin CORS: si falla la descarga, subila local', '⚠️');
-            })
-            .catch(() => showToast('No se pudo cargar esa URL de imagen', '⚠️'));
-        });
+        .catch(() => showToast('No se pudo cargar esa URL de imagen', '⚠️'));
     }
     window.loadBgFromUrl = () => { const u = document.getElementById('ig-bg-url').value.trim(); if (u) loadBgUrlDirect(u); };
 
-    // Carga automática y compresión del logo Pixel Vessel
+    function loadVitrinaItemImage(targetSlide, targetItem, url) {
+      loadExternalImageCorsSafe(url)
+        .then(({ img, tainted }) => {
+          targetItem.img = img;
+          targetItem.tainted = tainted;
+          if (targetSlide === cur()) {
+            renderVitrinaControls();
+            updateTaintedBanner();
+            drawCanvas();
+          }
+          if (tainted) showToast('Miniatura sin CORS: si falla la descarga, subila local', '⚠️');
+        })
+        .catch(() => showToast('No se pudo cargar la imagen de ese juego', '⚠️'));
+    }
+
+    // Carga automática del logo del repo (prueba ./logo.png.jpg y luego ./logo.png)
     window.loadRepoLogo = (notify = false) => {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        studio.pvLogo = img;
-        document.getElementById('ig-pvlogo-clear').classList.remove('hidden');
-        drawCanvas();
-        if (notify) showToast('Logo cargado desde ./logo.png.jpg del repositorio', '✦');
+      const tryLoad = (path, nextPath) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          studio.pvLogo = img;
+          document.getElementById('ig-pvlogo-clear').classList.remove('hidden');
+          drawCanvas();
+          if (notify) showToast(`Logo cargado desde ${path}`, '✦');
+        };
+        img.onerror = () => {
+          if (nextPath) tryLoad(nextPath, null);
+          else if (notify) showToast('No se encontró logo.png.jpg ni logo.png en el repositorio', 'ℹ️');
+        };
+        img.src = `${path}?t=${Date.now()}`;
       };
-      img.onerror = () => {
-        if (notify) showToast('No se encontró ./logo.png.jpg en tu repositorio todavía', 'ℹ️');
-      };
-      img.src = `./logo.png.jpg?t=${Date.now()}`;
+      tryLoad('./logo.png.jpg', './logo.png');
     };
 
     function compressLogoAndSave(file) {
@@ -2158,7 +2479,25 @@
     }
 
     function roundRect(ctx, x, y, w, h, r) {
-      ctx.beginPath(); ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath();
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function drawCoverImage(ctx, img, x, y, w, h, r = 14) {
+      ctx.save();
+      roundRect(ctx, x, y, w, h, r);
+      ctx.clip();
+      const scale = Math.max(w / img.width, h / img.height);
+      const dw = img.width * scale;
+      const dh = img.height * scale;
+      ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+      ctx.restore();
     }
 
     function wrapLines(ctx, text, maxW) {
@@ -2204,6 +2543,272 @@
       ctx.restore();
     }
 
+    // Dibuja la plantilla Multi-Juegos / Resumen Evento
+    function drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2) {
+      const items = (s.vitrinaItems || []).slice(0, 6);
+      let y = topY + (s.badge ? 68 : 10);
+
+      // Encabezado compacto
+      const hSize = Math.min(62, Math.max(38, Math.round(stPrefs.tsize * 0.8)));
+      ctx.save();
+      ctx.textAlign = 'left';
+      if (s.date) {
+        ctx.font = '700 20px Inter, sans-serif';
+        ctx.fillStyle = c1;
+        ctx.fillText(s.date.toUpperCase(), mx, y + 18);
+        y += 30;
+      }
+      ctx.font = `900 ${hSize}px "${stPrefs.font}", Inter, sans-serif`;
+      const tLines = wrapLines(ctx, s.title || 'Anuncios Destacados', maxW - (studio.pvLogo && stPrefs.pvPos === 'top-right' ? 170 : 0)).slice(0, 2);
+      ctx.fillStyle = stPrefs.txt;
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 14;
+      tLines.forEach(l => { y += hSize * 1.08; ctx.fillText(l, mx, y); });
+      ctx.shadowBlur = 0;
+
+      if (s.sub) {
+        ctx.font = '500 24px Inter, sans-serif';
+        ctx.fillStyle = '#94a3b8';
+        const subLines = wrapLines(ctx, s.sub, maxW).slice(0, 2);
+        y += 8;
+        subLines.forEach(l => { y += 30; ctx.fillText(l, mx, y); });
+      }
+      ctx.restore();
+
+      const areaTop = y + 26;
+      const areaBottom = footY - 54;
+      const areaH = Math.max(240, areaBottom - areaTop);
+
+      if (!items.length) return;
+
+      const drawCardShell = (x, cy, cw, ch) => {
+        ctx.save();
+        ctx.fillStyle = 'rgba(13, 18, 29, 0.90)';
+        roundRect(ctx, x, cy, cw, ch, 18);
+        ctx.fill();
+        const borderG = ctx.createLinearGradient(x, cy, x + cw, cy + ch);
+        borderG.addColorStop(0, c1 + '88');
+        borderG.addColorStop(1, c2 + '88');
+        ctx.strokeStyle = borderG;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      const drawThumbPlaceholder = (x, cy, tw, th, idx) => {
+        ctx.save();
+        const pg = ctx.createLinearGradient(x, cy, x + tw, cy + th);
+        pg.addColorStop(0, '#0a1220');
+        pg.addColorStop(1, '#19102b');
+        ctx.fillStyle = pg;
+        roundRect(ctx, x, cy, tw, th, 13);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(50,224,255,0.28)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.font = '800 34px Rajdhani, sans-serif';
+        ctx.fillStyle = c1;
+        ctx.textAlign = 'center';
+        ctx.fillText(`#${idx + 1}`, x + tw / 2, cy + th / 2 + 12);
+        ctx.restore();
+      };
+
+      const drawMiniPills = (platsStr, x, py, maxLineW, fontSize = 17, pillH = 28) => {
+        const plats = (platsStr || '').split(',').map(p => p.trim()).filter(Boolean).slice(0, 4);
+        if (!plats.length) return;
+        ctx.save();
+        ctx.font = `700 ${fontSize}px Inter, sans-serif`;
+        ctx.textAlign = 'left';
+        let px = x;
+        for (const p of plats) {
+          const pw = ctx.measureText(p).width + 20;
+          if (px + pw > x + maxLineW) break;
+          ctx.fillStyle = 'rgba(5, 7, 10, 0.9)';
+          roundRect(ctx, px, py, pw, pillH, 8);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(212,225,245,0.26)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fillText(p, px + 10, py + pillH - 8);
+          px += pw + 8;
+        }
+        ctx.restore();
+      };
+
+      if (s.vitrinaLayout === 'grid') {
+        // GRILLA 2 COLUMNAS (ideal 2 a 6 juegos)
+        const cols = 2;
+        const rows = Math.ceil(items.length / cols);
+        const gap = 20;
+        const cardW = (maxW - gap) / cols;
+        const cardH = Math.min(430, (areaH - gap * (rows - 1)) / rows);
+        const startY = areaTop + Math.max(0, (areaH - (cardH * rows + gap * (rows - 1))) / 2);
+
+        items.forEach((it, idx) => {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          const isLastSingle = items.length % 2 === 1 && idx === items.length - 1;
+          const cw = isLastSingle ? maxW : cardW;
+          const cx = mx + (isLastSingle ? 0 : col * (cardW + gap));
+          const cy = startY + row * (cardH + gap);
+
+          drawCardShell(cx, cy, cw, cardH);
+
+          const pad = 14;
+          const imgH = Math.round(cardH * (rows >= 3 ? 0.48 : 0.54));
+          const imgW = cw - pad * 2;
+
+          if (it.img) {
+            drawCoverImage(ctx, it.img, cx + pad, cy + pad, imgW, imgH, 13);
+            // Degradado sutil inferior en la imagen
+            ctx.save();
+            roundRect(ctx, cx + pad, cy + pad, imgW, imgH, 13);
+            ctx.clip();
+            const ig = ctx.createLinearGradient(0, cy + pad + imgH * 0.55, 0, cy + pad + imgH);
+            ig.addColorStop(0, 'rgba(5,7,10,0)');
+            ig.addColorStop(1, 'rgba(5,7,10,0.65)');
+            ctx.fillStyle = ig;
+            ctx.fillRect(cx + pad, cy + pad, imgW, imgH);
+            ctx.restore();
+          } else {
+            drawThumbPlaceholder(cx + pad, cy + pad, imgW, imgH, idx);
+          }
+
+          // Etiqueta de fecha flotante sobre la foto
+          if (it.date) {
+            ctx.save();
+            ctx.font = '800 17px Inter, sans-serif';
+            const dt = it.date.toUpperCase();
+            const dw = Math.min(imgW - 16, ctx.measureText(dt).width + 22);
+            const dx = cx + pad + imgW - dw - 8;
+            const dy = cy + pad + 8;
+            ctx.fillStyle = 'rgba(5,7,10,0.88)';
+            roundRect(ctx, dx, dy, dw, 30, 8);
+            ctx.fill();
+            ctx.strokeStyle = c1;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            ctx.fillStyle = c1;
+            ctx.textAlign = 'left';
+            ctx.fillText(dt, dx + 11, dy + 21, dw - 22);
+            ctx.restore();
+          }
+
+          // Textos debajo de la imagen
+          let ty = cy + pad + imgH + 14;
+          const tx = cx + pad + 4;
+          const tw = cw - (pad + 4) * 2;
+          const titlePx = rows >= 3 ? 25 : 29;
+          const descPx = rows >= 3 ? 17 : 19;
+
+          ctx.save();
+          ctx.textAlign = 'left';
+          ctx.font = `800 ${titlePx}px "${stPrefs.font}", Inter, sans-serif`;
+          ctx.fillStyle = stPrefs.txt;
+          const cardTLines = wrapLines(ctx, it.title, tw).slice(0, rows >= 3 ? 1 : 2);
+          cardTLines.forEach(l => {
+            ty += titlePx * 1.05;
+            ctx.fillText(l, tx, ty, tw);
+          });
+
+          if (it.desc && cardH > 235) {
+            ctx.font = `400 ${descPx}px Inter, sans-serif`;
+            ctx.fillStyle = '#cbd5e1';
+            const maxDescLines = rows >= 3 ? 1 : 2;
+            const dLines = wrapLines(ctx, it.desc, tw).slice(0, maxDescLines);
+            ty += 6;
+            dLines.forEach(l => {
+              ty += descPx + 5;
+              ctx.fillText(l, tx, ty, tw);
+            });
+          }
+          ctx.restore();
+
+          if (it.plats) {
+            drawMiniPills(it.plats, tx, cy + cardH - 38, tw, 15, 25);
+          }
+        });
+      } else {
+        // LISTA HORIZONTAL (ideal 2 a 4 juegos con foto a la izquierda + detalle a la derecha)
+        const count = items.length;
+        const gap = count >= 5 ? 14 : 20;
+        const cardH = Math.min(255, (areaH - gap * (count - 1)) / count);
+        const startY = areaTop + Math.max(0, (areaH - (cardH * count + gap * (count - 1))) / 2);
+
+        items.forEach((it, idx) => {
+          const cy = startY + idx * (cardH + gap);
+          drawCardShell(mx, cy, maxW, cardH);
+
+          const pad = 14;
+          const thumbH = cardH - pad * 2;
+          const thumbW = Math.min(310, Math.max(150, Math.round(thumbH * 1.45)));
+          const tx = mx + pad + thumbW + 22;
+          const tw = maxW - (pad * 2 + thumbW + 26);
+
+          if (it.img) {
+            drawCoverImage(ctx, it.img, mx + pad, cy + pad, thumbW, thumbH, 13);
+          } else {
+            drawThumbPlaceholder(mx + pad, cy + pad, thumbW, thumbH, idx);
+          }
+
+          // Pastilla de fecha arriba a la derecha de la fila
+          let dateW = 0;
+          if (it.date) {
+            ctx.save();
+            ctx.font = '800 18px Inter, sans-serif';
+            const dt = it.date.toUpperCase();
+            dateW = Math.min(210, ctx.measureText(dt).width + 26);
+            const dx = mx + maxW - pad - dateW;
+            const dy = cy + pad + 2;
+            ctx.fillStyle = 'rgba(50,224,255,0.14)';
+            roundRect(ctx, dx, dy, dateW, 34, 10);
+            ctx.fill();
+            ctx.strokeStyle = c1;
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+            ctx.fillStyle = c1;
+            ctx.textAlign = 'center';
+            ctx.fillText(dt, dx + dateW / 2, dy + 23, dateW - 14);
+            ctx.restore();
+          }
+
+          const titlePx = count >= 5 ? 28 : (cardH < 175 ? 31 : 36);
+          const descPx = count >= 5 ? 18 : 21;
+          let ty = cy + pad + 4;
+
+          ctx.save();
+          ctx.textAlign = 'left';
+          ctx.font = `800 ${titlePx}px "${stPrefs.font}", Inter, sans-serif`;
+          ctx.fillStyle = stPrefs.txt;
+          const titleMaxW = dateW ? tw - dateW - 14 : tw;
+          const rowTLines = wrapLines(ctx, it.title, titleMaxW).slice(0, cardH < 170 ? 1 : 2);
+          rowTLines.forEach(l => {
+            ty += titlePx * 1.04;
+            ctx.fillText(l, tx, ty, titleMaxW);
+          });
+
+          if (it.desc) {
+            ctx.font = `400 ${descPx}px Inter, sans-serif`;
+            ctx.fillStyle = '#cbd5e1';
+            const maxDescLines = cardH >= 200 ? 2 : 1;
+            const dLines = wrapLines(ctx, it.desc, tw).slice(0, maxDescLines);
+            ty += 8;
+            dLines.forEach(l => {
+              ty += descPx + 6;
+              ctx.fillText(l, tx, ty, tw);
+            });
+          }
+          ctx.restore();
+
+          if (it.plats) {
+            const pH = cardH < 160 ? 25 : 30;
+            drawMiniPills(it.plats, tx, cy + cardH - pad - pH, tw, cardH < 160 ? 15 : 17, pH);
+          }
+        });
+      }
+    }
+
     function drawCanvas(includeSafe = studio.safe) {
       const canvas = document.getElementById('ig-canvas'); if (!canvas) return;
       const w = 1080, h = studio.fmt === '1:1' ? 1080 : (studio.fmt === '9:16' ? 1920 : 1350);
@@ -2230,7 +2835,7 @@
 
       const da = s.dark / 100;
       const ov = ctx.createLinearGradient(0, 0, 0, h);
-      if (s.tpl === 'portada' || s.tpl === 'cta') {
+      if (s.tpl === 'portada' || s.tpl === 'cta' || s.tpl === 'vitrina') {
         ov.addColorStop(0, `rgba(5,7,10,${Math.min(0.92, da + 0.1)})`);
         ov.addColorStop(0.5, `rgba(5,7,10,${Math.min(0.88, da + 0.05)})`);
         ov.addColorStop(1, 'rgba(5,7,10,0.97)');
@@ -2269,12 +2874,13 @@
 
       const topY = studio.fmt === '9:16' ? 210 : 80;
       const mx = 80, maxW = w - mx * 2;
+      const footY = h - (studio.fmt === '9:16' ? 210 : 76);
       const tags = (s.tags || '').split(',').map(x => x.trim()).filter(Boolean);
 
       // Logo PV (excepto en CTA, que lo dibuja grande y centrado en el cuerpo)
       let pvLogoBottomY = topY;
       if (studio.pvLogo && stPrefs.pvPos !== 'hidden' && s.tpl !== 'cta') {
-        const tw = stPrefs.pvSize;
+        const tw = s.tpl === 'vitrina' ? Math.min(140, stPrefs.pvSize) : stPrefs.pvSize;
         const th = (studio.pvLogo.height / studio.pvLogo.width) * tw;
         let lx = w - tw - 76, ly = topY - 8;
         if (stPrefs.pvPos === 'top-center') { lx = (w - tw) / 2; ly = topY; }
@@ -2295,14 +2901,14 @@
         ctx.fillStyle = c1; ctx.fillText(bt, 94, topY + 30); ctx.restore();
       }
 
-      // Logo PNG del juego
-      if (s.gameLogo) {
+      // Logo PNG del juego (no en modo vitrina)
+      if (s.gameLogo && s.tpl !== 'vitrina') {
         const gw = 420, gh = (s.gameLogo.height / s.gameLogo.width) * gw;
         ctx.drawImage(s.gameLogo, (w - gw) / 2, h * 0.28 - gh / 2, gw, gh);
       }
 
       // Sello rápido con altura dinámica anti-solapamiento
-      if (s.stamp) {
+      if (s.stamp && s.tpl !== 'vitrina') {
         ctx.save(); ctx.font = '800 20px Inter, sans-serif';
         const stTxt = s.stamp.toUpperCase(), sw = Math.min(w - 160, ctx.measureText(stTxt).width + 36);
         const sx = w - sw - 76;
@@ -2315,8 +2921,9 @@
       }
 
       // ==================== LAYOUTS EDITORIALES ====================
-      if (s.tpl === 'portada') {
-        // PORTADA CARRUSEL: Impacto centrado con barras neón
+      if (s.tpl === 'vitrina') {
+        drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2);
+      } else if (s.tpl === 'portada') {
         const tSize = Math.min(106, Math.round(stPrefs.tsize * 1.2));
         ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
         const tLines = wrapLines(ctx, s.title, maxW - 40).slice(0, 4);
@@ -2326,7 +2933,6 @@
         const blockH = 74 + 34 + (tLines.length * tSize * 1.14) + 34 + (sLines.length * 44) + (tags.length ? 70 : 0);
         let y = (h - blockH) / 2;
 
-        // Pill categoría centrada
         if (s.badge) {
           ctx.save(); ctx.font = '800 24px Inter, sans-serif';
           const bt = s.badge.toUpperCase(), bw = ctx.measureText(bt).width + 44;
@@ -2337,7 +2943,6 @@
           y += 74;
         }
 
-        // Barra acento superior
         const barG = ctx.createLinearGradient(w / 2 - 140, y, w / 2 + 140, y);
         barG.addColorStop(0, c1); barG.addColorStop(1, c2);
         ctx.fillStyle = barG; roundRect(ctx, w / 2 - 140, y, 280, 6, 3); ctx.fill();
@@ -2360,7 +2965,6 @@
         if (tags.length) drawTagPills(ctx, tags, y + 30, w, mx, 'center');
 
       } else if (s.tpl === 'cta') {
-        // CIERRE CTA: Logo grande centrado + llamado a la acción
         const tSize = Math.min(96, Math.round(stPrefs.tsize * 1.12));
         ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
         const tLines = wrapLines(ctx, s.title, maxW - 60).slice(0, 3);
@@ -2398,7 +3002,6 @@
         ctx.font = '500 32px Inter, sans-serif'; ctx.fillStyle = '#cbd5e1';
         sLines.forEach(l => { y += 44; ctx.fillText(l, w / 2, y); });
 
-        // Botón CTA neón
         y += 42;
         const ctaTxt = `SEGUINOS EN ${(stPrefs.handle || '@pixel.vessel').toUpperCase()}  ★`;
         ctx.font = '800 26px Inter, sans-serif';
@@ -2417,8 +3020,16 @@
         ctx.font = s.tpl === 'resena' ? 'italic 500 30px Inter, sans-serif' : '500 30px Inter, sans-serif';
         const sLines = wrapLines(ctx, s.tpl === 'resena' ? `"${s.sub}"` : s.sub, maxW).slice(0, 4);
 
+        let pLines = [];
+        if (s.showPostText && s.postText) {
+          const limpioPost = s.postText.replace(/\s+/g, ' ').trim();
+          ctx.font = '600 22px Inter, sans-serif';
+          pLines = wrapLines(ctx, limpioPost, maxW).slice(0, 2);
+        }
+
         const extraResena = s.tpl === 'resena' ? 86 : 0;
-        const blockH = extraResena + (s.date ? 38 : 0) + (tLines.length * tSize * 1.18) + 18 + (sLines.length * 40) + (tags.length ? 68 : 0);
+        const extraPost = pLines.length ? (12 + pLines.length * 30) : 0;
+        const blockH = extraResena + (s.date ? 40 : 0) + (tLines.length * tSize * 1.18) + 18 + (sLines.length * 40) + extraPost + (tags.length ? 68 : 0);
         let y = h - (studio.fmt === '9:16' ? 290 : 150) - blockH;
         if (stPrefs.vpos === 'top') y = topY + 95;
         else if (stPrefs.vpos === 'middle') y = (h - blockH) / 2;
@@ -2449,25 +3060,22 @@
         ctx.font = s.tpl === 'resena' ? 'italic 500 30px Inter, sans-serif' : '500 30px Inter, sans-serif';
         ctx.fillStyle = '#cbd5e1';
         sLines.forEach(l => { y += 40; ctx.fillText(l, tx, y); });
-        ctx.restore();
-        if (s.postText) {
-          const limpioPost = s.postText.replace(/\s+/g, ' ').trim();
-          ctx.save();
+
+        if (pLines.length) {
+          y += 12;
           ctx.font = '600 22px Inter, sans-serif';
           ctx.fillStyle = c1;
-          const pLines = wrapLines(ctx, limpioPost, maxW).slice(0, 2);
           pLines.forEach(pl => {
             y += 30;
             ctx.fillText(pl, tx, y);
           });
-          ctx.restore();
         }
+        ctx.restore();
 
         if (tags.length) drawTagPills(ctx, tags, y + 28, w, mx, stPrefs.align);
       }
 
       // Pie de placa siempre abajo: @pixel.vessel + contador inteligente
-      const footY = h - (studio.fmt === '9:16' ? 210 : 76);
       const lg = ctx.createLinearGradient(mx, footY - 36, w - mx, footY - 36);
       lg.addColorStop(0, c1); lg.addColorStop(1, c2);
       ctx.fillStyle = lg; ctx.fillRect(mx, footY - 36, maxW, 2.5);
@@ -2531,15 +3139,10 @@
       drawCanvas(false);
       try {
         const blob = await canvasToBlobAsync(document.getElementById('ig-canvas'));
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.download = `pixel-vessel-${String(studio.idx + 1).padStart(2, '0')}.png`;
-        a.href = url;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        triggerDownloadBlob(blob, `pixel-vessel-${String(studio.idx + 1).padStart(2, '0')}.png`);
         showToast('PNG descargado en 1080px', '⬇');
       } catch (e) {
-        showToast('Imagen bloqueada por CORS. Subila desde tu dispositivo en 3. Imagen y Logo.', '⚠️');
+        showToast('Imagen bloqueada por CORS. Subila desde tu dispositivo.', '⚠️');
       } finally {
         drawCanvas(studio.safe);
       }
@@ -2582,12 +3185,7 @@
 
       try {
         const zipBlob = await zip.generateAsync({ type: 'blob' });
-        const url = URL.createObjectURL(zipBlob);
-        const a = document.createElement('a');
-        a.download = 'pixel-vessel-carrusel.zip';
-        a.href = url;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        triggerDownloadBlob(zipBlob, 'pixel-vessel-carrusel.zip');
         if (failedSlides.length > 0) {
           showToast(`ZIP listo, pero fallaron las placas #${failedSlides.join(', #')} por CORS.`, '⚠️');
         } else {
@@ -2612,8 +3210,7 @@
 
     function buildDynamicHashtags(s) {
       const set = new Set(['#PixelVessel', '#Videojuegos', '#Gaming']);
-      // Hashtag del título del juego (limpio)
-      const cleanTitle = (s.title || '')
+      const cleanTag = (raw) => (raw || '')
         .split(/[—\-:|]/)[0]
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-zA-Z0-9\s]/g, '')
@@ -2622,9 +3219,10 @@
         .slice(0, 3)
         .map(w => w.charAt(0).toUpperCase() + w.slice(1))
         .join('');
-      if (cleanTitle.length >= 3) set.add('#' + cleanTitle);
 
-      // Según plantilla
+      const mainT = cleanTag(s.title);
+      if (mainT.length >= 3) set.add('#' + mainT);
+
       const tplMap = {
         resena: ['#MiniReseña', '#ReseñaGamer'],
         indie: ['#IndieGames', '#JuegosIndie'],
@@ -2633,33 +3231,56 @@
         evento: ['#EventosGaming', '#Showcase'],
         aniversario: ['#AniversarioGamer', '#HistoriaDeLosVideojuegos'],
         portada: ['#RadarSemanal', '#Lanzamientos'],
-        cta: ['#ComunidadGamer', '#IndieGames']
+        cta: ['#ComunidadGamer', '#IndieGames'],
+        vitrina: ['#EventosGaming', '#Showcase', '#AnunciosGamer']
       };
       (tplMap[s.tpl] || ['#Lanzamientos']).forEach(h => set.add(h));
       if ((s.badge + s.stamp).toUpperCase().includes('RUMOR')) set.add('#RumoresGaming');
 
-      // Según plataformas/tags
-      const tLow = (s.tags || '').toLowerCase();
-      if (tLow.includes('ps5') || tLow.includes('playstation')) set.add('#PS5');
-      if (tLow.includes('switch') || tLow.includes('nintendo')) set.add('#NintendoSwitch');
-      if (tLow.includes('xbox')) set.add('#Xbox');
-      if (tLow.includes('pc') || tLow.includes('steam')) set.add('#PCGaming');
+      let combinedPlats = (s.tags || '').toLowerCase();
+      if (s.tpl === 'vitrina' && Array.isArray(s.vitrinaItems)) {
+        s.vitrinaItems.slice(0, 3).forEach(it => {
+          const gt = cleanTag(it.title);
+          if (gt.length >= 3) set.add('#' + gt);
+          combinedPlats += ' ' + (it.plats || '').toLowerCase();
+        });
+      }
+
+      if (combinedPlats.includes('ps5') || combinedPlats.includes('playstation')) set.add('#PS5');
+      if (combinedPlats.includes('switch') || combinedPlats.includes('nintendo')) set.add('#NintendoSwitch');
+      if (combinedPlats.includes('xbox')) set.add('#Xbox');
+      if (combinedPlats.includes('pc') || combinedPlats.includes('steam')) set.add('#PCGaming');
 
       return Array.from(set).slice(0, 10).join(' ');
     }
 
     window.buildCaption = (rot = false) => {
-      if (rot) hI = (hI + 1) % HOOKS.length;
+      if (rot) {
+        hI = (hI + 1) % HOOKS.length;
+        cur().captionManual = false;
+      }
       const s = cur();
-      const stars = s.tpl === 'resena' ? `\n⭐ Calificación: ${'★'.repeat(s.rating)}${'☆'.repeat(5 - s.rating)} (${s.rating}/5)\n` : '';
       const hashtags = buildDynamicHashtags(s);
-      const texto =
-        `${HOOKS[hI]}\n\n📌 ${s.title}${stars}\n${s.sub}\n\n` +
-        `${s.date ? '📅 ' + s.date + '\n' : ''}${s.tags ? '🕹️ ' + s.tags + '\n' : ''}` +
-        `\n👉 ¿Qué te parece? Te leemos en comentarios.\nSeguinos en ${stPrefs.handle}\n\n${hashtags}`;
+      let texto = '';
+
+      if (s.tpl === 'vitrina' && (s.vitrinaItems || []).length > 0) {
+        const lista = s.vitrinaItems.map((it, i) =>
+          `${i + 1}. ${it.title}${it.date ? ` (${it.date})` : ''}${it.plats ? ` — ${it.plats}` : ''}${it.desc ? `\n   ${it.desc}` : ''}`
+        ).join('\n');
+        texto =
+          `${HOOKS[hI]}\n\n📌 ${s.title}\n${s.sub ? s.sub + '\n' : ''}\n${lista}\n\n` +
+          `👉 ¿Cuál te llamó más la atención? Te leemos en comentarios.\nSeguinos en ${stPrefs.handle}\n\n${hashtags}`;
+      } else {
+        const stars = s.tpl === 'resena' ? `\n⭐ Calificación: ${'★'.repeat(s.rating)}${'☆'.repeat(5 - s.rating)} (${s.rating}/5)\n` : '';
+        texto =
+          `${HOOKS[hI]}\n\n📌 ${s.title}${stars}\n${s.sub}\n\n` +
+          `${s.date ? '📅 ' + s.date + '\n' : ''}${s.tags ? '🕹️ ' + s.tags + '\n' : ''}` +
+          `\n👉 ¿Qué te parece? Te leemos en comentarios.\nSeguinos en ${stPrefs.handle}\n\n${hashtags}`;
+      }
+
       s.postText = texto;
       document.getElementById('ig-caption').value = texto;
-      if (typeof drawCanvas === 'function') drawCanvas();
+      if (s.showPostText) drawCanvas();
     };
 
     window.copyCaption = async () => {
@@ -2693,7 +3314,7 @@
       document.getElementById('rawg-start').value = `${y}-${m}-01`;
       document.getElementById('rawg-end').value = `${y}-${m}-${lastD}`;
 
-      // Recuperar logo guardado o intentar auto-cargar ./logo.png.jpg del repositorio
+      // Recuperar logo guardado o intentar auto-cargar del repositorio
       const slogo = localStorage.getItem(KEYS.LOGO) || localStorage.getItem('pv4_logo');
       if (slogo) {
         const i = new Image();
@@ -2746,13 +3367,29 @@
       updFmt();
 
       document.getElementById('ig-safe').addEventListener('change', e => { studio.safe = e.target.checked; drawCanvas(); });
-      document.getElementById('ig-tpl').addEventListener('change', e => { cur().tpl = e.target.value; document.getElementById('ig-rating-wrap').classList.toggle('hidden', cur().tpl !== 'resena'); drawCanvas(); buildCaption(false); });
-      document.getElementById('ig-rating').addEventListener('change', e => { cur().rating = +e.target.value; drawCanvas(); buildCaption(false); });
-      ['badge', 'title', 'sub', 'date', 'tags'].forEach(k => document.getElementById(`ig-${k}`).addEventListener('input', e => { cur()[k] = e.target.value; if (k === 'title') renderSlidesStrip(); drawCanvas(); buildCaption(false); }));
+      document.getElementById('ig-tpl').addEventListener('change', e => {
+        cur().tpl = e.target.value;
+        ensureVitrinaDefaults(cur());
+        document.getElementById('ig-rating-wrap').classList.toggle('hidden', cur().tpl !== 'resena');
+        renderVitrinaControls();
+        renderSlidesStrip();
+        updateTaintedBanner();
+        drawCanvas();
+        if (!cur().captionManual) buildCaption(false);
+      });
+      document.getElementById('ig-rating').addEventListener('change', e => { cur().rating = +e.target.value; drawCanvas(); if (!cur().captionManual) buildCaption(false); });
+      ['badge', 'title', 'sub', 'date', 'tags'].forEach(k => document.getElementById(`ig-${k}`).addEventListener('input', e => {
+        cur()[k] = e.target.value;
+        if (k === 'title') renderSlidesStrip();
+        drawCanvas();
+        if (!cur().captionManual) buildCaption(false);
+      }));
       document.getElementById('ig-stamp-txt').addEventListener('input', e => { cur().stamp = e.target.value; renderStamps(); drawCanvas(); });
+      document.getElementById('ig-show-post').addEventListener('change', e => { cur().showPostText = e.target.checked; drawCanvas(); });
       document.getElementById('ig-caption').addEventListener('input', e => {
         cur().postText = e.target.value;
-        drawCanvas();
+        cur().captionManual = true;
+        if (cur().showPostText) drawCanvas();
       });
 
       document.getElementById('ig-font').addEventListener('change', e => { stPrefs.font = e.target.value; drawCanvas(); });
@@ -2765,19 +3402,23 @@
 
       document.getElementById('ig-bg-file').addEventListener('change', e => {
         const f = e.target.files[0]; if (!f) return;
+        const targetSlide = cur();
         const r = new FileReader();
         r.onload = ev => {
           const i = new Image();
           i.onload = () => {
-            cur().bgImg = i;
-            cur().bgTainted = false;
-            document.getElementById('ig-bg-clear').classList.remove('hidden');
-            updateTaintedBanner();
-            drawCanvas();
+            targetSlide.bgImg = i;
+            targetSlide.bgTainted = false;
+            if (targetSlide === cur()) {
+              document.getElementById('ig-bg-clear').classList.remove('hidden');
+              updateTaintedBanner();
+              drawCanvas();
+            }
           };
           i.src = ev.target.result;
         };
         r.readAsDataURL(f);
+        e.target.value = '';
       });
       document.getElementById('ig-bg-clear').addEventListener('click', () => {
         cur().bgImg = null;
@@ -2791,6 +3432,7 @@
       document.getElementById('ig-pvlogo-file').addEventListener('change', e => {
         const f = e.target.files[0]; if (!f) return;
         compressLogoAndSave(f);
+        e.target.value = '';
       });
       document.getElementById('ig-pvlogo-clear').addEventListener('click', () => {
         studio.pvLogo = null;
@@ -2805,17 +3447,25 @@
 
       document.getElementById('ig-gamelogo-file').addEventListener('change', e => {
         const f = e.target.files[0]; if (!f) return;
+        const targetSlide = cur();
         const r = new FileReader();
         r.onload = ev => {
           const i = new Image();
-          i.onload = () => { cur().gameLogo = i; document.getElementById('ig-gamelogo-clear').classList.remove('hidden'); drawCanvas(); };
+          i.onload = () => {
+            targetSlide.gameLogo = i;
+            if (targetSlide === cur()) {
+              document.getElementById('ig-gamelogo-clear').classList.remove('hidden');
+              drawCanvas();
+            }
+          };
           i.src = ev.target.result;
         };
         r.readAsDataURL(f);
+        e.target.value = '';
       });
       document.getElementById('ig-gamelogo-clear').addEventListener('click', () => { cur().gameLogo = null; document.getElementById('ig-gamelogo-clear').classList.add('hidden'); drawCanvas(); });
 
-      document.getElementById('ig-handle').addEventListener('input', e => { stPrefs.handle = e.target.value; drawCanvas(); buildCaption(false); });
+      document.getElementById('ig-handle').addEventListener('input', e => { stPrefs.handle = e.target.value; drawCanvas(); if (!cur().captionManual) buildCaption(false); });
       document.getElementById('ig-hud').addEventListener('change', e => { stPrefs.hud = e.target.checked; drawCanvas(); });
       document.getElementById('ig-scan').addEventListener('change', e => { stPrefs.scan = e.target.checked; drawCanvas(); });
       document.getElementById('ig-glow').addEventListener('input', e => { stPrefs.glow = +e.target.value; document.getElementById('v-glow').textContent = stPrefs.glow + '%'; drawCanvas(); });
