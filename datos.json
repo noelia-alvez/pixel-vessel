@@ -1,0 +1,494 @@
+{
+  "actualizado": "05/12/2026 12:08 (UY)",
+  "modelo": "RAWG + RSS + gemini-3.7-flash",
+  "lanzamientos": [
+    {
+      "id": "lan-semana-1",
+      "titulo": "Path of Exile 2",
+      "fecha": "11 dic",
+      "categoria": "semana",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Massively Multiplayer / Aventura",
+      "indie": false,
+      "resumen": "Esperada secuela del RPG de accion gratuito con combate tactico renovado y doce clases de personajes.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Path+of+Exile+2",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Path+of+Exile+2",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Path+of+Exile+2+official+trailer"
+    },
+    {
+      "id": "lan-semana-2",
+      "titulo": "Guns of Eschaton",
+      "fecha": "8 dic",
+      "categoria": "semana",
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "genero": "Shooter / Acción",
+      "indie": false,
+      "resumen": "Shooter de accion frenetica con ambientacion apocaliptica y combates dinamicos contra hordas implacables de enemigos.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Guns+of+Eschaton",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Guns+of+Eschaton",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Guns+of+Eschaton+official+trailer"
+    },
+    {
+      "id": "lan-semana-3",
+      "titulo": "Always With You: Meow & Mystery",
+      "fecha": "7 dic",
+      "categoria": "semana",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Videojuego",
+      "indie": false,
+      "resumen": "Estreno en PC.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Always+With+You%3A+Meow+%26+Mystery",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Always+With+You%3A+Meow+%26+Mystery",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Always+With+You%3A+Meow+%26+Mystery+official+trailer"
+    },
+    {
+      "id": "lan-semana-4",
+      "titulo": "Rig'n'Roll: GOLD",
+      "fecha": "8 dic",
+      "categoria": "semana",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Videojuego",
+      "indie": false,
+      "resumen": "Estreno en PC.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Rig%27n%27Roll%3A+GOLD",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Rig%27n%27Roll%3A+GOLD",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Rig%27n%27Roll%3A+GOLD+official+trailer"
+    },
+    {
+      "id": "lan-semana-5",
+      "titulo": "HavenCraft",
+      "fecha": "8 dic",
+      "categoria": "semana",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Videojuego",
+      "indie": false,
+      "resumen": "Estreno en PC.",
+      "urlTienda": "https://store.steampowered.com/search/?term=HavenCraft",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=HavenCraft",
+      "urlTrailer": "https://www.youtube.com/results?search_query=HavenCraft+official+trailer"
+    },
+    {
+      "id": "lan-semana-6",
+      "titulo": "Taboo University Book Two",
+      "fecha": "10 dic",
+      "categoria": "semana",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Videojuego",
+      "indie": false,
+      "resumen": "Estreno en PC.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Taboo+University+Book+Two",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Taboo+University+Book+Two",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Taboo+University+Book+Two+official+trailer"
+    },
+    {
+      "id": "lan-semana-7",
+      "titulo": "Theatre of War: Rearmed",
+      "fecha": "8 dic",
+      "categoria": "semana",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Videojuego",
+      "indie": false,
+      "resumen": "Estreno en PC.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Theatre+of+War%3A+Rearmed",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Theatre+of+War%3A+Rearmed",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Theatre+of+War%3A+Rearmed+official+trailer"
+    },
+    {
+      "id": "lan-semana-8",
+      "titulo": "Elements Destiny",
+      "fecha": "7 dic",
+      "categoria": "semana",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Videojuego",
+      "indie": false,
+      "resumen": "Estreno en PC.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Elements+Destiny",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Elements+Destiny",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Elements+Destiny+official+trailer"
+    },
+    {
+      "id": "lan-reciente-1",
+      "titulo": "Rayman Legends Retold",
+      "fecha": "3 dic",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "genero": "Plataformas",
+      "indie": false,
+      "resumen": "Reinvencion del aclamado plataformas con niveles remasterizados y desafios llenos de ritmo y diversion cooperativa.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Rayman+Legends+Retold",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Rayman+Legends+Retold",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Rayman+Legends+Retold+official+trailer"
+    },
+    {
+      "id": "lan-reciente-2",
+      "titulo": "Cronos: Lazarus",
+      "fecha": "3 dic",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "genero": "Aventura / Acción",
+      "indie": false,
+      "resumen": "Aventura de accion y terror de ciencia ficcion con atmosfera opresiva y supervivencia extrema.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Cronos%3A+Lazarus",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Cronos%3A+Lazarus",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Cronos%3A+Lazarus+official+trailer"
+    },
+    {
+      "id": "lan-reciente-3",
+      "titulo": "Beautiful Light",
+      "fecha": "1 dic",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Indie / Shooter",
+      "indie": true,
+      "resumen": "Shooter tactico de extraccion y terror donde escuadrones se enfrentan a anomalias letales en la oscuridad.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Beautiful+Light",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Beautiful+Light",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Beautiful+Light+official+trailer"
+    },
+    {
+      "id": "lan-reciente-4",
+      "titulo": "SOMBRAS: negative frames",
+      "fecha": "2 dic",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Videojuego",
+      "indie": false,
+      "resumen": "Estreno en PC.",
+      "urlTienda": "https://store.steampowered.com/search/?term=SOMBRAS%3A+negative+frames",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=SOMBRAS%3A+negative+frames",
+      "urlTrailer": "https://www.youtube.com/results?search_query=SOMBRAS%3A+negative+frames+official+trailer"
+    },
+    {
+      "id": "lan-reciente-5",
+      "titulo": "Backrooms: The Forgotten Ones",
+      "fecha": "3 dic",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Estreno indie en PC.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Backrooms%3A+The+Forgotten+Ones",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Backrooms%3A+The+Forgotten+Ones",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Backrooms%3A+The+Forgotten+Ones+official+trailer"
+    },
+    {
+      "id": "lan-reciente-6",
+      "titulo": "GOLFNERD",
+      "fecha": "3 dic",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Simulación / Deportes",
+      "indie": false,
+      "resumen": "Estreno en PC.",
+      "urlTienda": "https://store.steampowered.com/search/?term=GOLFNERD",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=GOLFNERD",
+      "urlTrailer": "https://www.youtube.com/results?search_query=GOLFNERD+official+trailer"
+    },
+    {
+      "id": "lan-reciente-7",
+      "titulo": "徹底清掃",
+      "fecha": "3 dic",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Estreno indie en PC.",
+      "urlTienda": "https://store.steampowered.com/search/?term=%E5%BE%B9%E5%BA%95%E6%B8%85%E6%8E%83",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=%E5%BE%B9%E5%BA%95%E6%B8%85%E6%8E%83",
+      "urlTrailer": "https://www.youtube.com/results?search_query=%E5%BE%B9%E5%BA%95%E6%B8%85%E6%8E%83+official+trailer"
+    },
+    {
+      "id": "lan-reciente-8",
+      "titulo": "Dead Exodus",
+      "fecha": "1 dic",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Indie / Acción",
+      "indie": true,
+      "resumen": "Estreno indie en PC.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Dead+Exodus",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Dead+Exodus",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Dead+Exodus+official+trailer"
+    },
+    {
+      "id": "lan-reciente-9",
+      "titulo": "Barotrauma - Home & Harbor Expansion",
+      "fecha": "2 dic",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Aventura / RPG",
+      "indie": false,
+      "resumen": "Expansion que anade colonias submarinas vivas, nuevas misiones y comercio profundo a la simulacion naval.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Barotrauma+-+Home+%26+Harbor+Expansion",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Barotrauma+-+Home+%26+Harbor+Expansion",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Barotrauma+-+Home+%26+Harbor+Expansion+official+trailer"
+    },
+    {
+      "id": "lan-reciente-10",
+      "titulo": "Mile High Club",
+      "fecha": "30 nov",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Videojuego",
+      "indie": false,
+      "resumen": "Estreno en PC.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Mile+High+Club",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Mile+High+Club",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Mile+High+Club+official+trailer"
+    },
+    {
+      "id": "lan-reciente-11",
+      "titulo": "ICE TO MEET YOU",
+      "fecha": "1 dic",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Estrategia",
+      "indie": true,
+      "resumen": "Estreno indie en PC.",
+      "urlTienda": "https://store.steampowered.com/search/?term=ICE+TO+MEET+YOU",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=ICE+TO+MEET+YOU",
+      "urlTrailer": "https://www.youtube.com/results?search_query=ICE+TO+MEET+YOU+official+trailer"
+    },
+    {
+      "id": "lan-reciente-12",
+      "titulo": "CitaDrill",
+      "fecha": "2 dic",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Videojuego",
+      "indie": false,
+      "resumen": "Estreno en PC.",
+      "urlTienda": "https://store.steampowered.com/search/?term=CitaDrill",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=CitaDrill",
+      "urlTrailer": "https://www.youtube.com/results?search_query=CitaDrill+official+trailer"
+    }
+  ],
+  "wishlisteados": [
+    {
+      "id": "wish-1",
+      "titulo": "Prince of Persia: The Sands of Time Remake",
+      "plataforma": "Steam",
+      "fecha": "31 dic",
+      "indie": false,
+      "resumen": "Uno de los títulos de Acción más seguidos por la comunidad.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Prince+of+Persia%3A+The+Sands+of+Time+Remake"
+    },
+    {
+      "id": "wish-2",
+      "titulo": "Fable",
+      "plataforma": "Steam",
+      "fecha": "23 feb",
+      "indie": false,
+      "resumen": "Uno de los títulos de Acción / RPG más seguidos por la comunidad.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Fable"
+    },
+    {
+      "id": "wish-3",
+      "titulo": "No Rest for the Wicked",
+      "plataforma": "Steam",
+      "fecha": "31 mar",
+      "indie": false,
+      "resumen": "Uno de los títulos de Aventura / Acción más seguidos por la comunidad.",
+      "urlTienda": "https://store.steampowered.com/search/?term=No+Rest+for+the+Wicked"
+    },
+    {
+      "id": "wish-4",
+      "titulo": "Tomb Raider: Legacy of Atlantis",
+      "plataforma": "Steam",
+      "fecha": "12 feb",
+      "indie": false,
+      "resumen": "Uno de los títulos de Acción más seguidos por la comunidad.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Tomb+Raider%3A+Legacy+of+Atlantis"
+    },
+    {
+      "id": "wish-5",
+      "titulo": "Titan Quest 2",
+      "plataforma": "Steam",
+      "fecha": "19 ene",
+      "indie": false,
+      "resumen": "Uno de los títulos de Acción / RPG más seguidos por la comunidad.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Titan+Quest+2"
+    },
+    {
+      "id": "wish-6",
+      "titulo": "God of War Laufey",
+      "plataforma": "PS5",
+      "fecha": "20 may",
+      "indie": false,
+      "resumen": "Uno de los títulos de Aventura / Acción más seguidos por la comunidad.",
+      "urlTienda": "https://store.steampowered.com/search/?term=God+of+War+Laufey"
+    },
+    {
+      "id": "wish-7",
+      "titulo": "Lords of the Fallen 2",
+      "plataforma": "Steam",
+      "fecha": "31 mar",
+      "indie": false,
+      "resumen": "Uno de los títulos de Acción / RPG más seguidos por la comunidad.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Lords+of+the+Fallen+2"
+    },
+    {
+      "id": "wish-8",
+      "titulo": "Metro 2039",
+      "plataforma": "Steam",
+      "fecha": "4 feb",
+      "indie": false,
+      "resumen": "Uno de los títulos de Shooter más seguidos por la comunidad.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Metro+2039"
+    }
+  ],
+  "noticias": [
+    {
+      "id": "not-1",
+      "titulo": "The Talos Principle III contara tambien con version para consolas Xbox Series",
+      "tipo": "Industria",
+      "resumen": "Devolver Digital y Croteam confirmaron que la esperada tercera entrega de puzzles llegara tambien a plataformas Xbox.",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/the-talos-principle-iii-tendra-tambien-version-para-xbox-series-xs"
+    },
+    {
+      "id": "not-2",
+      "titulo": "El proximo metroidvania de Drinkbox Studios saldra en primavera de 2027",
+      "tipo": "Indie",
+      "resumen": "Los creadores de Guacamelee fijan la ventana de lanzamiento de su nuevo e intrigante proyecto metroidvania.",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/el-proximo-metroidvania-de-los-creadores-de-guacamelee-saldra-en-primavera-de-2027"
+    },
+    {
+      "id": "not-3",
+      "titulo": "Broken Sword: The Smoking Mirror - Reforged debutara en enero",
+      "tipo": "Industria",
+      "resumen": "Revolution Software confirma la fecha oficial para el regreso remasterizado de una de sus aventuras graficas mas queridas.",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/broken-sword-the-smoking-mirror-reforged-se-publicara-en-enero"
+    },
+    {
+      "id": "not-4",
+      "titulo": "La banda sonora de GTA 6 sonara en vivo durante The Game Awards 2026",
+      "tipo": "Industria",
+      "resumen": "La gala anual contara con una presentacion musical exclusiva tras el exito del album oficial del juego.",
+      "fuente": "IGN Latam",
+      "url": "https://latam.ign.com/grand-theft-auto-vi/115597/la-musica-de-gta-6-llegara-en-vivo-a-the-game-awards-2026-con-una-presentacion-especial"
+    },
+    {
+      "id": "not-5",
+      "titulo": "Marvel: Lobezno recibe actualizacion con modo muerte permanente y combate expandido",
+      "tipo": "Industria",
+      "resumen": "Insomniac Games implementa mejoras gratuitas que anaden trajes ineditos y ajustes jugables de alta dificultad.",
+      "fuente": "PlayStation Blog ES",
+      "url": "https://blog.es.playstation.com/2026/12/04/la-actualizacion-de-diciembre-de-marvel-lobezno-llega-hoy-con-opciones-de-combate-ampliadas-modo-muerte-permanente-y-mucho-mas/"
+    },
+    {
+      "id": "not-6",
+      "titulo": "Sanitarium Enhanced fija su estreno para el 15 de diciembre en consolas y PC",
+      "tipo": "Industria",
+      "resumen": "El clasico de terror psicologico de 1998 vuelve modernizado para plataformas actuales de nueva y pasada generacion.",
+      "fuente": "Gematsu",
+      "url": "https://www.gematsu.com/2026/12/sanitarium-enhanced-launches-december-15-for-ps5-xbox-series-ps4-and-pc-shortly-after-for-switch"
+    },
+    {
+      "id": "not-7",
+      "titulo": "Presentan Doom Breaker, un roguelike de accion para Switch 2, consolas y PC",
+      "tipo": "Indie",
+      "resumen": "El estudio Offbeat anuncia una nueva propuesta de combate rapido basada en el universo del popular webtoon.",
+      "fuente": "Gematsu",
+      "url": "https://www.gematsu.com/2026/12/doom-breaker-roguelike-action-game-announced-for-ps5-xbox-series-switch-2-and-pc"
+    },
+    {
+      "id": "not-8",
+      "titulo": "Power Rangers: Battle for the Grid es retirado hoy de la eShop de Nintendo",
+      "tipo": "Industria",
+      "resumen": "El titulo de lucha abandona las tiendas digitales tras siete anos y cerrara sus servidores en los proximos dias.",
+      "fuente": "Nintendo Life",
+      "url": "https://www.nintendolife.com/news/2026/12/psa-power-rangers-battle-for-the-grid-is-getting-delisted-from-the-eshop-today"
+    }
+  ],
+  "rumores": [],
+  "eventos": [
+    {
+      "id": "ev-1",
+      "titulo": "The Game Awards 2026",
+      "fecha": "10 de diciembre de 2026 - 21:30 UY",
+      "resumen": "Gala de premios a lo mejor del ano de los videojuegos, presentaciones exclusivas como el segmento musical de GTA 6 y estrenos mundiales.",
+      "url": "https://thegameawards.com/"
+    }
+  ],
+  "aniversarios": [
+    {
+      "id": "aniv-1",
+      "anio": 2000,
+      "titulo": "American McGee's Alice",
+      "resumen": "Lanzamiento norteamericano en PC de la iconica y siniestra reinterpretacion del clasico cuento de Lewis Carroll."
+    },
+    {
+      "id": "aniv-2",
+      "anio": 2006,
+      "titulo": "Metal Gear Solid: Portable Ops",
+      "resumen": "Estreno en Norteamerica para PlayStation Portable, introduciendo la gestion de soldados y un canon vital para la saga."
+    },
+    {
+      "id": "aniv-3",
+      "anio": 2014,
+      "titulo": "Captain Toad: Treasure Tracker",
+      "resumen": "Lanzamiento en Norteamerica para Wii U del creativo juego de rompecabezas isometrico protagonizado por el capitan Toad."
+    },
+    {
+      "id": "aniv-4",
+      "anio": 2017,
+      "titulo": "Destiny 2: Curse of Osiris",
+      "resumen": "Bungie estrena mundialmente la primera gran expansion de contenido para Destiny 2, llevando a los guardianes al planeta Mercurio."
+    },
+    {
+      "id": "aniv-5",
+      "anio": 2019,
+      "titulo": "Darksiders Genesis",
+      "resumen": "Airship Syndicate y THQ Nordic debutan el primer spin-off con vista isometrica y accion cooperativa de la franquicia Darksiders."
+    }
+  ]
+}
