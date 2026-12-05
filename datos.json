@@ -1,51 +1,48 @@
 {
-  "actualizado": "05/12/2026 13:51 (UY)",
-  "modelo": "RAWG + Steam + RSS + Eventos + gemini-3.5-flash",
+  "actualizado": "05/12/2026 13:57 (UY)",
+  "modelo": "RAWG + Steam + RSS + Eventos + gemini-3.8-flash",
   "lanzamientos": [
     {
       "id": "extra-ed-1",
-      "titulo": "Hollow Knight: Silksong - Sea of Sorrow DLC",
-      "fecha": "Por confirmar",
-      "categoria": "semana",
-      "plataformas": [
-        "PC",
-        "Switch",
-        "PS5",
-        "Xbox"
-      ],
-      "genero": "Metroidvania (DLC)",
-      "indie": true,
-      "resumen": "Expansión oficial para la ansiada secuela de Team Cherry.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Hollow+Knight%3A+Silksong+-+Sea+of+Sorrow+DLC",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Hollow+Knight%3A+Silksong+-+Sea+of+Sorrow+DLC",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Hollow+Knight%3A+Silksong+-+Sea+of+Sorrow+DLC+official+trailer"
-    },
-    {
-      "id": "extra-ed-2",
-      "titulo": "Silver Palace version 1.0 ‘Burned to Cinders’",
-      "fecha": "Por confirmar",
+      "titulo": "Silver Palace",
+      "fecha": "Esta semana",
       "categoria": "hoy",
       "plataformas": [
         "PC"
       ],
-      "genero": "Acción RPG (v1.0)",
+      "genero": "RPG de acción (v1.0)",
       "indie": true,
-      "resumen": "Lanzamiento completo de la versión 1.0 con nueva historia y tráiler.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Silver+Palace+version+1.0+%E2%80%98Burned+to+Cinders%E2%80%99",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Silver+Palace+version+1.0+%E2%80%98Burned+to+Cinders%E2%80%99",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Silver+Palace+version+1.0+%E2%80%98Burned+to+Cinders%E2%80%99+official+trailer"
+      "resumen": "Alcanza su versión 1.0 definitiva junto a la gran actualización Burned to Cinders.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Silver+Palace",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Silver+Palace",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Silver+Palace+official+trailer"
+    },
+    {
+      "id": "extra-ed-3",
+      "titulo": "Luma Island",
+      "fecha": "Esta semana",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Aventura / Simulación",
+      "indie": true,
+      "resumen": "Exploración coop, granja y misterios en una isla repleta de profesiones.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Luma+Island",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Luma+Island",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Luma+Island+official+trailer"
     },
     {
       "id": "extra-ed-4",
       "titulo": "Blind Descent",
-      "fecha": "Por confirmar",
-      "categoria": "semana",
+      "fecha": "Esta semana",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
-      "genero": "Supervivencia en Acceso Anticipado",
+      "genero": "Supervivencia (Early Access)",
       "indie": true,
-      "resumen": "Aventura de supervivencia en cuevas profundas que estrena su acceso anticipado.",
+      "resumen": "Aventura de supervivencia en un vasto mundo subterráneo lleno de peligros alienígenas.",
       "urlTienda": "https://store.steampowered.com/search/?term=Blind+Descent",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Blind+Descent",
       "urlTrailer": "https://www.youtube.com/results?search_query=Blind+Descent+official+trailer"
@@ -53,67 +50,68 @@
     {
       "id": "extra-ed-5",
       "titulo": "Crymelight",
-      "fecha": "Por confirmar",
-      "categoria": "semana",
+      "fecha": "Esta semana",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
-      "genero": "Acción / Aventura",
+      "genero": "Aventura gráfica / Indie",
       "indie": true,
-      "resumen": "Título independiente de acción que presenta su tráiler de estreno.",
+      "resumen": "Propuesta visual estilizada con fuerte peso narrativo y misterio.",
       "urlTienda": "https://store.steampowered.com/search/?term=Crymelight",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Crymelight",
       "urlTrailer": "https://www.youtube.com/results?search_query=Crymelight+official+trailer"
     },
     {
       "id": "extra-ed-6",
-      "titulo": "Luma Island",
+      "titulo": "Hollow Knight: Silksong - Sea of Sorrow",
       "fecha": "Por confirmar",
       "categoria": "semana",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Aventura acogedora",
-      "indie": true,
-      "resumen": "Juego de exploración y vida granjera en una isla llena de magia.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Luma+Island",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Luma+Island",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Luma+Island+official+trailer"
-    },
-    {
-      "id": "extra-ed-7",
-      "titulo": "Broken Sword: The Smoking Mirror – Reforged",
-      "fecha": "Por confirmar",
-      "categoria": "reciente",
       "plataformas": [
         "PC",
         "PS5",
         "Switch",
         "Xbox"
       ],
-      "genero": "Aventura gráfica",
+      "genero": "Metroidvania (DLC)",
       "indie": true,
-      "resumen": "Edición remasterizada de la clásica aventura gráfica que llegará en enero.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Broken+Sword%3A+The+Smoking+Mirror+%E2%80%93+Reforged",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Broken+Sword%3A+The+Smoking+Mirror+%E2%80%93+Reforged",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Broken+Sword%3A+The+Smoking+Mirror+%E2%80%93+Reforged+official+trailer"
+      "resumen": "Contenido adicional descargable gratuito anunciado formalmente para expandir la experiencia de juego.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Hollow+Knight%3A+Silksong+-+Sea+of+Sorrow",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Hollow+Knight%3A+Silksong+-+Sea+of+Sorrow",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Hollow+Knight%3A+Silksong+-+Sea+of+Sorrow+official+trailer"
     },
     {
-      "id": "extra-ed-8",
-      "titulo": "The Talos Principle III",
+      "id": "extra-ed-7",
+      "titulo": "REANIMAL (Segundo DLC)",
       "fecha": "Por confirmar",
-      "categoria": "reciente",
+      "categoria": "semana",
       "plataformas": [
         "PC",
         "PS5",
+        "Switch",
         "Xbox"
       ],
-      "genero": "Puzles filosóficos",
+      "genero": "Aventura de terror (DLC)",
       "indie": true,
-      "resumen": "Devolver Digital confirma la llegada del juego de puzles a Xbox.",
-      "urlTienda": "https://store.steampowered.com/search/?term=The+Talos+Principle+III",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=The+Talos+Principle+III",
-      "urlTrailer": "https://www.youtube.com/results?search_query=The+Talos+Principle+III+official+trailer"
+      "resumen": "Nueva expansión narrativa que amplía la perturbadora historia de terror cooperativo.",
+      "urlTienda": "https://store.steampowered.com/search/?term=REANIMAL+%28Segundo+DLC%29",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=REANIMAL+%28Segundo+DLC%29",
+      "urlTrailer": "https://www.youtube.com/results?search_query=REANIMAL+%28Segundo+DLC%29+official+trailer"
+    },
+    {
+      "id": "extra-ed-8",
+      "titulo": "JCC Pokémon Pocket: La Leyenda del Mar Plateado",
+      "fecha": "Por confirmar",
+      "categoria": "semana",
+      "plataformas": [
+        "Móviles"
+      ],
+      "genero": "Cartas coleccionables (Expansión)",
+      "indie": false,
+      "resumen": "Nueva expansión centrada en criaturas legendarias marinas para el exitoso juego digital.",
+      "urlTienda": "https://store.steampowered.com/search/?term=JCC+Pok%C3%A9mon+Pocket%3A+La+Leyenda+del+Mar+Plateado",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=JCC+Pok%C3%A9mon+Pocket%3A+La+Leyenda+del+Mar+Plateado",
+      "urlTrailer": "https://www.youtube.com/results?search_query=JCC+Pok%C3%A9mon+Pocket%3A+La+Leyenda+del+Mar+Plateado+official+trailer"
     },
     {
       "id": "steam-hoy-5180060",
@@ -125,40 +123,10 @@
       ],
       "genero": "Aventura / Casual",
       "indie": false,
-      "resumen": "Estreno destacado en Steam (Aventura / Casual).",
+      "resumen": "Novela visual interactiva de comedia romántica con dilemas sentimentales urbanos.",
       "urlTienda": "https://store.steampowered.com/app/5180060/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=IS+THIS+FEMBOY+TAKEN%E2%81%89%EF%B8%8F",
       "urlTrailer": "https://www.youtube.com/results?search_query=IS+THIS+FEMBOY+TAKEN%E2%81%89%EF%B8%8F+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5598600",
-      "titulo": "Pub Brawl",
-      "fecha": "5 dic",
-      "categoria": "hoy",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Indie",
-      "indie": true,
-      "resumen": "Estreno destacado en Steam (Acción / Indie).",
-      "urlTienda": "https://store.steampowered.com/app/5598600/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Pub+Brawl",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Pub+Brawl+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5607090",
-      "titulo": "RBQ",
-      "fecha": "5 dic",
-      "categoria": "hoy",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Simulación / Free To Play",
-      "indie": false,
-      "resumen": "Estreno destacado en Steam (Simulación / Free To Play).",
-      "urlTienda": "https://store.steampowered.com/app/5607090/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=RBQ",
-      "urlTrailer": "https://www.youtube.com/results?search_query=RBQ+official+trailer"
     },
     {
       "id": "steam-hoy-4207470",
@@ -170,7 +138,7 @@
       ],
       "genero": "Acción / Aventura",
       "indie": true,
-      "resumen": "Estreno destacado en Steam (Acción / Aventura).",
+      "resumen": "Aventura de acción espacial táctica con combates estelares intensos.",
       "urlTienda": "https://store.steampowered.com/app/4207470/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Void+Sirens",
       "urlTrailer": "https://www.youtube.com/results?search_query=Void+Sirens+official+trailer"
@@ -185,25 +153,40 @@
       ],
       "genero": "Casual / Indie",
       "indie": true,
-      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "resumen": "Simulador relajante de gestión y confección personalizada de peluches artesanales.",
       "urlTienda": "https://store.steampowered.com/app/5533980/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=The+Plushie+Atelier",
       "urlTrailer": "https://www.youtube.com/results?search_query=The+Plushie+Atelier+official+trailer"
     },
     {
-      "id": "steam-hoy-4763810",
-      "titulo": "Used Car Dealer Simulator",
+      "id": "steam-hoy-5598600",
+      "titulo": "Pub Brawl",
       "fecha": "5 dic",
       "categoria": "hoy",
       "plataformas": [
         "PC"
       ],
-      "genero": "Casual / Simulación",
+      "genero": "Acción / Indie",
+      "indie": true,
+      "resumen": "Brawler multijugador caótico de peleas desenfadadas en concurridas tabernas.",
+      "urlTienda": "https://store.steampowered.com/app/5598600/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Pub+Brawl",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Pub+Brawl+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5607090",
+      "titulo": "RBQ",
+      "fecha": "5 dic",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Simulación / Free To Play",
       "indie": false,
-      "resumen": "Estreno destacado en Steam (Casual / Simulación).",
-      "urlTienda": "https://store.steampowered.com/app/4763810/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Used+Car+Dealer+Simulator",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Used+Car+Dealer+Simulator+official+trailer"
+      "resumen": "Propuesta retro independiente con mecánicas de acción rápida y puzzles.",
+      "urlTienda": "https://store.steampowered.com/app/5607090/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=RBQ",
+      "urlTrailer": "https://www.youtube.com/results?search_query=RBQ+official+trailer"
     },
     {
       "id": "steam-hoy-5556050",
@@ -215,25 +198,25 @@
       ],
       "genero": "Casual / Indie",
       "indie": true,
-      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "resumen": "Juego de agilidad visual y memoria para encontrar patrones rápidamente.",
       "urlTienda": "https://store.steampowered.com/app/5556050/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Spot+the+Symbol",
       "urlTrailer": "https://www.youtube.com/results?search_query=Spot+the+Symbol+official+trailer"
     },
     {
-      "id": "steam-hoy-5529360",
-      "titulo": "Saltwind: Idle Island Tycoon",
+      "id": "steam-hoy-4763810",
+      "titulo": "Used Car Dealer Simulator",
       "fecha": "5 dic",
       "categoria": "hoy",
       "plataformas": [
         "PC"
       ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Estreno destacado en Steam (Casual / Indie).",
-      "urlTienda": "https://store.steampowered.com/app/5529360/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Saltwind%3A+Idle+Island+Tycoon",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Saltwind%3A+Idle+Island+Tycoon+official+trailer"
+      "genero": "Casual / Simulación",
+      "indie": false,
+      "resumen": "Simulador de compra, venta y reparación detallada de automóviles usados.",
+      "urlTienda": "https://store.steampowered.com/app/4763810/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Used+Car+Dealer+Simulator",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Used+Car+Dealer+Simulator+official+trailer"
     },
     {
       "id": "steam-hoy-5265530",
@@ -245,10 +228,40 @@
       ],
       "genero": "Acción",
       "indie": false,
-      "resumen": "Estreno destacado en Steam (Acción).",
+      "resumen": "RPG de acción oscura con exploración de mazmorras desafiantes.",
       "urlTienda": "https://store.steampowered.com/app/5265530/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Reign+of+Hollow",
       "urlTrailer": "https://www.youtube.com/results?search_query=Reign+of+Hollow+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5529360",
+      "titulo": "Saltwind: Idle Island Tycoon",
+      "fecha": "5 dic",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Gestión estratégica e incremental para construir prósperos asentamientos isleños.",
+      "urlTienda": "https://store.steampowered.com/app/5529360/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Saltwind%3A+Idle+Island+Tycoon",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Saltwind%3A+Idle+Island+Tycoon+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5170690",
+      "titulo": "Techfront",
+      "fecha": "5 dic",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Indie / Estrategia",
+      "indie": true,
+      "resumen": "Shooter táctico futurista centrado en asaltos mecánicos y tecnología avanzada.",
+      "urlTienda": "https://store.steampowered.com/app/5170690/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Techfront",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Techfront+official+trailer"
     },
     {
       "id": "steam-hoy-5500750",
@@ -260,7 +273,7 @@
       ],
       "genero": "Acción / Aventura",
       "indie": false,
-      "resumen": "Estreno destacado en Steam (Acción / Aventura).",
+      "resumen": "Aventura narrativa atmosférica con secretos ocultos en escenarios paradisíacos.",
       "urlTienda": "https://store.steampowered.com/app/5500750/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=BENEATH+PARADISE",
       "urlTrailer": "https://www.youtube.com/results?search_query=BENEATH+PARADISE+official+trailer"
@@ -275,7 +288,7 @@
       ],
       "genero": "Aventura / Indie",
       "indie": true,
-      "resumen": "Estreno destacado en Steam (Aventura / Indie).",
+      "resumen": "Thriller cibernético con puzzles y manipulación de sistemas informáticos.",
       "urlTienda": "https://store.steampowered.com/app/5558520/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Wakelocked",
       "urlTrailer": "https://www.youtube.com/results?search_query=Wakelocked+official+trailer"
@@ -290,40 +303,10 @@
       ],
       "genero": "Casual / Indie",
       "indie": true,
-      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "resumen": "Encantadora expansión creativa para personalizar tu propia librería rodante.",
       "urlTienda": "https://store.steampowered.com/app/5060390/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Tiny+Bookshop+-+Arts+and+Crafts",
       "urlTrailer": "https://www.youtube.com/results?search_query=Tiny+Bookshop+-+Arts+and+Crafts+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5170690",
-      "titulo": "Techfront",
-      "fecha": "5 dic",
-      "categoria": "hoy",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Indie / Estrategia",
-      "indie": true,
-      "resumen": "Estreno destacado en Steam (Indie / Estrategia).",
-      "urlTienda": "https://store.steampowered.com/app/5170690/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Techfront",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Techfront+official+trailer"
-    },
-    {
-      "id": "steam-hoy-3369720",
-      "titulo": "Nuria's Redemption",
-      "fecha": "5 dic",
-      "categoria": "hoy",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Aventura",
-      "indie": true,
-      "resumen": "Estreno destacado en Steam (Acción / Aventura).",
-      "urlTienda": "https://store.steampowered.com/app/3369720/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Nuria%27s+Redemption",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Nuria%27s+Redemption+official+trailer"
     },
     {
       "id": "steam-hoy-5581480",
@@ -335,10 +318,25 @@
       ],
       "genero": "Indie / Estrategia",
       "indie": true,
-      "resumen": "Estreno destacado en Steam (Indie / Estrategia).",
+      "resumen": "Estrategia por turnos y rol táctico en tierras olvidadas.",
       "urlTienda": "https://store.steampowered.com/app/5581480/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Heroes+of+the+Forgotten+Land",
       "urlTrailer": "https://www.youtube.com/results?search_query=Heroes+of+the+Forgotten+Land+official+trailer"
+    },
+    {
+      "id": "steam-hoy-3369720",
+      "titulo": "Nuria's Redemption",
+      "fecha": "5 dic",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Aventura",
+      "indie": true,
+      "resumen": "Aventura de acción en tercera persona guiada por la redención.",
+      "urlTienda": "https://store.steampowered.com/app/3369720/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Nuria%27s+Redemption",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Nuria%27s+Redemption+official+trailer"
     },
     {
       "id": "steam-hoy-5459660",
@@ -350,7 +348,7 @@
       ],
       "genero": "Casual / Indie",
       "indie": true,
-      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "resumen": "Simulador financiero y estratégico de especulación bursátil.",
       "urlTienda": "https://store.steampowered.com/app/5459660/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Stock+Den",
       "urlTrailer": "https://www.youtube.com/results?search_query=Stock+Den+official+trailer"
@@ -364,56 +362,11 @@
       ],
       "genero": "Massively Multiplayer / Aventura",
       "indie": false,
-      "resumen": "Secuela del aclamado RPG de acción gratuito con combate profundo y nuevos contenidos.",
+      "resumen": "Esperado ARPG de acción oscura con profunda personalización de personajes.",
       "urlTienda": "https://store.steampowered.com/search/?term=Path+of+Exile+2",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Path+of+Exile+2",
       "urlTrailer": "https://www.youtube.com/results?search_query=Path+of+Exile+2+official+trailer",
       "id": "lan-semana-17"
-    },
-    {
-      "id": "steam-semana-5353020",
-      "titulo": "3D Printing Store Simulator",
-      "fecha": "6 dic",
-      "categoria": "semana",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Indie / Simulación",
-      "indie": true,
-      "resumen": "Simulador de gestión y producción enfocado en el negocio de impresión 3D.",
-      "urlTienda": "https://store.steampowered.com/app/5353020/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=3D+Printing+Store+Simulator",
-      "urlTrailer": "https://www.youtube.com/results?search_query=3D+Printing+Store+Simulator+official+trailer"
-    },
-    {
-      "id": "steam-semana-4502760",
-      "titulo": "Beeline",
-      "fecha": "6 dic",
-      "categoria": "semana",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Indie",
-      "indie": true,
-      "resumen": "Juego de arcade y velocidad donde conduces a toda prisa esquivando obstáculos.",
-      "urlTienda": "https://store.steampowered.com/app/4502760/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Beeline",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Beeline+official+trailer"
-    },
-    {
-      "id": "steam-semana-5532670",
-      "titulo": "ONE MILLION CUBES",
-      "fecha": "6 dic",
-      "categoria": "semana",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Casual",
-      "indie": true,
-      "resumen": "Desafío de rompecabezas minimalista centrado en manipular y encajar cubos tridimensionales.",
-      "urlTienda": "https://store.steampowered.com/app/5532670/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=ONE+MILLION+CUBES",
-      "urlTrailer": "https://www.youtube.com/results?search_query=ONE+MILLION+CUBES+official+trailer"
     },
     {
       "id": "steam-semana-4164330",
@@ -425,25 +378,55 @@
       ],
       "genero": "Casual / Indie",
       "indie": true,
-      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "resumen": "Aventura acogedora de exploración y descubrimiento en rincones mágicos.",
       "urlTienda": "https://store.steampowered.com/app/4164330/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Oomi%E2%80%99s+Nook",
       "urlTrailer": "https://www.youtube.com/results?search_query=Oomi%E2%80%99s+Nook+official+trailer"
     },
     {
-      "id": "steam-semana-4936590",
-      "titulo": "THE WOLF OF TENGRI",
+      "id": "steam-semana-5353020",
+      "titulo": "3D Printing Store Simulator",
       "fecha": "6 dic",
       "categoria": "semana",
       "plataformas": [
         "PC"
       ],
-      "genero": "Acción / Aventura",
-      "indie": false,
-      "resumen": "Estreno destacado en Steam (Acción / Aventura).",
-      "urlTienda": "https://store.steampowered.com/app/4936590/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=THE+WOLF+OF+TENGRI",
-      "urlTrailer": "https://www.youtube.com/results?search_query=THE+WOLF+OF+TENGRI+official+trailer"
+      "genero": "Indie / Simulación",
+      "indie": true,
+      "resumen": "Gestión técnica de un negocio dedicado a la impresión tridimensional.",
+      "urlTienda": "https://store.steampowered.com/app/5353020/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=3D+Printing+Store+Simulator",
+      "urlTrailer": "https://www.youtube.com/results?search_query=3D+Printing+Store+Simulator+official+trailer"
+    },
+    {
+      "id": "steam-semana-5532670",
+      "titulo": "ONE MILLION CUBES",
+      "fecha": "6 dic",
+      "categoria": "semana",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Casual",
+      "indie": true,
+      "resumen": "Puzzles minimalistas centrados en lógica espacial y estructuras cúbicas masivas.",
+      "urlTienda": "https://store.steampowered.com/app/5532670/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=ONE+MILLION+CUBES",
+      "urlTrailer": "https://www.youtube.com/results?search_query=ONE+MILLION+CUBES+official+trailer"
+    },
+    {
+      "id": "steam-semana-4502760",
+      "titulo": "Beeline",
+      "fecha": "6 dic",
+      "categoria": "semana",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Acción / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/4502760/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Beeline",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Beeline+official+trailer"
     },
     {
       "id": "steam-semana-5524610",
@@ -459,6 +442,21 @@
       "urlTienda": "https://store.steampowered.com/app/5524610/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Goblin+Must+Clean",
       "urlTrailer": "https://www.youtube.com/results?search_query=Goblin+Must+Clean+official+trailer"
+    },
+    {
+      "id": "steam-semana-4936590",
+      "titulo": "THE WOLF OF TENGRI",
+      "fecha": "6 dic",
+      "categoria": "semana",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Aventura",
+      "indie": false,
+      "resumen": "Estreno destacado en Steam (Acción / Aventura).",
+      "urlTienda": "https://store.steampowered.com/app/4936590/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=THE+WOLF+OF+TENGRI",
+      "urlTrailer": "https://www.youtube.com/results?search_query=THE+WOLF+OF+TENGRI+official+trailer"
     },
     {
       "titulo": "Guns of Eschaton",
@@ -568,21 +566,6 @@
       "id": "lan-semana-30"
     },
     {
-      "id": "steam-reciente-2272360",
-      "titulo": "Warhammer 40,000: Dawn of War IV",
-      "fecha": "3 dic",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Estrategia",
-      "indie": false,
-      "resumen": "Entre los más vendidos en Steam · Estreno destacado en Steam (Acción / Estrategia).",
-      "urlTienda": "https://store.steampowered.com/app/2272360/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Warhammer+40%2C000%3A+Dawn+of+War+IV",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Warhammer+40%2C000%3A+Dawn+of+War+IV+official+trailer"
-    },
-    {
       "id": "steam-reciente-5275590",
       "titulo": "Dirt Town",
       "fecha": "4 dic",
@@ -596,6 +579,21 @@
       "urlTienda": "https://store.steampowered.com/app/5275590/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Dirt+Town",
       "urlTrailer": "https://www.youtube.com/results?search_query=Dirt+Town+official+trailer"
+    },
+    {
+      "id": "steam-reciente-2272360",
+      "titulo": "Warhammer 40,000: Dawn of War IV",
+      "fecha": "3 dic",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Estrategia",
+      "indie": false,
+      "resumen": "Entre los más vendidos en Steam · Estreno destacado en Steam (Acción / Estrategia).",
+      "urlTienda": "https://store.steampowered.com/app/2272360/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Warhammer+40%2C000%3A+Dawn+of+War+IV",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Warhammer+40%2C000%3A+Dawn+of+War+IV+official+trailer"
     },
     {
       "id": "steam-reciente-1752080",
@@ -955,263 +953,271 @@
   "noticias": [
     {
       "id": "not-1",
-      "titulo": "Marvel's Wolverine lanza actualización con modo Muerte Permanente y trajes",
+      "titulo": "Marvel's Wolverine recibe el modo de muerte permanente y trajes clásicos",
       "tipo": "Industria",
-      "resumen": "Insomniac Games añade opciones de combate ampliadas y desafíos adicionales en PS5.",
-      "fuente": "PlayStation Blog ES",
-      "url": "https://blog.es.playstation.com/2026/12/04/la-actualizacion-de-diciembre-de-marvel-lobezno-llega-hoy-con-opciones-de-combate-ampliadas-modo-muerte-permanente-y-mucho-mas/"
+      "resumen": "Insomniac Games amplía el juego con desafíos de pesadilla, opciones de combate y trajes icónicos.",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/marvels-wolverine-december-update/"
     },
     {
       "id": "not-2",
-      "titulo": "Power Rangers: Battle for the Grid es retirado de tiendas digitales",
-      "tipo": "Industria",
-      "resumen": "El juego de lucha de nWay deja de venderse en Steam y eShop, y cerrará servidores pronto.",
-      "fuente": "PC Gamer",
-      "url": "https://www.pcgamer.com/games/fighting/power-rangers-fighting-game-battle-for-the-grid-is-being-pulled-from-steam-while-online-services-will-end-later-this-month/"
+      "titulo": "The Talos Principle III llegará también a Xbox Series X/S",
+      "tipo": "Indie",
+      "resumen": "Devolver Digital y Croteam confirman que el juego de puzzles filosóficos saldrá en consolas Xbox.",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/the-talos-principle-iii-tendra-tambien-version-para-xbox-series-xs"
     },
     {
       "id": "not-3",
-      "titulo": "Activision adquiere Methodical Games para trabajar en la saga Halo",
+      "titulo": "Activision adquiere Methodical Games para liderar el desarrollo de Halo",
       "tipo": "Industria",
-      "resumen": "Un equipo formado por veteranos de la industria asumirá el desarrollo del nuevo título.",
+      "resumen": "Un equipo compuesto por veteranos de la industria asume las riendas de la célebre franquicia de ciencia ficción.",
       "fuente": "AnaitGames",
       "url": "https://www.anaitgames.com/noticias/activision-methodical-games-nuevo-halo"
     },
     {
       "id": "not-4",
-      "titulo": "EA Sports FC 27 suma a David Silva como nuevo Ícono en Ultimate Team",
+      "titulo": "Power Rangers: Battle for the Grid es retirado súbitamente de tiendas digitales",
       "tipo": "Industria",
-      "resumen": "La nueva temporada celebra la era Barclaysmen con más de 50 leyendas históricas.",
-      "fuente": "IGN Latam",
-      "url": "https://latam.ign.com/ea-sports-fc-27/115603/ea-sports-fc-27-anuncia-barclaysmen-de-la-premier-league-con-david-silva-como-nuevo-icono-y-mas-de-5"
+      "resumen": "El videojuego de peleas deja de venderse y apagará sus servidores en línea en los próximos días.",
+      "fuente": "Push Square",
+      "url": "https://www.pushsquare.com/news/2026/12/beloved-power-rangers-ps4-fighter-suddenly-delisted-going-offline"
     },
     {
       "id": "not-5",
-      "titulo": "El próximo metroidvania de Drinkbox Studios llegará en primavera de 2027",
+      "titulo": "Broken Sword: The Smoking Mirror – Reforged fija su estreno en enero",
       "tipo": "Indie",
-      "resumen": "Los creadores de Guacamelee fijan la ventana de lanzamiento de su nuevo proyecto.",
+      "resumen": "Revolution Software confirma la ventana de lanzamiento de la versión renovada del clásico de misterio.",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/broken-sword-the-smoking-mirror-reforged-se-publicara-en-enero"
+    },
+    {
+      "id": "not-6",
+      "titulo": "El nuevo metroidvania de Drinkbox Studios saldrá en primavera de 2027",
+      "tipo": "Indie",
+      "resumen": "Los creadores de Guacamelee preparan una nueva aventura de plataformas y combate para comienzos de 2027.",
       "fuente": "Eurogamer ES",
       "url": "https://www.eurogamer.es/el-proximo-metroidvania-de-los-creadores-de-guacamelee-saldra-en-primavera-de-2027"
     },
     {
-      "id": "not-6",
-      "titulo": "Origame Digital reflexiona sobre sus juegos de impacto social e indígena",
-      "tipo": "Indie",
-      "resumen": "El estudio detrás de Umurangi Generation aborda problemáticas globales en su obra.",
-      "fuente": "Eurogamer",
-      "url": "https://www.eurogamer.net/umurangi-generation-penguin-colony-origame-digital-interview"
-    },
-    {
       "id": "not-7",
-      "titulo": "Thousand Hells destaca como una de las narrativas indie más destacadas del año",
-      "tipo": "Indie",
-      "resumen": "El título independiente sorprende a la crítica por sus giros de guion y ambientación.",
-      "fuente": "Rock Paper Shotgun",
-      "url": "https://www.rockpapershotgun.com/thousand-hells-is-this-years-most-charming-storyteller-with-a-bottomless-bag-of-twists"
-    },
-    {
-      "id": "not-8",
-      "titulo": "Xbox anuncia medidas para simplificar el desarrollo de juegos en sus consolas",
+      "titulo": "Embark Studios colabora en el shooter de extracción con zombis NAKWON",
       "tipo": "Industria",
-      "resumen": "Microsoft implementa mejoras en sus herramientas dirigidas a creadores y estudios.",
-      "fuente": "AnaitGames",
-      "url": "https://www.anaitgames.com/podcast/recarga-activa/xbox-cambios-facilitar-desarrollo"
-    },
-    {
-      "id": "not-9",
-      "titulo": "Brawlhalla anuncia una colaboración especial con el anime My Hero Academia",
-      "tipo": "Indie",
-      "resumen": "El juego de lucha plataformas recibirá nuevos contenidos temáticos de la serie.",
-      "fuente": "Nintenderos",
-      "url": "https://www.nintenderos.com/2026/12/brawlhalla-detalla-su-crossover-con-my-hero-academia/"
-    },
-    {
-      "id": "not-10",
-      "titulo": "Crusader Kings 3 genera controversia por el uso de IA en su DLC",
-      "tipo": "Industria",
-      "resumen": "Paradox reconoce textos de calidad inferior en la expansión Silk and Silver tras usar IA.",
-      "fuente": "Kotaku",
-      "url": "https://kotaku.com/crusader-kings-3-game-director-used-ai-to-write-silk-and-silver-dlc-content-and-it-turned-out-badly-2001004250"
-    },
-    {
-      "id": "not-11",
-      "titulo": "Estudio de ARC Raiders colabora con Nexon en un juego de zombis",
-      "tipo": "Industria",
-      "resumen": "Embark Studios asume un rol de codesarrollo en NAKWON: Last Paradise.",
+      "resumen": "Los desarrolladores de ARC Raiders colaboran junto a Nexon en el desarrollo del título de supervivencia urbana.",
       "fuente": "Insider Gaming",
       "url": "https://insider-gaming.com/arc-raiders-dev-zombie-extraction-nexon/"
     },
     {
-      "id": "not-12",
-      "titulo": "Reino Unido pide reforzar protecciones tras estudio sobre cajas de botín",
+      "id": "not-8",
+      "titulo": "Rockstar archiva materiales inéditos de GTA 6 en la Biblioteca Nacional de Francia",
       "tipo": "Industria",
-      "resumen": "Un informe oficial señala que el 45% de menores británicos gasta dinero en loot boxes.",
-      "fuente": "GamesIndustry.biz",
-      "url": "https://www.gamesindustry.biz/45-of-uk-children-spend-money-on-loot-boxes-according-to-government-research-four-point-plan-implemented-to-strengthen-safeguards"
-    },
-    {
-      "id": "not-13",
-      "titulo": "La Biblioteca Nacional de Francia preservará material de desarrollo de GTA 6",
-      "tipo": "Industria",
-      "resumen": "Rockstar archiva documentos e historia del proceso creativo del esperado título.",
+      "resumen": "Documentos y recursos históricos del desarrollo quedarán resguardados para la preservación cultural del videojuego.",
       "fuente": "Polygon",
       "url": "https://www.polygon.com/gta-6-national-library-of-france-archive/"
     },
     {
-      "id": "not-14",
-      "titulo": "World of Warcraft adelanta una nueva raid ambientada en temáticas piratas",
+      "id": "not-9",
+      "titulo": "Origame Digital reflexiona sobre el desarrollo indígena tras Umurangi Generation",
+      "tipo": "Indie",
+      "resumen": "El equipo independiente aborda la cultura maorí y problemas globales en sus nuevos proyectos narrativos.",
+      "fuente": "Eurogamer",
+      "url": "https://www.eurogamer.net/umurangi-generation-penguin-colony-origame-digital-interview"
+    },
+    {
+      "id": "not-10",
+      "titulo": "Brawlhalla anuncia una colaboración especial con My Hero Academia",
       "tipo": "Industria",
-      "resumen": "Blizzard ofrece las primeras pistas sobre la próxima gran incursión en el MMO.",
+      "resumen": "El juego de lucha multiplataforma detalla personajes y skins inspirados en la popular serie de superhéroes.",
+      "fuente": "Nintenderos",
+      "url": "https://www.nintenderos.com/2026/12/brawlhalla-detalla-su-crossover-con-my-hero-academia/"
+    },
+    {
+      "id": "not-11",
+      "titulo": "World of Warcraft anticipa una banda temática de piratas",
+      "tipo": "Industria",
+      "resumen": "Blizzard prepara nuevo contenido de asalto marítimo para deleite de los seguidores de su universo MMO.",
       "fuente": "Kotaku",
       "url": "https://kotaku.com/world-of-warcraft-forever-is-teasing-a-brand-new-pirate-themed-raid-2001004259"
     },
     {
-      "id": "not-15",
-      "titulo": "Sony amplía la tecnología PlayStation Link a nuevos accesorios de juego",
+      "id": "not-12",
+      "titulo": "Thousand Hells destaca en la escena independiente por sus giros de guion",
+      "tipo": "Indie",
+      "resumen": "La crítica resalta la singular propuesta de misterio y rol del título independiente de aventuras.",
+      "fuente": "Rock Paper Shotgun",
+      "url": "https://www.rockpapershotgun.com/thousand-hells-is-this-years-most-charming-storyteller-with-a-bottomless-bag-of-twists"
+    },
+    {
+      "id": "not-13",
+      "titulo": "Xbox introduce cambios técnicos clave para simplificar el trabajo de desarrolladores",
       "tipo": "Industria",
-      "resumen": "El ecosistema de audio inalámbrico de bajo latencia llegará a más dispositivos.",
+      "resumen": "Microsoft actualiza sus entornos de trabajo y herramientas de programación para agilizar la producción de juegos.",
+      "fuente": "AnaitGames",
+      "url": "https://www.anaitgames.com/podcast/recarga-activa/xbox-cambios-facilitar-desarrollo"
+    },
+    {
+      "id": "not-14",
+      "titulo": "La tecnología PlayStation Link se extiende a nuevos periféricos de juego",
+      "tipo": "Industria",
+      "resumen": "Sony abre el protocolo de audio inalámbrico de baja latencia a una gama más amplia de accesorios.",
       "fuente": "PlayStation Blog ES",
       "url": "https://blog.es.playstation.com/2026/12/03/la-tecnologia-inalambrica-playstation-link-se-expande-a-mas-accesorios-de-gaming/"
     },
     {
-      "id": "not-16",
-      "titulo": "La CDL 2027 inicia con problemas técnicos tras la salida de su director",
+      "id": "not-15",
+      "titulo": "Housemarque detalla la creación de Arjun Devraj para el shooter Saros",
       "tipo": "Industria",
-      "resumen": "La liga profesional de Call of Duty afronta complicaciones en sus primeras fechas.",
-      "fuente": "Insider Gaming",
-      "url": "https://insider-gaming.com/cdl-2027-awful-start-technical-issues-dan-tsay/"
-    },
-    {
-      "id": "not-17",
-      "titulo": "Housemarque detalla la creación del protagonista de Saros",
-      "tipo": "Indie",
-      "resumen": "El equipo explica cómo dieron vida y profundidad al personaje Arjun Devraj.",
+      "resumen": "El estudio explica el proceso actoral y tecnológico junto a Rahul Kohli para dar vida a su protagonista.",
       "fuente": "PlayStation Blog ES",
       "url": "https://blog.es.playstation.com/2026/12/04/saros-como-rahul-kohli-y-housemarque-hicieron-que-arjun-devraj-cobrara-vida/"
     },
     {
-      "id": "not-18",
-      "titulo": "Square Enix aborda el futuro de las entregas clásicas en estilo HD-2D",
+      "id": "not-16",
+      "titulo": "El 45% de los menores del Reino Unido gasta dinero en cajas de botín",
       "tipo": "Industria",
-      "resumen": "Tomoya Asano afirma que atenderán las expectativas de los fans de los JRPG de forma progresiva.",
+      "resumen": "Un informe gubernamental impulsa un plan de cuatro medidas para reforzar la protección infantil en videojuegos.",
+      "fuente": "GamesIndustry.biz",
+      "url": "https://www.gamesindustry.biz/45-of-uk-children-spend-money-on-loot-boxes-according-to-government-research-four-point-plan-implemented-to-strengthen-safeguards"
+    },
+    {
+      "id": "not-17",
+      "titulo": "Square Enix dosificará el lanzamiento de nuevos JRPG en formato HD-2D",
+      "tipo": "Industria",
+      "resumen": "Tomoya Asano asegura que entienden la alta demanda pero prefieren cuidar la calidad paso a paso.",
       "fuente": "HobbyConsolas",
       "url": "https://www.hobbyconsolas.com/videojuegos/square-enix-sabe-que-hay-ganas-mas-jrpg-clasicos-las-expectativas-que-tiene-comunidad-pero-quiere-satisfacerlas-poco-poco_7070137_0.html"
     },
     {
+      "id": "not-18",
+      "titulo": "Críticas a Crusader Kings 3 por el uso deficiente de inteligencia artificial en su DLC",
+      "tipo": "Industria",
+      "resumen": "La dirección del juego reconoce textos de baja calidad tras utilizar herramientas de IA en eventos de contenido.",
+      "fuente": "Kotaku",
+      "url": "https://kotaku.com/crusader-kings-3-game-director-used-ai-to-write-silk-and-silver-dlc-content-and-it-turned-out-badly-2001004250"
+    },
+    {
       "id": "not-19",
-      "titulo": "Lideres independientes analizan el panorama actual de la industria indie",
-      "tipo": "Indie",
-      "resumen": "Más de 100 figuras destacadas comparten sus perspectivas y proyectos futuros.",
-      "fuente": "Billboard",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNb0NWeXhtMjdyaWUzSDlPVlJ3X0FFdUY4bmc2LWV0S2d1dWMwakdfOVh2WU5rSjBoeG9YdHhsVUR1dFpOSmJuVzRvTVVGWm1GLUNCV3U3TGU1bjd1YU84TEpIR0NUU0lydEhlMUFQbDN4c2tzWTQ1Vl9RUkQxeXJCMUhqN1NMdmlfUGRkc2dWQkNyX3RTajJkemRCR2Fkbzc1VU5fMU1qbUVubUVJa0hhNQ?oc=5"
+      "titulo": "Veteranos de la industria alertan sobre la producción de entretenimiento tipo fábrica frente a la creatividad",
+      "tipo": "Industria",
+      "resumen": "Bing Gordon y Danny Bilson debaten sobre la IA generativa y la pérdida de identidad de los estudios.",
+      "fuente": "GamesIndustry.biz",
+      "url": "https://www.gamesindustry.biz/theyre-making-entertainment-in-a-factory-not-a-studio-veteran-execs-bing-gordon-and-danny-bilson-on-ai-tools-education-and-the-benefits-of-the-hollywood-model"
     },
     {
       "id": "not-20",
-      "titulo": "Kirby and the World Beyond estrena formato con tarjetas de descarga en físico",
+      "titulo": "EA SPORTS FC 27 sumará a David Silva e iconos clásicos de la Premier League",
       "tipo": "Industria",
-      "resumen": "Nintendo introduce cambios en la distribución física de sus lanzamientos principales.",
-      "fuente": "AnaitGames",
-      "url": "https://www.anaitgames.com/podcast/recarga-activa/kirby-and-the-world-beyond-tarjeta-llave"
+      "resumen": "Ultimate Team lanzará la colección Barclaysmen celebrando la era 2004-2016 con figuras legendarias.",
+      "fuente": "IGN Latam",
+      "url": "https://latam.ign.com/ea-sports-fc-27/115603/ea-sports-fc-27-anuncia-barclaysmen-de-la-premier-league-con-david-silva-como-nuevo-icono-y-mas-de-5"
+    },
+    {
+      "id": "not-21",
+      "titulo": "La saga Thief regresa envuelta en debates sobre la fidelidad a sus raíces",
+      "tipo": "Indie",
+      "resumen": "La nueva entrega del referente del sigilo divide a los entusiastas respecto a sus mecánicas modernas.",
+      "fuente": "3DJuegos",
+      "url": "https://www.3djuegos.com/juegos/thief-reign-of-ash/noticias/esta-saga-sigilo-no-habriamos-tenido-dishonored-ha-vuelto-nuevo-juego-parte-sus-fans-esta-pie-guerra"
     }
   ],
   "rumores": [
     {
       "id": "rum-1",
-      "titulo": "El tráiler de Marvel's Iron Man habría sido retirado de TGA por filtraciones",
-      "resumen": "Reportes indican que EA retiró el adelanto tras filtrarse un gameplay previo al evento.",
-      "fuente": "Kotaku",
-      "url": "https://kotaku.com/eas-iron-man-trailer-was-supposed-to-be-in-the-game-awards-until-it-leaked-2001004231"
+      "titulo": "Marvel's Iron Man habría sido descartado de The Game Awards tras filtrarse su gameplay (No confirmado)",
+      "resumen": "Reportes indican que EA Motive canceló la revelación mundial programada para la gala tras la filtración del avance.",
+      "fuente": "IGN Latam",
+      "url": "https://latam.ign.com/ea-motive-project/115598/marvels-iron-man-retirado-the-game-awards-filtracion-gameplay"
     },
     {
       "id": "rum-2",
-      "titulo": "Riot Games estaría desarrollando un juego de fútbol llamado Project FLX",
-      "resumen": "Imágenes y clips filtrados en redes muestran un proyecto deportivo no anunciado.",
+      "titulo": "Se filtra un supuesto adelanto de Project FLX, el juego de fútbol de Riot Games (No confirmado)",
+      "resumen": "Clips compartidos en redes sociales mostrarían jugabilidad temprana del rumoreado proyecto deportivo de fútbol.",
       "fuente": "Insider Gaming",
       "url": "https://insider-gaming.com/riot-games-soccer-football-game-leak-project-flx/"
     },
     {
       "id": "rum-3",
-      "titulo": "Fortnite filtra un modo 'Fortnite Infinite' y mecánica de invasión de partidas",
-      "resumen": "Un tráiler filtrado sugiere nuevas dinámicas PvPvE dentro del ecosistema de Epic Games.",
+      "titulo": "Fortnite Infinite se filtra junto a una supuesta mecánica de invasión de partidas (No confirmado)",
+      "resumen": "Detalles no oficiales apuntan a un tráiler inminente con sistemas para irrumpir en partidas de otros jugadores.",
       "fuente": "Insider Gaming",
       "url": "https://insider-gaming.com/fortnite-infinite-trailer-released-match-invasion-mechanic/"
     },
     {
       "id": "rum-4",
-      "titulo": "Judas, el nuevo juego de Ken Levine, estaría confirmado para The Game Awards",
-      "resumen": "Pistas de Geoff Keighley sugieren la presencia de una nueva presentación del esperado título.",
+      "titulo": "Judas apunta a reaparecer con nuevo adelanto en The Game Awards 2026 (No confirmado)",
+      "resumen": "Pistas compartidas por Geoff Keighley sugieren que el shooter de Ken Levine formará parte de los anuncios estelares.",
       "fuente": "Push Square",
-      "url": "https://www.pushsquare.com/news/2026/12/judas-looking-like-a-lock-for-the-game-awards"
+      "url": "https://www.pushsquare.com/news/2026/12/ken-levines-long-awaited-judas-looking-like-a-lock-for-the-game-awards"
     },
     {
       "id": "rum-5",
-      "titulo": "Actor de The Walking Dead habría participado en las sesiones de voz de GTA 6",
-      "resumen": "Declaraciones del actor apuntan a varios días de grabación para un personaje secundario.",
-      "fuente": "Insider Gaming",
-      "url": "https://insider-gaming.com/gta-6-walking-dead-actor-role-reveal/"
+      "titulo": "Persona 6 actualiza sus registros web y genera especulaciones para la gala anual (No confirmado)",
+      "resumen": "Movimientos en los dominios de Atlus alimentan teorías sobre una posible primera presentación oficial en The Game Awards.",
+      "fuente": "Nintendúo",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBMcHI1bUVqVDBfSWNzVVQwT1pZM1ZfdzhoTjhpdXEyYVE4dEd2TmN6QW9tc3NqVEZsWE5EZ0VkSi02Q3JPM0txVG9wMmxqZEl1cDNJT2hKa2FIRVc2cldCRjFvODdWbnVQeVdoSXBxZUdoUUlKbGRn?oc=5"
     }
   ],
   "eventos": [
     {
       "id": "ev-1",
-      "titulo": "PC Gaming Show: Most Wanted 2026",
-      "fecha": "3 de diciembre de 2026",
-      "resumen": "Showcase centrado en los títulos de PC más esperados, tráileres y avances de ciencia ficción.",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbk1QeFpCN1YzeS1iRkRkdllmaloyOThhUDFscHRYaTJvMlhVVndEOV9YdHhhSUV2YmtYNDJBTDloQl9SaXQ2MnUwTk1RSHBqLUlkTGpoT2NnU0dlNmZkWnNnamN0bS1VRV8xT3E2Z2dVeVROZGJSam05ZmQzZlRzUm1wTGQ1RlVhTTh6V1JMUjFmYksxaEVTV3kxOUlBc01GUVVianJTX1ZOWmRDc0otQ21yV3R4N2xabERn?oc=5"
+      "titulo": "The Game Awards 2026",
+      "fecha": "10 de diciembre de 2026, 21:30 UY",
+      "resumen": "Gala de premiación del GOTY y estrenos mundiales exclusivos, transmitida por YouTube, Twitch y redes oficiales.",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPaWhmWFZHeElFYkpMYXlWTm1ydWh0VzRmcXFRamlJZzVlSGUtbUhVZUt0SGtuOEZyR2tIYUtTRjB1T2hZa19IY0FVeWdLZE5wMTVsQkdCd09PVWlJSjRXRXExckNweTE2TlZMYkl6dGhnV2pzNVVwZnZBejNQTVNZcXVTUV9yYnhIRzlhMDItRE9YbFhwaDc2WDFTVHBxRDF2ZDAxXzhrNS0ydU40V1ZfdS1YZ3l4UmZQRGFxOVN6RdIB2gFBVV95cUxOb0NPR2RxazRSZnVTTzlldmxZOHlaeC1hVlk1ZDJNXzZVMkVtRW1sR0FZdXhJXzltYjZGZmRRMTRNMEc1M0VOUVdUNlFtckVWX0I0Y29ETHo0N1dqMkFmeDZZRTIyNjFZdnRoN2MzUVNKUUpCSjNBUWk2c3VkQ0xWUlo2YjFtYW9sWGpabGxYUVRsV2JTcXgwdGlqYURFYXhhV1FzR2NJMThHUk1TZzVVaExHWm1tS0doNUN5TGFsQU9Oa0VpdzRIVDJoV0d0OUtWVXBBWjdNYXVqdw?oc=5"
     },
     {
       "id": "ev-2",
       "titulo": "Women-Led Games Showcase 2026",
       "fecha": "9 de diciembre de 2026",
-      "resumen": "Evento dedicado a títulos creados y liderados por mujeres con estrenos mundiales.",
+      "resumen": "Showcase enfocado en cinco estrenos mundiales y proyectos creados por estudios liderados por mujeres.",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQY21IeFF5bkVTNVc0M2I3SEpWaldSM3BqOXVqc0lFdWJRTmxWQkh0WHo4TFFpb25MYUdDMlBnY0FLNV8yX0ZUYV9QajVLd1d5U213enhGLVNRS0lBcWxBdFotZmNyVnZXalZnLWh3eXdjc1FWWVItUkNmSXZkUzhDUUlNSUtDclBlbm1kNGNEZGJjdlpJNmo4cm9BWktxelhfaEstc24xVXpFYmVnb1hlUg?oc=5"
     },
     {
       "id": "ev-3",
-      "titulo": "Wholesome Snack December 2026",
-      "fecha": "Diciembre de 2026",
-      "resumen": "Presentación rápida con más de 25 juegos acogedores e independientes en transmisión oficial.",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOeWtvTVloYVJWdE5FWjdsTkNscjlhR3NxeVUzdVlSdi1rT1RxLTJQYkQ3MGpQalg2WFlzZ0xhR01iYzJTRkFCaURRa0FCQ0lEam1EQjNuTEtrbDd6ODJ6YVQ1OHMxU2pTaVNXX2JTUDE3Q0o0UE5hdmtnSzdTcEczQ294WmdMN3FYM0JBanhCSEFrNGI3eUtxemlRYjh1MzExblllUDlOYi1DYno2SVhfa1Vrb2tENlBOQ3Q4?oc=5"
+      "titulo": "PC Gaming Show: Most Wanted 2026",
+      "fecha": "3 de diciembre de 2026",
+      "resumen": "Conferencia digital con anuncios de ciencia ficción, juegos espaciales y lista de los títulos de PC más esperados.",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbk1QeFpCN1YzeS1iRkRkdllmaloyOThhUDFscHRYaTJvMlhVVndEOV9YdHhhSUV2YmtYNDJBTDloQl9SaXQ2MnUwTk1RSHBqLUlkTGpoT2NnU0dlNmZkWnNnamN0bS1VRV8xT3E2Z2dVeVROZGJSam05ZmQzZlRzUm1wTGQ1RlVhTTh6V1JMUjFmYksxaEVTV3kxOUlBc01GUVVianJTX1ZOWmRDc0otQ21yV3R4N2xabERn?oc=5"
     },
     {
       "id": "ev-4",
-      "titulo": "LAGS Awards 2026 (Latin American Games Showcase)",
-      "fecha": "Noviembre / Diciembre de 2026",
-      "resumen": "Entrega de premios destacando los mejores desarrollos de terror y música de Latinoamérica.",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5TRzctR1cxRHBlZlcxMWNiSmlycHVKUmlLTm9vVEdCM2ZuaXNUNmh0WWQtb1dlZ0tnQTBMZWdWbkpZeHFMX3BWeTJDZkZ1MjRUNzJ3LTNuY0x5OUFjMEJ4cnBUY0cyZw?oc=5"
+      "titulo": "Wholesome Snack: December 2026",
+      "fecha": "Diciembre de 2026",
+      "resumen": "Presentación dedicada a novedades acogedoras e indies relajantes con más de 25 títulos participantes.",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOeWtvTVloYVJWdE5FWjdsTkNscjlhR3NxeVUzdVlSdi1rT1RxLTJQYkQ3MGpQalg2WFlzZ0xhR01iYzJTRkFCaURRa0FCQ0lEam1EQjNuTEtrbDd6ODJ6YVQ1OHMxU2pTaVNXX2JTUDE3Q0o0UE5hdmtnSzdTcEczQ294WmdMN3FYM0JBanhCSEFrNGI3eUtxemlRYjh1MzExblllUDlOYi1DYno2SVhfa1Vrb2tENlBOQ3Q4?oc=5"
     },
     {
       "id": "ev-5",
-      "titulo": "The Game Awards 2026",
-      "fecha": "10 de diciembre de 2026, 21:30 UY (UTC-3)",
-      "resumen": "La gala principal de premiación de la industria emitida en directo, este año por primera vez en Disney+.",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQaG5ZNGhkMF9nbWVWcnBMdHhZTFo3NmNLX0VTQ2ljYUtKZzUzZHd0TUZfRTJsSGc3MENwUk5JVk5SLXg2blN5Vzd2OUZMRG5Cc1kxYjRmbGVwSElaSWlaWk5LYzhlRGtRM0FSYTk3dFZmblFzVlVjY0tJd1lMVlJkaXF1dzhKT2tJV3pB?oc=5"
+      "titulo": "LAGS Awards 2026",
+      "fecha": "Noviembre / Diciembre de 2026",
+      "resumen": "Premios y showcase latinoamericano centrados en la música de videojuegos y producciones destacadas de terror.",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5TRzctR1cxRHBlZlcxMWNiSmlycHVKUmlLTm9vVEdCM2ZuaXNUNmh0WWQtb1dlZ0tnQTBMZWdWbkpZeHFMX3BWeTJDZkZ1MjRUNzJ3LTNuY0x5OUFjMEJ4cnBUY0cyZw?oc=5"
     }
   ],
   "aniversarios": [
     {
       "id": "aniv-1",
-      "anio": 1998,
-      "titulo": "Akuji the Heartless",
-      "resumen": "Se lanza en Norteamérica este oscuro título de acción y plataformas en tercera persona para PlayStation."
+      "anio": 1993,
+      "titulo": "Wolfenstein 3D (Super Nintendo)",
+      "resumen": "Llegada al mercado norteamericano de la influyente conversión censurada del clásico de id Software para SNES."
     },
     {
       "id": "aniv-2",
       "anio": 2000,
-      "titulo": "American McGee's Alice",
-      "resumen": "Llega a PC una icónica y retorcida reinterpretación de la obra de Lewis Carroll producida por Electronic Arts."
+      "titulo": "Grandia II",
+      "resumen": "Lanzamiento norteamericano en Sega Dreamcast de uno de los JRPG más aclamados por su combate."
     },
     {
       "id": "aniv-3",
-      "anio": 2006,
-      "titulo": "Metal Gear Solid: Portable Ops",
-      "resumen": "Se estrena en PSP la entrega canónica que expandió el universo de Big Boss en consolas portátiles."
+      "anio": 2002,
+      "titulo": "Shin Megami Tensei II (Game Boy Advance)",
+      "resumen": "Publicación japonesa de la cuidada adaptación portátil del clásico título de culto de Atlus."
     },
     {
       "id": "aniv-4",
-      "anio": 2017,
-      "titulo": "Dead Rising 4: Frank's Big Package",
-      "resumen": "Capcom lanza la edición definitiva con todo el contenido descargable para PlayStation 4."
+      "anio": 2006,
+      "titulo": "Castlevania: Portrait of Ruin",
+      "resumen": "Estreno en Norteamérica de la entrega para Nintendo DS con el dúo de Jonathan y Charlotte."
     }
   ]
 }
