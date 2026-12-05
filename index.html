@@ -103,7 +103,7 @@
             <div class="w-full h-full rounded-[10px] bg-abyss flex items-center justify-center overflow-hidden">
               <img id="header-logo-img" src="./logo.png.jpg" alt="Pixel Vessel" class="w-full h-full object-cover hidden"
                    onload="this.classList.remove('hidden'); document.getElementById('header-logo-fallback').classList.add('hidden');"
-                   onerror="this.classList.add('hidden');" />
+                   onerror="this.classList.add('hidden');" />  
               <span id="header-logo-fallback" class="font-display font-bold text-lg tracking-wider pv-grad-text">PV</span>
             </div>
           </div>
@@ -1943,7 +1943,7 @@
         tpl: 'lanzamiento', badge: 'LANZAMIENTO', title: 'Hollow Knight: Silksong — Sea of Sorrow',
         sub: 'Primera gran actualización gratuita de expansión para Hollow Knight: Silksong.',
         date: '11 DIC 2026', tags: 'PC, PS5, Switch, Xbox', stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️',
-        rating: 4, bgImg: null, bgTainted: false, zoom: 100, panx: 0, pany: 0, blur: 0, dark: 72, gameLogo: null, ...o
+        rating: 4, postText: o.postText ?? '', bgImg: null, bgTainted: false, zoom: 100, panx: 0, pany: 0, blur: 0, dark: 72, gameLogo: null, ...o
       };
     }
 
@@ -2450,6 +2450,18 @@
         ctx.fillStyle = '#cbd5e1';
         sLines.forEach(l => { y += 40; ctx.fillText(l, tx, y); });
         ctx.restore();
+        if (s.postText) {
+          const limpioPost = s.postText.replace(/\s+/g, ' ').trim();
+          ctx.save();
+          ctx.font = '600 22px Inter, sans-serif';
+          ctx.fillStyle = c1;
+          const pLines = wrapLines(ctx, limpioPost, maxW).slice(0, 2);
+          pLines.forEach(pl => {
+            y += 30;
+            ctx.fillText(pl, tx, y);
+          });
+          ctx.restore();
+        }
 
         if (tags.length) drawTagPills(ctx, tags, y + 28, w, mx, stPrefs.align);
       }
@@ -2641,10 +2653,13 @@
       const s = cur();
       const stars = s.tpl === 'resena' ? `\n⭐ Calificación: ${'★'.repeat(s.rating)}${'☆'.repeat(5 - s.rating)} (${s.rating}/5)\n` : '';
       const hashtags = buildDynamicHashtags(s);
-      document.getElementById('ig-caption').value =
+      const texto =
         `${HOOKS[hI]}\n\n📌 ${s.title}${stars}\n${s.sub}\n\n` +
         `${s.date ? '📅 ' + s.date + '\n' : ''}${s.tags ? '🕹️ ' + s.tags + '\n' : ''}` +
         `\n👉 ¿Qué te parece? Te leemos en comentarios.\nSeguinos en ${stPrefs.handle}\n\n${hashtags}`;
+      s.postText = texto;
+      document.getElementById('ig-caption').value = texto;
+      if (typeof drawCanvas === 'function') drawCanvas();
     };
 
     window.copyCaption = async () => {
@@ -2735,6 +2750,10 @@
       document.getElementById('ig-rating').addEventListener('change', e => { cur().rating = +e.target.value; drawCanvas(); buildCaption(false); });
       ['badge', 'title', 'sub', 'date', 'tags'].forEach(k => document.getElementById(`ig-${k}`).addEventListener('input', e => { cur()[k] = e.target.value; if (k === 'title') renderSlidesStrip(); drawCanvas(); buildCaption(false); }));
       document.getElementById('ig-stamp-txt').addEventListener('input', e => { cur().stamp = e.target.value; renderStamps(); drawCanvas(); });
+      document.getElementById('ig-caption').addEventListener('input', e => {
+        cur().postText = e.target.value;
+        drawCanvas();
+      });
 
       document.getElementById('ig-font').addEventListener('change', e => { stPrefs.font = e.target.value; drawCanvas(); });
       document.getElementById('ig-tsize').addEventListener('input', e => { stPrefs.tsize = +e.target.value; document.getElementById('v-tsize').textContent = stPrefs.tsize + 'px'; drawCanvas(); });
