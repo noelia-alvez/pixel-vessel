@@ -154,7 +154,7 @@ EVENTOS_CONOCIDOS = [
     ("the-game-awards", "The Game Awards", ("the game awards", "tga 202")),
     ("lags", "LAGS / Latin American Games Showcase", ("latin american games showcase", "lags awards", "lags 202")),
     ("women-led", "Women-Led Games Showcase", ("women-led games", "women led games")),
-    ("wholesome", "Wholesome Snack / Direct", ("wholesome snack", "wholesome direct")),
+    ("wholesome", "Wholesome Games", "Wholesome Snack / Direct", ("wholesome snack", "wholesome direct")),
     ("day-of-the-devs", "Day of the Devs", ("day of the devs",)),
     ("nintendo-direct", "Nintendo Direct", ("nintendo direct", "indie world", "partner showcase")),
     ("state-of-play", "PlayStation State of Play", ("state of play", "playstation showcase")),
