@@ -5,6 +5,7 @@ import time
 import html
 import urllib.request
 import urllib.parse
+import urllib.error
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -39,6 +40,7 @@ MESES_MAP = {
     "nov": 11, "noviembre": 11, "november": 11,
     "dic": 12, "diciembre": 12, "dec": 12, "december": 12,
 }
+MESES_PATTERN = "|".join(sorted(MESES_MAP.keys(), key=len, reverse=True))
 
 fecha_str = ahora.strftime("%d/%m/%Y")
 dia_mes = f"{ahora.day} de {MESES_LARGOS[ahora.month - 1]}"
@@ -46,6 +48,7 @@ RAWG_KEY = os.environ.get("RAWG_API_KEY", "518340c3338e47c1a830558884f57453")
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
 
 TAGS_PROHIBIDOS = {"nsfw", "nudity", "sexual-content", "hentai", "erotic", "porn", "adult"}
+STEAM_DESCRIPTORES_PROHIBIDOS = {3, 4}  # 3: nudity/sexual content, 4: adult only sexual content
 
 # IDs oficiales de plataformas en RAWG
 PLATAFORMAS_RAWG = [
@@ -125,7 +128,7 @@ CONSULTAS_EVENTOS_GNEWS = [
     ),
 ]
 
-# Consultas separadas por idioma para calendarios editoriales, DLCs y salidas 1.0
+# Consultas separadas por idioma para calendarios editoriales, DLCs, indies y salidas 1.0
 CONSULTAS_LANZAMIENTOS_GNEWS = [
     (
         "Calendario ES",
@@ -134,27 +137,27 @@ CONSULTAS_LANZAMIENTOS_GNEWS = [
     ),
     (
         "DLCs ES",
-        '(DLC OR expansión OR "versión 1.0") (lanzamiento OR "se estrena" OR fecha) videojuegos when:10d',
+        '(DLC OR expansión OR "versión 1.0" OR "actualización gratuita") (lanzamiento OR "se estrena" OR fecha) videojuegos when:10d',
         "es-419", "UY", "UY:es-419"
     ),
     (
         "Calendario EN",
-        '("games out this week" OR "biggest game releases") when:10d',
+        '("games out this week" OR "biggest game releases" OR "indie games out this week") when:10d',
         "en-US", "US", "US:en"
     ),
     (
         "DLCs EN",
-        '(DLC OR expansion OR "1.0 launch") ("release date" OR "out next week" OR launches) game when:10d',
+        '(DLC OR expansion OR "free update" OR "1.0 launch") ("release date" OR "out next week" OR "launches" OR "out now") game when:10d',
         "en-US", "US", "US:en"
     ),
 ]
 
-# Familias de eventos para agrupar y evitar duplicados en el respaldo sin IA
+# Familias de eventos (todas tuplas de 3 elementos: slug, nombre_limpio, claves)
 EVENTOS_CONOCIDOS = [
     ("the-game-awards", "The Game Awards", ("the game awards", "tga 202")),
     ("lags", "LAGS / Latin American Games Showcase", ("latin american games showcase", "lags awards", "lags 202")),
     ("women-led", "Women-Led Games Showcase", ("women-led games", "women led games")),
-    ("wholesome", "Wholesome Games", "Wholesome Snack / Direct", ("wholesome snack", "wholesome direct")),
+    ("wholesome", "Wholesome Snack / Direct", ("wholesome snack", "wholesome direct", "wholesome games")),
     ("day-of-the-devs", "Day of the Devs", ("day of the devs",)),
     ("nintendo-direct", "Nintendo Direct", ("nintendo direct", "indie world", "partner showcase")),
     ("state-of-play", "PlayStation State of Play", ("state of play", "playstation showcase")),
@@ -178,11 +181,15 @@ PALABRAS_EVENTO = (
     "triple-i", "devolver direct", "livestream", "horario", "cómo ver", "how to watch"
 )
 
-MEDIOS_CONSOLAS = {"Push Square", "Nintendo Life", "Pure Xbox", "Vandal", "3DJuegos", "Gematsu"}
+MEDIOS_CONSOLAS = {
+    "Push Square", "Nintendo Life", "Pure Xbox", "Vandal", "3DJuegos",
+    "Gematsu", "Rock Paper Shotgun", "AnaitGames", "Eurogamer ES"
+}
 CLAVES_REPASO_ESTRENOS = (
     "out this week", "new games", "eshop", "ps store", "playstation store",
     "game pass", "coming to", "releases", "releasing this week", "new releases",
-    "lanzamientos", "estrenos de la semana", "dlc", "expansión", "expansion"
+    "lanzamientos", "estrenos de la semana", "dlc", "expansión", "expansion",
+    "ya disponible", "out now", "llega el", "sale el", "free update"
 )
 
 PALABRAS_RUMOR = (
@@ -201,18 +208,32 @@ STOPWORDS_SIMILITUD = {
 }
 
 
-def http_get(url, timeout=12):
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-            )
-        }
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
+def http_get(url, timeout=12, retries=2):
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+        )
+    }
+    last_err = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read().decode("utf-8", errors="ignore")
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            raise
+        except Exception as e:
+            last_err = e
+            if attempt < retries - 1:
+                time.sleep(1.0 * (attempt + 1))
+                continue
+            raise
+    raise last_err
 
 
 def parsear_fecha_iso(iso_date):
@@ -275,45 +296,57 @@ def es_noticia_vigente(pub_str, max_dias_atras=14):
 
 
 def extraer_fecha_mencionada_texto(texto):
-    """Busca una fecha explícita (día + mes) en el texto; devuelve (date_obj, texto_corto) o (None, None)."""
-    t = texto or ""
-    m_es = re.search(
-        r"\b(\d{1,2})\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b",
-        t, re.IGNORECASE
-    )
-    if m_es:
-        dia = int(m_es.group(1))
-        mes = MESES_MAP.get(m_es.group(2).lower())
-        if mes and 1 <= dia <= 31:
-            anio = hoy_date.year
-            if mes == 1 and hoy_date.month == 12:
-                anio += 1
-            elif mes == 12 and hoy_date.month == 1:
-                anio -= 1
-            try:
-                d_obj = datetime(anio, mes, dia).date()
-                return d_obj, f"{d_obj.day} {MESES_ES[d_obj.month - 1]}"
-            except ValueError:
-                pass
+    """
+    Busca una fecha explícita en múltiples formatos:
+    - ISO: 2026-12-11
+    - ES/EN corto o largo: '11 dic', '11 dic.', '11 de diciembre', '11 diciembre', '11 Dec'
+    - EN/ES mes primero: 'Dec 11', 'December 11th', 'dic 11'
+    - Numérico: '11/12' o '11/12/2026'
+    Devuelve (date_obj, '11 dic') o (None, None).
+    """
+    t = (texto or "").strip()
+    if not t:
+        return None, None
 
-    m_en = re.search(
-        r"\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2})\b",
-        t, re.IGNORECASE
-    )
-    if m_en:
-        mes = MESES_MAP.get(m_en.group(1).lower())
-        dia = int(m_en.group(2))
-        if mes and 1 <= dia <= 31:
+    def construir_fecha(dia, mes, anio=None):
+        if not (mes and 1 <= dia <= 31):
+            return None, None
+        if anio is None:
             anio = hoy_date.year
             if mes == 1 and hoy_date.month == 12:
                 anio += 1
             elif mes == 12 and hoy_date.month == 1:
                 anio -= 1
-            try:
-                d_obj = datetime(anio, mes, dia).date()
-                return d_obj, f"{d_obj.day} {MESES_ES[d_obj.month - 1]}"
-            except ValueError:
-                pass
+        try:
+            d_obj = datetime(anio, mes, dia).date()
+            return d_obj, f"{d_obj.day} {MESES_ES[d_obj.month - 1]}"
+        except ValueError:
+            return None, None
+
+    m_iso = re.search(r"\b(20\d{2})-(\d{1,2})-(\d{1,2})\b", t)
+    if m_iso:
+        res = construir_fecha(int(m_iso.group(3)), int(m_iso.group(2)), int(m_iso.group(1)))
+        if res[0]:
+            return res
+
+    m_dm = re.search(rf"\b(\d{{1,2}})\s*(?:de\s+)?({MESES_PATTERN})\.?\b", t, re.IGNORECASE)
+    if m_dm:
+        res = construir_fecha(int(m_dm.group(1)), MESES_MAP.get(m_dm.group(2).lower()))
+        if res[0]:
+            return res
+
+    m_md = re.search(rf"\b({MESES_PATTERN})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?\b", t, re.IGNORECASE)
+    if m_md:
+        res = construir_fecha(int(m_md.group(2)), MESES_MAP.get(m_md.group(1).lower()))
+        if res[0]:
+            return res
+
+    m_slash = re.search(r"\b(\d{1,2})/(\d{1,2})(?:/(20\d{2}))?\b", t)
+    if m_slash:
+        anio_opt = int(m_slash.group(3)) if m_slash.group(3) else None
+        res = construir_fecha(int(m_slash.group(1)), int(m_slash.group(2)), anio_opt)
+        if res[0]:
+            return res
 
     return None, None
 
@@ -382,9 +415,9 @@ def mapear_plataformas(item, plat_forzada=None):
             continue
         if et not in nombres:
             nombres.append(et)
-    if plat_forzada and plat_forzada != "Global" and plat_forzada not in nombres:
+    if plat_forzada and plat_forzada not in ("Global", "Indie") and plat_forzada not in nombres:
         nombres.insert(0, plat_forzada)
-    return nombres or ([plat_forzada] if plat_forzada and plat_forzada != "Global" else ["PC"])
+    return nombres or ([plat_forzada] if plat_forzada and plat_forzada not in ("Global", "Indie") else ["PC"])
 
 
 def es_limpio_nsfw(item):
@@ -392,15 +425,24 @@ def es_limpio_nsfw(item):
     return not any((t.get("slug") or "").lower() in TAGS_PROHIBIDOS for t in tags)
 
 
-def consultar_rawg_plataforma(plat_nombre, plat_id, categoria, fecha_inicio, fecha_fin, limite=10):
+def es_limpio_steam(info):
+    desc_ids = set((info.get("content_descriptors") or {}).get("ids") or [])
+    if desc_ids & STEAM_DESCRIPTORES_PROHIBIDOS:
+        return False
+    return True
+
+
+def consultar_rawg_plataforma(plat_nombre, plat_id, categoria, fecha_inicio, fecha_fin, limite=15, genre_id=None):
     plat_param = f"&platforms={plat_id}" if plat_id else ""
+    genre_param = f"&genres={genre_id}" if genre_id else ""
+    page_size = min(40, limite + 8)
     url = (
         f"https://api.rawg.io/api/games?key={RAWG_KEY}"
-        f"{plat_param}&dates={fecha_inicio},{fecha_fin}"
-        f"&ordering=-added&page_size={limite + 6}"
+        f"{plat_param}{genre_param}&dates={fecha_inicio},{fecha_fin}"
+        f"&ordering=-added&page_size={page_size}"
     )
     try:
-        data = json.loads(http_get(url, timeout=14))
+        data = json.loads(http_get(url, timeout=14, retries=2))
         limpios = [g for g in (data.get("results") or []) if es_limpio_nsfw(g)]
         return plat_nombre, categoria, limpios[:limite]
     except Exception as e:
@@ -423,7 +465,7 @@ def parsear_fecha_steam(texto_fecha):
 def consultar_detalle_steam(appid):
     try:
         det_raw = json.loads(
-            http_get(f"https://store.steampowered.com/api/appdetails?appids={appid}&l=english", timeout=8)
+            http_get(f"https://store.steampowered.com/api/appdetails?appids={appid}&l=english", timeout=8, retries=2)
         )
         bloque = det_raw.get(str(appid)) or {}
         if bloque.get("success"):
@@ -437,22 +479,22 @@ def sumar_estrenos_steam(lanzamientos_map):
     """Suma estrenos destacados, próximos lanzamientos (coming_soon) y más vendidos recientes de Steam."""
     try:
         data = json.loads(
-            http_get("https://store.steampowered.com/api/featuredcategories/?cc=uy&l=english", timeout=12)
+            http_get("https://store.steampowered.com/api/featuredcategories/?cc=uy&l=english", timeout=12, retries=2)
         )
     except Exception as e:
         print(f"[Steam] No se pudo consultar featuredcategories: {e}")
         return
 
     candidatos = {}
-    for item in ((data.get("new_releases") or {}).get("items") or [])[:12]:
+    for item in ((data.get("new_releases") or {}).get("items") or [])[:16]:
         appid = item.get("id")
         if appid:
             candidatos[appid] = {"name": (item.get("name") or "").strip(), "top_seller": False}
-    for item in ((data.get("coming_soon") or {}).get("items") or [])[:12]:
+    for item in ((data.get("coming_soon") or {}).get("items") or [])[:16]:
         appid = item.get("id")
         if appid and appid not in candidatos:
             candidatos[appid] = {"name": (item.get("name") or "").strip(), "top_seller": False}
-    for item in ((data.get("top_sellers") or {}).get("items") or [])[:10]:
+    for item in ((data.get("top_sellers") or {}).get("items") or [])[:12]:
         appid = item.get("id")
         if appid:
             if appid in candidatos:
@@ -461,12 +503,12 @@ def sumar_estrenos_steam(lanzamientos_map):
                 candidatos[appid] = {"name": (item.get("name") or "").strip(), "top_seller": True}
 
     agregados = 0
-    with ThreadPoolExecutor(max_workers=5) as ex:
+    with ThreadPoolExecutor(max_workers=3) as ex:
         futuros = {ex.submit(consultar_detalle_steam, aid): (aid, meta) for aid, meta in candidatos.items()}
         for fut in as_completed(futuros):
             appid, meta = futuros[fut]
             info = fut.result()
-            if not info:
+            if not info or not es_limpio_steam(info):
                 continue
             titulo = (info.get("name") or meta["name"]).strip()
             clave = normalizar_clave(titulo)
@@ -521,27 +563,37 @@ def construir_lanzamientos():
     en_365_iso = (ahora + timedelta(days=365)).strftime("%Y-%m-%d")
 
     rangos_consola = [
-        ("hoy", hoy_iso, hoy_iso, 10),
-        ("semana", manana_iso, en_7_iso, 10),
-        ("reciente", hace_7_iso, ayer_iso, 10),
+        ("hoy", hoy_iso, hoy_iso, 12),
+        ("semana", manana_iso, en_7_iso, 15),
+        ("reciente", hace_7_iso, ayer_iso, 15),
         ("wish", en_8_iso, en_365_iso, 8),
     ]
     rangos_global = [
-        ("hoy", hoy_iso, hoy_iso, 15),
-        ("semana", manana_iso, en_7_iso, 15),
-        ("reciente", hace_7_iso, ayer_iso, 15),
+        ("hoy", hoy_iso, hoy_iso, 18),
+        ("semana", manana_iso, en_7_iso, 25),
+        ("reciente", hace_7_iso, ayer_iso, 25),
+    ]
+    # Pasada exclusiva de Indies (genres=51) para que los AAA no los desplacen en rangos de 7 días
+    rangos_indie = [
+        ("hoy", hoy_iso, hoy_iso, 12),
+        ("semana", manana_iso, en_7_iso, 20),
+        ("reciente", hace_7_iso, ayer_iso, 20),
     ]
 
     tareas = []
-    with ThreadPoolExecutor(max_workers=8) as ex:
+    with ThreadPoolExecutor(max_workers=5) as ex:
         for plat_nombre, plat_id in PLATAFORMAS_RAWG:
             for cat, ini, fin, lim in rangos_consola:
                 tareas.append(
-                    ex.submit(consultar_rawg_plataforma, plat_nombre, plat_id, cat, ini, fin, lim)
+                    ex.submit(consultar_rawg_plataforma, plat_nombre, plat_id, cat, ini, fin, lim, None)
                 )
         for cat, ini, fin, lim in rangos_global:
             tareas.append(
-                ex.submit(consultar_rawg_plataforma, "Global", None, cat, ini, fin, lim)
+                ex.submit(consultar_rawg_plataforma, "Global", None, cat, ini, fin, lim, None)
+            )
+        for cat, ini, fin, lim in rangos_indie:
+            tareas.append(
+                ex.submit(consultar_rawg_plataforma, "Indie", None, cat, ini, fin, lim, "51")
             )
         resultados = [f.result() for f in as_completed(tareas)]
 
@@ -556,7 +608,11 @@ def construir_lanzamientos():
                 continue
 
             generos = [GENEROS_ES.get(x.get("name", ""), x.get("name", "")) for x in (g.get("genres") or [])]
-            indie = any((x.get("slug") == "indie") for x in (g.get("genres") or []))
+            indie = (
+                plat_nombre == "Indie"
+                or any((x.get("slug") == "indie") for x in (g.get("genres") or []))
+                or any((t.get("slug") == "indie") for t in (g.get("tags") or []))
+            )
             plats = mapear_plataformas(g, plat_nombre)
             score = int(g.get("added") or 0)
             q = urllib.parse.quote_plus(titulo)
@@ -587,6 +643,8 @@ def construir_lanzamientos():
                     for p in plats:
                         if p not in lanzamientos_map[clave]["plataformas"]:
                             lanzamientos_map[clave]["plataformas"].append(p)
+                    if indie:
+                        lanzamientos_map[clave]["indie"] = True
                     lanzamientos_map[clave]["_score"] = max(lanzamientos_map[clave]["_score"], score)
                 else:
                     meta = g.get("metacritic")
@@ -614,7 +672,6 @@ def construir_lanzamientos():
     )
     lanzamientos = []
     for idx, item in enumerate(lanzamientos_ordenados, 1):
-        item.pop("_score", None)
         item["id"] = item.get("id") or f"lan-{item['categoria']}-{idx}"
         lanzamientos.append(item)
 
@@ -628,7 +685,7 @@ def construir_lanzamientos():
         wishlisteados.append(w)
 
     print(
-        f"[Lanzamientos] {len(lanzamientos)} estrenos (RAWG Global+Consolas + Steam) "
+        f"[Lanzamientos] {len(lanzamientos)} estrenos (RAWG Global+Consolas+Indies + Steam) "
         f"y {len(wishlisteados)} wishlisteados."
     )
     return lanzamientos, wishlisteados
@@ -637,7 +694,7 @@ def construir_lanzamientos():
 def leer_un_rss(fuente, url, max_items=8, filtrar_vigencia=True):
     lista_f = []
     try:
-        xml_txt = http_get(url, timeout=10)
+        xml_txt = http_get(url, timeout=10, retries=2)
         root = ET.fromstring(xml_txt)
         nodos = [el for el in root.iter() if el.tag.split("}")[-1] in ("item", "entry")]
         for nodo in nodos:
@@ -655,7 +712,7 @@ def leer_un_rss(fuente, url, max_items=8, filtrar_vigencia=True):
                 elif tag == "link" and not link:
                     link = (child.attrib.get("href") or child.text or "").strip()
                 elif tag in ("description", "summary") and not desc:
-                    desc = limpiar_html(child.text)[:240]
+                    desc = limpiar_html(child.text)[:280]
                 elif tag in ("pubDate", "published", "updated") and not pub:
                     pub = (child.text or "").strip()
                 elif tag == "source" and not source_name:
@@ -696,7 +753,7 @@ def obtener_rss_noticias():
         it for it in intercalados
         if it["fuente"] in MEDIOS_CONSOLAS
         and any(k in (it["titulo"] + " " + it["resumen"]).lower() for k in CLAVES_REPASO_ESTRENOS)
-    ][:10]
+    ][:16]
 
     print(
         f"[RSS] {len(intercalados)} titulares de {len(listas_ordenadas)}/{len(RSS_FEEDS)} medios "
@@ -741,7 +798,7 @@ def obtener_candidatos_eventos(rss_items):
 
 
 def obtener_calendarios_editoriales(repasos_consola):
-    gnews_cal = obtener_gnews_busquedas(CONSULTAS_LANZAMIENTOS_GNEWS, max_por_consulta=8)
+    gnews_cal = obtener_gnews_busquedas(CONSULTAS_LANZAMIENTOS_GNEWS, max_por_consulta=10)
     vistos_url = {c["url"] for c in gnews_cal}
     for r in repasos_consola:
         if r["url"] not in vistos_url:
@@ -818,34 +875,39 @@ def es_texto_rumor(texto):
 def curar_con_gemini(lanzamientos, rss_items, calendarios_editoriales, candidatos_eventos):
     """1 sola llamada a Gemini con JSON estricto para curar noticias, eventos y rescatar DLCs/estrenos."""
     if not GEMINI_KEY:
-        return None, "RAWG (Global+4 consolas) + Steam + RSS + Eventos"
+        return None, "RAWG (Global+4 consolas+Indies) + Steam + RSS + Eventos"
 
     client = genai.Client(api_key=GEMINI_KEY)
-    modelos_preferidos = [
-        "gemini-3.8-flash",
-        "gemini-3.5-flash",
-        "gemini-3.5-flash-lite",
-        "gemini-4-neon",
-    ]
+    env_models = os.environ.get("GEMINI_MODELS", "").strip()
+    modelos_preferidos = (
+        [m.strip() for m in env_models.split(",") if m.strip()]
+        if env_models else [
+            "gemini-3.8-flash",
+            "gemini-3.5-flash",
+            "gemini-3.5-flash-lite",
+            "gemini-4-neon",
+        ]
+    )
 
     rumores_rss = [n for n in rss_items if es_texto_rumor(n["titulo"] + " " + n["resumen"])][:12]
-    normales_rss = [n for n in rss_items if n not in rumores_rss][:48]
+    normales_rss = [n for n in rss_items if n not in rumores_rss][:56]
     seleccion_rss = rumores_rss + normales_rss
 
+    # Enviamos hasta 75 juegos ya detectados para evitar duplicados y mejorar resúmenes
     lista_juegos = "\n".join([
         f"- {g['id']}: {g['titulo']} ({g['categoria']} | {g['fecha']} | {', '.join(g['plataformas'])})"
-        for g in lanzamientos[:20]
+        for g in lanzamientos[:75]
     ])
     lista_calendarios = "\n".join([
-        f"- ({r['fuente']} | {r.get('pub', '')}) {limpiar_titulo_gnews(r['titulo'])} | {r['resumen'][:140]}"
-        for r in calendarios_editoriales[:20]
+        f"- ({r['fuente']} | {r.get('pub', '')}) {limpiar_titulo_gnews(r['titulo'])} | {r['resumen'][:200]}"
+        for r in calendarios_editoriales[:26]
     ]) or "Sin notas de calendario."
     lista_eventos = "\n".join([
-        f"- ({e['fuente']} | {e.get('pub', '')}) {limpiar_titulo_gnews(e['titulo'])} | {e['resumen'][:120]} | URL: {e['url']}"
-        for e in candidatos_eventos[:20]
+        f"- ({e['fuente']} | {e.get('pub', '')}) {limpiar_titulo_gnews(e['titulo'])} | {e['resumen'][:160]} | URL: {e['url']}"
+        for e in candidatos_eventos[:22]
     ]) or "Sin notas de eventos."
     lista_rss = "\n".join([
-        f"- [{i}] ({n['fuente']} | {n.get('pub', '')}) {n['titulo']} | {n['resumen'][:105]} | URL: {n['url']}"
+        f"- [{i}] ({n['fuente']} | {n.get('pub', '')}) {n['titulo']} | {n['resumen'][:165]} | URL: {n['url']}"
         for i, n in enumerate(seleccion_rss)
     ])
 
@@ -861,7 +923,7 @@ Con la información de abajo, devuelve ÚNICAMENTE un objeto JSON válido con es
   "lanzamientos_extra_editoriales": [
     {{
       "titulo": "Nombre exacto del juego, DLC, expansión, port o versión 1.0 que falte en JUEGOS YA DETECTADOS",
-      "fecha": "DD mes si figura explícita en el texto; si no figura, usar 'Por confirmar' o 'Esta semana'",
+      "fecha": "DD mes (ej: '11 dic') si figura explícita en el texto o es un estreno confirmado de esta semana; si no figura, usar 'Esta semana' o 'Por confirmar'",
       "categoria": "hoy | semana | reciente",
       "plataformas": ["PC", "PS5", "Switch", "Xbox"],
       "genero": "Género (indicar DLC o v1.0 si aplica)",
@@ -908,12 +970,12 @@ Con la información de abajo, devuelve ÚNICAMENTE un objeto JSON válido con es
 }}
 
 REGLAS ESTRICTAS:
-- En "lanzamientos_extra_editoriales": revisa CALENDARIOS EDITORIALES Y DLCS + TITULARES RSS y extrae hasta 10 estrenos importantes, DLCs, expansiones, ports a consolas o salidas 1.0 que NO aparezcan ya en JUEGOS YA DETECTADOS.
-  * Regla de fecha: asigna una fecha concreta ("DD mes") ÚNICAMENTE si esa fecha aparece explícitamente mencionada en el texto proporcionado. No uses la fecha de publicación del artículo como fecha de estreno del juego ni inventes días del calendario. Si no hay fecha explícita, escribe "Por confirmar" o "Esta semana".
-- En "eventos": revisa a fondo CANDIDATOS DE EVENTOS Y SHOWCASES. Extrae TODOS los eventos distintos recientes o próximos (ej: LAGS Awards / Latin American Games Showcase, Women-Led Games, Wholesome Snack, Day of the Devs, The Game Awards, Nintendo Direct, State of Play, Xbox Showcase, etc.) sin duplicar el mismo evento. Convierte horarios PT/EST/CET a hora de Uruguay (UY, UTC-3; en diciembre PT + 5h = UY, ET + 2h = UY).
-- En "noticias": selecciona entre 20 y 24 noticias confirmadas relevantes y variadas de TITULARES RSS (traduce al español si vienen en inglés, conserva su URL exacta, agrupa o descarta notas duplicadas sobre el mismo anuncio e incluye al menos 6 noticias indies).
+- En "lanzamientos_extra_editoriales": revisa CALENDARIOS EDITORIALES Y DLCS + TITULARES RSS y extrae hasta 12 estrenos importantes, DLCs, expansiones, ports a consolas, indies destacados o salidas 1.0 que NO aparezcan ya en JUEGOS YA DETECTADOS y cuya salida ocurra entre hace 7 días y los próximos 7 días.
+  * Regla de fecha: usa formato corto 'DD mes' (ej: '11 dic', '3 dic') siempre que la fecha exacta aparezca en los textos. No uses la fecha de publicación del artículo como fecha de estreno del juego ni inventes días. Si no hay día exacto, escribe 'Esta semana' o 'Por confirmar'.
+- En "eventos": revisa a fondo CANDIDATOS DE EVENTOS Y SHOWCASES. Extrae TODOS los eventos distintos recientes o próximos sin duplicar el mismo evento. Convierte horarios PT/EST/CET a hora de Uruguay (UY, UTC-3; en diciembre PT + 5h = UY, ET + 2h = UY).
+- En "noticias": selecciona entre 20 y 24 noticias confirmadas relevantes y variadas de TITULARES RSS (traduce al español si vienen en inglés, conserva su URL exacta, descarta duplicados sobre el mismo anuncio e incluye al menos 6 noticias indies).
 - En "rumores": separa entre 4 y 8 rumores, filtraciones o reportes de insiders de TITULARES RSS, aclarando siempre que no están confirmados.
-- En "resumenes_juegos": mejora al español la descripción de los juegos conocidos de la lista (máximo 14 palabras cada uno).
+- En "resumenes_juegos": mejora al español la descripción de los juegos más relevantes de JUEGOS YA DETECTADOS (máximo 14 palabras cada uno).
 - En "aniversarios": incluye 4 a 6 efemérides reales ocurridas un {dia_mes}.
 
 JUEGOS YA DETECTADOS:
@@ -954,7 +1016,7 @@ TITULARES RSS:
             print(f"[Gemini] '{modelo}' omitido: {str(e)[:160]}")
             time.sleep(2)
 
-    return None, "RAWG (Global+4 consolas) + Steam + RSS + Eventos"
+    return None, "RAWG (Global+4 consolas+Indies) + Steam + RSS + Eventos"
 
 
 def respaldo_sin_ia(rss_items):
@@ -997,21 +1059,34 @@ def normalizar_extra_editorial(ex, idx, claves_existentes):
         return None
     claves_existentes.add(cl)
 
-    texto_ex = f"{tit} {ex.get('resumen') or ''} {ex.get('fecha') or ''}"
-    fecha_menc, fecha_corta = extraer_fecha_mencionada_texto(texto_ex)
+    # Prioridad: primero parsear el campo 'fecha' explícito, recién después buscar en resumen
+    fecha_menc, fecha_corta = extraer_fecha_mencionada_texto(ex.get("fecha") or "")
+    if not fecha_menc:
+        fecha_menc, fecha_corta = extraer_fecha_mencionada_texto(f"{tit} {ex.get('resumen') or ''}")
+
     cat_sugerida = ex.get("categoria") if ex.get("categoria") in ("hoy", "semana", "reciente") else "semana"
 
     if fecha_menc:
+        diff = (hoy_date - fecha_menc).days
+        # Descartar lanzamientos muy lejanos (> 14 días atrás o > 14 días adelante)
+        if diff > 14 or diff < -14:
+            return None
         fecha_final = fecha_corta
         cat_real = clasificar_por_fecha_real(fecha_menc)
-        cat_final = cat_real if cat_real else cat_sugerida
+        cat_final = cat_real if cat_real else ("semana" if diff < 0 else "reciente")
     else:
         fecha_cruda = (ex.get("fecha") or "").strip()
-        if fecha_cruda.lower() in ("por confirmar", "esta semana", "tba", "próximamente"):
+        if fecha_cruda.lower() in ("por confirmar", "esta semana", "tba", "próximamente", "hoy"):
             fecha_final = "Por confirmar" if fecha_cruda.lower() == "tba" else fecha_cruda
         else:
             fecha_final = "Por confirmar"
         cat_final = cat_sugerida
+
+    plats = ex.get("plataformas")
+    if isinstance(plats, str):
+        plats = [p.strip() for p in plats.split(",") if p.strip()]
+    elif not isinstance(plats, list) or not plats:
+        plats = ["PC", "PS5", "Switch", "Xbox"]
 
     q = urllib.parse.quote_plus(tit)
     return {
@@ -1019,14 +1094,37 @@ def normalizar_extra_editorial(ex, idx, claves_existentes):
         "titulo": tit,
         "fecha": fecha_final,
         "categoria": cat_final,
-        "plataformas": ex.get("plataformas") or ["PC", "PS5", "Switch", "Xbox"],
+        "plataformas": plats,
         "genero": ex.get("genero") or "Videojuego",
         "indie": bool(ex.get("indie", False)),
         "resumen": ex.get("resumen") or "Estreno o expansión destacada de la semana.",
         "urlTienda": f"https://store.steampowered.com/search/?term={q}",
         "urlVandal": f"https://vandal.elespanol.com/buscar?q={q}",
         "urlTrailer": f"https://www.youtube.com/results?search_query={q}+official+trailer",
+        "_score": 900,  # Prioridad editorial dentro de su propia categoría
     }
+
+
+def limpiar_lista_editorial(items, prefix):
+    """Deduplica y valida ítems devueltos por Gemini para evitar URLs rotas o duplicados."""
+    out = []
+    vistos_claves = set()
+    vistos_tokens = []
+    for it in (items or []):
+        if not isinstance(it, dict):
+            continue
+        tit = (it.get("titulo") or "").strip()
+        if not tit or es_duplicado_por_similitud(tit, vistos_claves, vistos_tokens):
+            continue
+        url = (it.get("url") or "").strip()
+        if url and not re.match(r"^https?://", url, re.IGNORECASE):
+            url = ""
+        clone = dict(it)
+        clone["id"] = f"{prefix}-{len(out) + 1}"
+        clone["titulo"] = tit
+        clone["url"] = url
+        out.append(clone)
+    return out
 
 
 # --- EJECUCIÓN PRINCIPAL ---
@@ -1052,27 +1150,33 @@ if curado:
         norm = normalizar_extra_editorial(ex, idx, claves_existentes)
         if norm:
             nuevos_extras.append(norm)
-    lanzamientos = nuevos_extras + lanzamientos
 
-    noticias = curado.get("noticias") or []
-    rumores = curado.get("rumores") or []
-    eventos = curado.get("eventos") or []
+    lanzamientos = nuevos_extras + lanzamientos
+    noticias = limpiar_lista_editorial(curado.get("noticias"), "not")
+    rumores = limpiar_lista_editorial(curado.get("rumores"), "rum")
+    eventos = limpiar_lista_editorial(curado.get("eventos"), "ev")
     aniversarios = curado.get("aniversarios") or []
 else:
     noticias, rumores = respaldo_sin_ia(rss_items)
     eventos = respaldo_eventos_sin_ia(candidatos_eventos)
     aniversarios = []
 
+# Reordenar lanzamientos limpiamente por categoría y relevancia, limpiando _score
+orden_cat = {"hoy": 0, "semana": 1, "reciente": 2}
+lanzamientos.sort(key=lambda x: (orden_cat.get(x.get("categoria"), 9), -x.get("_score", 0)))
+for g in lanzamientos:
+    g.pop("_score", None)
+
 # Garantizar volumen mínimo de noticias, rumores y eventos si Gemini devolvió pocos
 if len(noticias) < 20 or len(rumores) < 3:
     not_fb, rum_fb = respaldo_sin_ia(rss_items)
-    urls_not = {n.get("url") for n in noticias}
+    urls_not = {n.get("url") for n in noticias if n.get("url")}
     for n in not_fb:
         if n["url"] not in urls_not and len(noticias) < 26:
             n["id"] = f"not-fb-{len(noticias) + 1}"
             noticias.append(n)
             urls_not.add(n["url"])
-    urls_rum = {r.get("url") for r in rumores}
+    urls_rum = {r.get("url") for r in rumores if r.get("url")}
     for r in rum_fb:
         if r["url"] not in urls_rum and len(rumores) < 8:
             r["id"] = f"rum-fb-{len(rumores) + 1}"
