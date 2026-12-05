@@ -21,7 +21,7 @@ def pedir_json(prompt, nombre_bloque, intentos=3):
         try:
             print(f"[{nombre_bloque}] Intento {intento}...")
             response = client.models.generate_content(
-                model="gemini-2.5-flash",
+                model="gemini-3.5-pro",
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     tools=[types.Tool(google_search=types.GoogleSearch())],
