@@ -61,7 +61,7 @@ GENEROS_ES = {
     "Early Access": "Acceso Anticipado",
 }
 
-# 25 medios confiables (español + industria global + consolas + indies)
+# 24 medios confiables (español + industria global + consolas + indies)
 RSS_FEEDS = [
     # Español
     ("Vandal", "https://vandal.elespanol.com/noticias.xml"),
@@ -90,6 +90,54 @@ RSS_FEEDS = [
     ("Rock Paper Shotgun", "https://www.rockpapershotgun.com/feed"),
     ("PC Gamer", "https://www.pcgamer.com/rss/"),
 ]
+
+# Consultas dedicadas a eventos y showcases vía Google News RSS (gratis, sin API key)
+CONSULTAS_EVENTOS_GNEWS = [
+    (
+        "Eventos Globales",
+        '("The Game Awards" OR "Nintendo Direct" OR "State of Play" OR "Xbox Showcase" OR "Day of the Devs" OR "PC Gaming Show" OR "Future Games Show" OR "Summer Game Fest") (schedule OR date OR watch OR time OR showcase) when:14d',
+        "en-US", "US", "US:en"
+    ),
+    (
+        "Showcases Indies y Latam",
+        '("Latin American Games Showcase" OR "LAGS Awards" OR "Women-Led Games" OR "Wholesome Snack" OR "Wholesome Direct" OR "Indie World" OR "Triple-i Initiative" OR "Devolver Direct" OR "MIX Showcase" OR "Guerrilla Collective") when:14d',
+        "en-US", "US", "US:en"
+    ),
+    (
+        "Eventos en Español",
+        '("Latin American Games Showcase" OR "LAGS Awards" OR "The Game Awards" OR "Nintendo Direct" OR "State of Play" OR "Wholesome Snack" OR "Women-Led Games" OR "showcase videojuegos") (fecha OR horario OR cuando OR ver) when:14d',
+        "es-419", "UY", "UY:es-419"
+    ),
+]
+
+# Familias de eventos para agrupar y evitar duplicados en el respaldo sin IA
+EVENTOS_CONOCIDOS = [
+    ("the-game-awards", "The Game Awards", ("the game awards", "tga 202")),
+    ("lags", "LAGS / Latin American Games Showcase", ("latin american games showcase", "lags awards", "lags 202")),
+    ("women-led", "Women-Led Games Showcase", ("women-led games", "women led games")),
+    ("wholesome", "Wholesome Snack / Direct", ("wholesome snack", "wholesome direct")),
+    ("day-of-the-devs", "Day of the Devs", ("day of the devs",)),
+    ("nintendo-direct", "Nintendo Direct", ("nintendo direct", "indie world", "partner showcase")),
+    ("state-of-play", "PlayStation State of Play", ("state of play", "playstation showcase")),
+    ("xbox-showcase", "Xbox Showcase / Direct", ("xbox games showcase", "xbox partner preview", "developer_direct", "developer direct")),
+    ("pc-gaming-show", "PC Gaming Show", ("pc gaming show",)),
+    ("future-games-show", "Future Games Show", ("future games show",)),
+    ("summer-game-fest", "Summer Game Fest", ("summer game fest",)),
+    ("triple-i", "The Triple-i Initiative", ("triple-i", "triple i initiative")),
+    ("devolver", "Devolver Direct", ("devolver direct",)),
+    ("gamescom", "Gamescom / Opening Night Live", ("gamescom", "opening night live")),
+    ("tgs", "Tokyo Game Show", ("tokyo game show",)),
+    ("mix-showcase", "The MIX Showcase", ("mix showcase", "the mix")),
+    ("guerrilla", "Guerrilla Collective", ("guerrilla collective",)),
+]
+
+PALABRAS_EVENTO = (
+    "showcase", "game awards", "lags awards", "latin american games", "women-led",
+    "wholesome snack", "wholesome direct", "day of the devs", "nintendo direct",
+    "indie world", "state of play", "developer direct", "pc gaming show",
+    "future games show", "summer game fest", "gamescom", "tokyo game show",
+    "triple-i", "devolver direct", "livestream", "horario", "cómo ver", "how to watch"
+)
 
 MEDIOS_CONSOLAS = {"Push Square", "Nintendo Life", "Pure Xbox"}
 CLAVES_REPASO_ESTRENOS = (
@@ -132,6 +180,13 @@ def formatear_fecha_corta(iso_date):
 
 def normalizar_clave(titulo):
     return re.sub(r"\W+", "", (titulo or "").lower())
+
+
+def limpiar_html(texto):
+    t = html.unescape(texto or "")
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
 
 
 def mapear_plataformas(item, plat_forzada=None):
@@ -258,7 +313,7 @@ def sumar_estrenos_steam(lanzamientos_map):
                 if "PC" not in lanzamientos_map[clave]["plataformas"]:
                     lanzamientos_map[clave]["plataformas"].append("PC")
                 lanzamientos_map[clave]["urlTienda"] = f"https://store.steampowered.com/app/{appid}/"
-                if meta["top_seller"] and "Más vendido" not in lanzamientos_map[clave]["resumen"]:
+                if meta["top_seller"] and "Top ventas" not in lanzamientos_map[clave]["resumen"]:
                     lanzamientos_map[clave]["resumen"] = "Top ventas en Steam · " + lanzamientos_map[clave]["resumen"]
                 continue
 
@@ -303,7 +358,6 @@ def construir_lanzamientos():
         ("wish", en_8_iso, en_365_iso, 6),
     ]
 
-    # Consultas separadas por plataforma en paralelo (4 consolas x 4 rangos)
     tareas = []
     with ThreadPoolExecutor(max_workers=6) as ex:
         for plat_nombre, plat_id in PLATAFORMAS_RAWG:
@@ -368,10 +422,8 @@ def construir_lanzamientos():
                         "_score": score,
                     }
 
-    # Sumar estrenos y top ventas recientes de Steam
     sumar_estrenos_steam(lanzamientos_map)
 
-    # Ordenar cada categoría por relevancia (_score) y asignar IDs limpios
     orden_cat = {"hoy": 0, "semana": 1, "reciente": 2}
     lanzamientos_ordenados = sorted(
         lanzamientos_map.values(),
@@ -383,7 +435,6 @@ def construir_lanzamientos():
         item["id"] = item.get("id") or f"lan-{item['categoria']}-{idx}"
         lanzamientos.append(item)
 
-    # Ordenar wishlisteados por popularidad (manteniendo representación de las 4 plataformas)
     wish_ordenados = sorted(wish_map.values(), key=lambda x: -x.get("_score", 0))[:20]
     wishlisteados = []
     for idx, w in enumerate(wish_ordenados, 1):
@@ -394,31 +445,26 @@ def construir_lanzamientos():
         wishlisteados.append(w)
 
     print(
-        f"[Lanzamientos] {len(lanzamientos)} estrenos (por consola + Steam) "
+        f"[Lanzamientos] {len(lanzamientos)} estrenos (4 consolas + Steam) "
         f"y {len(wishlisteados)} wishlisteados."
     )
     return lanzamientos, wishlisteados
 
 
-def limpiar_html(texto):
-    t = html.unescape(texto or "")
-    t = re.sub(r"<[^>]+>", " ", t)
-    t = re.sub(r"\s+", " ", t).strip()
-    return t
-
-
-def leer_un_rss(fuente, url):
+def leer_un_rss(fuente, url, max_items=8):
     lista_f = []
     try:
         xml_txt = http_get(url, timeout=10)
         root = ET.fromstring(xml_txt)
         nodos = [el for el in root.iter() if el.tag.split("}")[-1] in ("item", "entry")]
         for nodo in nodos:
-            if len(lista_f) >= 8:
+            if len(lista_f) >= max_items:
                 break
             titulo = ""
             link = ""
             desc = ""
+            pub = ""
+            source_name = ""
             for child in nodo:
                 tag = child.tag.split("}")[-1]
                 if tag == "title" and not titulo:
@@ -427,12 +473,17 @@ def leer_un_rss(fuente, url):
                     link = (child.attrib.get("href") or child.text or "").strip()
                 elif tag in ("description", "summary") and not desc:
                     desc = limpiar_html(child.text)[:240]
+                elif tag in ("pubDate", "published", "updated") and not pub:
+                    pub = (child.text or "").strip()
+                elif tag == "source" and not source_name:
+                    source_name = limpiar_html(child.text)
             if titulo and link:
                 lista_f.append({
                     "titulo": titulo,
-                    "resumen": desc or "Noticia reciente de la industria.",
-                    "fuente": fuente,
+                    "resumen": desc or "Novedad reciente de la industria.",
+                    "fuente": source_name or fuente,
                     "url": link,
+                    "pub": pub,
                 })
     except Exception as e:
         print(f"[RSS] Omitido {fuente}: {str(e)[:90]}")
@@ -443,13 +494,12 @@ def obtener_rss_noticias():
     """Lee todos los feeds RSS en paralelo y los intercala para variedad máxima."""
     resultados_por_fuente = {}
     with ThreadPoolExecutor(max_workers=12) as ex:
-        futuros = [ex.submit(leer_un_rss, fuente, url) for fuente, url in RSS_FEEDS]
+        futuros = [ex.submit(leer_un_rss, fuente, url, 8) for fuente, url in RSS_FEEDS]
         for fut in as_completed(futuros):
             fuente, lista_f = fut.result()
             if lista_f:
                 resultados_por_fuente[fuente] = lista_f
 
-    # Mantener orden base de RSS_FEEDS e intercalar (round-robin)
     listas_ordenadas = [resultados_por_fuente[f] for f, _ in RSS_FEEDS if f in resultados_por_fuente]
     intercalados = []
     max_len = max((len(x) for x in listas_ordenadas), default=0)
@@ -458,7 +508,6 @@ def obtener_rss_noticias():
             if i < len(lista_f):
                 intercalados.append(lista_f[i])
 
-    # Detectar notas de repasos de estrenos en PS Store / eShop / Xbox
     repasos_consola = [
         it for it in intercalados
         if it["fuente"] in MEDIOS_CONSOLAS
@@ -472,24 +521,128 @@ def obtener_rss_noticias():
     return intercalados, repasos_consola
 
 
+def obtener_candidatos_eventos(rss_items):
+    """Rastrea showcases y eventos en profundidad vía Google News RSS + los 24 medios RSS."""
+    candidatos = []
+    vistos_url = set()
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        futuros = []
+        for nombre, query, hl, gl, ceid in CONSULTAS_EVENTOS_GNEWS:
+            url = (
+                "https://news.google.com/rss/search?"
+                f"q={urllib.parse.quote_plus(query)}&hl={hl}&gl={gl}&ceid={ceid}"
+            )
+            futuros.append(ex.submit(leer_un_rss, nombre, url, 12))
+
+        for fut in as_completed(futuros):
+            _, lista = fut.result()
+            for it in lista:
+                if it["url"] not in vistos_url:
+                    vistos_url.add(it["url"])
+                    candidatos.append(it)
+
+    # Sumar menciones de eventos detectadas en los 24 feeds RSS propios
+    for it in rss_items:
+        texto = (it["titulo"] + " " + it["resumen"]).lower()
+        if any(p in texto for p in PALABRAS_EVENTO):
+            if it["url"] not in vistos_url:
+                vistos_url.add(it["url"])
+                candidatos.append(it)
+
+    print(f"[Eventos] {len(candidatos)} notas candidatas de showcases/eventos encontradas.")
+    return candidatos
+
+
+def detectar_familia_evento(texto):
+    tl = (texto or "").lower()
+    for slug, nombre_limpio, claves in EVENTOS_CONOCIDOS:
+        if any(c in tl for c in claves):
+            return slug, nombre_limpio
+    return None, None
+
+
+def extraer_fecha_evento_texto(texto, pub=""):
+    """Intenta rescatar una fecha visible del titular/resumen o cae en la fecha de publicación."""
+    t = texto or ""
+    patron_es = re.search(
+        r"\b(\d{1,2}\s+de\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))\b",
+        t, re.IGNORECASE
+    )
+    if patron_es:
+        return patron_es.group(1)
+    patron_en = re.search(
+        r"\b((?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2})\b",
+        t, re.IGNORECASE
+    )
+    if patron_en:
+        return patron_en.group(1)
+    if pub:
+        # Formato RSS típico: "Thu, 04 Dec 2026 ..."
+        m_pub = re.search(r"(\d{1,2}\s+[A-Za-z]{3}\s+\d{4})", pub)
+        if m_pub:
+            return f"Anunciado {m_pub.group(1)}"
+    return "Próximamente / En curso"
+
+
+def respaldo_eventos_sin_ia(candidatos_eventos):
+    """Agrupa y limpia eventos reales detectados sin duplicar el mismo showcase."""
+    eventos = []
+    familias_vistas = set()
+    titulos_vistos = set()
+
+    for it in candidatos_eventos:
+        texto = f"{it['titulo']} {it['resumen']}"
+        slug, nombre_evento = detectar_familia_evento(texto)
+        if slug:
+            if slug in familias_vistas:
+                continue
+            familias_vistas.add(slug)
+            titulo_limpio = nombre_evento
+        else:
+            # Solo aceptar eventos no catalogados si su titular menciona explícitamente showcase/awards/direct
+            tl = it["titulo"].lower()
+            if not any(k in tl for k in ("showcase", "awards", "direct", "fest", "state of play", "evento")):
+                continue
+            clave_t = normalizar_clave(it["titulo"])[:34]
+            if clave_t in titulos_vistos:
+                continue
+            titulos_vistos.add(clave_t)
+            titulo_limpio = it["titulo"].split(" - ")[0].strip()
+
+        fecha_ev = extraer_fecha_evento_texto(texto, it.get("pub", ""))
+        resumen_ev = it["titulo"].split(" - ")[0].strip()
+        if it.get("fuente"):
+            resumen_ev = f"{resumen_ev} (vía {it['fuente']})."
+
+        eventos.append({
+            "id": f"ev-{len(eventos) + 1}",
+            "titulo": titulo_limpio,
+            "fecha": fecha_ev,
+            "resumen": resumen_ev[:220],
+            "url": it["url"],
+        })
+        if len(eventos) >= 8:
+            break
+
+    return eventos
+
+
 def es_texto_rumor(texto):
     tl = (texto or "").lower()
     return any(p in tl for p in PALABRAS_RUMOR)
 
 
-def curar_con_gemini(lanzamientos, rss_items, repasos_consola):
-    """1 sola llamada a Gemini SIN GoogleSearch para curar, traducir y detectar estrenos extra de consola."""
+def curar_con_gemini(lanzamientos, rss_items, repasos_consola, candidatos_eventos):
+    """1 sola llamada a Gemini SIN GoogleSearch para curar noticias, rumores, eventos y aniversarios."""
     if not GEMINI_KEY:
-        return None, "RAWG (4 consolas) + Steam + RSS"
+        return None, "RAWG (4 consolas) + Steam + RSS + Eventos"
 
     client = genai.Client(api_key=GEMINI_KEY)
+    # Lista acotada a los modelos principales para evitar esperas largas si la cuota diaria llegó a 0
     modelos_preferidos = [
         "gemini-4-neon",
-        "gemini-4-carbon",
-        "gemini-4-hydrogen",
         "gemini-3.8-flash",
-        "gemini-3.7-flash",
-        "gemini-3.6-flash",
         "gemini-3.5-flash",
         "gemini-3.5-flash-lite",
     ]
@@ -500,19 +653,24 @@ def curar_con_gemini(lanzamientos, rss_items, repasos_consola):
 
     lista_juegos = "\n".join([
         f"- {g['id']}: {g['titulo']} ({', '.join(g['plataformas'])}, {g['genero']})"
-        for g in lanzamientos[:30]
+        for g in lanzamientos[:28]
     ])
     lista_repasos = "\n".join([
         f"- ({r['fuente']}) {r['titulo']} | {r['resumen']}"
         for r in repasos_consola
     ]) or "Sin repasos específicos hoy."
+    lista_eventos = "\n".join([
+        f"- ({e['fuente']} | {e.get('pub', '')}) {e['titulo']} | {e['resumen'][:140]} | URL: {e['url']}"
+        for e in candidatos_eventos[:24]
+    ]) or "Sin notas de eventos."
     lista_rss = "\n".join([
-        f"- [{i}] ({n['fuente']}) {n['titulo']} | {n['resumen'][:120]} | URL: {n['url']}"
+        f"- [{i}] ({n['fuente']}) {n['titulo']} | {n['resumen'][:115]} | URL: {n['url']}"
         for i, n in enumerate(seleccion_rss)
     ])
 
     prompt = f"""
-Hoy es {fecha_str} ({dia_mes}). Actúa como editor jefe de videojuegos en español para Pixel Vessel.
+Hoy es {fecha_str} ({dia_mes}), zona horaria Uruguay (UTC-3).
+Actúa como editor jefe de videojuegos en español para Pixel Vessel.
 Con la información de abajo, devuelve ÚNICAMENTE un JSON válido (sin markdown ni texto extra):
 
 {{
@@ -521,7 +679,7 @@ Con la información de abajo, devuelve ÚNICAMENTE un JSON válido (sin markdown
   }},
   "lanzamientos_extra_consola": [
     {{
-      "titulo": "Nombre exacto del juego mencionado en los repasos de PS Store/eShop/Xbox que no esté en JUEGOS",
+      "titulo": "Nombre exacto del juego mencionado en REPASOS DE CONSOLAS que falte en JUEGOS",
       "fecha": "{ahora.day} {MESES_ES[ahora.month - 1]}",
       "categoria": "hoy | semana | reciente",
       "plataformas": ["PS5"],
@@ -552,10 +710,10 @@ Con la información de abajo, devuelve ÚNICAMENTE un JSON válido (sin markdown
   "eventos": [
     {{
       "id": "ev-1",
-      "titulo": "Evento o showcase real cercano a {fecha_str}",
-      "fecha": "Fecha y hora en Uruguay (UY) si se conoce",
-      "resumen": "Qué presenta",
-      "url": "https://thegameawards.com/"
+      "titulo": "Nombre oficial del evento o showcase (sin repetir el mismo evento)",
+      "fecha": "Fecha y hora convertida a Uruguay (UY, UTC-3) si aparece horario",
+      "resumen": "Qué presenta, cuántos juegos/estrenos y dónde verlo",
+      "url": "URL exacta de la nota o sitio oficial"
     }}
   ],
   "aniversarios": [
@@ -568,7 +726,8 @@ Con la información de abajo, devuelve ÚNICAMENTE un JSON válido (sin markdown
   ]
 }}
 
-REGLAS:
+REGLAS ESTRICTAS:
+- En "eventos": revisa a fondo CANDIDATOS DE EVENTOS Y SHOWCASES. Extrae TODOS los eventos distintos recientes o próximos (ej: LAGS Awards / Latin American Games Showcase, Women-Led Games, Wholesome Snack, Day of the Devs, The Game Awards, Nintendo Direct, State of Play, Xbox Showcase, etc.) sin duplicar el mismo evento. Convierte horarios PT/EST/CET a hora de Uruguay (UY, UTC-3; en diciembre PT + 5h = UY, ET + 2h = UY).
 - En "noticias": selecciona entre 24 y 28 noticias confirmadas relevantes y variadas de TITULARES RSS (traduce al español si vienen en inglés, conserva su URL exacta, sin repetir temas e incluyendo al menos 6 noticias indies).
 - En "rumores": separa entre 4 y 8 rumores, filtraciones o reportes de insiders de TITULARES RSS, aclarando siempre que no están confirmados.
 - En "lanzamientos_extra_consola": extrae hasta 5 juegos concretos mencionados en REPASOS DE CONSOLAS que falten en JUEGOS (si no hay nombres claros, devuelve []).
@@ -582,13 +741,16 @@ JUEGOS:
 REPASOS DE CONSOLAS (PS Store / eShop / Xbox):
 {lista_repasos}
 
+CANDIDATOS DE EVENTOS Y SHOWCASES:
+{lista_eventos}
+
 TITULARES RSS:
 {lista_rss}
 """
 
     for modelo in modelos_preferidos:
         try:
-            print(f"[Gemini] Probando '{modelo}' (sin GoogleSearch)...")
+            print(f"[Gemini] Probando '{modelo}'...")
             resp = client.models.generate_content(
                 model=modelo,
                 contents=prompt,
@@ -605,12 +767,12 @@ TITULARES RSS:
                 raise ValueError("Respuesta sin JSON válido")
             curado = json.loads(match.group(0))
             print(f"[Gemini] Curación exitosa con '{modelo}'.")
-            return curado, f"RAWG + Steam + RSS + {modelo}"
+            return curado, f"RAWG + Steam + RSS + Eventos + {modelo}"
         except Exception as e:
             print(f"[Gemini] '{modelo}' omitido: {str(e)[:160]}")
             time.sleep(2)
 
-    return None, "RAWG (4 consolas) + Steam + RSS"
+    return None, "RAWG (4 consolas) + Steam + RSS + Eventos"
 
 
 def respaldo_sin_ia(rss_items):
@@ -650,7 +812,8 @@ def respaldo_sin_ia(rss_items):
 # --- EJECUCIÓN PRINCIPAL ---
 lanzamientos, wishlisteados = construir_lanzamientos()
 rss_items, repasos_consola = obtener_rss_noticias()
-curado, modelo_usado = curar_con_gemini(lanzamientos, rss_items, repasos_consola)
+candidatos_eventos = obtener_candidatos_eventos(rss_items)
+curado, modelo_usado = curar_con_gemini(lanzamientos, rss_items, repasos_consola, candidatos_eventos)
 
 if curado:
     resumenes_map = curado.get("resumenes_juegos") or {}
@@ -660,7 +823,6 @@ if curado:
         if g["id"] in resumenes_map and resumenes_map[g["id"]]:
             g["resumen"] = resumenes_map[g["id"]]
 
-    # Incorporar estrenos extra rescatados de Push Square / Nintendo Life / Pure Xbox
     for idx, ex in enumerate(curado.get("lanzamientos_extra_consola") or [], 1):
         tit = (ex.get("titulo") or "").strip()
         cl = normalizar_clave(tit)
@@ -688,10 +850,10 @@ if curado:
     aniversarios = curado.get("aniversarios") or []
 else:
     noticias, rumores = respaldo_sin_ia(rss_items)
-    eventos = []
+    eventos = respaldo_eventos_sin_ia(candidatos_eventos)
     aniversarios = []
 
-# Garantizar volumen mínimo de noticias (26-28) y rumores si Gemini devolvió pocos
+# Garantizar volumen mínimo de noticias, rumores y eventos si Gemini devolvió pocos
 if len(noticias) < 22 or len(rumores) < 3:
     not_fb, rum_fb = respaldo_sin_ia(rss_items)
     urls_not = {n.get("url") for n in noticias}
@@ -706,6 +868,23 @@ if len(noticias) < 22 or len(rumores) < 3:
             r["id"] = f"rum-fb-{len(rumores) + 1}"
             rumores.append(r)
             urls_rum.add(r["url"])
+
+if len(eventos) < 3 and candidatos_eventos:
+    ev_fb = respaldo_eventos_sin_ia(candidatos_eventos)
+    familias_ya = {detectar_familia_evento(e.get("titulo", ""))[0] for e in eventos}
+    titulos_ya = {normalizar_clave(e.get("titulo", ""))[:24] for e in eventos}
+    for ev in ev_fb:
+        fam, _ = detectar_familia_evento(ev["titulo"])
+        cl = normalizar_clave(ev["titulo"])[:24]
+        if (fam and fam in familias_ya) or cl in titulos_ya:
+            continue
+        ev["id"] = f"ev-fb-{len(eventos) + 1}"
+        eventos.append(ev)
+        if fam:
+            familias_ya.add(fam)
+        titulos_ya.add(cl)
+        if len(eventos) >= 8:
+            break
 
 datos_finales = {
     "actualizado": f"{ahora.strftime('%d/%m/%Y %H:%M')} (UY)",
@@ -724,5 +903,5 @@ with open("datos.json", "w", encoding="utf-8") as f:
 print(
     f"OK [{modelo_usado}] -> "
     f"{len(lanzamientos)} lanzamientos, {len(wishlisteados)} wishlisteados, "
-    f"{len(noticias)} noticias, {len(rumores)} rumores."
+    f"{len(noticias)} noticias, {len(rumores)} rumores, {len(eventos)} eventos."
 )
