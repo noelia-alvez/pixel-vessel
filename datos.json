@@ -1,22 +1,7 @@
 {
-  "actualizado": "05/12/2026 16:54 (UY)",
-  "modelo": "RAWG + Steam + RSS + Eventos + gemini-3.8-flash",
+  "actualizado": "05/12/2026 17:07 (UY)",
+  "modelo": "RAWG + Steam + RSS + RSS(gemini-3.8-flash)",
   "lanzamientos": [
-    {
-      "id": "extra-ed-4",
-      "titulo": "Dressmaker",
-      "fecha": "5 dic",
-      "categoria": "hoy",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Simulación / v1.0",
-      "indie": true,
-      "resumen": "Actualización mayor que renueva por completo los talleres de costura y confección creativa.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Dressmaker",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Dressmaker",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Dressmaker+official+trailer"
-    },
     {
       "id": "steam-hoy-5615060",
       "titulo": "Cartel Cargo Simulator: Open World Tycoon",
@@ -27,7 +12,7 @@
       ],
       "genero": "Acción / Indie",
       "indie": true,
-      "resumen": "Simulador de gestión criminal y transporte en un mundo abierto repleto de riesgos.",
+      "resumen": "Simulador de mundo abierto donde gestionas rutas de transporte para un imperio criminal.",
       "urlTienda": "https://store.steampowered.com/app/5615060/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Cartel+Cargo+Simulator%3A+Open+World+Tycoon",
       "urlTrailer": "https://www.youtube.com/results?search_query=Cartel+Cargo+Simulator%3A+Open+World+Tycoon+official+trailer"
@@ -87,25 +72,10 @@
       ],
       "genero": "Casual / Indie",
       "indie": true,
-      "resumen": "Aventura relajante donde restauras ecosistemas naturales marchitos a su esplendor vegetal original.",
+      "resumen": "Aventura relajante de exploración centrada en restaurar la naturaleza en un entorno marchito.",
       "urlTienda": "https://store.steampowered.com/app/3419080/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=The+Regreening",
       "urlTrailer": "https://www.youtube.com/results?search_query=The+Regreening+official+trailer"
-    },
-    {
-      "id": "steam-hoy-4164330",
-      "titulo": "Oomi’s Nook",
-      "fecha": "5 dic",
-      "categoria": "hoy",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Estreno destacado en Steam (Casual / Indie).",
-      "urlTienda": "https://store.steampowered.com/app/4164330/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Oomi%E2%80%99s+Nook",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Oomi%E2%80%99s+Nook+official+trailer"
     },
     {
       "id": "steam-hoy-5598600",
@@ -123,6 +93,21 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=Pub+Brawl+official+trailer"
     },
     {
+      "id": "steam-hoy-4164330",
+      "titulo": "Oomi’s Nook",
+      "fecha": "5 dic",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/4164330/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Oomi%E2%80%99s+Nook",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Oomi%E2%80%99s+Nook+official+trailer"
+    },
+    {
       "id": "steam-hoy-5607090",
       "titulo": "RBQ",
       "fecha": "5 dic",
@@ -136,6 +121,21 @@
       "urlTienda": "https://store.steampowered.com/app/5607090/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=RBQ",
       "urlTrailer": "https://www.youtube.com/results?search_query=RBQ+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4763810",
+      "titulo": "Used Car Dealer Simulator",
+      "fecha": "5 dic",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Simulación",
+      "indie": false,
+      "resumen": "Simulador de gestión comercial donde compras, reparas y vendes coches de segunda mano.",
+      "urlTienda": "https://store.steampowered.com/app/4763810/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Used+Car+Dealer+Simulator",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Used+Car+Dealer+Simulator+official+trailer"
     },
     {
       "id": "steam-hoy-5533980",
@@ -153,36 +153,6 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=The+Plushie+Atelier+official+trailer"
     },
     {
-      "id": "steam-hoy-4763810",
-      "titulo": "Used Car Dealer Simulator",
-      "fecha": "5 dic",
-      "categoria": "hoy",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Simulación",
-      "indie": false,
-      "resumen": "Estreno destacado en Steam (Casual / Simulación).",
-      "urlTienda": "https://store.steampowered.com/app/4763810/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Used+Car+Dealer+Simulator",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Used+Car+Dealer+Simulator+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5556050",
-      "titulo": "Spot the Symbol",
-      "fecha": "5 dic",
-      "categoria": "hoy",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Estreno destacado en Steam (Casual / Indie).",
-      "urlTienda": "https://store.steampowered.com/app/5556050/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Spot+the+Symbol",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Spot+the+Symbol+official+trailer"
-    },
-    {
       "id": "steam-hoy-5265530",
       "titulo": "Reign of Hollow",
       "fecha": "5 dic",
@@ -198,8 +168,8 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=Reign+of+Hollow+official+trailer"
     },
     {
-      "id": "steam-hoy-5529360",
-      "titulo": "Saltwind: Idle Island Tycoon",
+      "id": "steam-hoy-5556050",
+      "titulo": "Spot the Symbol",
       "fecha": "5 dic",
       "categoria": "hoy",
       "plataformas": [
@@ -208,9 +178,9 @@
       "genero": "Casual / Indie",
       "indie": true,
       "resumen": "Estreno destacado en Steam (Casual / Indie).",
-      "urlTienda": "https://store.steampowered.com/app/5529360/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Saltwind%3A+Idle+Island+Tycoon",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Saltwind%3A+Idle+Island+Tycoon+official+trailer"
+      "urlTienda": "https://store.steampowered.com/app/5556050/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Spot+the+Symbol",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Spot+the+Symbol+official+trailer"
     },
     {
       "id": "steam-hoy-3369720",
@@ -258,52 +228,19 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=Stock+Den+official+trailer"
     },
     {
-      "id": "extra-ed-5",
-      "titulo": "Gran Turismo 7 - Family Mode Update",
-      "fecha": "10 dic",
-      "categoria": "semana",
-      "plataformas": [
-        "PS5"
-      ],
-      "genero": "Conducción / Actualización",
-      "indie": false,
-      "resumen": "Actualización gratuita que añade misiones infantiles y modalidades de conducción para toda la familia.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Gran+Turismo+7+-+Family+Mode+Update",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Gran+Turismo+7+-+Family+Mode+Update",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Gran+Turismo+7+-+Family+Mode+Update+official+trailer"
-    },
-    {
-      "id": "extra-ed-6",
-      "titulo": "MOUSE: P.I. For Hire - Invincible Trio DLC",
-      "fecha": "Esta semana",
-      "categoria": "semana",
+      "id": "steam-hoy-5529360",
+      "titulo": "Saltwind: Idle Island Tycoon",
+      "fecha": "5 dic",
+      "categoria": "hoy",
       "plataformas": [
         "PC"
       ],
-      "genero": "Shooter / DLC",
+      "genero": "Casual / Indie",
       "indie": true,
-      "resumen": "Expansión detectivesca con estética de animación clásica de los años treinta y nuevos casos.",
-      "urlTienda": "https://store.steampowered.com/search/?term=MOUSE%3A+P.I.+For+Hire+-+Invincible+Trio+DLC",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=MOUSE%3A+P.I.+For+Hire+-+Invincible+Trio+DLC",
-      "urlTrailer": "https://www.youtube.com/results?search_query=MOUSE%3A+P.I.+For+Hire+-+Invincible+Trio+DLC+official+trailer"
-    },
-    {
-      "id": "extra-ed-7",
-      "titulo": "Fortnite Infinite",
-      "fecha": "Esta semana",
-      "categoria": "semana",
-      "plataformas": [
-        "PC",
-        "PS5",
-        "Xbox",
-        "Switch"
-      ],
-      "genero": "Battle Royale",
-      "indie": false,
-      "resumen": "Nueva vertiente del battle royale que añade invasiones entre partidas y renovadas mecánicas.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Fortnite+Infinite",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Fortnite+Infinite",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Fortnite+Infinite+official+trailer"
+      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/5529360/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Saltwind%3A+Idle+Island+Tycoon",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Saltwind%3A+Idle+Island+Tycoon+official+trailer"
     },
     {
       "titulo": "Path of Exile 2",
@@ -314,26 +251,11 @@
       ],
       "genero": "Massively Multiplayer / Aventura",
       "indie": false,
-      "resumen": "Esperadísimo ARPG de acción oscura con nueva campaña profunda y combate visceral mejorado.",
+      "resumen": "Profundo juego de rol y acción oscura con combate visceral y enorme personalización.",
       "urlTienda": "https://store.steampowered.com/search/?term=Path+of+Exile+2",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Path+of+Exile+2",
       "urlTrailer": "https://www.youtube.com/results?search_query=Path+of+Exile+2+official+trailer",
       "id": "lan-semana-17"
-    },
-    {
-      "id": "steam-semana-5353020",
-      "titulo": "3D Printing Store Simulator",
-      "fecha": "6 dic",
-      "categoria": "semana",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Indie / Simulación",
-      "indie": true,
-      "resumen": "Estreno destacado en Steam (Indie / Simulación).",
-      "urlTienda": "https://store.steampowered.com/app/5353020/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=3D+Printing+Store+Simulator",
-      "urlTrailer": "https://www.youtube.com/results?search_query=3D+Printing+Store+Simulator+official+trailer"
     },
     {
       "id": "steam-semana-5532670",
@@ -366,6 +288,21 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=Beeline+official+trailer"
     },
     {
+      "id": "steam-semana-5353020",
+      "titulo": "3D Printing Store Simulator",
+      "fecha": "6 dic",
+      "categoria": "semana",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Indie / Simulación",
+      "indie": true,
+      "resumen": "Simulador de gestión donde administras tu propia tienda y encargos de impresión 3D.",
+      "urlTienda": "https://store.steampowered.com/app/5353020/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=3D+Printing+Store+Simulator",
+      "urlTrailer": "https://www.youtube.com/results?search_query=3D+Printing+Store+Simulator+official+trailer"
+    },
+    {
       "id": "steam-semana-4936590",
       "titulo": "THE WOLF OF TENGRI",
       "fecha": "6 dic",
@@ -379,21 +316,6 @@
       "urlTienda": "https://store.steampowered.com/app/4936590/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=THE+WOLF+OF+TENGRI",
       "urlTrailer": "https://www.youtube.com/results?search_query=THE+WOLF+OF+TENGRI+official+trailer"
-    },
-    {
-      "id": "steam-semana-5098280",
-      "titulo": "RIGGED2EXPLODE",
-      "fecha": "6 dic",
-      "categoria": "semana",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Indie",
-      "indie": true,
-      "resumen": "Estreno destacado en Steam (Acción / Indie).",
-      "urlTienda": "https://store.steampowered.com/app/5098280/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=RIGGED2EXPLODE",
-      "urlTrailer": "https://www.youtube.com/results?search_query=RIGGED2EXPLODE+official+trailer"
     },
     {
       "id": "steam-semana-5524610",
@@ -426,6 +348,21 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=The+Willing+official+trailer"
     },
     {
+      "id": "steam-semana-5098280",
+      "titulo": "RIGGED2EXPLODE",
+      "fecha": "6 dic",
+      "categoria": "semana",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Acción / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/5098280/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=RIGGED2EXPLODE",
+      "urlTrailer": "https://www.youtube.com/results?search_query=RIGGED2EXPLODE+official+trailer"
+    },
+    {
       "id": "steam-semana-5677630",
       "titulo": "RookTalk",
       "fecha": "6 dic",
@@ -451,7 +388,7 @@
       ],
       "genero": "Shooter / Acción",
       "indie": false,
-      "resumen": "Intenso shooter táctico cooperativo con combates futuristas contra implacables hordas mecánicas.",
+      "resumen": "Estreno en PC, PS5, Xbox.",
       "urlTienda": "https://store.steampowered.com/search/?term=Guns+of+Eschaton",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Guns+of+Eschaton",
       "urlTrailer": "https://www.youtube.com/results?search_query=Guns+of+Eschaton+official+trailer",
@@ -481,7 +418,7 @@
       ],
       "genero": "Videojuego",
       "indie": false,
-      "resumen": "Estreno en PC.",
+      "resumen": "Clásico simulador de carreras y transporte de mercancías en camiones de gran porte.",
       "urlTienda": "https://store.steampowered.com/search/?term=Rig%27n%27Roll%3A+GOLD",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Rig%27n%27Roll%3A+GOLD",
       "urlTrailer": "https://www.youtube.com/results?search_query=Rig%27n%27Roll%3A+GOLD+official+trailer",
@@ -548,51 +485,6 @@
       "id": "lan-semana-32"
     },
     {
-      "id": "extra-ed-1",
-      "titulo": "Blind Descent",
-      "fecha": "2 dic",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Supervivencia",
-      "indie": true,
-      "resumen": "Aventura de supervivencia subterránea en cavernas alienígenas procedurales lanzada en acceso anticipado.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Blind+Descent",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Blind+Descent",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Blind+Descent+official+trailer"
-    },
-    {
-      "id": "extra-ed-2",
-      "titulo": "Dune: Awakening - Blood And Ice Expansion",
-      "fecha": "2 dic",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "MMO / DLC",
-      "indie": false,
-      "resumen": "Expansión gratuita que incorpora biomas gélidos y desafíos extremos al MMO de Arrakis.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Dune%3A+Awakening+-+Blood+And+Ice+Expansion",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Dune%3A+Awakening+-+Blood+And+Ice+Expansion",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Dune%3A+Awakening+-+Blood+And+Ice+Expansion+official+trailer"
-    },
-    {
-      "id": "extra-ed-3",
-      "titulo": "The Spell Brigade - The Brotato Brigado DLC",
-      "fecha": "30 nov",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Roguelike / DLC",
-      "indie": true,
-      "resumen": "Colaboración caótica que une la acción de hechizos cooperativa con personajes de Brotato.",
-      "urlTienda": "https://store.steampowered.com/search/?term=The+Spell+Brigade+-+The+Brotato+Brigado+DLC",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=The+Spell+Brigade+-+The+Brotato+Brigado+DLC",
-      "urlTrailer": "https://www.youtube.com/results?search_query=The+Spell+Brigade+-+The+Brotato+Brigado+DLC+official+trailer"
-    },
-    {
       "id": "steam-reciente-2272360",
       "titulo": "Warhammer 40,000: Dawn of War IV",
       "fecha": "3 dic",
@@ -648,7 +540,7 @@
       ],
       "genero": "Plataformas",
       "indie": false,
-      "resumen": "Reinvención remasterizada del aclamado plataformas con renovados apartados gráficos y sonoros.",
+      "resumen": "Estreno en PC, PS5, Xbox.",
       "urlTienda": "https://store.steampowered.com/search/?term=Rayman+Legends+Retold",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Rayman+Legends+Retold",
       "urlTrailer": "https://www.youtube.com/results?search_query=Rayman+Legends+Retold+official+trailer",
@@ -665,7 +557,7 @@
       ],
       "genero": "Aventura / Acción",
       "indie": false,
-      "resumen": "Inquietante aventura de supervivencia y terror psicológico en instalaciones espaciales desoladas.",
+      "resumen": "Estreno en PC, PS5, Xbox.",
       "urlTienda": "https://store.steampowered.com/search/?term=Cronos%3A+Lazarus",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Cronos%3A+Lazarus",
       "urlTrailer": "https://www.youtube.com/results?search_query=Cronos%3A+Lazarus+official+trailer",
@@ -979,265 +871,260 @@
   ],
   "noticias": [
     {
-      "id": "not-1",
-      "titulo": "Activision adquiere Methodical Games para liderar el desarrollo del próximo Halo",
-      "tipo": "Industria",
-      "resumen": "El estudio fundado por veteranos de la industria asume las riendas de la emblemática franquicia del Jefe Maestro.",
-      "fuente": "GamesIndustry.biz",
-      "url": "https://www.gamesindustry.biz/activision-acquires-methodical-games-to-lead-development-on-next-halo-title"
-    },
-    {
-      "id": "not-2",
-      "titulo": "Resident Evil Veronica se mostrará oficialmente en The Game Awards 2026",
-      "tipo": "Industria",
-      "resumen": "Geoff Keighley y Capcom confirman un nuevo vistazo a la esperada entrega durante la gala.",
-      "fuente": "Push Square",
-      "url": "https://www.pushsquare.com/news/2026/12/capcoms-bringing-resident-evil-veronica-to-the-game-awards"
-    },
-    {
-      "id": "not-3",
-      "titulo": "The Talos Principle III confirma lanzamiento en consolas Xbox Series X/S",
-      "tipo": "Industria",
-      "resumen": "Devolver Digital y CromaTeam extienden el estreno del complejo juego de puzles filosóficos a las plataformas de Microsoft.",
-      "fuente": "Eurogamer ES",
-      "url": "https://www.eurogamer.es/the-talos-principle-iii-tendra-tambien-version-para-xbox-series-xs"
-    },
-    {
-      "id": "not-4",
-      "titulo": "Marvel's Lobezno estrena modo de muerte permanente y trajes clásicos en PS5",
-      "tipo": "Industria",
-      "resumen": "Insomniac Games lanza una actualización con desafíos de pesadilla, trajes animados y ajustes profundos al combate visceral.",
-      "fuente": "PlayStation Blog ES",
-      "url": "https://blog.es.playstation.com/2026/12/04/la-actualizacion-de-diciembre-de-marvel-lobezno-llega-hoy-con-opciones-de-combate-ampliadas-modo-muerte-permanente-y-mucho-mas/"
-    },
-    {
-      "id": "not-5",
-      "titulo": "Power Rangers: Battle for the Grid retira su venta digital y cerrará servidores",
-      "tipo": "Industria",
-      "resumen": "El título de lucha interplataforma cesa su disponibilidad en tiendas y apagará sus servicios online a finales de mes.",
-      "fuente": "Kotaku",
-      "url": "https://kotaku.com/power-rangersfighting-game-to-end-service-this-month-immediately-delisting-from-digital-purchase-2001005237"
-    },
-    {
-      "id": "not-6",
-      "titulo": "El 45% de los menores británicos gasta en cajas de botín según estudio del gobierno",
-      "tipo": "Industria",
-      "resumen": "El regulador británico implementará un plan de cuatro puntos para exigir mayores restricciones a las compañías.",
-      "fuente": "GamesIndustry.biz",
-      "url": "https://www.gamesindustry.biz/45-of-uk-children-spend-money-on-loot-boxes-according-to-government-research-four-point-plan-implemented-to-strengthen-safeguards"
-    },
-    {
-      "id": "not-7",
-      "titulo": "Director de Crusader Kings 3 admite uso de IA en eventos que no alcanzaron los estándares",
-      "tipo": "Industria",
-      "resumen": "Paradox Interactive afronta críticas de la comunidad tras detectarse textos generados artificialmente en su reciente actualización.",
-      "fuente": "Eurogamer",
-      "url": "https://www.eurogamer.net/crusader-kings-3-director-ai-new-scenes"
-    },
-    {
-      "id": "not-8",
-      "titulo": "Xbox introduce cambios técnicos en los sistemas de logros para simplificar desarrollos",
-      "tipo": "Industria",
-      "resumen": "Microsoft flexibiliza sus requisitos de certificación con el fin de agilizar la publicación de juegos independientes.",
-      "fuente": "AnaitGames",
-      "url": "https://www.anaitgames.com/podcast/recarga-activa/xbox-cambios-facilitar-desarrollo"
-    },
-    {
-      "id": "not-9",
-      "titulo": "Embark Studios asume el codesarrollo del shooter de extracción con zombis NAKWON",
-      "tipo": "Industria",
-      "resumen": "Los creadores de ARC Raiders unen fuerzas con Nexon para potenciar la propuesta de supervivencia táctica urbana.",
-      "fuente": "Insider Gaming",
-      "url": "https://insider-gaming.com/arc-raiders-dev-zombie-extraction-nexon/"
-    },
-    {
-      "id": "not-10",
-      "titulo": "EA SPORTS FC 27 homenajea la Premier League con David Silva y 50 leyendas históricas",
-      "tipo": "Industria",
-      "resumen": "La nueva campaña de Ultimate Team revive la época 2004-2016 e incorpora recompensas de la Liga BBVA MX.",
-      "fuente": "IGN Latam",
-      "url": "https://latam.ign.com/ea-sports-fc-27/115603/ea-sports-fc-27-anuncia-barclaysmen-de-la-premier-league-con-david-silva-como-nuevo-icono-y-mas-de-5"
-    },
-    {
-      "id": "not-11",
-      "titulo": "La tecnología de audio inalámbrico PlayStation Link llegará a periféricos de terceros",
-      "tipo": "Industria",
-      "resumen": "Sony amplía la compatibilidad de su protocolo de bajísima latencia a más fabricantes de accesorios para consolas.",
-      "fuente": "PlayStation Blog ES",
-      "url": "https://blog.es.playstation.com/2026/12/03/la-tecnologia-inalambrica-playstation-link-se-expande-a-mas-accesorios-de-gaming/"
-    },
-    {
-      "id": "not-12",
-      "titulo": "El estudio de Brendan Greene no logra subsistir tras el proyecto de mundo a escala terrestre",
-      "tipo": "Industria",
-      "resumen": "El creador original de PUBG lamenta el colapso financiero de su ambiciosa iniciativa independiente de simulación global.",
-      "fuente": "3DJuegos",
-      "url": "https://www.3djuegos.com/juegos/prologue-go-wayback/noticias/creador-pubg-sonaba-hacer-mundo-abierto-tamano-tierra-no-ha-podido-salvar-a-su-estudio"
-    },
-    {
-      "id": "not-13",
-      "titulo": "Veteranos de la industria alertan sobre la industrialización excesiva en la creación de videojuegos",
-      "tipo": "Industria",
-      "resumen": "Bing Gordon y Danny Bilson debaten sobre la adopción de herramientas de IA y los riesgos creativos en las producciones masivas.",
-      "fuente": "GamesIndustry.biz",
-      "url": "https://www.gamesindustry.biz/theyre-making-entertainment-in-a-factory-not-a-studio-veteran-execs-bing-gordon-and-danny-bilson-on-ai-tools-education-and-the-benefits-of-the-hollywood-model"
-    },
-    {
-      "id": "not-14",
-      "titulo": "La Call of Duty League 2027 sufre severos problemas técnicos en su arranque competitivo",
-      "tipo": "Industria",
-      "resumen": "El torneo oficial de Activision experimenta caídas y fallos en las salas de partida tras la reciente renuncia de su director general.",
-      "fuente": "Insider Gaming",
-      "url": "https://insider-gaming.com/cdl-2027-awful-start-technical-issues-dan-tsay/"
-    },
-    {
-      "id": "not-15",
-      "titulo": "Alientrap presenta Merky Bay, una acogedora aventura de sirenas para PC",
+      "titulo": "The Talos Principle III llegará también a Xbox Series X/S",
       "tipo": "Indie",
-      "resumen": "Los creadores de Wytchwood anuncian una entrañable travesía submarina enfocada en exploración relajante y resolución de misterios.",
+      "resumen": "Devolver Digital confirmó que la esperada secuela de acertijos filosóficos se lanzará también en plataformas de Microsoft.",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/the-talos-principle-iii-tendra-tambien-version-para-xbox-series-xs",
+      "id": "not-1"
+    },
+    {
+      "titulo": "The Regreening ya se encuentra disponible en PC a través de Steam",
+      "tipo": "Indie",
+      "resumen": "La aventura de restauración ecológica y exploración relajante debutó por sorpresa dos días antes de lo previsto.",
       "fuente": "Gematsu",
-      "url": "https://www.gematsu.com/2026/12/cozy-mermaid-adventure-game-merky-bay-announced-for-pc"
+      "url": "https://www.gematsu.com/2026/12/the-regreening-now-available",
+      "id": "not-2"
     },
     {
-      "id": "not-16",
-      "titulo": "Velvet: Borrowed Light fusiona plataformas de ritmo acelerado y simulación de citas",
+      "titulo": "Origame Digital aborda problemáticas globales desde Umurangi Generation hasta Penguin Colony",
       "tipo": "Indie",
-      "resumen": "The Good Stuff desvela una singular propuesta para PC que combina agilidad musical al estilo Guitar Hero con narrativa interactiva.",
-      "fuente": "Gematsu",
-      "url": "https://www.gematsu.com/2026/12/rhythm-platformer-dating-simulation-game-velvet-borrowed-light-announced-for-pc"
-    },
-    {
-      "id": "not-17",
-      "titulo": "Drinkbox Studios confirma que su próximo metroidvania debutará en la primavera de 2027",
-      "tipo": "Indie",
-      "resumen": "El aclamado equipo responsable de Guacamelee y Nobody Saves the World fija el periodo de estreno para su nuevo proyecto.",
-      "fuente": "Eurogamer ES",
-      "url": "https://www.eurogamer.es/el-proximo-metroidvania-de-los-creadores-de-guacamelee-saldra-en-primavera-de-2027"
-    },
-    {
-      "id": "not-18",
-      "titulo": "Broken Sword: The Smoking Mirror - Reforged llegará a principios de enero",
-      "tipo": "Indie",
-      "resumen": "Revolution Software concreta el lanzamiento de la remasterización 4K para la célebre aventura gráfica de George y Nico.",
-      "fuente": "Eurogamer ES",
-      "url": "https://www.eurogamer.es/broken-sword-the-smoking-mirror-reforged-se-publicara-en-enero"
-    },
-    {
-      "id": "not-19",
-      "titulo": "Origame Digital detalla Penguin Colony tras el impacto de Umurangi Generation",
-      "tipo": "Indie",
-      "resumen": "El estudio maorí explica cómo aborda problemas sociopolíticos globales a través del diseño de videojuegos independientes.",
+      "resumen": "El estudio indígena reflexiona sobre su trayectoria desarrollando títulos comprometidos con causas sociales y políticas.",
       "fuente": "Eurogamer",
-      "url": "https://www.eurogamer.net/umurangi-generation-penguin-colony-origame-digital-interview"
+      "url": "https://www.eurogamer.net/umurangi-generation-penguin-colony-origame-digital-interview",
+      "id": "not-3"
     },
     {
-      "id": "not-20",
-      "titulo": "Thousand Hells cautiva a la crítica como una de las sorpresas narrativas del año",
+      "titulo": "Thousand Hells destaca como una de las experiencias narrativas más ricas del año",
       "tipo": "Indie",
-      "resumen": "El roguelike narrativo destaca por sus giros argumentales impredecibles y su ambientación de tabernas medievales mágicas.",
+      "resumen": "La obra sorprende por su enfoque en relatos fantásticos repletos de giros impredecibles y folclore nórdico.",
       "fuente": "Rock Paper Shotgun",
-      "url": "https://www.rockpapershotgun.com/thousand-hells-is-this-years-most-charming-storyteller-with-a-bottomless-bag-of-twists"
+      "url": "https://www.rockpapershotgun.com/thousand-hells-is-this-years-most-charming-storyteller-with-a-bottomless-bag-of-twists",
+      "id": "not-4"
     },
     {
-      "id": "not-21",
-      "titulo": "The Regreening celebra su llegada a Steam adelantándose a su calendario previsto",
+      "titulo": "Los creadores de Guacamelee lanzarán su próximo metroidvania en 2027",
       "tipo": "Indie",
-      "resumen": "La pacífica aventura ecológica de reconstrucción botánica se publica por sorpresa dos días antes de lo proyectado.",
+      "resumen": "Drinkbox Studios anunció que su nuevo proyecto de plataformas y exploración debutará durante la primavera de 2027.",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/el-proximo-metroidvania-de-los-creadores-de-guacamelee-saldra-en-primavera-de-2027",
+      "id": "not-5"
+    },
+    {
+      "titulo": "Merky Bay presenta su relajante propuesta de exploración submarina para PC",
+      "tipo": "Indie",
+      "resumen": "Los desarrolladores de Wytchwood revelaron una aventura protagonizada por sirenas centrada en la interacción marina.",
       "fuente": "Gematsu",
-      "url": "https://www.gematsu.com/2026/12/the-regreening-now-available"
+      "url": "https://www.gematsu.com/2026/12/cozy-mermaid-adventure-game-merky-bay-announced-for-pc",
+      "id": "not-6"
+    },
+    {
+      "titulo": "Broken Sword: The Smoking Mirror – Reforged llegará en enero a consolas y PC",
+      "tipo": "Indie",
+      "resumen": "Revolution Software confirmó la fecha de lanzamiento para la remasterización gráfica de la clásica aventura gráfica.",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/broken-sword-the-smoking-mirror-reforged-se-publicara-en-enero",
+      "id": "not-7"
+    },
+    {
+      "titulo": "Everbloom confirma versiones para PlayStation 5 y Xbox Series",
+      "tipo": "Indie",
+      "resumen": "El simulador de granja social ampliará su alcance con un lanzamiento simultáneo en las principales consolas actuales.",
+      "fuente": "Gematsu",
+      "url": "https://www.gematsu.com/2026/12/everbloom-adds-ps5-xbox-series-versions",
+      "id": "not-8"
+    },
+    {
+      "titulo": "El actor de Brian en GTA 6 grabó más de 15.000 líneas de diálogo adicional",
+      "tipo": "Industria",
+      "resumen": "Stephen Root reveló la gigantesca cantidad de grabaciones necesarias para cubrir las múltiples situaciones reactivas del juego.",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/gta-6-brian-voice-actor-15000-lines-adr/",
+      "id": "not-9"
+    },
+    {
+      "titulo": "Embark Studios colaborará en el desarrollo de NAKWON: Last Paradise junto a Nexon",
+      "tipo": "Industria",
+      "resumen": "El equipo responsable de ARC Raiders sumará recursos al shooter de extracción y supervivencia contra zombis.",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/arc-raiders-dev-zombie-extraction-nexon/",
+      "id": "not-10"
+    },
+    {
+      "titulo": "La Call of Duty League 2027 debuta marcada por graves fallos técnicos",
+      "tipo": "Industria",
+      "resumen": "El circuito competitivo profesional enfrentó severos problemas de conexión semanas después de perder a su director general.",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/cdl-2027-awful-start-technical-issues-dan-tsay/",
+      "id": "not-11"
+    },
+    {
+      "titulo": "El estudio del creador de PUBG cesa actividades tras no sostener su mundo abierto",
+      "tipo": "Industria",
+      "resumen": "Brendan Greene no logró mantener la estructura operativa necesaria para su ambicioso proyecto a escala planetaria.",
+      "fuente": "3DJuegos",
+      "url": "https://www.3djuegos.com/juegos/prologue-go-wayback/noticias/creador-pubg-sonaba-hacer-mundo-abierto-tamano-tierra-no-ha-podido-salvar-a-su-estudio",
+      "id": "not-12"
+    },
+    {
+      "titulo": "Activision adquiere Methodical Games para liderar el próximo videojuego de Halo",
+      "tipo": "Industria",
+      "resumen": "La compañía sumó al estudio de veteranos con sede en Raleigh para asumir las riendas creativas de la franquicia.",
+      "fuente": "GamesIndustry.biz",
+      "url": "https://www.gamesindustry.biz/activision-acquires-methodical-games-to-lead-development-on-next-halo-title",
+      "id": "not-13"
+    },
+    {
+      "titulo": "Marvel: Lobezno estrena parche con modo Muerte permanente y mejoras de combate",
+      "tipo": "Industria",
+      "resumen": "Insomniac Games implementó trajes adicionales y nuevos desafíos extremos para los jugadores más experimentados.",
+      "fuente": "PlayStation Blog ES",
+      "url": "https://blog.es.playstation.com/2026/12/04/la-actualizacion-de-diciembre-de-marvel-lobezno-llega-hoy-con-opciones-de-combate-ampliadas-modo-muerte-permanente-y-mucho-mas/",
+      "id": "not-14"
+    },
+    {
+      "titulo": "Gran Turismo 7 sumará un Modo Familiar gratuito orientado a principiantes en PS5",
+      "tipo": "Industria",
+      "resumen": "Polyphony Digital añadirá misiones simplificadas diseñadas para facilitar las carreras conjuntas entre padres e hijos.",
+      "fuente": "Push Square",
+      "url": "https://www.pushsquare.com/news/2026/12/gran-turismo-7s-free-ps5-update-adds-family-mode-for-parents",
+      "id": "not-15"
+    },
+    {
+      "titulo": "Nueve juegos cerrarán servidores o serán retirados de tiendas de Xbox en diciembre",
+      "tipo": "Industria",
+      "resumen": "Microsoft confirmó la salida de catálogo y el fin de funcionalidades en línea para una serie de títulos antes de fin de año.",
+      "fuente": "Pure Xbox",
+      "url": "https://www.purexbox.com/news/2026/12/nine-xbox-delistings-and-server-closures-are-planned-for-december-2026",
+      "id": "not-16"
+    },
+    {
+      "titulo": "Xbox introduce modificaciones técnicas para simplificar el desarrollo en sus consolas",
+      "tipo": "Industria",
+      "resumen": "Los cambios incluyen ajustes en la integración de logros para optimizar los flujos de certificación de los creadores.",
+      "fuente": "AnaitGames",
+      "url": "https://www.anaitgames.com/podcast/recarga-activa/xbox-cambios-facilitar-desarrollo",
+      "id": "not-17"
+    },
+    {
+      "titulo": "EA SPORTS FC 27 incorpora la campaña Barclaysmen con David Silva como Ícono",
+      "tipo": "Industria",
+      "resumen": "El simulador deportivo celebra la época dorada de la Premier League sumando leyendas y contenidos para Ultimate Team.",
+      "fuente": "IGN Latam",
+      "url": "https://latam.ign.com/ea-sports-fc-27/115603/ea-sports-fc-27-anuncia-barclaysmen-de-la-premier-league-con-david-silva-como-nuevo-icono-y-mas-de-5",
+      "id": "not-18"
+    },
+    {
+      "titulo": "Housemarque explica el diseño narrativo de Arjun Devraj para Saros",
+      "tipo": "Industria",
+      "resumen": "El equipo finlandés detalló cómo colaboró con Rahul Kohli para construir un héroe alejado de los clichés tradicionales.",
+      "fuente": "PlayStation Blog ES",
+      "url": "https://blog.es.playstation.com/2026/12/04/saros-como-rahul-kohli-y-housemarque-hicieron-que-arjun-devraj-cobrara-vida/",
+      "id": "not-19"
+    },
+    {
+      "titulo": "Resident Evil Veronica se mostrará con nuevo avance en The Game Awards",
+      "tipo": "Industria",
+      "resumen": "Geoff Keighley ratificó que Capcom ofrecerá una mirada profunda a la reimaginación durante la transmisión del evento.",
+      "fuente": "Push Square",
+      "url": "https://www.pushsquare.com/news/2026/12/capcoms-bringing-resident-evil-veronica-to-the-game-awards",
+      "id": "not-20"
+    },
+    {
+      "titulo": "Reino Unido refuerza controles ante el gasto del 45% de menores en cajas de botín",
+      "tipo": "Industria",
+      "resumen": "El gobierno británico impulsará medidas regulatorias tras constatar deficiencias en las salvaguardas actuales de la industria.",
+      "fuente": "GamesIndustry.biz",
+      "url": "https://www.gamesindustry.biz/45-of-uk-children-spend-money-on-loot-boxes-according-to-government-research-four-point-plan-implemented-to-strengthen-safeguards",
+      "id": "not-21"
+    },
+    {
+      "titulo": "Power Rangers: Battle for the Grid será retirado de tiendas y cerrará sus servidores",
+      "tipo": "Industria",
+      "resumen": "El popular juego de lucha de 2019 culminará su ciclo comercial y dará de baja sus funciones multijugador este mes.",
+      "fuente": "Kotaku",
+      "url": "https://kotaku.com/power-rangersfighting-game-to-end-service-this-month-immediately-delisting-from-digital-purchase-2001005237",
+      "id": "not-22"
     }
   ],
   "rumores": [
     {
-      "id": "rum-1",
-      "titulo": "El tráiler de Marvel's Iron Man habría sido retirado de The Game Awards tras filtraciones",
-      "resumen": "Reportes indican que EA Motive canceló el debut oficial de su metraje en la ceremonia tras circular clips de jugabilidad no autorizados.",
+      "titulo": "Riot Games estaría desarrollando el juego de fútbol 'Project FLX' tras filtrarse clips (no confirmado)",
+      "tipo": "Industria",
+      "resumen": "Material audiovisual preliminar compartido en redes sociales apunta a una incursión no anunciada de la firma en el deporte rey.",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/riot-games-soccer-football-game-leak-project-flx/",
+      "id": "rum-1"
+    },
+    {
+      "titulo": "Marvel's Iron Man habría sido retirado de The Game Awards tras filtraciones de gameplay (no confirmado)",
+      "tipo": "Industria",
+      "resumen": "Informes de Bloomberg afirman que EA y Motive cancelaron a última hora el estreno oficial del tráiler previsto para la gala.",
       "fuente": "IGN Latam",
-      "url": "https://latam.ign.com/ea-motive-project/115598/marvels-iron-man-retirado-the-game-awards-filtracion-gameplay"
+      "url": "https://latam.ign.com/ea-motive-project/115598/marvels-iron-man-retirado-the-game-awards-filtracion-gameplay",
+      "id": "rum-2"
     },
     {
-      "id": "rum-2",
-      "titulo": "Filtración revela jugabilidad de 'Project FLX', el juego de fútbol competitivo de Riot Games",
-      "resumen": "Vídeos compartidos en redes sociales mostrarían una versión temprana del proyecto deportivo arcade en el que trabajaría la compañía.",
-      "fuente": "Insider Gaming",
-      "url": "https://insider-gaming.com/riot-games-soccer-football-game-leak-project-flx/"
-    },
-    {
-      "id": "rum-3",
-      "titulo": "Actor de The Walking Dead habría grabado extensas líneas de voz para GTA 6",
-      "resumen": "Declaraciones de un intérprete de la serie de televisión sugieren su participación directa en personajes secundarios del mundo abierto de Rockstar.",
-      "fuente": "Insider Gaming",
-      "url": "https://insider-gaming.com/gta-6-walking-dead-actor-role-reveal/"
-    },
-    {
-      "id": "rum-4",
-      "titulo": "Filtración apunta a una mecánica de 'Match Invasion' para la modalidad Fortnite Infinite",
-      "resumen": "Tráileres anticipados sugieren que los usuarios podrán invadir partidas activas de otros escuadrones dentro del nuevo ecosistema.",
-      "fuente": "Insider Gaming",
-      "url": "https://insider-gaming.com/fortnite-infinite-trailer-released-match-invasion-mechanic/"
-    },
-    {
-      "id": "rum-5",
-      "titulo": "Diseños filtrados revelan un presunto anime cancelado de Pokémon: Let’s Go",
-      "resumen": "Material gráfico inédito muestra conceptos de producción para una serie animada basada en la región de Kanto que no llegó a anunciarse.",
+      "titulo": "Aniplex prepararía un ambicioso juego de rol de acción y mundo abierto de Kimetsu no Yaiba (no confirmado)",
+      "tipo": "Industria",
+      "resumen": "Reportes señalan que la productora busca financiar un proyecto AAA de gran envergadura basado en la popular licencia de cazademonios.",
       "fuente": "Nintenderos",
-      "url": "https://www.nintenderos.com/2026/12/sale-a-la-luz-un-anime-descartado-de-pokemon-lets-go-con-disenos-ineditos/"
+      "url": "https://www.nintenderos.com/2026/12/aniplex-prepararia-un-juego-aaa-de-mundo-abierto-de-kimetsu-no-yaiba/",
+      "id": "rum-3"
+    },
+    {
+      "titulo": "Fortnite Infinite incluiría una mecánica de invasión de partidas según filtraciones (no confirmado)",
+      "tipo": "Industria",
+      "resumen": "Tráilers y datos no oficiales sugieren que los jugadores podrán irrumpir en partidas ajenas mediante un modo inédito.",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/fortnite-infinite-trailer-released-match-invasion-mechanic/",
+      "id": "rum-4"
+    },
+    {
+      "titulo": "Insiders proyectan la lista de sorpresas rumoreadas para The Game Awards 2026 (no confirmado)",
+      "tipo": "Industria",
+      "resumen": "Especulaciones y reportes de la industria recopilan los posibles anuncios que todavía carecen de ratificación por parte de Keighley.",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/all-confirmed-rumored-games-for-the-game-awards-2026/",
+      "id": "rum-5"
     }
   ],
   "eventos": [
     {
       "id": "ev-1",
-      "titulo": "The Game Awards 2026",
-      "fecha": "10 de diciembre, 21:30 UY",
-      "resumen": "Gala de premiación de los mejores títulos del año y estrenos mundiales; transmisión simultánea en YouTube, Twitch y Disney+.",
-      "url": "https://insider-gaming.com/how-to-watch-the-game-awards-2026-date-all-start-times/"
+      "titulo": "The Game Awards",
+      "fecha": "Nota del 3 dic",
+      "resumen": "Watch The Game Awards 2026 Live On Disney+ (vía Disney Plus).",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5Kb2RreGFGZnBfY3V1d051RkEyRWt3UnlFaUJINEZxd0V3Y3FUYTY1T0kxb0JwaDBtQkoxdVlpLUpCODV6UEhaWlk1RFB2ZzhzenR3aVpIR0ctQms1dmozYkcyZHJZV3A5MkhWbQ?oc=5"
     },
     {
       "id": "ev-2",
-      "titulo": "PC Gaming Show: Most Wanted 2026",
-      "fecha": "3 de diciembre, 17:00 UY",
-      "resumen": "Presentación dedicada a los títulos para ordenador más esperados de los próximos años con tráileres exclusivos y anuncios de ciencia ficción.",
-      "url": "https://www.pcgamer.com/everything-announced-at-the-pc-gaming-show-most-wanted-2026/"
+      "titulo": "PC Gaming Show",
+      "fecha": "Nota del 3 dic",
+      "resumen": "Watch the 'PC Gaming Show: Most Wanted' tonight for space and sci-fi game announcements, trailers, & more (vía Space).",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOUEdMVXlwcFZMWFJ2SEl0R0M5a2h1U01KNVEtQnpCZkN4dHdnRG9sMVVOX3l3d2llSG81MmJJUjVGMVIzRW5VblgwdGFtbFZQMjBFTEpJWDVIbHY1TEtxOGRnaUZjWW9nQkpmX0duVjFTNGxtd2hrX2lzYjQ3Y0dtVHRJVXJQRWhLZ1VLMFZyd2x4V0x2U1l4XzBCY25McGxMRllqNG56VkRQR2JLSWtKdGJJU2lLODdRNHJyQ2FBeXRWYkFTalkycnFyTUotb2t1NWpudnllQ2ZDbTRkRDhpNTZQUFY?oc=5"
     },
     {
       "id": "ev-3",
-      "titulo": "Wholesome Snack Showcase 2026",
-      "fecha": "5 de diciembre, 14:00 UY",
-      "resumen": "Edición invernal del evento de juegos acogedores con diez anuncios mundiales de producciones independientes y actualizaciones destacadas.",
-      "url": "https://www.polygon.com/10-cozy-indie-gems-from-wholesome-snack-showcase-2026-that-deserve-your-wishlist/"
+      "titulo": "Wholesome Snack / Direct",
+      "fecha": "Nota del 5 dic",
+      "resumen": "10 Cozy Indie Gems From Wholesome Snack Showcase 2026 That Deserve Your Wishlist (vía Polygon.com).",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBNTmE5dzdwaVFwX1RRR09VOGpHZW9lcml6cHphSUlkSl90QXp0eDFtZDVJU0daRFI0YjVRRFlZOElHckNnQzZLUVN6SnVOampHeGVQeFRXbGdCa0s4Rzk3STE1ZXh1TEFZNkJMcTlEb2FkYUFnOTg0?oc=5"
     },
     {
       "id": "ev-4",
-      "titulo": "Women-led Games Showcase 2026",
-      "fecha": "9 de diciembre, 16:00 UY",
-      "resumen": "Showcase enfocado en cinco estrenos mundiales y proyectos creados o dirigidos por mujeres previo a la celebración de TGA.",
-      "url": "https://gamesbeat.com/women-led-games-showcase-announces-five-world-premieres-for-the-game-awards-edition-2026/"
+      "titulo": "LAGS / Latin American Games Showcase",
+      "fecha": "Nota del 29 nov",
+      "resumen": "LAGS Awards 2026: Horror and Game Music in the Spotlight (vía AltWire).",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5TRzctR1cxRHBlZlcxMWNiSmlycHVKUmlLTm9vVEdCM2ZuaXNUNmh0WWQtb1dlZ0tnQTBMZWdWbkpZeHFMX3BWeTJDZkZ1MjRUNzJ3LTNuY0x5OUFjMEJ4cnBUY0cyZw?oc=5"
+    },
+    {
+      "id": "ev-5",
+      "titulo": "Resident Evil Veronica estará en los Game Awards 2026",
+      "fecha": "Nota del 5 dic",
+      "resumen": "Resident Evil Veronica estará en los Game Awards 2026 (vía Nintenderos).",
+      "url": "https://www.nintenderos.com/nintendo-switch-2/resident-evil-veronica-estara-en-los-game-awards-2026/"
     }
   ],
-  "aniversarios": [
-    {
-      "id": "aniv-1",
-      "anio": 1993,
-      "titulo": "Mega Man X",
-      "resumen": "Capcom lanzó en Japón esta influyente evolución para Super Famicom que redefinió los plataformas de acción futuristas."
-    },
-    {
-      "id": "aniv-2",
-      "anio": 2000,
-      "titulo": "American McGee's Alice",
-      "resumen": "Electronic Arts publicó para PC la aclamada y retorcida reinterpretación gótica del clásico de Lewis Carroll."
-    },
-    {
-      "id": "aniv-3",
-      "anio": 2002,
-      "titulo": "Dark Cloud 2 (Dark Chronicle)",
-      "resumen": "Level-5 estrenó en Japón para PlayStation 2 su memorable RPG de acción con construcción de pueblos e inventos."
-    },
-    {
-      "id": "aniv-4",
-      "anio": 2006,
-      "titulo": "Castlevania: Portrait of Ruin",
-      "resumen": "Konami lanzó en Norteamérica para Nintendo DS esta aventura gótica protagonizada por el dúo Jonathan Morris y Charlotte Aulin."
-    }
-  ]
+  "aniversarios": []
 }
