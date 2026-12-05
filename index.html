@@ -2,15 +2,23 @@
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#05070a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Pixel Vessel" />
-  <title>Pixel Vessel Studio v4 — Radar Gamer, Explorador RAWG &amp; Estudio IG</title>
+  <title>Pixel Vessel Studio v5 — Radar Gamer, Explorador RAWG &amp; Estudio IG</title>
+
+  <!-- PWA & App Icons -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- JSZip para exportar carruseles en un solo .ZIP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -91,19 +99,25 @@
       <div class="flex flex-wrap items-center justify-between py-3 gap-3">
         <!-- Brand -->
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-soul via-violetdeep to-violetpv p-[1.5px] shadow-lg shadow-soul/20 shrink-0">
-            <div class="w-full h-full rounded-[10px] bg-abyss flex items-center justify-center">
-              <span class="font-display font-bold text-lg tracking-wider pv-grad-text">PV</span>
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-soul via-violetdeep to-violetpv p-[1.5px] shadow-lg shadow-soul/20 shrink-0 overflow-hidden">
+            <div class="w-full h-full rounded-[10px] bg-abyss flex items-center justify-center overflow-hidden">
+              <img id="header-logo-img" src="./logo.png" alt="Pixel Vessel" class="w-full h-full object-cover hidden"
+                   onload="this.classList.remove('hidden'); document.getElementById('header-logo-fallback').classList.add('hidden');"
+                   onerror="this.classList.add('hidden');" />
+              <span id="header-logo-fallback" class="font-display font-bold text-lg tracking-wider pv-grad-text">PV</span>
             </div>
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="font-display text-xl sm:text-2xl font-bold tracking-wider uppercase text-white leading-none">
                 <span class="text-soul">PIXEL</span><span class="text-violetpv">VESSEL</span>
-                <span class="text-slate-400 font-semibold text-xs ml-1">Studio v4</span>
+                <span class="text-slate-400 font-semibold text-xs ml-1">Studio v5</span>
               </h1>
               <span id="data-source-badge" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-soul/10 text-soul border border-soul/30">
                 Sincronizando...
+              </span>
+              <span id="bot-model-badge" class="hidden px-2 py-0.5 text-[10px] font-bold rounded-full bg-violetpv/15 text-purple-200 border border-violetpv/40">
+                Bot: —
               </span>
             </div>
             <p class="text-[11px] text-slate-400 mt-0.5">
@@ -112,8 +126,11 @@
           </div>
         </div>
 
-        <!-- Refresh Button -->
+        <!-- Header Actions -->
         <div class="flex items-center gap-2">
+          <button onclick="openManualModal()" class="px-3 py-2 rounded-xl text-xs font-bold bg-violetpv/20 hover:bg-violetpv/30 border border-violetpv/45 text-purple-200 transition flex items-center gap-1.5 active:scale-95">
+            <span>＋</span> Agregar manual
+          </button>
           <button onclick="fetchDatosJson(true)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slatecard hover:bg-slatehover border border-soul/40 text-soul transition flex items-center gap-1.5 active:scale-95">
             <span id="refresh-icon">🔄</span> Refrescar
           </button>
@@ -144,12 +161,12 @@
     <section id="sec-radar-diario" class="tab-section space-y-5 animate-fade">
       <!-- Sub-tabs -->
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-slatecard p-1.5 rounded-2xl border border-metal">
-        <button data-rsub="lanzamientos" class="radar-sub whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition">🚀 Lanzamientos</button>
-        <button data-rsub="wishlisteados" class="radar-sub whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition">🔥 Wishlisteados</button>
-        <button data-rsub="noticias" class="radar-sub whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition">📰 Noticias Confirmadas</button>
-        <button data-rsub="rumores" class="radar-sub whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition">⚠️ Rumores</button>
-        <button data-rsub="eventos" class="radar-sub whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition">📅 Eventos (UY)</button>
-        <button data-rsub="aniversarios" class="radar-sub whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition">🎂 Aniversarios</button>
+        <button data-rsub="lanzamientos" class="radar-sub whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition">🚀 Lanzamientos <span id="cnt-lanzamientos" class="opacity-75 ml-0.5"></span></button>
+        <button data-rsub="wishlisteados" class="radar-sub whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition">🔥 Wishlisteados <span id="cnt-wishlisteados" class="opacity-75 ml-0.5"></span></button>
+        <button data-rsub="noticias" class="radar-sub whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition">📰 Noticias Confirmadas <span id="cnt-noticias" class="opacity-75 ml-0.5"></span></button>
+        <button data-rsub="rumores" class="radar-sub whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition">⚠️ Rumores <span id="cnt-rumores" class="opacity-75 ml-0.5"></span></button>
+        <button data-rsub="eventos" class="radar-sub whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition">📅 Eventos (UY) <span id="cnt-eventos" class="opacity-75 ml-0.5"></span></button>
+        <button data-rsub="aniversarios" class="radar-sub whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition">🎂 Aniversarios <span id="cnt-aniversarios" class="opacity-75 ml-0.5"></span></button>
       </div>
 
       <!-- Filtros Lanzamientos -->
@@ -161,7 +178,9 @@
             <button data-rcat="semana" class="rcat-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">Esta Semana</button>
             <button data-rcat="reciente" class="rcat-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">Últimos 7 días</button>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
+            <input id="radar-text-filter" type="text" placeholder="Filtrar título o género..."
+                   class="w-full sm:w-48 px-3 py-1.5 rounded-xl bg-abyss border border-metal text-xs text-white placeholder-slate-500 focus:outline-none focus:border-soul" />
             <select id="radar-plat-filter" class="px-3 py-1.5 rounded-xl bg-abyss border border-metal text-xs font-semibold text-white">
               <option value="Todas">Plataforma: Todas</option>
               <option value="PC">PC / Steam</option>
@@ -302,6 +321,23 @@
 
     <!-- ==================== TAB 4: MI RADAR & PERFIL ==================== -->
     <section id="sec-mi-perfil" class="tab-section hidden space-y-5 animate-fade">
+      <!-- Barra Backup / Restaurar -->
+      <div class="bg-slatecard border border-metal rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 pv-glow">
+        <div>
+          <p class="text-xs font-bold text-white">Respaldo de tu Workspace (@pixel.vessel)</p>
+          <p class="text-[11px] text-slate-400">Exportá o restaurá tu Radar, Planificador, Juegos Jugados, Wishlist, ítems manuales y estilo IG.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-abyss hover:bg-slatehover border border-soul/40 text-soul transition">
+            💾 Exportar Backup (.json)
+          </button>
+          <label class="cursor-pointer px-3.5 py-2 rounded-xl text-xs font-bold bg-violetpv/20 hover:bg-violetpv/30 border border-violetpv/45 text-purple-200 transition">
+            📂 Restaurar Backup (.json)
+            <input id="backup-import-file" type="file" accept=".json,application/json" class="hidden" onchange="importBackupJSON(event)" />
+          </label>
+        </div>
+      </div>
+
       <div class="flex flex-wrap gap-2 bg-slatecard p-1.5 rounded-2xl border border-metal">
         <button data-psub="planificador" class="prof-sub flex-1 min-w-[140px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition">🗓️ Planificador Editorial</button>
         <button data-psub="jugados" class="prof-sub flex-1 min-w-[140px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition">🎮 Juegos Jugados</button>
@@ -312,8 +348,8 @@
       <div id="ppanel-planificador" class="prof-panel space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="font-display text-2xl font-bold text-white">Planificador Editorial — @pixel.vessel</h2>
-            <p class="text-xs text-slate-400">Organizá tus ideas, ediciones y publicaciones, o generá un carrusel semanal en un clic.</p>
+            <h2 class="font-display text-2xl font-bold text-white">Planificador Editorial Persistente</h2>
+            <p class="text-xs text-slate-400">Tus ítems en Idea, Editando o Publicado permanecen guardados incluso cuando datos.json se actualiza al día siguiente.</p>
           </div>
           <button onclick="generateWeeklyCarousel()" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-soul to-violetpv text-abyss shadow-lg transition active:scale-95">
             🎨 Generar Carrusel Semanal
@@ -323,15 +359,15 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="bg-slatecard border border-sky-500/35 rounded-2xl p-4 space-y-2.5">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-300 flex justify-between"><span>💡 Idea</span><span id="p-cnt-idea">0</span></h3>
-            <div id="p-list-idea" class="space-y-2 text-xs"></div>
+            <div id="p-list-idea" class="space-y-2.5 text-xs"></div>
           </div>
           <div class="bg-slatecard border border-amber-500/35 rounded-2xl p-4 space-y-2.5">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex justify-between"><span>🎬 Editando</span><span id="p-cnt-editando">0</span></h3>
-            <div id="p-list-editando" class="space-y-2 text-xs"></div>
+            <div id="p-list-editando" class="space-y-2.5 text-xs"></div>
           </div>
           <div class="bg-slatecard border border-emerald-500/35 rounded-2xl p-4 space-y-2.5">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 flex justify-between"><span>✅ Publicado</span><span id="p-cnt-publicado">0</span></h3>
-            <div id="p-list-publicado" class="space-y-2 text-xs"></div>
+            <div id="p-list-publicado" class="space-y-2.5 text-xs"></div>
           </div>
         </div>
 
@@ -505,8 +541,8 @@
           <div id="igp-imagen" class="ig-panel hidden bg-slatecard border border-metal rounded-2xl p-4 space-y-4">
             <div class="p-3 rounded-xl bg-abyss border border-metal space-y-2.5">
               <div class="flex justify-between items-center">
-                <span class="text-xs font-bold text-soul">Imagen de Fondo</span>
-                <button id="ig-bg-clear" class="hidden text-[11px] text-rose-300">Quitar</button>
+                <span class="text-xs font-bold text-soul">Imagen de Fondo (CORS-Safe)</span>
+                <button id="ig-bg-clear" class="hidden text-[11px] text-rose-300 font-bold">Quitar</button>
               </div>
               <label class="block text-center cursor-pointer py-2.5 px-3 rounded-lg border border-dashed border-slate-700 hover:border-soul text-xs text-slate-300">
                 📁 Subir imagen local (JPG/PNG/WebP)
@@ -525,18 +561,21 @@
               </div>
             </div>
 
-            <div class="p-3 rounded-xl bg-abyss border border-metal space-y-2">
+            <div class="p-3 rounded-xl bg-abyss border border-metal space-y-2.5">
               <div class="flex justify-between items-center">
-                <span class="text-xs font-bold text-violetpv">Logo Pixel Vessel (guardado automático)</span>
-                <button id="ig-pvlogo-clear" class="hidden text-[11px] text-rose-300">Quitar</button>
+                <span class="text-xs font-bold text-violetpv">Logo Pixel Vessel (auto ./logo.png o local)</span>
+                <button id="ig-pvlogo-clear" class="hidden text-[11px] text-rose-300 font-bold">Quitar</button>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slatecard border border-metal text-xs font-bold text-soul">
                   📁 Subir Logo
                   <input id="ig-pvlogo-file" type="file" accept="image/*" class="hidden" />
                 </label>
+                <button onclick="loadRepoLogo(true)" class="px-3 py-1.5 rounded-lg bg-slatecard border border-violetpv/40 text-xs font-bold text-purple-200">
+                  🔄 Usar ./logo.png del repo
+                </button>
                 <label class="inline-flex items-center gap-1.5 text-xs text-slate-300">
-                  <input id="ig-pvlogo-screen" type="checkbox" checked class="accent-soul" /> Modo Screen (quita fondo negro)
+                  <input id="ig-pvlogo-screen" type="checkbox" checked class="accent-soul" /> Modo Screen (quita negro)
                 </label>
               </div>
               <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-400">
@@ -555,7 +594,7 @@
             <div class="p-3 rounded-xl bg-abyss border border-metal space-y-2">
               <div class="flex justify-between items-center">
                 <span class="text-xs font-bold text-slate-200">Logo PNG del Juego (opcional)</span>
-                <button id="ig-gamelogo-clear" class="hidden text-[11px] text-rose-300">Quitar</button>
+                <button id="ig-gamelogo-clear" class="hidden text-[11px] text-rose-300 font-bold">Quitar</button>
               </div>
               <label class="block text-center cursor-pointer py-2 px-3 rounded-lg border border-dashed border-slate-700 text-xs text-slate-300">
                 🏷️ Subir logo PNG del juego
@@ -586,7 +625,7 @@
           <!-- CAPTION SEO -->
           <div class="bg-slatecard border border-metal rounded-2xl p-4 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-soul">Caption SEO + Hashtags</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-soul">Caption SEO + Hashtags Dinámicos</span>
               <div class="flex gap-1.5">
                 <button onclick="buildCaption(true)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-abyss border border-metal text-slate-200">🔄 Variar</button>
                 <button onclick="copyCaption()" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-soul/20 border border-soul/40 text-soul">📋 Copiar</button>
@@ -603,6 +642,12 @@
               <span class="text-xs font-extrabold uppercase tracking-widest text-slate-300">Vista Previa</span>
               <span id="ig-res" class="text-[11px] font-mono text-soul bg-soul/10 px-2 py-0.5 rounded border border-soul/30">1080 × 1350 px</span>
             </div>
+
+            <!-- Advertencia CORS si alguna imagen externa no permitió descarga -->
+            <div id="ig-tainted-warning" class="hidden p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/50 text-[11px] text-amber-200">
+              ⚠️ Esta imagen externa bloqueó la exportación por seguridad del servidor (CORS). Si falla la descarga, subila desde tu dispositivo en <strong>3. Imagen y Logo</strong>.
+            </div>
+
             <div class="w-full flex justify-center bg-abyss rounded-xl p-3 border border-metal overflow-hidden">
               <canvas id="ig-canvas" width="1080" height="1350" class="max-w-full max-h-[540px] w-auto h-auto rounded-lg shadow-2xl border border-metal"></canvas>
             </div>
@@ -610,8 +655,8 @@
               <button onclick="exportCurrentPNG()" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-soul to-violetpv text-abyss shadow-lg transition active:scale-95">
                 ⬇ Descargar Placa (PNG)
               </button>
-              <button onclick="exportAllPNGs()" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-abyss hover:bg-slatehover text-soul border border-soul/40 transition active:scale-95">
-                📦 Descargar Todo el Carrusel
+              <button id="btn-export-zip" onclick="exportAllZIP()" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-abyss hover:bg-slatehover text-soul border border-soul/40 transition active:scale-95">
+                📦 Descargar Carrusel (.ZIP)
               </button>
             </div>
           </div>
@@ -622,33 +667,110 @@
 
   <!-- ==================== EXPEDIENTE MODAL (RAWG) ==================== -->
   <div id="expediente-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
-    <div class="max-w-4xl mx-auto bg-slatecard border border-metal rounded-2xl overflow-hidden shadow-2xl my-4 relative">
-      <button onclick="closeExpediente()" class="absolute right-4 top-4 z-20 w-9 h-9 rounded-full bg-abyss/80 hover:bg-soul hover:text-abyss text-white font-bold border border-metal transition">✕</button>
+    <div id="expediente-card" class="max-w-4xl mx-auto bg-slatecard border border-metal rounded-2xl overflow-hidden shadow-2xl my-4 relative">
+      <button onclick="closeExpediente()" aria-label="Cerrar expediente" class="absolute right-4 top-4 z-20 w-9 h-9 rounded-full bg-abyss/85 hover:bg-soul hover:text-abyss text-white font-bold border border-metal transition">✕</button>
       <div id="expediente-body" class="p-6 text-center text-slate-300">Cargando expediente...</div>
     </div>
   </div>
 
+  <!-- ==================== MODAL AGREGAR MANUAL ==================== -->
+  <div id="manual-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div id="manual-card" class="max-w-lg mx-auto bg-slatecard border border-metal rounded-2xl overflow-hidden shadow-2xl my-8 relative p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-metal pb-3">
+        <h2 class="font-display text-xl font-bold text-white">＋ Agregar Ítem Manual</h2>
+        <button onclick="closeManualModal()" class="w-8 h-8 rounded-full bg-abyss hover:bg-soul hover:text-abyss text-white font-bold border border-metal transition">✕</button>
+      </div>
+
+      <form id="manual-form" onsubmit="submitManualItem(event)" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block space-y-1 text-slate-300">
+            <span>Sección</span>
+            <select id="man-sec" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-white" onchange="toggleManualExtraFields()">
+              <option value="lanzamientos">Lanzamiento</option>
+              <option value="wishlisteados">Wishlisteado</option>
+              <option value="noticias">Noticia Confirmada</option>
+              <option value="rumores">Rumor</option>
+              <option value="eventos">Evento (UY)</option>
+              <option value="aniversarios">Aniversario</option>
+            </select>
+          </label>
+          <label id="man-cat-wrap" class="block space-y-1 text-slate-300">
+            <span>Momento</span>
+            <select id="man-cat" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-white">
+              <option value="hoy">Hoy</option>
+              <option value="semana" selected>Esta Semana</option>
+              <option value="reciente">Últimos 7 días</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="block space-y-1 text-slate-300">
+          <span>Título *</span>
+          <input id="man-titulo" type="text" required placeholder="Ej: Silksong, Evento Indie, Noticia..." class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-white" />
+        </label>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block space-y-1 text-slate-300">
+            <span>Fecha / Año / Hora UY</span>
+            <input id="man-fecha" type="text" placeholder="Ej: 12 dic o 2006" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-white" />
+          </label>
+          <label class="block space-y-1 text-slate-300">
+            <span>Plataformas / Fuente</span>
+            <input id="man-plat" type="text" placeholder="Ej: PC, Switch, PS5" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-white" />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block space-y-1 text-slate-300">
+            <span>Género / Tipo</span>
+            <input id="man-genero" type="text" placeholder="Ej: Metroidvania / Indie" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-white" />
+          </label>
+          <label class="block space-y-1 text-slate-300">
+            <span>URL (Tienda o Fuente)</span>
+            <input id="man-url" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-white" />
+          </label>
+        </div>
+
+        <label class="block space-y-1 text-slate-300">
+          <span>Resumen breve</span>
+          <textarea id="man-resumen" rows="2" placeholder="Descripción corta para la ficha y placa IG..." class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-white"></textarea>
+        </label>
+
+        <label class="inline-flex items-center gap-2 cursor-pointer text-purple-200 font-bold">
+          <input id="man-indie" type="checkbox" class="accent-violetpv" /> Marcar como Indie
+        </label>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-metal">
+          <button type="button" onclick="closeManualModal()" class="px-4 py-2 rounded-xl bg-abyss border border-metal text-slate-300 font-bold">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-soul to-violetpv text-abyss font-extrabold shadow">Guardar en Radar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 bg-slatecard border border-soul/50 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2">
-    <span id="toast-icon" class="text-soul">✦</span>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 bg-slatecard border border-soul/50 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 max-w-[90vw]">
+    <span id="toast-icon" class="text-soul shrink-0">✦</span>
     <span id="toast-msg"></span>
   </div>
 
   <script>
     // =========================================================================
-    // 1. CONSTANTES, FALLBACK Y PERSISTENCIA
+    // 1. CONSTANTES, FALLBACK, ESCAPADO Y PERSISTENCIA (CON MIGRACIÓN V4 -> V5)
     // =========================================================================
     const RAWG_KEY = '518340c3338e47c1a830558884f57453';
     const KEYS = {
-      RADAR: 'pv4_radar',
-      STATUS: 'pv4_status',
-      PROFILE: 'pv4_profile',
-      LOGO: 'pv4_logo',
-      STYLE: 'pv4_style'
+      RADAR: 'pv5_radar',
+      STATUS: 'pv5_status',
+      PROFILE: 'pv5_profile',
+      MANUAL: 'pv5_manual',
+      LOGO: 'pv5_logo',
+      STYLE: 'pv5_style'
     };
 
     const FALLBACK_DATA = {
       actualizado: '05/12/2026 06:00 (UY · Respaldo)',
+      modelo: '',
       lanzamientos: [
         { id: 'f1', titulo: 'Hollow Knight: Silksong — Sea of Sorrow', fecha: '11 dic', categoria: 'semana', plataformas: ['PC', 'PS5', 'Switch', 'Xbox'], genero: 'Metroidvania (DLC gratis)', indie: true, resumen: 'Primera gran actualización gratuita de expansión para Hollow Knight: Silksong.' },
         { id: 'f2', titulo: 'Professor Layton and the New World of Steam', fecha: '9 dic', categoria: 'semana', plataformas: ['Switch', 'PC'], genero: 'Aventura / Puzles', indie: false, resumen: 'El esperado regreso del Profesor Layton y Luke en la ciudad a vapor de Steam Bison.' },
@@ -683,18 +805,85 @@
       ]
     };
 
+    function escHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function slugify(str) {
+      return String(str ?? '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+        .slice(0, 48) || 'item';
+    }
+
+    function loadWithMigration(newKey, legacyKey, fallback) {
+      try {
+        const raw = localStorage.getItem(newKey);
+        if (raw !== null) return JSON.parse(raw);
+        if (legacyKey) {
+          const old = localStorage.getItem(legacyKey);
+          if (old !== null) {
+            const parsed = JSON.parse(old);
+            localStorage.setItem(newKey, JSON.stringify(parsed));
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return fallback;
+    }
+
+    let rawBotData = structuredClone(FALLBACK_DATA);
     let datos = structuredClone(FALLBACK_DATA);
-    let radarMap = JSON.parse(localStorage.getItem(KEYS.RADAR) || '{}');
-    let statusMap = JSON.parse(localStorage.getItem(KEYS.STATUS) || '{}');
-    let profileDB = JSON.parse(localStorage.getItem(KEYS.PROFILE) || '{}');
+    let radarMap = loadWithMigration(KEYS.RADAR, 'pv4_radar', {});
+    let statusMap = loadWithMigration(KEYS.STATUS, 'pv4_status', {});
+    let profileDB = loadWithMigration(KEYS.PROFILE, 'pv4_profile', {});
+    let manualItems = loadWithMigration(KEYS.MANUAL, null, []);
+
+    // Normalizar statusMap legacy (strings -> objetos persistentes)
+    function normalizeStatusMap() {
+      let changed = false;
+      Object.keys(statusMap).forEach(k => {
+        const val = statusMap[k];
+        if (typeof val === 'string') {
+          const found = findItemByIdAnywhere(k);
+          statusMap[k] = {
+            status: val,
+            titulo: found?.titulo || k,
+            sec: found?._sec || 'lanzamientos',
+            fecha: found?.fecha || String(found?.anio || ''),
+            resumen: found?.resumen || '',
+            plataformas: found?.plataformas || (found?.plataforma ? [found.plataforma] : []),
+            indie: !!found?.indie,
+            url: found?.url || found?.urlTienda || ''
+          };
+          changed = true;
+        }
+      });
+      if (changed) saveAllLocal();
+    }
+
+    function getStatusValue(id) {
+      const entry = statusMap[id];
+      if (!entry) return 'none';
+      return typeof entry === 'string' ? entry : (entry.status || 'none');
+    }
 
     function saveAllLocal() {
       try {
         localStorage.setItem(KEYS.RADAR, JSON.stringify(radarMap));
         localStorage.setItem(KEYS.STATUS, JSON.stringify(statusMap));
         localStorage.setItem(KEYS.PROFILE, JSON.stringify(profileDB));
-      } catch (e) {}
-      document.getElementById('radar-badge').textContent = Object.keys(radarMap).length;
+        localStorage.setItem(KEYS.MANUAL, JSON.stringify(manualItems));
+      } catch (e) {
+        showToast('Espacio de almacenamiento local lleno. Exportá un backup.', '⚠️');
+      }
+      const badge = document.getElementById('radar-badge');
+      if (badge) badge.textContent = Object.keys(radarMap).length;
     }
 
     let toastTimer;
@@ -708,22 +897,104 @@
       toastTimer = setTimeout(() => {
         t.classList.add('opacity-0', 'translate-y-3');
         t.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
+      }, 2800);
     }
 
     // =========================================================================
-    // 2. CARGA AUTOMÁTICA DE ./datos.json
+    // 2. NORMALIZACIÓN DE DATOS + CARGA DE ./datos.json
     // =========================================================================
+    const SECTIONS = ['lanzamientos', 'wishlisteados', 'noticias', 'rumores', 'eventos', 'aniversarios'];
+
+    function rebuildDatosWithManual() {
+      const usedIds = new Set();
+      const out = {
+        actualizado: rawBotData.actualizado || new Date().toLocaleString('es-UY'),
+        modelo: rawBotData.modelo || '',
+        lanzamientos: [],
+        wishlisteados: [],
+        noticias: [],
+        rumores: [],
+        eventos: [],
+        aniversarios: []
+      };
+
+      const makeUniqueId = (sec, item) => {
+        if (item._manual && item.id) {
+          usedIds.add(item.id);
+          return item.id;
+        }
+        const base = `${sec.slice(0, 3)}-${slugify(item.titulo || item.name || 'item')}-${slugify(item.fecha || item.anio || '')}`.replace(/-+$/, '');
+        let uid = base;
+        let idx = 2;
+        while (usedIds.has(uid)) {
+          uid = `${base}-${idx++}`;
+        }
+        usedIds.add(uid);
+        return uid;
+      };
+
+      SECTIONS.forEach(sec => {
+        const botList = Array.isArray(rawBotData[sec]) ? rawBotData[sec] : [];
+        const manList = manualItems.filter(m => m._sec === sec);
+        const combined = [...manList, ...botList];
+        out[sec] = combined.map(it => {
+          const clone = { ...it, _sec: sec };
+          clone.id = makeUniqueId(sec, clone);
+          if (sec === 'lanzamientos' && !Array.isArray(clone.plataformas)) {
+            clone.plataformas = typeof clone.plataformas === 'string'
+              ? clone.plataformas.split(',').map(x => x.trim()).filter(Boolean)
+              : [];
+          }
+          return clone;
+        });
+      });
+
+      datos = out;
+      normalizeStatusMap();
+      updateSectionCounts();
+    }
+
+    function updateSectionCounts() {
+      SECTIONS.forEach(sec => {
+        const el = document.getElementById(`cnt-${sec}`);
+        if (el) el.textContent = `(${(datos[sec] || []).length})`;
+      });
+    }
+
+    function findItemByIdAnywhere(id) {
+      for (const sec of SECTIONS) {
+        const f = (datos[sec] || []).find(x => x.id === id);
+        if (f) return f;
+      }
+      const rssF = rssItems.find(x => x.id === id);
+      if (rssF) {
+        return {
+          id: rssF.id,
+          _sec: 'rss',
+          titulo: rssF.title,
+          fecha: rssF.date,
+          resumen: rssF.desc,
+          plataformas: [rssF.source],
+          indie: false,
+          url: rssF.link,
+          fuente: rssF.source
+        };
+      }
+      return radarMap[id] || null;
+    }
+
     async function fetchDatosJson(manual = false) {
       const badge = document.getElementById('data-source-badge');
+      const modelBadge = document.getElementById('bot-model-badge');
       const icon = document.getElementById('refresh-icon');
       icon.classList.add('animate-spin');
       try {
         const res = await fetch(`./datos.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
-        datos = {
+        rawBotData = {
           actualizado: json.actualizado || new Date().toLocaleString('es-UY'),
+          modelo: json.modelo || '',
           lanzamientos: json.lanzamientos || [],
           wishlisteados: json.wishlisteados || [],
           noticias: json.noticias || [],
@@ -731,26 +1002,106 @@
           eventos: json.eventos || [],
           aniversarios: json.aniversarios || []
         };
+        rebuildDatosWithManual();
         document.getElementById('last-updated-ts').textContent = datos.actualizado;
         badge.textContent = 'Datos en vivo (datos.json)';
         badge.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35';
+        if (datos.modelo) {
+          modelBadge.textContent = `Bot: ${datos.modelo}`;
+          modelBadge.classList.remove('hidden');
+        } else {
+          modelBadge.classList.add('hidden');
+        }
         if (manual) showToast('Datos actualizados desde datos.json', '🔄');
       } catch (e) {
-        datos = structuredClone(FALLBACK_DATA);
+        rawBotData = structuredClone(FALLBACK_DATA);
+        rebuildDatosWithManual();
         document.getElementById('last-updated-ts').textContent = datos.actualizado;
         badge.textContent = 'Datos de respaldo';
         badge.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/35';
+        modelBadge.classList.add('hidden');
         if (manual) showToast('Usando datos de respaldo local', 'ℹ️');
       } finally {
         icon.classList.remove('animate-spin');
         renderRadarSection();
+        if (ui.mainTab === 'mi-perfil') renderProfileSection();
       }
     }
 
     // =========================================================================
-    // 3. NAVEGACIÓN PRINCIPAL Y RADAR DIARIO/SEMANAL
+    // 3. MODAL DE CARGA MANUAL
     // =========================================================================
-    const ui = { mainTab: 'radar-diario', rSub: 'lanzamientos', rCat: 'todos', rPlat: 'Todas', rIndie: false, profSub: 'planificador', igTab: 'contenido' };
+    window.openManualModal = () => {
+      document.getElementById('manual-form').reset();
+      toggleManualExtraFields();
+      document.getElementById('manual-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeManualModal = () => {
+      document.getElementById('manual-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    window.toggleManualExtraFields = () => {
+      const sec = document.getElementById('man-sec').value;
+      document.getElementById('man-cat-wrap').classList.toggle('hidden', sec !== 'lanzamientos');
+    };
+
+    window.submitManualItem = (e) => {
+      e.preventDefault();
+      const sec = document.getElementById('man-sec').value;
+      const titulo = document.getElementById('man-titulo').value.trim();
+      if (!titulo) return;
+      const fecha = document.getElementById('man-fecha').value.trim();
+      const platRaw = document.getElementById('man-plat').value.trim();
+      const genero = document.getElementById('man-genero').value.trim();
+      const url = document.getElementById('man-url').value.trim();
+      const resumen = document.getElementById('man-resumen').value.trim();
+      const indie = document.getElementById('man-indie').checked;
+      const cat = document.getElementById('man-cat').value;
+
+      const item = {
+        id: `man-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        _manual: true,
+        _sec: sec,
+        titulo,
+        fecha: fecha || (sec === 'aniversarios' ? String(new Date().getFullYear()) : 'Manual'),
+        anio: sec === 'aniversarios' ? (parseInt(fecha, 10) || new Date().getFullYear()) : undefined,
+        categoria: cat,
+        plataformas: platRaw ? platRaw.split(',').map(x => x.trim()).filter(Boolean) : [],
+        plataforma: platRaw || 'Multiplataforma',
+        fuente: platRaw || 'Manual',
+        genero: genero || (indie ? 'Indie' : 'Destacado'),
+        tipo: genero || (indie ? 'Indie' : 'Industria'),
+        indie,
+        resumen,
+        url,
+        urlTienda: url
+      };
+
+      manualItems.unshift(item);
+      saveAllLocal();
+      rebuildDatosWithManual();
+      closeManualModal();
+      ui.rSub = sec;
+      switchMainTab('radar-diario');
+      renderRadarSection();
+      showToast(`Agregado manualmente: ${titulo}`, '＋');
+    };
+
+    window.deleteManualItem = (id) => {
+      manualItems = manualItems.filter(m => m.id !== id);
+      saveAllLocal();
+      rebuildDatosWithManual();
+      renderRadarSection();
+      showToast('Ítem manual eliminado', '🗑️');
+    };
+
+    // =========================================================================
+    // 4. NAVEGACIÓN PRINCIPAL Y RADAR DIARIO/SEMANAL
+    // =========================================================================
+    const ui = { mainTab: 'radar-diario', rSub: 'lanzamientos', rCat: 'todos', rPlat: 'Todas', rIndie: false, rText: '', profSub: 'planificador', igTab: 'contenido' };
 
     function switchMainTab(name) {
       ui.mainTab = name;
@@ -770,13 +1121,13 @@
       if (name === 'estudio') drawCanvas();
     }
 
-    function statusSelectHTML(id) {
-      const v = statusMap[id] || 'none';
+    function statusSelectHTML(sec, id) {
+      const v = getStatusValue(id);
       const cls = v === 'idea' ? 'border-sky-400/50 text-sky-300 bg-sky-500/10'
         : v === 'editando' ? 'border-amber-400/50 text-amber-300 bg-amber-500/10'
         : v === 'publicado' ? 'border-emerald-400/50 text-emerald-300 bg-emerald-500/10'
         : 'border-metal text-slate-400 bg-abyss';
-      return `<select onchange="setStatus('${id}', this.value)" class="px-2 py-1 rounded-lg text-[11px] font-bold border focus:outline-none ${cls}">
+      return `<select onchange="setStatus('${sec}','${id}', this.value)" class="px-2 py-1 rounded-lg text-[11px] font-bold border focus:outline-none ${cls}">
         <option value="none" ${v==='none'?'selected':''}>Sin estado</option>
         <option value="idea" ${v==='idea'?'selected':''}>💡 Idea</option>
         <option value="editando" ${v==='editando'?'selected':''}>🎬 Editando</option>
@@ -784,18 +1135,48 @@
       </select>`;
     }
 
-    window.setStatus = (id, v) => {
-      if (v === 'none') delete statusMap[id]; else statusMap[id] = v;
-      saveAllLocal(); renderRadarSection(); if (ui.mainTab === 'mi-perfil') renderProfileSection();
-      showToast('Estado guardado', '📌');
+    window.setStatus = (sec, id, v) => {
+      if (v === 'none') {
+        delete statusMap[id];
+      } else {
+        const existing = typeof statusMap[id] === 'object' ? statusMap[id] : null;
+        const it = findItemByIdAnywhere(id);
+        statusMap[id] = {
+          status: v,
+          titulo: it?.titulo || existing?.titulo || id,
+          sec: sec || it?._sec || existing?.sec || 'lanzamientos',
+          fecha: it?.fecha || String(it?.anio || '') || existing?.fecha || '',
+          resumen: it?.resumen || existing?.resumen || '',
+          plataformas: it?.plataformas || (it?.plataforma ? [it.plataforma] : existing?.plataformas || []),
+          indie: it ? !!it.indie : !!existing?.indie,
+          url: it?.url || it?.urlTienda || existing?.url || ''
+        };
+      }
+      saveAllLocal();
+      renderRadarSection();
+      if (ui.mainTab === 'rss') renderRSS();
+      if (ui.mainTab === 'mi-perfil') renderProfileSection();
+      showToast('Estado guardado en Planificador', '📌');
     };
 
     const lnk = {
-      store: (t, u) => u && u.startsWith('http') ? u : `https://store.steampowered.com/search/?term=${encodeURIComponent(t)}`,
-      vandal: (t, u) => u && u.startsWith('http') ? u : `https://vandal.elespanol.com/buscar?q=${encodeURIComponent(t)}`,
-      trailer: (t, u) => u && u.startsWith('http') ? u : `https://www.youtube.com/results?search_query=${encodeURIComponent(t + ' official trailer')}`,
+      store: (t, u) => u && /^https?:\/\//i.test(u) ? u : `https://store.steampowered.com/search/?term=${encodeURIComponent(t)}`,
+      vandal: (t, u) => u && /^https?:\/\//i.test(u) ? u : `https://vandal.elespanol.com/buscar?q=${encodeURIComponent(t)}`,
+      trailer: (t, u) => u && /^https?:\/\//i.test(u) ? u : `https://www.youtube.com/results?search_query=${encodeURIComponent(t + ' official trailer')}`,
       sgdb: (t) => `https://www.steamgriddb.com/search/grids?term=${encodeURIComponent(t)}`,
       igdb: (t) => `https://www.igdb.com/search?q=${encodeURIComponent(t)}`
+    };
+
+    // Puente directo: Radar -> Explorador RAWG
+    window.searchInRAWGFromRadar = (sec, id) => {
+      const it = (datos[sec] || []).find(x => x.id === id);
+      if (!it) return;
+      rawgLoadedOnce = true;
+      switchMainTab('explorador');
+      const input = document.getElementById('rawg-search');
+      input.value = it.titulo;
+      searchRAWG();
+      showToast(`Buscando "${it.titulo}" en RAWG...`, '🔍');
     };
 
     function renderRadarSection() {
@@ -817,9 +1198,11 @@
       const sub = ui.rSub;
 
       if (sub === 'lanzamientos') {
+        const kw = ui.rText.trim().toLowerCase();
         const list = (datos.lanzamientos || []).filter(g => {
           if (ui.rCat !== 'todos' && g.categoria !== ui.rCat) return false;
           if (ui.rIndie && !g.indie) return false;
+          if (kw && !(`${g.titulo} ${g.genero || ''} ${g.resumen || ''}`).toLowerCase().includes(kw)) return false;
           if (ui.rPlat !== 'Todas') {
             const p = (g.plataformas || []).join(' ').toLowerCase();
             if (ui.rPlat === 'PC' && !p.includes('pc') && !p.includes('steam')) return false;
@@ -835,26 +1218,31 @@
             <article class="bg-slatecard hover:bg-slatehover border border-metal hover:border-soul/40 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <div class="flex items-center gap-1.5">
-                    <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded bg-soul/15 text-soul border border-soul/30">${g.fecha || ''}</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded bg-soul/15 text-soul border border-soul/30">${escHtml(g.fecha)}</span>
                     ${g.indie ? `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded bg-violetpv/20 text-purple-300 border border-violetpv/40">INDIE</span>` : ''}
+                    ${g._manual ? `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">MANUAL</span>` : ''}
                   </div>
-                  ${statusSelectHTML(g.id)}
+                  <div class="flex items-center gap-1">
+                    ${statusSelectHTML('lanzamientos', g.id)}
+                    ${g._manual ? `<button onclick="deleteManualItem('${g.id}')" title="Eliminar manual" class="px-1.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold">✕</button>` : ''}
+                  </div>
                 </div>
                 <div>
-                  <h3 class="font-display text-lg font-bold text-white leading-tight">${g.titulo}</h3>
-                  <p class="text-[11px] font-semibold text-soul/80">${g.genero || ''}</p>
+                  <h3 class="font-display text-lg font-bold text-white leading-tight">${escHtml(g.titulo)}</h3>
+                  <p class="text-[11px] font-semibold text-soul/80">${escHtml(g.genero)}</p>
                 </div>
-                <p class="text-xs text-slate-300 leading-relaxed">${g.resumen || ''}</p>
-                <div class="flex flex-wrap gap-1">${(g.plataformas || []).map(p => `<span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-abyss border border-metal text-slate-300">${p}</span>`).join('')}</div>
+                <p class="text-xs text-slate-300 leading-relaxed">${escHtml(g.resumen)}</p>
+                <div class="flex flex-wrap gap-1">${(g.plataformas || []).map(p => `<span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-abyss border border-metal text-slate-300">${escHtml(p)}</span>`).join('')}</div>
               </div>
               <div class="space-y-2 pt-2.5 border-t border-metal/80">
                 <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
-                  <a href="${lnk.store(g.titulo, g.urlTienda)}" target="_blank" class="px-2 py-1 rounded bg-abyss border border-metal text-soul">Tienda ↗</a>
-                  <a href="${lnk.vandal(g.titulo, g.urlVandal)}" target="_blank" class="px-2 py-1 rounded bg-abyss border border-metal text-slate-300">Vandal ↗</a>
-                  <a href="${lnk.trailer(g.titulo, g.urlTrailer)}" target="_blank" class="px-2 py-1 rounded bg-abyss border border-metal text-rose-300">Tráiler ↗</a>
-                  <a href="${lnk.sgdb(g.titulo)}" target="_blank" class="px-2 py-1 rounded bg-abyss border border-metal text-purple-300">SteamGridDB ↗</a>
-                  <a href="${lnk.igdb(g.titulo)}" target="_blank" class="px-2 py-1 rounded bg-abyss border border-metal text-emerald-300">IGDB ↗</a>
+                  <a href="${escHtml(lnk.store(g.titulo, g.urlTienda))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-soul">Tienda ↗</a>
+                  <a href="${escHtml(lnk.vandal(g.titulo, g.urlVandal))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-slate-300">Vandal ↗</a>
+                  <a href="${escHtml(lnk.trailer(g.titulo, g.urlTrailer))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-rose-300">Tráiler ↗</a>
+                  <a href="${escHtml(lnk.sgdb(g.titulo))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-purple-300">SteamGridDB ↗</a>
+                  <a href="${escHtml(lnk.igdb(g.titulo))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-emerald-300">IGDB ↗</a>
+                  <button onclick="searchInRAWGFromRadar('lanzamientos','${g.id}')" class="px-2 py-1 rounded bg-soul/15 border border-soul/40 text-soul hover:bg-soul/25">🔍 Fotos RAWG</button>
                 </div>
                 <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
                   <button onclick="toggleRadar('lanzamientos','${g.id}')" class="py-1.5 rounded-lg border ${saved ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-abyss border-metal text-slate-300'}">${saved ? '★ Radar' : '⭐ Radar'}</button>
@@ -866,94 +1254,156 @@
         }).join('') || `<p class="text-sm text-slate-400 col-span-full py-8 text-center">No hay lanzamientos con estos filtros.</p>`;
       } else if (sub === 'wishlisteados') {
         grid.innerHTML = (datos.wishlisteados || []).map(w => `
-          <article class="bg-slatecard border border-metal rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <article class="bg-slatecard hover:bg-slatehover border border-metal hover:border-soul/40 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
             <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-soul/15 text-soul border border-soul/30">${w.plataforma || ''} · ${w.fecha || ''}</span>
-                ${statusSelectHTML(w.id)}
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-soul/15 text-soul border border-soul/30">${escHtml(w.plataforma)} · ${escHtml(w.fecha)}</span>
+                  ${w.indie ? `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-violetpv/20 text-purple-300 border border-violetpv/40">INDIE</span>` : ''}
+                  ${w._manual ? `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">MANUAL</span>` : ''}
+                </div>
+                <div class="flex items-center gap-1">
+                  ${statusSelectHTML('wishlisteados', w.id)}
+                  ${w._manual ? `<button onclick="deleteManualItem('${w.id}')" class="px-1.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold">✕</button>` : ''}
+                </div>
               </div>
-              <h3 class="font-display text-lg font-bold text-white">${w.titulo}</h3>
-              <p class="text-xs text-slate-300">${w.resumen || ''}</p>
+              <h3 class="font-display text-lg font-bold text-white">${escHtml(w.titulo)}</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">${escHtml(w.resumen)}</p>
             </div>
-            <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold pt-2 border-t border-metal">
-              <button onclick="toggleRadar('wishlisteados','${w.id}')" class="py-1.5 rounded-lg border ${radarMap[w.id] ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-abyss border-metal text-slate-300'}">${radarMap[w.id] ? '★ Radar' : '⭐ Radar'}</button>
-              <button onclick="sendRadarToIG('wishlisteados','${w.id}',false)" class="py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul">🎨 Placa IG</button>
-              <button onclick="sendRadarToIG('wishlisteados','${w.id}',true)" class="py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200">➕ Carrusel</button>
+            <div class="space-y-2 pt-2.5 border-t border-metal/80">
+              <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                <a href="${escHtml(lnk.store(w.titulo, w.urlTienda))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-soul">Tienda ↗</a>
+                <a href="${escHtml(lnk.trailer(w.titulo))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-rose-300">Tráiler ↗</a>
+                <a href="${escHtml(lnk.sgdb(w.titulo))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-purple-300">SteamGridDB ↗</a>
+                <a href="${escHtml(lnk.igdb(w.titulo))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-emerald-300">IGDB ↗</a>
+                <button onclick="searchInRAWGFromRadar('wishlisteados','${w.id}')" class="px-2 py-1 rounded bg-soul/15 border border-soul/40 text-soul hover:bg-soul/25">🔍 Fotos RAWG</button>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
+                <button onclick="toggleRadar('wishlisteados','${w.id}')" class="py-1.5 rounded-lg border ${radarMap[w.id] ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-abyss border-metal text-slate-300'}">${radarMap[w.id] ? '★ Radar' : '⭐ Radar'}</button>
+                <button onclick="sendRadarToIG('wishlisteados','${w.id}',false)" class="py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul">🎨 Placa IG</button>
+                <button onclick="sendRadarToIG('wishlisteados','${w.id}',true)" class="py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200">➕ Carrusel</button>
+              </div>
             </div>
-          </article>`).join('');
+          </article>`).join('') || `<p class="text-sm text-slate-400 col-span-full py-8 text-center">No hay juegos wishlisteados todavía.</p>`;
       } else if (sub === 'noticias' || sub === 'rumores') {
         const isRumor = sub === 'rumores';
         grid.innerHTML = (datos[sub] || []).map(n => `
-          <article class="bg-slatecard border ${isRumor ? 'border-amber-500/40' : 'border-metal'} rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <article class="bg-slatecard hover:bg-slatehover border ${isRumor ? 'border-amber-500/40' : 'border-metal'} rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
             <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded ${isRumor ? 'bg-amber-500/20 text-amber-300' : 'bg-soul/15 text-soul'}">${isRumor ? 'RUMOR' : (n.tipo || 'Noticia')}</span>
-                ${statusSelectHTML(n.id)}
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded ${isRumor ? 'bg-amber-500/20 text-amber-300' : 'bg-soul/15 text-soul'}">${isRumor ? 'RUMOR' : escHtml(n.tipo || 'Noticia')}</span>
+                  ${n._manual ? `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-emerald-500/15 text-emerald-300">MANUAL</span>` : ''}
+                </div>
+                <div class="flex items-center gap-1">
+                  ${statusSelectHTML(sub, n.id)}
+                  ${n._manual ? `<button onclick="deleteManualItem('${n.id}')" class="px-1.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold">✕</button>` : ''}
+                </div>
               </div>
-              <h3 class="font-display text-base font-bold text-white leading-snug">${n.titulo}</h3>
-              <p class="text-xs text-slate-300">${n.resumen || ''}</p>
+              <h3 class="font-display text-base font-bold text-white leading-snug">${escHtml(n.titulo)}</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">${escHtml(n.resumen)}</p>
             </div>
             <div class="space-y-2 pt-2 border-t border-metal">
-              <a href="${n.url || '#'}" target="_blank" class="inline-block text-xs font-semibold ${isRumor ? 'text-amber-300' : 'text-soul'} hover:underline">Fuente: ${n.fuente || 'Web'} ↗</a>
+              ${n.url && /^https?:\/\//i.test(n.url) ? `<a href="${escHtml(n.url)}" target="_blank" rel="noopener" class="inline-block text-xs font-semibold ${isRumor ? 'text-amber-300' : 'text-soul'} hover:underline">Fuente: ${escHtml(n.fuente || 'Web')} ↗</a>` : `<span class="text-xs text-slate-400">Fuente: ${escHtml(n.fuente || 'Redacción')}</span>`}
               <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
                 <button onclick="toggleRadar('${sub}','${n.id}')" class="py-1.5 rounded-lg border ${radarMap[n.id] ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-abyss border-metal text-slate-300'}">${radarMap[n.id] ? '★ Radar' : '⭐ Radar'}</button>
                 <button onclick="sendRadarToIG('${sub}','${n.id}',false)" class="py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul">🎨 Placa IG</button>
                 <button onclick="sendRadarToIG('${sub}','${n.id}',true)" class="py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200">➕ Carrusel</button>
               </div>
             </div>
-          </article>`).join('');
+          </article>`).join('') || `<p class="text-sm text-slate-400 col-span-full py-8 text-center">No hay elementos en esta sección.</p>`;
       } else if (sub === 'eventos') {
         grid.innerHTML = (datos.eventos || []).map(ev => `
-          <article class="bg-slatecard border border-metal rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <article class="bg-slatecard hover:bg-slatehover border border-metal rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
             <div class="space-y-2">
-              <div class="flex justify-between items-center gap-2">
-                <span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-soul/15 text-soul">${ev.fecha || ''}</span>
-                ${statusSelectHTML(ev.id)}
+              <div class="flex justify-between items-center gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-soul/15 text-soul">${escHtml(ev.fecha)}</span>
+                  ${ev._manual ? `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-emerald-500/15 text-emerald-300">MANUAL</span>` : ''}
+                </div>
+                <div class="flex items-center gap-1">
+                  ${statusSelectHTML('eventos', ev.id)}
+                  ${ev._manual ? `<button onclick="deleteManualItem('${ev.id}')" class="px-1.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold">✕</button>` : ''}
+                </div>
               </div>
-              <h3 class="font-display text-lg font-bold text-white">${ev.titulo}</h3>
-              <p class="text-xs text-slate-300">${ev.resumen || ''}</p>
+              <h3 class="font-display text-lg font-bold text-white">${escHtml(ev.titulo)}</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">${escHtml(ev.resumen)}</p>
             </div>
-            <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold pt-2 border-t border-metal">
-              <button onclick="sendRadarToIG('eventos','${ev.id}',false)" class="py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul">🎨 Placa IG</button>
-              <button onclick="sendRadarToIG('eventos','${ev.id}',true)" class="py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200">➕ Carrusel</button>
+            <div class="space-y-2 pt-2 border-t border-metal">
+              ${ev.url && /^https?:\/\//i.test(ev.url) ? `<a href="${escHtml(ev.url)}" target="_blank" rel="noopener" class="inline-block text-xs font-semibold text-soul hover:underline">Sitio / Transmisión oficial ↗</a>` : ''}
+              <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
+                <button onclick="toggleRadar('eventos','${ev.id}')" class="py-1.5 rounded-lg border ${radarMap[ev.id] ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-abyss border-metal text-slate-300'}">${radarMap[ev.id] ? '★ Radar' : '⭐ Radar'}</button>
+                <button onclick="sendRadarToIG('eventos','${ev.id}',false)" class="py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul">🎨 Placa IG</button>
+                <button onclick="sendRadarToIG('eventos','${ev.id}',true)" class="py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200">➕ Carrusel</button>
+              </div>
             </div>
-          </article>`).join('');
+          </article>`).join('') || `<p class="text-sm text-slate-400 col-span-full py-8 text-center">No hay eventos próximos.</p>`;
       } else if (sub === 'aniversarios') {
         grid.innerHTML = (datos.aniversarios || []).map(a => `
-          <article class="bg-slatecard border border-metal rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <article class="bg-slatecard hover:bg-slatehover border border-metal rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
             <div class="space-y-1.5">
-              <div class="flex justify-between items-center">
-                <span class="font-display text-2xl font-bold pv-grad-text">${a.anio || ''}</span>
-                ${statusSelectHTML(a.id)}
+              <div class="flex justify-between items-center gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-display text-2xl font-bold pv-grad-text">${escHtml(a.anio || a.fecha)}</span>
+                  ${a._manual ? `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-emerald-500/15 text-emerald-300">MANUAL</span>` : ''}
+                </div>
+                <div class="flex items-center gap-1">
+                  ${statusSelectHTML('aniversarios', a.id)}
+                  ${a._manual ? `<button onclick="deleteManualItem('${a.id}')" class="px-1.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold">✕</button>` : ''}
+                </div>
               </div>
-              <h3 class="font-display text-base font-bold text-white">${a.titulo}</h3>
-              <p class="text-xs text-slate-300">${a.resumen || ''}</p>
+              <h3 class="font-display text-base font-bold text-white">${escHtml(a.titulo)}</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">${escHtml(a.resumen)}</p>
             </div>
-            <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold pt-2 border-t border-metal">
-              <button onclick="sendRadarToIG('aniversarios','${a.id}',false)" class="py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul">🎨 Placa IG</button>
-              <button onclick="sendRadarToIG('aniversarios','${a.id}',true)" class="py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200">➕ Carrusel</button>
+            <div class="space-y-2 pt-2 border-t border-metal">
+              <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                <button onclick="searchInRAWGFromRadar('aniversarios','${a.id}')" class="px-2 py-1 rounded bg-soul/15 border border-soul/40 text-soul hover:bg-soul/25">🔍 Fotos RAWG</button>
+                <a href="${escHtml(lnk.sgdb(a.titulo))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-purple-300">SteamGridDB ↗</a>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
+                <button onclick="toggleRadar('aniversarios','${a.id}')" class="py-1.5 rounded-lg border ${radarMap[a.id] ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-abyss border-metal text-slate-300'}">${radarMap[a.id] ? '★ Radar' : '⭐ Radar'}</button>
+                <button onclick="sendRadarToIG('aniversarios','${a.id}',false)" class="py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul">🎨 Placa IG</button>
+                <button onclick="sendRadarToIG('aniversarios','${a.id}',true)" class="py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200">➕ Carrusel</button>
+              </div>
             </div>
-          </article>`).join('');
+          </article>`).join('') || `<p class="text-sm text-slate-400 col-span-full py-8 text-center">No hay aniversarios cargados hoy.</p>`;
       }
     }
 
     window.toggleRadar = (sec, id) => {
-      if (radarMap[id]) { delete radarMap[id]; showToast('Quitado de Mi Radar', '✕'); }
-      else {
-        const it = (datos[sec] || []).find(x => x.id === id);
+      if (radarMap[id]) {
+        delete radarMap[id];
+        showToast('Quitado de Mi Radar', '✕');
+      } else {
+        const it = sec === 'rss'
+          ? findItemByIdAnywhere(id)
+          : (datos[sec] || []).find(x => x.id === id);
         if (!it) return;
-        radarMap[id] = { id, sec, titulo: it.titulo, fecha: it.fecha || String(it.anio || ''), resumen: it.resumen || '', plataformas: it.plataformas || [], indie: !!it.indie, nota: '' };
+        radarMap[id] = {
+          id,
+          sec,
+          titulo: it.titulo,
+          fecha: it.fecha || String(it.anio || ''),
+          resumen: it.resumen || '',
+          plataformas: it.plataformas || (it.plataforma ? [it.plataforma] : []),
+          indie: !!it.indie,
+          nota: ''
+        };
         showToast(`Guardado en Mi Radar: ${it.titulo}`, '⭐');
       }
-      saveAllLocal(); renderRadarSection();
+      saveAllLocal();
+      renderRadarSection();
+      if (ui.mainTab === 'rss') renderRSS();
+      if (ui.mainTab === 'mi-perfil') renderProfileSection();
     };
 
     // =========================================================================
-    // 4. BUSCADOR & EXPLORADOR (RAWG) + EXPEDIENTE MODAL
+    // 5. BUSCADOR & EXPLORADOR (RAWG) + EXPEDIENTE MODAL
     // =========================================================================
     let rawgLoadedOnce = false;
     let rawgNextUrl = null;
     let expGame = null;
+    let expSinopsis = '';
     let expScreens = [];
     let expSlideIdx = 0;
 
@@ -975,18 +1425,20 @@
         const data = await res.json();
         rawgNextUrl = data.next;
         const limpios = filtrarJuegosInapropiados(data.results);
-        status.textContent = limpios.length ? `Mostrando resultados filtrados (${limpios.length} en esta página)` : 'No se encontraron juegos.';
+        status.textContent = limpios.length ? `Mostrando resultados filtrados (${limpios.length} en esta página)` : 'No se encontraron juegos con esos criterios.';
         const html = limpios.map(g => `
           <article onclick="openExpediente(${g.id})" class="cursor-pointer bg-slatecard hover:bg-slatehover border border-metal hover:border-soul rounded-2xl overflow-hidden flex flex-col transition group">
             <div class="h-40 bg-abyss overflow-hidden relative">
-              <img src="${g.background_image || 'https://via.placeholder.com/400x240?text=Sin+Imagen'}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <img src="${escHtml(g.background_image || 'https://placehold.co/400x240/0d121d/32e0ff?text=Sin+Imagen')}" loading="lazy"
+                   onerror="this.src='https://placehold.co/400x240/0d121d/32e0ff?text=Sin+Imagen'"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
               ${g.metacritic ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded text-[11px] font-black ${g.metacritic>=75?'bg-emerald-400 text-abyss':g.metacritic>=50?'bg-amber-400 text-abyss':'bg-rose-500 text-white'}">${g.metacritic}</span>` : ''}
             </div>
             <div class="p-3 flex-1 flex flex-col justify-between gap-1.5">
-              <h3 class="font-display text-base font-bold text-white leading-tight line-clamp-2">${g.name}</h3>
+              <h3 class="font-display text-base font-bold text-white leading-tight line-clamp-2">${escHtml(g.name)}</h3>
               <div class="flex items-center justify-between text-[11px] text-slate-400">
-                <span>📅 ${g.released || 'TBA'}</span>
-                <span class="text-soul truncate max-w-[110px]">${(g.parent_platforms || []).map(p => p.platform.name).slice(0, 2).join(', ')}</span>
+                <span>📅 ${escHtml(g.released || 'TBA')}</span>
+                <span class="text-soul truncate max-w-[110px]">${escHtml((g.parent_platforms || []).map(p => p.platform.name).slice(0, 2).join(', '))}</span>
               </div>
             </div>
           </article>`).join('');
@@ -1026,24 +1478,24 @@
       let out = '';
       if (plats.some(p => p.includes('playstation'))) {
         const s = stores.find(x => x.store.name.toLowerCase().includes('playstation'));
-        out += `<a href="${clean(s?.url) || `https://store.playstation.com/es-uy/search/${encodeURIComponent(game.name)}`}" target="_blank" class="px-3 py-1.5 rounded-lg bg-blue-500/15 border border-blue-400/35 text-blue-200 text-xs font-bold">🛒 PS Store (UY)</a>`;
+        out += `<a href="${escHtml(clean(s?.url) || `https://store.playstation.com/es-uy/search/${encodeURIComponent(game.name)}`)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-blue-500/15 border border-blue-400/35 text-blue-200 text-xs font-bold">🛒 PS Store (UY)</a>`;
       }
       if (plats.some(p => p.includes('xbox'))) {
         const s = stores.find(x => x.store.name.toLowerCase().includes('xbox'));
-        out += `<a href="${clean(s?.url) || `https://www.xbox.com/es-uy/search?q=${encodeURIComponent(game.name)}`}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-xs font-bold">🛒 Xbox (UY)</a>`;
+        out += `<a href="${escHtml(clean(s?.url) || `https://www.xbox.com/es-uy/search?q=${encodeURIComponent(game.name)}`)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-xs font-bold">🛒 Xbox (UY)</a>`;
       }
       if (plats.some(p => p.includes('switch') || p.includes('nintendo'))) {
         const s = stores.find(x => x.store.name.toLowerCase().includes('nintendo'));
-        out += `<a href="${clean(s?.url) || `https://www.nintendo.com/search/?q=${encodeURIComponent(game.name)}`}" target="_blank" class="px-3 py-1.5 rounded-lg bg-rose-500/15 border border-rose-400/35 text-rose-200 text-xs font-bold">🛒 Nintendo eShop</a>`;
+        out += `<a href="${escHtml(clean(s?.url) || `https://www.nintendo.com/search/?q=${encodeURIComponent(game.name)}`)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-rose-500/15 border border-rose-400/35 text-rose-200 text-xs font-bold">🛒 Nintendo eShop</a>`;
       }
       if (plats.some(p => p.includes('pc'))) {
         const s = stores.find(x => x.store.name.toLowerCase().includes('steam'));
-        out += `<a href="${clean(s?.url) || `https://store.steampowered.com/search/?term=${encodeURIComponent(game.name)}`}" target="_blank" class="px-3 py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul text-xs font-bold">🛒 Steam</a>`;
+        out += `<a href="${escHtml(clean(s?.url) || `https://store.steampowered.com/search/?term=${encodeURIComponent(game.name)}`)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul text-xs font-bold">🛒 Steam</a>`;
         const ep = stores.find(x => x.store.name.toLowerCase().includes('epic'));
-        if (ep) out += `<a href="${clean(ep.url)}" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-700/40 border border-slate-600 text-slate-200 text-xs font-bold">🛒 Epic Games</a>`;
+        if (ep) out += `<a href="${escHtml(clean(ep.url))}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-700/40 border border-slate-600 text-slate-200 text-xs font-bold">🛒 Epic Games</a>`;
       }
-      out += `<a href="${lnk.trailer(game.name)}" target="_blank" class="px-3 py-1.5 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-200 text-xs font-bold">▶ Tráiler YouTube</a>`;
-      out += `<a href="${lnk.sgdb(game.name)}" target="_blank" class="px-3 py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200 text-xs font-bold">🎨 SteamGridDB</a>`;
+      out += `<a href="${escHtml(lnk.trailer(game.name))}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-200 text-xs font-bold">▶ Tráiler YouTube</a>`;
+      out += `<a href="${escHtml(lnk.sgdb(game.name))}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200 text-xs font-bold">🎨 SteamGridDB</a>`;
       return out;
     }
 
@@ -1051,6 +1503,7 @@
       const modal = document.getElementById('expediente-modal');
       const body = document.getElementById('expediente-body');
       modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
       body.innerHTML = '<div class="py-16 text-center text-soul font-semibold">Cargando expediente y traduciendo sinopsis...</div>';
       try {
         const [gRes, sRes] = await Promise.all([
@@ -1069,55 +1522,62 @@
           try {
             const tr = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=es&dt=t&q=${encodeURIComponent(g.description_raw.slice(0, 850))}`);
             const td = await tr.json();
-            sinopsis = td[0].map(x => x[0]).join('');
+            if (Array.isArray(td?.[0])) sinopsis = td[0].map(x => x[0]).join('');
           } catch (e) {}
         }
+        expSinopsis = sinopsis;
 
         const awards = (g.tags || []).filter(t => /award|winner|goty/i.test(t.slug)).map(t => '🏆 ' + t.name);
         const saved = profileDB[g.id] || { list: '', rating: 0, review: '' };
 
         body.innerHTML = `
           <div class="relative h-64 sm:h-80 bg-black flex items-center justify-center overflow-hidden border-b border-metal">
-            <img id="exp-slider-img" src="${expScreens[0] || ''}" class="w-full h-full object-cover" />
+            <img id="exp-slider-img" src="${escHtml(expScreens[0] || '')}" class="w-full h-full object-cover" />
+            ${expScreens.length > 0 ? `<span id="exp-slider-counter" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-abyss/85 text-soul border border-soul/40 text-xs font-mono font-bold">1 / ${expScreens.length}</span>` : ''}
             ${expScreens.length > 1 ? `
-              <button onclick="moveExpSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 px-3 py-2 rounded-lg bg-abyss/80 text-soul border border-soul/40 font-bold">❮</button>
-              <button onclick="moveExpSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 px-3 py-2 rounded-lg bg-abyss/80 text-soul border border-soul/40 font-bold">❯</button>
+              <button onclick="moveExpSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 px-3 py-2 rounded-lg bg-abyss/80 text-soul border border-soul/40 font-bold hover:bg-soul hover:text-abyss transition">❮</button>
+              <button onclick="moveExpSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 px-3 py-2 rounded-lg bg-abyss/80 text-soul border border-soul/40 font-bold hover:bg-soul hover:text-abyss transition">❯</button>
             ` : ''}
-            <button onclick="useExpScreenshotInIG()" class="absolute bottom-3 right-3 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-soul to-violetpv text-abyss shadow-xl">
-              🎨 Usar esta captura en Placa IG
-            </button>
+            <div class="absolute bottom-3 right-3 left-3 flex flex-wrap justify-end gap-2">
+              <button onclick="useExpScreenshotOnly()" class="px-3 py-2 rounded-xl text-xs font-bold bg-abyss/90 hover:bg-slatehover text-soul border border-soul/50 shadow-xl transition">
+                🖼️ Solo usar esta captura de fondo
+              </button>
+              <button onclick="createFullPlateFromExp()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-soul to-violetpv text-abyss shadow-xl transition">
+                🎨 Crear Placa con este juego
+              </button>
+            </div>
           </div>
           <div class="p-5 sm:p-6 space-y-5 text-left">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">${g.name}</h2>
-                <p class="text-xs text-slate-400 mt-0.5">${(g.developers || []).map(d => d.name).join(', ') || 'Estudio'} · Lanzamiento: <strong class="text-soul">${g.released || 'TBA'}</strong></p>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">${escHtml(g.name)}</h2>
+                <p class="text-xs text-slate-400 mt-0.5">${escHtml((g.developers || []).map(d => d.name).join(', ') || 'Estudio')} · Lanzamiento: <strong class="text-soul">${escHtml(g.released || 'TBA')}</strong></p>
               </div>
               ${g.metacritic ? `<span class="px-3 py-1 rounded-xl text-sm font-black ${g.metacritic>=75?'bg-emerald-400 text-abyss':g.metacritic>=50?'bg-amber-400 text-abyss':'bg-rose-500 text-white'}">Metacritic: ${g.metacritic}</span>` : ''}
             </div>
 
-            ${awards.length ? `<div class="text-xs text-amber-300 font-semibold">${awards.join(' · ')}</div>` : ''}
+            ${awards.length ? `<div class="text-xs text-amber-300 font-semibold">${escHtml(awards.join(' · '))}</div>` : ''}
 
             <div class="flex flex-wrap gap-2 text-xs">
-              <span class="px-2.5 py-1 rounded-lg bg-abyss border border-metal text-slate-300"><strong>Géneros:</strong> ${(g.genres || []).map(x => x.name).join(', ') || 'N/A'}</span>
-              <span class="px-2.5 py-1 rounded-lg bg-abyss border border-metal text-soul"><strong>Plataformas:</strong> ${(g.platforms || []).map(p => p.platform.name).join(', ') || 'TBA'}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-abyss border border-metal text-slate-300"><strong>Géneros:</strong> ${escHtml((g.genres || []).map(x => x.name).join(', ') || 'N/A')}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-abyss border border-metal text-soul"><strong>Plataformas:</strong> ${escHtml((g.platforms || []).map(p => p.platform.name).join(', ') || 'TBA')}</span>
             </div>
 
             <div class="flex flex-wrap gap-2">${buildUruguayStores(g)}</div>
 
-            <div class="p-4 rounded-xl bg-abyss border-l-4 border-soul text-xs sm:text-sm text-slate-300 leading-relaxed">${sinopsis}</div>
+            <div class="p-4 rounded-xl bg-abyss border-l-4 border-soul text-xs sm:text-sm text-slate-300 leading-relaxed">${escHtml(sinopsis)}</div>
 
             <!-- Mi Registro & Mini-Reseña -->
             <div class="p-4 rounded-2xl bg-abyss border border-metal space-y-3">
               <h3 class="font-display text-base font-bold text-soul uppercase">⭐ Mi Registro &amp; Mini-Reseña</h3>
-              <div class="flex flex-wrap gap-2">
+              <div class="flex flex-wrap gap-2 items-center">
                 <button id="exp-btn-played" onclick="toggleProfileList('jugados')" class="px-3.5 py-2 rounded-xl text-xs font-bold border ${saved.list==='jugados'?'bg-soul text-abyss border-soul':'bg-slatecard border-metal text-white'}">${saved.list==='jugados'?'✓ En Jugados':'➕ Jugados'}</button>
                 <button id="exp-btn-wish" onclick="toggleProfileList('wishlist')" class="px-3.5 py-2 rounded-xl text-xs font-bold border ${saved.list==='wishlist'?'bg-amber-400 text-abyss border-amber-400':'bg-slatecard border-metal text-white'}">${saved.list==='wishlist'?'✓ En Wishlist':'➕ Wishlist'}</button>
                 <div class="flex items-center gap-1 ml-auto text-2xl cursor-pointer select-none" id="exp-stars">
                   ${[1,2,3,4,5].map(n => `<span onclick="setExpRating(${n})" class="${n <= (saved.rating||0) ? 'text-amber-400' : 'text-slate-600'}">★</span>`).join('')}
                 </div>
               </div>
-              <textarea id="exp-review" rows="3" placeholder="Escribí tu veredicto o mini-reseña para Pixel Vessel..." class="w-full px-3 py-2 rounded-xl bg-slatecard border border-metal text-xs text-white">${saved.review || ''}</textarea>
+              <textarea id="exp-review" rows="3" placeholder="Escribí tu veredicto o mini-reseña para Pixel Vessel..." class="w-full px-3 py-2 rounded-xl bg-slatecard border border-metal text-xs text-white">${escHtml(saved.review || '')}</textarea>
               <div class="flex flex-wrap gap-2">
                 <button onclick="saveExpReview()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slatecard hover:bg-slatehover border border-soul/40 text-soul">💾 Guardar Reseña</button>
                 <button onclick="createReviewPlateFromExp()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-400 to-violetpv text-abyss shadow">⭐ Crear Placa de Reseña IG</button>
@@ -1129,17 +1589,31 @@
       }
     };
 
-    window.closeExpediente = () => document.getElementById('expediente-modal').classList.add('hidden');
+    window.closeExpediente = () => {
+      document.getElementById('expediente-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
     window.moveExpSlide = (d) => {
       if (!expScreens.length) return;
       expSlideIdx = (expSlideIdx + d + expScreens.length) % expScreens.length;
       document.getElementById('exp-slider-img').src = expScreens[expSlideIdx];
+      const counter = document.getElementById('exp-slider-counter');
+      if (counter) counter.textContent = `${expSlideIdx + 1} / ${expScreens.length}`;
     };
 
     function ensureProfileEntry() {
       if (!expGame) return null;
       if (!profileDB[expGame.id]) {
-        profileDB[expGame.id] = { id: expGame.id, name: expGame.name, image: expGame.background_image || '', platforms: (expGame.platforms || []).map(p => p.platform.name), list: 'jugados', rating: 0, review: '' };
+        profileDB[expGame.id] = {
+          id: expGame.id,
+          name: expGame.name,
+          image: expGame.background_image || '',
+          platforms: (expGame.platforms || []).map(p => p.platform.name),
+          list: 'jugados',
+          rating: 0,
+          review: ''
+        };
       }
       return profileDB[expGame.id];
     }
@@ -1171,13 +1645,35 @@
       showToast('Reseña guardada en tu Perfil', '💾');
     };
 
-    window.useExpScreenshotInIG = () => {
+    window.useExpScreenshotOnly = () => {
       const imgUrl = expScreens[expSlideIdx];
       if (!imgUrl) return;
       closeExpediente();
       switchMainTab('estudio');
       loadBgUrlDirect(imgUrl);
-      showToast('Captura cargada en el Estudio IG', '🎨');
+      showToast('Fondo actualizado (textos intactos)', '🖼️');
+    };
+
+    window.createFullPlateFromExp = () => {
+      if (!expGame) return;
+      const imgUrl = expScreens[expSlideIdx] || expGame.background_image || '';
+      const isIndie = (expGame.genres || []).some(g => g.slug === 'indie') || (expGame.tags || []).some(t => t.slug === 'indie');
+      const excerpt = (expSinopsis || '').replace(/\s+/g, ' ').trim().slice(0, 175) + ((expSinopsis || '').length > 175 ? '...' : '');
+      const plats = (expGame.parent_platforms || expGame.platforms || []).map(p => p.platform.name).slice(0, 4).join(', ');
+      closeExpediente();
+      studio.slides[studio.idx] = makeSlide({
+        tpl: isIndie ? 'indie' : 'lanzamiento',
+        badge: isIndie ? 'INDIE DESTACADO' : 'LANZAMIENTO',
+        title: expGame.name,
+        sub: excerpt || 'Descubrí este título en el radar de Pixel Vessel.',
+        date: expGame.released || 'PRÓXIMAMENTE',
+        tags: plats,
+        stamp: isIndie ? 'INDIE DESTACADO' : 'DESLIZÁ PARA VER EL TRÁILER ➡️'
+      });
+      switchMainTab('estudio');
+      syncSlideUI();
+      if (imgUrl) loadBgUrlDirect(imgUrl);
+      showToast(`Placa creada para "${expGame.name}"`, '🎨');
     };
 
     window.createReviewPlateFromExp = () => {
@@ -1202,7 +1698,7 @@
     };
 
     // =========================================================================
-    // 5. NOTICIAS EN VIVO (RSS)
+    // 6. NOTICIAS EN VIVO (RSS)
     // =========================================================================
     let rssLoadedOnce = false;
     let rssItems = [];
@@ -1228,14 +1724,17 @@
           const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}`);
           const data = await res.json();
           if (data.status === 'ok' && Array.isArray(data.items)) {
-            collected.push(...data.items.slice(0, 8).map((it, i) => ({
-              id: `rss-${src.name}-${i}`,
-              title: it.title,
-              source: src.name,
-              link: it.link,
-              date: (it.pubDate || '').split(' ')[0],
-              desc: (it.description || '').replace(/<[^>]+>/g, '').trim().slice(0, 150) + '...'
-            })));
+            collected.push(...data.items.slice(0, 8).map((it) => {
+              const date = (it.pubDate || '').split(' ')[0];
+              return {
+                id: `rss-${slugify(src.name)}-${slugify(it.title)}`,
+                title: it.title || 'Sin título',
+                source: src.name,
+                link: it.link || '#',
+                date,
+                desc: (it.description || '').replace(/<[^>]+>/g, '').trim().slice(0, 150) + '...'
+              };
+            }));
           }
         } catch (e) {}
       }));
@@ -1251,29 +1750,34 @@
       const kw = document.getElementById('rss-keyword').value.trim().toLowerCase();
       const filtered = rssItems.filter(it => (src === 'Todas' || it.source === src) && (!kw || it.title.toLowerCase().includes(kw) || it.desc.toLowerCase().includes(kw)));
       const visible = filtered.slice(0, rssLimit);
-      document.getElementById('rss-grid').innerHTML = visible.map((it, i) => `
-        <article class="bg-slatecard border border-metal rounded-2xl p-4 flex flex-col justify-between gap-3">
-          <div class="space-y-2">
-            <div class="flex justify-between text-[10px] font-extrabold uppercase">
-              <span class="text-soul">${it.source}</span>
-              <span class="text-slate-400">${it.date}</span>
+      document.getElementById('rss-grid').innerHTML = visible.map(it => {
+        const idx = rssItems.indexOf(it);
+        const saved = !!radarMap[it.id];
+        return `
+          <article class="bg-slatecard hover:bg-slatehover border border-metal rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+            <div class="space-y-2">
+              <div class="flex justify-between items-center gap-2 flex-wrap">
+                <span class="text-[10px] font-extrabold uppercase text-soul">${escHtml(it.source)} · <span class="text-slate-400">${escHtml(it.date)}</span></span>
+                ${statusSelectHTML('rss', it.id)}
+              </div>
+              <h3 class="font-display text-base font-bold text-white leading-snug">${escHtml(it.title)}</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">${escHtml(it.desc)}</p>
             </div>
-            <h3 class="font-display text-base font-bold text-white leading-snug">${it.title}</h3>
-            <p class="text-xs text-slate-300">${it.desc}</p>
-          </div>
-          <div class="flex items-center justify-between gap-1.5 pt-2.5 border-t border-metal text-[11px] font-bold">
-            <a href="${it.link}" target="_blank" class="text-soul hover:underline">Leer nota ↗</a>
-            <div class="flex gap-1.5">
-              <button onclick="sendRSSToIG(${rssItems.indexOf(it)}, false)" class="px-2.5 py-1 rounded-lg bg-soul/15 border border-soul/40 text-soul">🎨 Placa IG</button>
-              <button onclick="sendRSSToIG(${rssItems.indexOf(it)}, true)" class="px-2.5 py-1 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200">➕ Carrusel</button>
+            <div class="space-y-2 pt-2.5 border-t border-metal">
+              <a href="${escHtml(it.link)}" target="_blank" rel="noopener" class="inline-block text-xs font-semibold text-soul hover:underline">Leer nota completa ↗</a>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
+                <button onclick="toggleRadar('rss','${it.id}')" class="py-1.5 rounded-lg border ${saved ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-abyss border-metal text-slate-300'}">${saved ? '★ Radar' : '⭐ Radar'}</button>
+                <button onclick="sendRSSToIG(${idx}, false)" class="py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul">🎨 Placa IG</button>
+                <button onclick="sendRSSToIG(${idx}, true)" class="py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200">➕ Carrusel</button>
+              </div>
             </div>
-          </div>
-        </article>`).join('') || '<p class="text-sm text-slate-400 col-span-full text-center py-8">Sin noticias para ese filtro.</p>';
+          </article>`;
+      }).join('') || '<p class="text-sm text-slate-400 col-span-full text-center py-8">Sin noticias para ese filtro.</p>';
       document.getElementById('rss-more-wrap').classList.toggle('hidden', visible.length >= filtered.length);
     }
 
     // =========================================================================
-    // 6. MI RADAR & PERFIL
+    // 7. MI RADAR, PLANIFICADOR PERSISTENTE, PERFIL Y BACKUP JSON
     // =========================================================================
     function renderProfileSection() {
       document.querySelectorAll('.prof-sub').forEach(b => {
@@ -1285,40 +1789,129 @@
       document.getElementById('ppanel-juegos').classList.toggle('hidden', ui.profSub === 'planificador');
 
       if (ui.profSub === 'planificador') {
-        const all = [...(datos.lanzamientos||[]), ...(datos.wishlisteados||[]), ...(datos.noticias||[]), ...(datos.rumores||[])];
-        const b = { idea: [], editando: [], publicado: [] };
-        all.forEach(x => { const s = statusMap[x.id]; if (s && b[s]) b[s].push(x); });
-        ['idea', 'editando', 'publicado'].forEach(k => {
-          document.getElementById(`p-cnt-${k}`).textContent = b[k].length;
-          document.getElementById(`p-list-${k}`).innerHTML = b[k].map(x => `<div class="p-2 rounded-lg bg-abyss border border-metal truncate">• ${x.titulo}</div>`).join('') || '<p class="text-slate-500 italic">Vacío</p>';
+        const buckets = { idea: [], editando: [], publicado: [] };
+        Object.entries(statusMap).forEach(([id, entry]) => {
+          const st = typeof entry === 'string' ? entry : entry?.status;
+          if (!st || !buckets[st]) return;
+          const live = findItemByIdAnywhere(id);
+          buckets[st].push({
+            id,
+            status: st,
+            titulo: live?.titulo || entry?.titulo || id,
+            sec: live?._sec || entry?.sec || 'lanzamientos',
+            fecha: live?.fecha || String(live?.anio || '') || entry?.fecha || '',
+            resumen: live?.resumen || entry?.resumen || '',
+            plataformas: live?.plataformas || entry?.plataformas || [],
+            indie: live ? !!live.indie : !!entry?.indie
+          });
         });
+
+        ['idea', 'editando', 'publicado'].forEach(k => {
+          document.getElementById(`p-cnt-${k}`).textContent = buckets[k].length;
+          document.getElementById(`p-list-${k}`).innerHTML = buckets[k].map(x => `
+            <div class="p-2.5 rounded-xl bg-abyss border border-metal space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="font-bold text-white leading-snug truncate">${escHtml(x.titulo)}</p>
+                  <p class="text-[10px] text-slate-400 uppercase">${escHtml(x.sec)}${x.fecha ? ' · ' + escHtml(x.fecha) : ''}</p>
+                </div>
+                <button onclick="setStatus('${x.sec}','${x.id}','none')" title="Quitar del planificador" class="text-rose-300 hover:text-rose-200 font-bold text-xs shrink-0">✕</button>
+              </div>
+              <div class="flex items-center justify-between gap-1.5">
+                <select onchange="setStatus('${x.sec}','${x.id}', this.value)" class="px-2 py-1 rounded-lg bg-slatecard border border-metal text-[10px] font-bold text-slate-200">
+                  <option value="idea" ${x.status==='idea'?'selected':''}>💡 Idea</option>
+                  <option value="editando" ${x.status==='editando'?'selected':''}>🎬 Editando</option>
+                  <option value="publicado" ${x.status==='publicado'?'selected':''}>✅ Publicado</option>
+                </select>
+                <button onclick="sendStoredToIG('${x.id}', false)" class="px-2.5 py-1 rounded-lg bg-soul/15 border border-soul/40 text-soul text-[10px] font-bold">🎨 Placa IG</button>
+              </div>
+            </div>`).join('') || '<p class="text-slate-500 italic">Vacío</p>';
+        });
+
         const rItems = Object.values(radarMap);
         document.getElementById('my-radar-grid').innerHTML = rItems.map(it => `
-          <article class="bg-slatecard border border-metal rounded-2xl p-4 space-y-2">
+          <article class="bg-slatecard border border-metal rounded-2xl p-4 space-y-2.5">
             <div class="flex justify-between items-start gap-2">
-              <h4 class="font-display text-base font-bold text-white">${it.titulo}</h4>
+              <div>
+                <span class="text-[10px] font-bold uppercase text-soul">${escHtml(it.sec || 'radar')}${it.fecha ? ' · ' + escHtml(it.fecha) : ''}</span>
+                <h4 class="font-display text-base font-bold text-white">${escHtml(it.titulo)}</h4>
+              </div>
               <button onclick="delete radarMap['${it.id}']; saveAllLocal(); renderProfileSection();" class="text-xs text-rose-300 font-bold">Quitar</button>
             </div>
-            <input type="text" value="${(it.nota||'').replace(/"/g,'&quot;')}" oninput="radarMap['${it.id}'].nota=this.value; saveAllLocal();" placeholder="Nota personal..." class="w-full px-3 py-1.5 rounded-lg bg-abyss border border-metal text-xs text-white" />
+            <input type="text" value="${escHtml(it.nota || '')}" oninput="radarMap['${it.id}'].nota=this.value; saveAllLocal();" placeholder="Nota personal o ángulo para el post..." class="w-full px-3 py-1.5 rounded-lg bg-abyss border border-metal text-xs text-white" />
+            <div class="flex gap-1.5 text-[11px] font-bold">
+              <button onclick="sendStoredToIG('${it.id}', false)" class="flex-1 py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul">🎨 Placa IG</button>
+              <button onclick="sendStoredToIG('${it.id}', true)" class="flex-1 py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200">➕ Carrusel</button>
+            </div>
           </article>`).join('') || '<p class="text-xs text-slate-400">Aún no guardaste ítems en Mi Radar.</p>';
       } else {
         const list = Object.values(profileDB).filter(g => g.list === ui.profSub);
         document.getElementById('profile-games-grid').innerHTML = list.map(g => `
           <article class="bg-slatecard border border-metal rounded-2xl overflow-hidden flex flex-col">
             <div onclick="openExpediente(${g.id})" class="cursor-pointer h-36 bg-abyss overflow-hidden relative">
-              <img src="${g.image || 'https://via.placeholder.com/400x200'}" class="w-full h-full object-cover" />
+              <img src="${escHtml(g.image || 'https://placehold.co/400x200/0d121d/32e0ff?text=Sin+Imagen')}" class="w-full h-full object-cover" />
               <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-abyss/85 text-amber-400 text-xs font-bold">${'★'.repeat(g.rating || 0)}${'☆'.repeat(5 - (g.rating || 0))}</span>
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between gap-2">
               <div>
-                <h3 onclick="openExpediente(${g.id})" class="cursor-pointer font-display text-base font-bold text-white hover:text-soul">${g.name}</h3>
-                <p class="text-xs text-slate-300 line-clamp-2 mt-1">${g.review || 'Sin reseña aún.'}</p>
+                <h3 onclick="openExpediente(${g.id})" class="cursor-pointer font-display text-base font-bold text-white hover:text-soul">${escHtml(g.name)}</h3>
+                <p class="text-xs text-slate-300 line-clamp-2 mt-1">${escHtml(g.review || 'Sin reseña aún.')}</p>
               </div>
               <button onclick="plateFromProfile(${g.id})" class="w-full py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-400 to-violetpv text-abyss">⭐ Placa Reseña IG</button>
             </div>
           </article>`).join('') || '<p class="text-sm text-slate-400 col-span-full text-center py-8">No hay juegos en esta lista todavía. Buscalos en el Explorador RAWG.</p>';
       }
     }
+
+    window.exportBackupJSON = () => {
+      const payload = {
+        version: 'pixel-vessel-v5',
+        exportedAt: new Date().toISOString(),
+        radarMap,
+        statusMap,
+        profileDB,
+        manualItems,
+        stPrefs
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `pixel-vessel-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Backup JSON descargado', '💾');
+    };
+
+    window.importBackupJSON = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (data.radarMap && typeof data.radarMap === 'object') radarMap = data.radarMap;
+          if (data.statusMap && typeof data.statusMap === 'object') statusMap = data.statusMap;
+          if (data.profileDB && typeof data.profileDB === 'object') profileDB = data.profileDB;
+          if (Array.isArray(data.manualItems)) manualItems = data.manualItems;
+          if (data.stPrefs && typeof data.stPrefs === 'object') {
+            stPrefs = { ...DEF_STYLE, ...data.stPrefs };
+            localStorage.setItem(KEYS.STYLE, JSON.stringify(stPrefs));
+          }
+          saveAllLocal();
+          rebuildDatosWithManual();
+          syncStyleUI();
+          renderRadarSection();
+          renderProfileSection();
+          drawCanvas();
+          showToast('Backup restaurado correctamente', '📂');
+        } catch (err) {
+          showToast('El archivo seleccionado no es un backup válido', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    };
 
     window.plateFromProfile = (id) => {
       const g = profileDB[id]; if (!g) return;
@@ -1332,7 +1925,7 @@
     };
 
     // =========================================================================
-    // 7. ESTUDIO IG — PIXEL VESSEL (CANVAS 1080px)
+    // 8. ESTUDIO IG — PIXEL VESSEL (CANVAS 1080px, CORS-SAFE, ZIP)
     // =========================================================================
     const STAMPS = ['DESLIZÁ PARA VER EL TRÁILER ➡️', 'INDIE DESTACADO', 'SALE HOY', 'RUMOR', 'ACTUALIZACIÓN GRATIS', 'RECOMENDADO'];
     const PRESETS = {
@@ -1343,29 +1936,43 @@
     };
 
     const DEF_STYLE = { font: 'Rajdhani', tsize: 64, align: 'left', vpos: 'bottom', acc: '#32e0ff', acc2: '#9d4edd', txt: '#d4e1f5', bg: '#05070a', handle: '@pixel.vessel', hud: true, scan: true, glow: 65, pvScreen: true, pvPos: 'top-right', pvSize: 170 };
-    let stPrefs = (() => { try { return { ...DEF_STYLE, ...JSON.parse(localStorage.getItem(KEYS.STYLE) || '{}') }; } catch (e) { return { ...DEF_STYLE }; } })();
+    let stPrefs = { ...DEF_STYLE, ...loadWithMigration(KEYS.STYLE, 'pv4_style', {}) };
 
     function makeSlide(o = {}) {
       return {
         tpl: 'lanzamiento', badge: 'LANZAMIENTO', title: 'Hollow Knight: Silksong — Sea of Sorrow',
         sub: 'Primera gran actualización gratuita de expansión para Hollow Knight: Silksong.',
         date: '11 DIC 2026', tags: 'PC, PS5, Switch, Xbox', stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️',
-        rating: 4, bgImg: null, zoom: 100, panx: 0, pany: 0, blur: 0, dark: 72, gameLogo: null, ...o
+        rating: 4, bgImg: null, bgTainted: false, zoom: 100, panx: 0, pany: 0, blur: 0, dark: 72, gameLogo: null, ...o
       };
     }
 
     const studio = { fmt: '4:5', safe: false, pvLogo: null, slides: [makeSlide()], idx: 0 };
     function cur() { return studio.slides[studio.idx]; }
 
-    window.sendRadarToIG = (sec, id, append) => {
-      const it = (datos[sec] || []).find(x => x.id === id); if (!it) return;
-      const sl = makeSlide({
-        tpl: sec === 'noticias' ? 'noticia' : sec === 'eventos' ? 'evento' : sec === 'aniversarios' ? 'aniversario' : (it.indie ? 'indie' : 'lanzamiento'),
-        badge: sec === 'rumores' ? 'RUMOR' : sec === 'noticias' ? 'NOTICIA' : sec === 'eventos' ? 'EVENTO' : sec === 'aniversarios' ? 'ANIVERSARIO' : (it.indie ? 'INDIE DESTACADO' : 'LANZAMIENTO'),
-        title: it.titulo, sub: it.resumen || '', date: it.fecha || String(it.anio || ''),
+    function itemToSlide(sec, it) {
+      return makeSlide({
+        tpl: sec === 'noticias' || sec === 'rss' ? 'noticia' : sec === 'eventos' ? 'evento' : sec === 'aniversarios' ? 'aniversario' : (it.indie ? 'indie' : 'lanzamiento'),
+        badge: sec === 'rumores' ? 'RUMOR' : (sec === 'noticias' || sec === 'rss') ? 'NOTICIA' : sec === 'eventos' ? 'EVENTO' : sec === 'aniversarios' ? 'ANIVERSARIO' : (it.indie ? 'INDIE DESTACADO' : 'LANZAMIENTO'),
+        title: it.titulo,
+        sub: it.resumen || '',
+        date: it.fecha || String(it.anio || ''),
         tags: (it.plataformas || (it.plataforma ? [it.plataforma] : [])).join(', '),
         stamp: sec === 'rumores' ? 'RUMOR' : (it.indie ? 'INDIE DESTACADO' : 'DESLIZÁ PARA VER EL TRÁILER ➡️')
       });
+    }
+
+    window.sendRadarToIG = (sec, id, append) => {
+      const it = (datos[sec] || []).find(x => x.id === id); if (!it) return;
+      const sl = itemToSlide(sec, it);
+      if (append) { studio.slides.push(sl); studio.idx = studio.slides.length - 1; renderSlidesStrip(); showToast('Agregado al Carrusel', '➕'); }
+      else { studio.slides[studio.idx] = sl; switchMainTab('estudio'); syncSlideUI(); showToast('Cargado en Estudio IG', '🎨'); }
+    };
+
+    window.sendStoredToIG = (id, append) => {
+      const it = radarMap[id] || statusMap[id] || findItemByIdAnywhere(id);
+      if (!it) return;
+      const sl = itemToSlide(it.sec || it._sec || 'lanzamientos', it);
       if (append) { studio.slides.push(sl); studio.idx = studio.slides.length - 1; renderSlidesStrip(); showToast('Agregado al Carrusel', '➕'); }
       else { studio.slides[studio.idx] = sl; switchMainTab('estudio'); syncSlideUI(); showToast('Cargado en Estudio IG', '🎨'); }
     };
@@ -1382,7 +1989,7 @@
       if (!items.length) { showToast('Guardá al menos 1 ítem en Mi Radar primero', '⚠️'); return; }
       studio.slides = [
         makeSlide({ tpl: 'portada', badge: 'RADAR SEMANAL', title: `${items[0].titulo} y más destacados`, sub: 'Deslizá para ver cada lanzamiento y novedad de la semana.', date: datos.actualizado.split(' ')[0], tags: 'Lanzamientos, Indies', stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️' }),
-        ...items.map(it => makeSlide({ tpl: it.indie ? 'indie' : 'lanzamiento', badge: it.indie ? 'INDIE DESTACADO' : 'LANZAMIENTO', title: it.titulo, sub: it.resumen, date: it.fecha, tags: (it.plataformas || []).join(', '), stamp: '' })),
+        ...items.map(it => itemToSlide(it.sec || 'lanzamientos', it)),
         makeSlide({ tpl: 'cta', badge: 'COMUNIDAD', title: '¿Cuál vas a jugar?', sub: 'Guardá este carrusel y seguinos en @pixel.vessel para estar al día.', date: '', tags: 'Guardar, Compartir', stamp: '' })
       ];
       studio.idx = 0; switchMainTab('estudio'); syncSlideUI(); showToast('Carrusel semanal creado', '🎨');
@@ -1407,6 +2014,11 @@
       document.querySelectorAll('.vp-btn').forEach(b => b.className = `vp-btn py-1.5 rounded-lg text-xs font-bold border ${b.dataset.vp===stPrefs.vpos?'bg-violetpv/25 border-violetpv text-white':'bg-abyss border-metal text-slate-400'}`);
     }
 
+    function updateTaintedBanner() {
+      const warn = document.getElementById('ig-tainted-warning');
+      if (warn) warn.classList.toggle('hidden', !cur().bgTainted);
+    }
+
     function syncSlideUI() {
       const s = cur();
       document.getElementById('ig-tpl').value = s.tpl;
@@ -1425,6 +2037,7 @@
       document.getElementById('ig-dark').value = s.dark;
       document.getElementById('ig-bg-clear').classList.toggle('hidden', !s.bgImg);
       document.getElementById('ig-gamelogo-clear').classList.toggle('hidden', !s.gameLogo);
+      updateTaintedBanner();
       renderSlidesStrip(); renderStamps(); drawCanvas(); buildCaption(false);
     }
 
@@ -1432,17 +2045,25 @@
       document.getElementById('slides-badge').textContent = studio.slides.length;
       document.getElementById('slide-counter').textContent = `Placa ${studio.idx + 1} de ${studio.slides.length}`;
       document.getElementById('slides-strip').innerHTML = studio.slides.map((sl, i) => `
-        <button onclick="studio.idx=${i}; syncSlideUI();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border max-w-[170px] truncate ${i===studio.idx?'bg-soul/20 border-soul text-white':'bg-abyss border-metal text-slate-400'}">
-          <span class="text-soul mr-1">#${i+1}</span>${sl.title || sl.badge}
+        <button onclick="studio.idx=${i}; syncSlideUI();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border max-w-[175px] truncate ${i===studio.idx?'bg-soul/20 border-soul text-white':'bg-abyss border-metal text-slate-400'}">
+          <span class="text-soul mr-1">#${i+1}</span>${escHtml(sl.title || sl.badge)}
         </button>`).join('');
     }
 
     function renderStamps() {
       const s = cur();
-      document.getElementById('ig-stamps').innerHTML = STAMPS.map(st => `
-        <button onclick="cur().stamp = cur().stamp==='${st}'?'':'${st}'; document.getElementById('ig-stamp-txt').value=cur().stamp; renderStamps(); drawCanvas();"
-                class="px-2 py-1 rounded-lg text-[10px] font-extrabold border ${s.stamp===st?'bg-violetpv/30 border-violetpv text-white':'bg-abyss border-metal text-slate-400'}">${st}</button>`).join('');
+      document.getElementById('ig-stamps').innerHTML = STAMPS.map((st, idx) => `
+        <button onclick="toggleQuickStamp(${idx})"
+                class="px-2 py-1 rounded-lg text-[10px] font-extrabold border ${s.stamp===st?'bg-violetpv/30 border-violetpv text-white':'bg-abyss border-metal text-slate-400'}">${escHtml(st)}</button>`).join('');
     }
+
+    window.toggleQuickStamp = (idx) => {
+      const st = STAMPS[idx];
+      cur().stamp = cur().stamp === st ? '' : st;
+      document.getElementById('ig-stamp-txt').value = cur().stamp;
+      renderStamps();
+      drawCanvas();
+    };
 
     window.addSlide = () => { studio.slides.push(makeSlide({ title: 'Nueva Placa' })); studio.idx = studio.slides.length - 1; syncSlideUI(); };
     window.duplicateSlide = () => { studio.slides.splice(studio.idx + 1, 0, { ...cur() }); studio.idx++; syncSlideUI(); };
@@ -1452,27 +2073,135 @@
     window.applyPreset = (k) => { const p = PRESETS[k]; if (!p) return; stPrefs.acc = p.acc; stPrefs.acc2 = p.acc2; stPrefs.txt = p.txt; stPrefs.bg = p.bg; syncStyleUI(); drawCanvas(); };
     window.saveStyle = () => { try { localStorage.setItem(KEYS.STYLE, JSON.stringify(stPrefs)); } catch (e) {} showToast('Estilo guardado', '💾'); };
 
+    // CORS-safe loader: intenta proxy wsrv.nl -> directo CORS -> fallback directo (marcando bgTainted)
     function loadBgUrlDirect(url) {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => { cur().bgImg = img; document.getElementById('ig-bg-clear').classList.remove('hidden'); drawCanvas(); };
-      img.onerror = () => {
-        const img2 = new Image();
-        img2.onload = () => { cur().bgImg = img2; document.getElementById('ig-bg-clear').classList.remove('hidden'); drawCanvas(); showToast('Imagen cargada (si el servidor bloquea descarga PNG, subila local)', 'ℹ️'); };
-        img2.src = url;
-      };
-      img.src = url;
+      const targetSlide = cur();
+      const proxied = `https://wsrv.nl/?url=${encodeURIComponent(url)}&output=png`;
+
+      const tryImg = (src, useCors) => new Promise((resolve, reject) => {
+        const img = new Image();
+        if (useCors) img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('load failed'));
+        img.src = src;
+      });
+
+      tryImg(url, true)
+        .catch(() => tryImg(proxied, true))
+        .then((img) => {
+          targetSlide.bgImg = img;
+          targetSlide.bgTainted = false;
+          document.getElementById('ig-bg-clear').classList.remove('hidden');
+          updateTaintedBanner();
+          drawCanvas();
+        })
+        .catch(() => {
+          tryImg(url, false)
+            .then((img) => {
+              targetSlide.bgImg = img;
+              targetSlide.bgTainted = true;
+              document.getElementById('ig-bg-clear').classList.remove('hidden');
+              updateTaintedBanner();
+              drawCanvas();
+              showToast('Cargada sin CORS: si falla la descarga, subila local', '⚠️');
+            })
+            .catch(() => showToast('No se pudo cargar esa URL de imagen', '⚠️'));
+        });
     }
     window.loadBgFromUrl = () => { const u = document.getElementById('ig-bg-url').value.trim(); if (u) loadBgUrlDirect(u); };
+
+    // Carga automática y compresión del logo Pixel Vessel
+    window.loadRepoLogo = (notify = false) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        studio.pvLogo = img;
+        document.getElementById('ig-pvlogo-clear').classList.remove('hidden');
+        drawCanvas();
+        if (notify) showToast('Logo cargado desde ./logo.png del repositorio', '✦');
+      };
+      img.onerror = () => {
+        if (notify) showToast('No se encontró ./logo.png en tu repositorio todavía', 'ℹ️');
+      };
+      img.src = `./logo.png?t=${Date.now()}`;
+    };
+
+    function compressLogoAndSave(file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 800;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const off = document.createElement('canvas');
+          off.width = Math.max(1, Math.round(img.width * scale));
+          off.height = Math.max(1, Math.round(img.height * scale));
+          off.getContext('2d').drawImage(img, 0, 0, off.width, off.height);
+          const dataUrl = off.toDataURL('image/png');
+          const compressedImg = new Image();
+          compressedImg.onload = () => {
+            studio.pvLogo = compressedImg;
+            try {
+              localStorage.setItem(KEYS.LOGO, dataUrl);
+              showToast('Logo optimizado y guardado', '✦');
+            } catch (err) {
+              showToast('Logo cargado (muy pesado para caché local)', 'ℹ️');
+            }
+            document.getElementById('ig-pvlogo-clear').classList.remove('hidden');
+            drawCanvas();
+          };
+          compressedImg.src = dataUrl;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
     function roundRect(ctx, x, y, w, h, r) {
       ctx.beginPath(); ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath();
     }
+
     function wrapLines(ctx, text, maxW) {
       const words = (text || '').split(/\s+/).filter(Boolean);
       const lines = []; let c = '';
-      for (const w of words) { const t = c ? c + ' ' + w : w; if (ctx.measureText(t).width > maxW && c) { lines.push(c); c = w; } else c = t; }
-      if (c) lines.push(c); return lines;
+      for (const w of words) {
+        const t = c ? c + ' ' + w : w;
+        if (ctx.measureText(t).width > maxW && c) { lines.push(c); c = w; } else c = t;
+      }
+      if (c) lines.push(c);
+      return lines;
+    }
+
+    function drawTagPills(ctx, tags, startY, w, mx, align) {
+      if (!tags.length) return;
+      ctx.save();
+      ctx.font = '700 21px Inter, sans-serif';
+      const maxW = w - mx * 2;
+      const pills = [];
+      let totalW = 0;
+      for (const tag of tags.slice(0, 5)) {
+        const pw = ctx.measureText(tag).width + 30;
+        if (totalW + pw + (pills.length ? 10 : 0) > maxW) break;
+        pills.push({ tag, pw });
+        totalW += pw + (pills.length > 1 ? 10 : 0);
+      }
+      let px = mx;
+      if (align === 'center') px = (w - totalW) / 2;
+      else if (align === 'right') px = w - mx - totalW;
+
+      pills.forEach(({ tag, pw }) => {
+        ctx.fillStyle = 'rgba(13,18,29,0.9)';
+        roundRect(ctx, px, startY, pw, 40, 10);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(212,225,245,0.28)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#f1f5f9';
+        ctx.textAlign = 'left';
+        ctx.fillText(tag, px + 15, startY + 27);
+        px += pw + 10;
+      });
+      ctx.restore();
     }
 
     function drawCanvas(includeSafe = studio.safe) {
@@ -1501,7 +2230,16 @@
 
       const da = s.dark / 100;
       const ov = ctx.createLinearGradient(0, 0, 0, h);
-      ov.addColorStop(0, `rgba(5,7,10,${da*0.45})`); ov.addColorStop(0.45, `rgba(5,7,10,${da*0.3})`); ov.addColorStop(0.75, `rgba(5,7,10,${Math.min(0.95,da+0.15)})`); ov.addColorStop(1, 'rgba(5,7,10,0.98)');
+      if (s.tpl === 'portada' || s.tpl === 'cta') {
+        ov.addColorStop(0, `rgba(5,7,10,${Math.min(0.92, da + 0.1)})`);
+        ov.addColorStop(0.5, `rgba(5,7,10,${Math.min(0.88, da + 0.05)})`);
+        ov.addColorStop(1, 'rgba(5,7,10,0.97)');
+      } else {
+        ov.addColorStop(0, `rgba(5,7,10,${da*0.45})`);
+        ov.addColorStop(0.45, `rgba(5,7,10,${da*0.3})`);
+        ov.addColorStop(0.75, `rgba(5,7,10,${Math.min(0.95, da + 0.15)})`);
+        ov.addColorStop(1, 'rgba(5,7,10,0.98)');
+      }
       ctx.fillStyle = ov; ctx.fillRect(0, 0, w, h);
 
       if (stPrefs.scan) {
@@ -1529,9 +2267,27 @@
         ctx.restore();
       }
 
-      // Arriba izquierda: SOLO etiqueta de categoría (nunca repetir PIXEL VESSEL)
-      const topY = studio.fmt === '9:16' ? 190 : 80;
-      if (s.badge) {
+      const topY = studio.fmt === '9:16' ? 210 : 80;
+      const mx = 80, maxW = w - mx * 2;
+      const tags = (s.tags || '').split(',').map(x => x.trim()).filter(Boolean);
+
+      // Logo PV (excepto en CTA, que lo dibuja grande y centrado en el cuerpo)
+      let pvLogoBottomY = topY;
+      if (studio.pvLogo && stPrefs.pvPos !== 'hidden' && s.tpl !== 'cta') {
+        const tw = stPrefs.pvSize;
+        const th = (studio.pvLogo.height / studio.pvLogo.width) * tw;
+        let lx = w - tw - 76, ly = topY - 8;
+        if (stPrefs.pvPos === 'top-center') { lx = (w - tw) / 2; ly = topY; }
+        else if (stPrefs.pvPos === 'bottom-right') { lx = w - tw - 76; ly = h - th - 125; }
+        ctx.save();
+        if (stPrefs.pvScreen) ctx.globalCompositeOperation = 'screen';
+        ctx.drawImage(studio.pvLogo, lx, ly, tw, th);
+        ctx.restore();
+        if (stPrefs.pvPos === 'top-right') pvLogoBottomY = ly + th + 18;
+      }
+
+      // Badge superior
+      if (s.badge && s.tpl !== 'portada' && s.tpl !== 'cta') {
         ctx.save(); ctx.font = '800 22px Inter, sans-serif';
         const bt = s.badge.toUpperCase(), bw = ctx.measureText(bt).width + 36;
         ctx.fillStyle = 'rgba(13,18,29,0.9)'; roundRect(ctx, 76, topY, bw, 46, 12); ctx.fill();
@@ -1539,152 +2295,378 @@
         ctx.fillStyle = c1; ctx.fillText(bt, 94, topY + 30); ctx.restore();
       }
 
-      // Logo subido por la usuaria
-      if (studio.pvLogo && stPrefs.pvPos !== 'hidden') {
-        const tw = stPrefs.pvSize, th = (studio.pvLogo.height / studio.pvLogo.width) * tw;
-        let lx = w - tw - 76, ly = topY - 8;
-        if (stPrefs.pvPos === 'top-center') { lx = (w - tw) / 2; ly = topY; }
-        else if (stPrefs.pvPos === 'bottom-right') { lx = w - tw - 76; ly = h - th - 125; }
-        ctx.save(); if (stPrefs.pvScreen) ctx.globalCompositeOperation = 'screen';
-        ctx.drawImage(studio.pvLogo, lx, ly, tw, th); ctx.restore();
-      }
-
-      // Logo juego PNG
+      // Logo PNG del juego
       if (s.gameLogo) {
         const gw = 420, gh = (s.gameLogo.height / s.gameLogo.width) * gw;
         ctx.drawImage(s.gameLogo, (w - gw) / 2, h * 0.28 - gh / 2, gw, gh);
       }
 
-      // Sello rápido
+      // Sello rápido con altura dinámica anti-solapamiento
       if (s.stamp) {
         ctx.save(); ctx.font = '800 20px Inter, sans-serif';
         const stTxt = s.stamp.toUpperCase(), sw = Math.min(w - 160, ctx.measureText(stTxt).width + 36);
-        const sx = w - sw - 76, sy = (studio.pvLogo && stPrefs.pvPos === 'top-right') ? topY + 120 : topY;
+        const sx = w - sw - 76;
+        const sy = (studio.pvLogo && stPrefs.pvPos === 'top-right' && s.tpl !== 'cta')
+          ? Math.max(topY + 56, pvLogoBottomY)
+          : topY;
         ctx.fillStyle = 'rgba(13,18,29,0.92)'; roundRect(ctx, sx, sy, sw, 44, 22); ctx.fill();
         ctx.strokeStyle = c2; ctx.lineWidth = 2.5; ctx.stroke();
         ctx.fillStyle = '#fff'; ctx.fillText(stTxt, sx + 18, sy + 29, sw - 36); ctx.restore();
       }
 
-      // Bloque de texto
-      const mx = 80, maxW = w - mx * 2;
-      const tSize = stPrefs.tsize;
-      ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
-      const tLines = wrapLines(ctx, s.title, maxW).slice(0, 4);
-      ctx.font = '500 30px Inter, sans-serif';
-      const sLines = wrapLines(ctx, s.tpl === 'resena' ? `"${s.sub}"` : s.sub, maxW).slice(0, 4);
-      const tags = (s.tags || '').split(',').map(x => x.trim()).filter(Boolean);
+      // ==================== LAYOUTS EDITORIALES ====================
+      if (s.tpl === 'portada') {
+        // PORTADA CARRUSEL: Impacto centrado con barras neón
+        const tSize = Math.min(106, Math.round(stPrefs.tsize * 1.2));
+        ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
+        const tLines = wrapLines(ctx, s.title, maxW - 40).slice(0, 4);
+        ctx.font = '500 32px Inter, sans-serif';
+        const sLines = wrapLines(ctx, s.sub, maxW - 60).slice(0, 3);
 
-      const extraResena = s.tpl === 'resena' ? 86 : 0;
-      const blockH = extraResena + (s.date ? 38 : 0) + (tLines.length * tSize * 1.18) + 18 + (sLines.length * 40) + (tags.length ? 64 : 0);
-      let y = h - (studio.fmt === '9:16' ? 270 : 150) - blockH;
-      if (stPrefs.vpos === 'top') y = topY + 95;
-      else if (stPrefs.vpos === 'middle') y = (h - blockH) / 2;
+        const blockH = 74 + 34 + (tLines.length * tSize * 1.14) + 34 + (sLines.length * 44) + (tags.length ? 70 : 0);
+        let y = (h - blockH) / 2;
 
-      const tx = stPrefs.align === 'center' ? w / 2 : (stPrefs.align === 'right' ? w - mx : mx);
-      ctx.save(); ctx.textAlign = stPrefs.align;
+        // Pill categoría centrada
+        if (s.badge) {
+          ctx.save(); ctx.font = '800 24px Inter, sans-serif';
+          const bt = s.badge.toUpperCase(), bw = ctx.measureText(bt).width + 44;
+          ctx.fillStyle = 'rgba(13,18,29,0.92)'; roundRect(ctx, (w - bw) / 2, y, bw, 50, 25); ctx.fill();
+          ctx.strokeStyle = c1; ctx.lineWidth = 2.5; ctx.stroke();
+          ctx.fillStyle = c1; ctx.textAlign = 'center'; ctx.fillText(bt, w / 2, y + 33);
+          ctx.restore();
+          y += 74;
+        }
 
-      if (s.tpl === 'resena') {
-        const r = Number(s.rating || 4);
-        ctx.font = '900 58px Inter, sans-serif';
-        ctx.fillStyle = '#fbbf24';
-        ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 18;
-        ctx.fillText(`${'★'.repeat(r)}${'☆'.repeat(5 - r)}  ${r}/5`, tx, y + 54);
-        ctx.shadowBlur = 0;
-        y += 86;
-      }
+        // Barra acento superior
+        const barG = ctx.createLinearGradient(w / 2 - 140, y, w / 2 + 140, y);
+        barG.addColorStop(0, c1); barG.addColorStop(1, c2);
+        ctx.fillStyle = barG; roundRect(ctx, w / 2 - 140, y, 280, 6, 3); ctx.fill();
+        y += 30;
 
-      if (s.date) {
-        ctx.font = '700 22px Inter, sans-serif'; ctx.fillStyle = c1;
-        ctx.fillText(s.date.toUpperCase(), tx, y + 22); y += 40;
-      }
+        ctx.save(); ctx.textAlign = 'center';
+        if (s.date) {
+          ctx.font = '700 24px Inter, sans-serif'; ctx.fillStyle = c1;
+          ctx.fillText(s.date.toUpperCase(), w / 2, y + 18); y += 36;
+        }
+        ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
+        ctx.fillStyle = stPrefs.txt; ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 20;
+        tLines.forEach(l => { y += tSize * 1.14; ctx.fillText(l, w / 2, y); });
+        ctx.shadowBlur = 0; y += 26;
 
-      ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
-      ctx.fillStyle = stPrefs.txt; ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 16;
-      tLines.forEach(l => { y += tSize * 1.18; ctx.fillText(l, tx, y); });
-      ctx.shadowBlur = 0; y += 18;
-
-      ctx.font = '500 30px Inter, sans-serif'; ctx.fillStyle = '#cbd5e1';
-      sLines.forEach(l => { y += 40; ctx.fillText(l, tx, y); });
-      ctx.restore();
-
-      if (tags.length) {
-        y += 28; ctx.save(); ctx.font = '700 21px Inter, sans-serif';
-        let px = mx;
-        tags.slice(0, 5).forEach(tag => {
-          const pw = ctx.measureText(tag).width + 30; if (px + pw > w - mx) return;
-          ctx.fillStyle = 'rgba(13,18,29,0.9)'; roundRect(ctx, px, y, pw, 40, 10); ctx.fill();
-          ctx.strokeStyle = 'rgba(212,225,245,0.28)'; ctx.lineWidth = 2; ctx.stroke();
-          ctx.fillStyle = '#f1f5f9'; ctx.fillText(tag, px + 15, y + 27); px += pw + 10;
-        });
+        ctx.font = '500 32px Inter, sans-serif'; ctx.fillStyle = '#cbd5e1';
+        sLines.forEach(l => { y += 44; ctx.fillText(l, w / 2, y); });
         ctx.restore();
+
+        if (tags.length) drawTagPills(ctx, tags, y + 30, w, mx, 'center');
+
+      } else if (s.tpl === 'cta') {
+        // CIERRE CTA: Logo grande centrado + llamado a la acción
+        const tSize = Math.min(96, Math.round(stPrefs.tsize * 1.12));
+        ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
+        const tLines = wrapLines(ctx, s.title, maxW - 60).slice(0, 3);
+        ctx.font = '500 32px Inter, sans-serif';
+        const sLines = wrapLines(ctx, s.sub, maxW - 80).slice(0, 3);
+
+        const emblemH = 220;
+        const blockH = emblemH + 36 + (tLines.length * tSize * 1.15) + 22 + (sLines.length * 44) + 100;
+        let y = (h - blockH) / 2;
+
+        if (studio.pvLogo) {
+          const tw = 240, th = Math.min(220, (studio.pvLogo.height / studio.pvLogo.width) * tw);
+          ctx.save(); if (stPrefs.pvScreen) ctx.globalCompositeOperation = 'screen';
+          ctx.drawImage(studio.pvLogo, (w - tw) / 2, y + (emblemH - th) / 2, tw, th);
+          ctx.restore();
+        } else {
+          ctx.save();
+          const eg = ctx.createLinearGradient(w/2 - 90, y, w/2 + 90, y + 180);
+          eg.addColorStop(0, c1); eg.addColorStop(1, c2);
+          ctx.fillStyle = 'rgba(13,18,29,0.92)';
+          roundRect(ctx, w/2 - 90, y + 20, 180, 180, 40); ctx.fill();
+          ctx.strokeStyle = eg; ctx.lineWidth = 4; ctx.stroke();
+          ctx.font = '900 84px Rajdhani, sans-serif'; ctx.fillStyle = c1; ctx.textAlign = 'center';
+          ctx.fillText('PV', w / 2, y + 138);
+          ctx.restore();
+        }
+        y += emblemH + 30;
+
+        ctx.save(); ctx.textAlign = 'center';
+        ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
+        ctx.fillStyle = stPrefs.txt; ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 18;
+        tLines.forEach(l => { y += tSize * 1.15; ctx.fillText(l, w / 2, y); });
+        ctx.shadowBlur = 0; y += 20;
+
+        ctx.font = '500 32px Inter, sans-serif'; ctx.fillStyle = '#cbd5e1';
+        sLines.forEach(l => { y += 44; ctx.fillText(l, w / 2, y); });
+
+        // Botón CTA neón
+        y += 42;
+        const ctaTxt = `SEGUINOS EN ${(stPrefs.handle || '@pixel.vessel').toUpperCase()}  ★`;
+        ctx.font = '800 26px Inter, sans-serif';
+        const cw = Math.min(maxW, ctx.measureText(ctaTxt).width + 72);
+        const cg = ctx.createLinearGradient((w - cw) / 2, y, (w + cw) / 2, y);
+        cg.addColorStop(0, c1); cg.addColorStop(1, c2);
+        ctx.fillStyle = cg; roundRect(ctx, (w - cw) / 2, y, cw, 64, 32); ctx.fill();
+        ctx.fillStyle = '#05070a'; ctx.fillText(ctaTxt, w / 2, y + 41);
+        ctx.restore();
+
+      } else {
+        // LAYOUT ESTÁNDAR + MINI-RESEÑA
+        const tSize = stPrefs.tsize;
+        ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
+        const tLines = wrapLines(ctx, s.title, maxW).slice(0, 4);
+        ctx.font = s.tpl === 'resena' ? 'italic 500 30px Inter, sans-serif' : '500 30px Inter, sans-serif';
+        const sLines = wrapLines(ctx, s.tpl === 'resena' ? `"${s.sub}"` : s.sub, maxW).slice(0, 4);
+
+        const extraResena = s.tpl === 'resena' ? 86 : 0;
+        const blockH = extraResena + (s.date ? 38 : 0) + (tLines.length * tSize * 1.18) + 18 + (sLines.length * 40) + (tags.length ? 68 : 0);
+        let y = h - (studio.fmt === '9:16' ? 290 : 150) - blockH;
+        if (stPrefs.vpos === 'top') y = topY + 95;
+        else if (stPrefs.vpos === 'middle') y = (h - blockH) / 2;
+
+        const tx = stPrefs.align === 'center' ? w / 2 : (stPrefs.align === 'right' ? w - mx : mx);
+        ctx.save(); ctx.textAlign = stPrefs.align;
+
+        if (s.tpl === 'resena') {
+          const r = Number(s.rating || 4);
+          ctx.font = '900 58px Inter, sans-serif';
+          ctx.fillStyle = '#fbbf24';
+          ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 18;
+          ctx.fillText(`${'★'.repeat(r)}${'☆'.repeat(5 - r)}  ${r}/5`, tx, y + 54);
+          ctx.shadowBlur = 0;
+          y += 86;
+        }
+
+        if (s.date) {
+          ctx.font = '700 22px Inter, sans-serif'; ctx.fillStyle = c1;
+          ctx.fillText(s.date.toUpperCase(), tx, y + 22); y += 40;
+        }
+
+        ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
+        ctx.fillStyle = stPrefs.txt; ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 16;
+        tLines.forEach(l => { y += tSize * 1.18; ctx.fillText(l, tx, y); });
+        ctx.shadowBlur = 0; y += 18;
+
+        ctx.font = s.tpl === 'resena' ? 'italic 500 30px Inter, sans-serif' : '500 30px Inter, sans-serif';
+        ctx.fillStyle = '#cbd5e1';
+        sLines.forEach(l => { y += 40; ctx.fillText(l, tx, y); });
+        ctx.restore();
+
+        if (tags.length) drawTagPills(ctx, tags, y + 28, w, mx, stPrefs.align);
       }
 
-      // Pie de placa siempre abajo: @pixel.vessel
-      const footY = h - (studio.fmt === '9:16' ? 190 : 76);
+      // Pie de placa siempre abajo: @pixel.vessel + contador inteligente
+      const footY = h - (studio.fmt === '9:16' ? 210 : 76);
       const lg = ctx.createLinearGradient(mx, footY - 36, w - mx, footY - 36);
       lg.addColorStop(0, c1); lg.addColorStop(1, c2);
       ctx.fillStyle = lg; ctx.fillRect(mx, footY - 36, maxW, 2.5);
       ctx.save(); ctx.font = '800 24px Inter, sans-serif'; ctx.fillStyle = '#f1f5f9'; ctx.textAlign = 'left';
       ctx.fillText(stPrefs.handle || '@pixel.vessel', mx, footY);
       if (studio.slides.length > 1) {
-        ctx.textAlign = 'right'; ctx.fillStyle = c1;
-        ctx.fillText(`${String(studio.idx + 1).padStart(2, '0')} / ${String(studio.slides.length).padStart(2, '0')}  ·  DESLIZÁ →`, w - mx, footY);
+        const isLast = studio.idx === studio.slides.length - 1;
+        const num = `${String(studio.idx + 1).padStart(2, '0')} / ${String(studio.slides.length).padStart(2, '0')}`;
+        ctx.textAlign = 'right'; ctx.fillStyle = isLast ? '#fbbf24' : c1;
+        ctx.fillText(isLast ? `${num}  ·  GUARDÁ Y SEGUINOS ★` : `${num}  ·  DESLIZÁ →`, w - mx, footY);
       }
       ctx.restore();
 
-      // Zonas seguras IG (no exportadas)
+      // Zonas seguras IG rotuladas (NUNCA incluidas al exportar)
       if (includeSafe) {
         ctx.save(); ctx.setLineDash([12, 8]); ctx.lineWidth = 3;
+        ctx.font = '700 20px Inter, sans-serif';
         if (studio.fmt === '9:16') {
-          ctx.fillStyle = 'rgba(244,63,94,0.2)'; ctx.fillRect(0, 0, w, 250); ctx.fillRect(0, h - 380, w, 380); ctx.fillRect(w - 150, h * 0.45, 150, h * 0.35);
-          ctx.strokeStyle = '#fb7185'; ctx.strokeRect(60, 250, w - 210, h - 630);
+          ctx.fillStyle = 'rgba(244,63,94,0.22)';
+          ctx.fillRect(0, 0, w, 250);
+          ctx.fillRect(0, h - 380, w, 380);
+          ctx.fillRect(w - 150, h * 0.45, 150, h * 0.35);
+          ctx.strokeStyle = '#fb7185';
+          ctx.strokeRect(60, 250, w - 210, h - 630);
+          ctx.fillStyle = '#fecdd3'; ctx.textAlign = 'center';
+          ctx.fillText('ZONA TAPADA POR UI STORY / REEL', w / 2, 130);
+          ctx.fillText('ZONA TAPADA POR DESCRIPCIÓN / RESPUESTA', w / 2, h - 190);
+          ctx.fillText('BOTONES IG', w - 75, h * 0.62);
         } else if (studio.fmt === '4:5') {
-          const cx = (w - h * 0.75) / 2; ctx.strokeStyle = '#fbbf24'; ctx.strokeRect(cx, 0, w - cx * 2, h);
-        } else { ctx.strokeStyle = '#32e0ff'; ctx.strokeRect(65, 65, w - 130, h - 130); }
+          const cx = (w - h * 0.75) / 2;
+          ctx.strokeStyle = '#fbbf24';
+          ctx.strokeRect(cx, 0, w - cx * 2, h);
+          ctx.fillStyle = 'rgba(251,191,36,0.18)';
+          ctx.fillRect(0, 0, cx, h); ctx.fillRect(w - cx, 0, cx, h);
+          ctx.fillStyle = '#fde68a'; ctx.textAlign = 'center';
+          ctx.fillText('RECORTE 3:4 EN GRILLA DEL PERFIL', w / 2, 30);
+        } else {
+          ctx.strokeStyle = '#32e0ff';
+          ctx.strokeRect(65, 65, w - 130, h - 130);
+          ctx.fillStyle = '#bae6fd'; ctx.textAlign = 'center';
+          ctx.fillText('MARGEN SEGURO 1:1', w / 2, 52);
+        }
         ctx.restore();
       }
     }
 
-    window.exportCurrentPNG = () => {
+    function canvasToBlobAsync(canvas) {
+      return new Promise((resolve, reject) => {
+        try {
+          canvas.toBlob((blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error('No se pudo generar el PNG (posible bloqueo CORS)'));
+          }, 'image/png');
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    window.exportCurrentPNG = async () => {
       drawCanvas(false);
       try {
+        const blob = await canvasToBlobAsync(document.getElementById('ig-canvas'));
+        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.download = `pixel-vessel-${String(studio.idx + 1).padStart(2, '0')}.png`;
-        a.href = document.getElementById('ig-canvas').toDataURL('image/png');
+        a.href = url;
         a.click();
-        showToast('PNG descargado en alta resolución', '⬇');
-      } catch (e) { showToast('La imagen externa bloquea descarga por CORS. Subila desde tu dispositivo.', '⚠️'); }
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('PNG descargado en 1080px', '⬇');
+      } catch (e) {
+        showToast('Imagen bloqueada por CORS. Subila desde tu dispositivo en 3. Imagen y Logo.', '⚠️');
+      } finally {
+        drawCanvas(studio.safe);
+      }
+    };
+
+    window.exportAllZIP = async () => {
+      if (typeof JSZip === 'undefined') {
+        showToast('JSZip no pudo cargarse. Revisá tu conexión e intentá de nuevo.', '⚠️');
+        return;
+      }
+      const btn = document.getElementById('btn-export-zip');
+      const prevTxt = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ Generando .ZIP...';
+
+      const prevIdx = studio.idx;
+      const zip = new JSZip();
+      const failedSlides = [];
+
+      for (let i = 0; i < studio.slides.length; i++) {
+        studio.idx = i;
+        drawCanvas(false);
+        try {
+          const blob = await canvasToBlobAsync(document.getElementById('ig-canvas'));
+          zip.file(`pixel-vessel-${String(i + 1).padStart(2, '0')}.png`, blob);
+        } catch (err) {
+          failedSlides.push(i + 1);
+        }
+      }
+
+      studio.idx = prevIdx;
       drawCanvas(studio.safe);
+
+      if (failedSlides.length === studio.slides.length) {
+        btn.disabled = false;
+        btn.textContent = prevTxt;
+        showToast('No se pudo exportar ninguna placa por bloqueo CORS en imágenes externas.', '⚠️');
+        return;
+      }
+
+      try {
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        const url = URL.createObjectURL(zipBlob);
+        const a = document.createElement('a');
+        a.download = 'pixel-vessel-carrusel.zip';
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        if (failedSlides.length > 0) {
+          showToast(`ZIP listo, pero fallaron las placas #${failedSlides.join(', #')} por CORS.`, '⚠️');
+        } else {
+          showToast(`Carrusel completo descargado (${studio.slides.length} placas en .ZIP)`, '📦');
+        }
+      } catch (err) {
+        showToast('Error al comprimir el archivo .ZIP', '⚠️');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevTxt;
+      }
     };
 
-    window.exportAllPNGs = () => {
-      const prev = studio.idx;
-      studio.slides.forEach((_, i) => {
-        setTimeout(() => {
-          studio.idx = i; drawCanvas(false);
-          try {
-            const a = document.createElement('a');
-            a.download = `pixel-vessel-${String(i + 1).padStart(2, '0')}.png`;
-            a.href = document.getElementById('ig-canvas').toDataURL('image/png');
-            a.click();
-          } catch (e) {}
-          if (i === studio.slides.length - 1) { studio.idx = prev; drawCanvas(studio.safe); showToast('Carrusel exportado', '📦'); }
-        }, i * 280);
-      });
-    };
-
-    const HOOKS = ['🔥 ¿Ya lo tenés en tu radar?', '🎮 Ojo con esto que llega al mundo gamer:', '✨ Guardá este post para no perderte nada:', '⭐ Nuevo veredicto en Pixel Vessel:'];
+    // Caption SEO dinámico + Copiar moderno
+    const HOOKS = [
+      '🔥 ¿Ya lo tenés en tu radar?',
+      '🎮 Ojo con esto que llega al mundo gamer:',
+      '✨ Guardá este post para no perderte nada:',
+      '⭐ Nuevo veredicto en Pixel Vessel:'
+    ];
     let hI = 0;
+
+    function buildDynamicHashtags(s) {
+      const set = new Set(['#PixelVessel', '#Videojuegos', '#Gaming']);
+      // Hashtag del título del juego (limpio)
+      const cleanTitle = (s.title || '')
+        .split(/[—\-:|]/)[0]
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9\s]/g, '')
+        .trim()
+        .split(/\s+/)
+        .slice(0, 3)
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+        .join('');
+      if (cleanTitle.length >= 3) set.add('#' + cleanTitle);
+
+      // Según plantilla
+      const tplMap = {
+        resena: ['#MiniReseña', '#ReseñaGamer'],
+        indie: ['#IndieGames', '#JuegosIndie'],
+        lanzamiento: ['#Lanzamientos', '#Estrenos'],
+        noticia: ['#NoticiasGaming', '#ActualidadGamer'],
+        evento: ['#EventosGaming', '#Showcase'],
+        aniversario: ['#AniversarioGamer', '#HistoriaDeLosVideojuegos'],
+        portada: ['#RadarSemanal', '#Lanzamientos'],
+        cta: ['#ComunidadGamer', '#IndieGames']
+      };
+      (tplMap[s.tpl] || ['#Lanzamientos']).forEach(h => set.add(h));
+      if ((s.badge + s.stamp).toUpperCase().includes('RUMOR')) set.add('#RumoresGaming');
+
+      // Según plataformas/tags
+      const tLow = (s.tags || '').toLowerCase();
+      if (tLow.includes('ps5') || tLow.includes('playstation')) set.add('#PS5');
+      if (tLow.includes('switch') || tLow.includes('nintendo')) set.add('#NintendoSwitch');
+      if (tLow.includes('xbox')) set.add('#Xbox');
+      if (tLow.includes('pc') || tLow.includes('steam')) set.add('#PCGaming');
+
+      return Array.from(set).slice(0, 10).join(' ');
+    }
+
     window.buildCaption = (rot = false) => {
       if (rot) hI = (hI + 1) % HOOKS.length;
       const s = cur();
       const stars = s.tpl === 'resena' ? `\n⭐ Calificación: ${'★'.repeat(s.rating)}${'☆'.repeat(5 - s.rating)} (${s.rating}/5)\n` : '';
-      document.getElementById('ig-caption').value = `${HOOKS[hI]}\n\n📌 ${s.title}${stars}\n${s.sub}\n\n${s.date ? '📅 ' + s.date + '\n' : ''}${s.tags ? '🕹️ ' + s.tags + '\n' : ''}\n👉 ¿Qué te parece? Te leemos en comentarios.\nSeguinos en ${stPrefs.handle}\n\n#PixelVessel #Videojuegos #Gaming #IndieGames #Lanzamientos`;
+      const hashtags = buildDynamicHashtags(s);
+      document.getElementById('ig-caption').value =
+        `${HOOKS[hI]}\n\n📌 ${s.title}${stars}\n${s.sub}\n\n` +
+        `${s.date ? '📅 ' + s.date + '\n' : ''}${s.tags ? '🕹️ ' + s.tags + '\n' : ''}` +
+        `\n👉 ¿Qué te parece? Te leemos en comentarios.\nSeguinos en ${stPrefs.handle}\n\n${hashtags}`;
     };
-    window.copyCaption = () => { const t = document.getElementById('ig-caption'); t.select(); document.execCommand('copy'); showToast('Caption copiado', '📋'); };
+
+    window.copyCaption = async () => {
+      const t = document.getElementById('ig-caption');
+      const text = t.value;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          t.select();
+          document.execCommand('copy');
+        }
+        showToast('Caption copiado al portapapeles', '📋');
+      } catch (e) {
+        t.select();
+        document.execCommand('copy');
+        showToast('Caption copiado', '📋');
+      }
+    };
 
     // =========================================================================
-    // 8. INIT
+    // 9. INIT & EVENT LISTENERS
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       saveAllLocal();
@@ -1696,14 +2678,39 @@
       document.getElementById('rawg-start').value = `${y}-${m}-01`;
       document.getElementById('rawg-end').value = `${y}-${m}-${lastD}`;
 
-      // Recuperar logo guardado
-      const slogo = localStorage.getItem(KEYS.LOGO);
-      if (slogo) { const i = new Image(); i.onload = () => { studio.pvLogo = i; document.getElementById('ig-pvlogo-clear').classList.remove('hidden'); drawCanvas(); }; i.src = slogo; }
+      // Recuperar logo guardado o intentar auto-cargar ./logo.png del repositorio
+      const slogo = localStorage.getItem(KEYS.LOGO) || localStorage.getItem('pv4_logo');
+      if (slogo) {
+        const i = new Image();
+        i.onload = () => {
+          studio.pvLogo = i;
+          document.getElementById('ig-pvlogo-clear').classList.remove('hidden');
+          drawCanvas();
+        };
+        i.src = slogo;
+      } else {
+        loadRepoLogo(false);
+      }
+
+      // Cerrar modales al hacer clic en backdrop o tecla Escape
+      document.getElementById('expediente-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'expediente-modal') closeExpediente();
+      });
+      document.getElementById('manual-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'manual-modal') closeManualModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!document.getElementById('expediente-modal').classList.contains('hidden')) closeExpediente();
+          if (!document.getElementById('manual-modal').classList.contains('hidden')) closeManualModal();
+        }
+      });
 
       // Listeners navegación
       document.querySelectorAll('.main-tab').forEach(b => b.addEventListener('click', () => switchMainTab(b.dataset.tab)));
       document.querySelectorAll('.radar-sub').forEach(b => b.addEventListener('click', () => { ui.rSub = b.dataset.rsub; renderRadarSection(); }));
       document.querySelectorAll('.rcat-btn').forEach(b => b.addEventListener('click', () => { ui.rCat = b.dataset.rcat; renderRadarSection(); }));
+      document.getElementById('radar-text-filter').addEventListener('input', e => { ui.rText = e.target.value; renderRadarSection(); });
       document.getElementById('radar-plat-filter').addEventListener('change', e => { ui.rPlat = e.target.value; renderRadarSection(); });
       document.getElementById('radar-indie-toggle').addEventListener('change', e => { ui.rIndie = e.target.checked; renderRadarSection(); });
       document.querySelectorAll('.prof-sub').forEach(b => b.addEventListener('click', () => { ui.profSub = b.dataset.psub; renderProfileSection(); }));
@@ -1717,7 +2724,9 @@
       document.querySelector('.ig-tab[data-igtab="contenido"]').click();
 
       // Estudio IG controles
-      function updFmt() { document.querySelectorAll('.fmt-btn').forEach(b => b.className = `fmt-btn py-2 rounded-xl text-xs font-bold border ${b.dataset.fmt===studio.fmt?'bg-soul/20 border-soul text-white':'bg-abyss border-metal text-slate-400'}`); }
+      function updFmt() {
+        document.querySelectorAll('.fmt-btn').forEach(b => b.className = `fmt-btn py-2 rounded-xl text-xs font-bold border ${b.dataset.fmt===studio.fmt?'bg-soul/20 border-soul text-white':'bg-abyss border-metal text-slate-400'}`);
+      }
       document.querySelectorAll('.fmt-btn').forEach(b => b.addEventListener('click', () => { studio.fmt = b.dataset.fmt; updFmt(); drawCanvas(); }));
       updFmt();
 
@@ -1735,17 +2744,56 @@
       document.getElementById('ig-c-txt').addEventListener('input', e => { stPrefs.txt = e.target.value; drawCanvas(); });
       document.getElementById('ig-c-bg').addEventListener('input', e => { stPrefs.bg = e.target.value; drawCanvas(); });
 
-      document.getElementById('ig-bg-file').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { const i = new Image(); i.onload = () => { cur().bgImg = i; document.getElementById('ig-bg-clear').classList.remove('hidden'); drawCanvas(); }; i.src = ev.target.result; }; r.readAsDataURL(f); });
-      document.getElementById('ig-bg-clear').addEventListener('click', () => { cur().bgImg = null; document.getElementById('ig-bg-clear').classList.add('hidden'); drawCanvas(); });
+      document.getElementById('ig-bg-file').addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          const i = new Image();
+          i.onload = () => {
+            cur().bgImg = i;
+            cur().bgTainted = false;
+            document.getElementById('ig-bg-clear').classList.remove('hidden');
+            updateTaintedBanner();
+            drawCanvas();
+          };
+          i.src = ev.target.result;
+        };
+        r.readAsDataURL(f);
+      });
+      document.getElementById('ig-bg-clear').addEventListener('click', () => {
+        cur().bgImg = null;
+        cur().bgTainted = false;
+        document.getElementById('ig-bg-clear').classList.add('hidden');
+        updateTaintedBanner();
+        drawCanvas();
+      });
       ['zoom', 'panx', 'pany', 'blur', 'dark'].forEach(k => document.getElementById(`ig-${k}`).addEventListener('input', e => { cur()[k] = +e.target.value; drawCanvas(); }));
 
-      document.getElementById('ig-pvlogo-file').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { const i = new Image(); i.onload = () => { studio.pvLogo = i; try { localStorage.setItem(KEYS.LOGO, ev.target.result); } catch (er) {} document.getElementById('ig-pvlogo-clear').classList.remove('hidden'); drawCanvas(); showToast('Logo guardado', '✦'); }; i.src = ev.target.result; }; r.readAsDataURL(f); });
-      document.getElementById('ig-pvlogo-clear').addEventListener('click', () => { studio.pvLogo = null; localStorage.removeItem(KEYS.LOGO); document.getElementById('ig-pvlogo-clear').classList.add('hidden'); drawCanvas(); });
+      document.getElementById('ig-pvlogo-file').addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        compressLogoAndSave(f);
+      });
+      document.getElementById('ig-pvlogo-clear').addEventListener('click', () => {
+        studio.pvLogo = null;
+        localStorage.removeItem(KEYS.LOGO);
+        localStorage.removeItem('pv4_logo');
+        document.getElementById('ig-pvlogo-clear').classList.add('hidden');
+        drawCanvas();
+      });
       document.getElementById('ig-pvlogo-screen').addEventListener('change', e => { stPrefs.pvScreen = e.target.checked; drawCanvas(); });
       document.getElementById('ig-pvlogo-pos').addEventListener('change', e => { stPrefs.pvPos = e.target.value; drawCanvas(); });
       document.getElementById('ig-pvlogo-size').addEventListener('input', e => { stPrefs.pvSize = +e.target.value; drawCanvas(); });
 
-      document.getElementById('ig-gamelogo-file').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { const i = new Image(); i.onload = () => { cur().gameLogo = i; document.getElementById('ig-gamelogo-clear').classList.remove('hidden'); drawCanvas(); }; i.src = ev.target.result; }; r.readAsDataURL(f); });
+      document.getElementById('ig-gamelogo-file').addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          const i = new Image();
+          i.onload = () => { cur().gameLogo = i; document.getElementById('ig-gamelogo-clear').classList.remove('hidden'); drawCanvas(); };
+          i.src = ev.target.result;
+        };
+        r.readAsDataURL(f);
+      });
       document.getElementById('ig-gamelogo-clear').addEventListener('click', () => { cur().gameLogo = null; document.getElementById('ig-gamelogo-clear').classList.add('hidden'); drawCanvas(); });
 
       document.getElementById('ig-handle').addEventListener('input', e => { stPrefs.handle = e.target.value; drawCanvas(); buildCaption(false); });
