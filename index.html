@@ -498,13 +498,13 @@
                 <label class="block text-[11px] text-slate-400 mb-1">Fecha / Año / Fuente</label>
                 <input id="ig-date" type="text" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-xs text-white" />
               </div>
-              <div>
+              <div id="ig-tags-wrap">
                 <label class="block text-[11px] text-slate-400 mb-1">Plataformas / Tags (comas)</label>
                 <input id="ig-tags" type="text" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-xs text-white" />
               </div>
             </div>
 
-            <div class="pt-2 border-t border-metal space-y-2">
+            <div id="ig-stamps-wrap" class="pt-2 border-t border-metal space-y-2">
               <span class="block text-[11px] font-bold uppercase text-violetpv">Sellos Rápidos</span>
               <div id="ig-stamps" class="flex flex-wrap gap-1.5"></div>
               <input id="ig-stamp-txt" type="text" placeholder="Sello personalizado..." class="w-full px-3 py-1.5 rounded-xl bg-abyss border border-metal text-xs text-white" />
@@ -616,7 +616,7 @@
               </div>
             </div>
 
-            <div class="p-3 rounded-xl bg-abyss border border-metal space-y-2">
+            <div id="ig-gamelogo-wrap" class="p-3 rounded-xl bg-abyss border border-metal space-y-2">
               <div class="flex justify-between items-center">
                 <span class="text-xs font-bold text-slate-200">Logo PNG del Juego (opcional)</span>
                 <button id="ig-gamelogo-clear" class="hidden text-[11px] text-rose-300 font-bold">Quitar</button>
@@ -1210,15 +1210,24 @@
       igdb: (t) => `https://www.igdb.com/search?q=${encodeURIComponent(t)}`
     };
 
+    function cleanRawgQuery(raw) {
+      let q = String(raw || '').trim();
+      q = q.replace(/\s*[\(\[]\s*[^\)\]]*\s*[\)\]]/g, ' ');
+      q = q.replace(/\b(dlc|expansi[oó]n|expansion|versi[oó]n\s*1\.0|v?1\.0|free\s+update|actualizaci[oó]n\s+gratuita)\b/gi, ' ');
+      q = q.split(/\s*[—–]\s*|\s+-\s+/)[0];
+      return q.replace(/\s+/g, ' ').trim();
+    }
+
     window.searchInRAWGFromRadar = (sec, id) => {
       const it = (datos[sec] || []).find(x => x.id === id);
       if (!it) return;
       rawgLoadedOnce = true;
       switchMainTab('explorador');
+      const cleaned = cleanRawgQuery(it.titulo) || it.titulo;
       const input = document.getElementById('rawg-search');
-      input.value = it.titulo;
+      input.value = cleaned;
       searchRAWG();
-      showToast(`Buscando "${it.titulo}" en RAWG...`, '🔍');
+      showToast(`Buscando "${cleaned}" en RAWG...`, '🔍');
     };
 
     function renderRadarSection() {
@@ -1493,10 +1502,20 @@
       }
     }
 
-    window.searchRAWG = () => {
+    window.searchRAWG = async () => {
       const q = document.getElementById('rawg-search').value.trim();
       if (!q) { exploreRAWG(); return; }
-      fetchRAWG(`https://api.rawg.io/api/games?key=${RAWG_KEY}&search=${encodeURIComponent(q)}&page_size=24`, false);
+      const grid = document.getElementById('rawg-grid');
+      const status = document.getElementById('rawg-status');
+      await fetchRAWG(`https://api.rawg.io/api/games?key=${RAWG_KEY}&search=${encodeURIComponent(q)}&page_size=24`, false);
+      if (!grid.children.length) {
+        const fallbackQ = cleanRawgQuery(q);
+        if (fallbackQ && fallbackQ.toLowerCase() !== q.toLowerCase()) {
+          status.textContent = `Sin resultados exactos; buscando "${fallbackQ}"...`;
+          document.getElementById('rawg-search').value = fallbackQ;
+          await fetchRAWG(`https://api.rawg.io/api/games?key=${RAWG_KEY}&search=${encodeURIComponent(fallbackQ)}&page_size=24`, false);
+        }
+      }
     };
 
     window.exploreRAWG = () => {
@@ -1810,12 +1829,14 @@
       const grid = document.getElementById('rss-grid');
       grid.innerHTML = '<p class="text-sm text-soul col-span-full py-8 text-center">Conectando con fuentes RSS en vivo...</p>';
       let collected = [];
+      let okFeeds = 0;
       await Promise.all(RSS_FEEDS.map(async src => {
         try {
           const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}`);
           if (!res.ok) return;
           const data = await res.json();
           if (data.status === 'ok' && Array.isArray(data.items)) {
+            okFeeds++;
             collected.push(...data.items.slice(0, 8).map((it) => {
               const date = (it.pubDate || '').split(' ')[0];
               return {
@@ -1833,8 +1854,13 @@
       collected.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       rssItems = collected;
       rssLimit = 12;
+      if (!rssItems.length) {
+        grid.innerHTML = '<p class="text-sm text-amber-300 col-span-full text-center py-8">⚠️ El puente RSS (rss2json) alcanzó su límite temporal o no respondió. Probá actualizar en unos minutos o usá las noticias ya curadas en Radar Diario/Semanal.</p>';
+        document.getElementById('rss-more-wrap').classList.add('hidden');
+        return;
+      }
       renderRSS();
-      if (manual) showToast(`Cargados ${rssItems.length} titulares RSS`, '📡');
+      if (manual) showToast(`Cargados ${rssItems.length} titulares (${okFeeds}/${RSS_FEEDS.length} medios)`, '📡');
     }
 
     function renderRSS() {
@@ -2035,6 +2061,10 @@
         img: null,
         imgUrl: '',
         tainted: false,
+        fit: 'cover',
+        zoom: 100,
+        panx: 0,
+        pany: 0,
         ...o
       };
     }
@@ -2046,7 +2076,7 @@
         date: '11 DIC 2026', tags: 'PC, PS5, Switch, Xbox', stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️',
         rating: 4, postText: '', showPostText: false, captionManual: false,
         vitrinaLayout: 'list', vitrinaItems: [],
-        bgImg: null, bgTainted: false, zoom: 100, panx: 0, pany: 0, blur: 0, dark: 72, gameLogo: null, ...o
+        bgImg: null, bgUrl: '', bgTainted: false, zoom: 100, panx: 0, pany: 0, blur: 0, dark: 72, gameLogo: null, ...o
       };
     }
 
@@ -2125,7 +2155,7 @@
       if (s.vitrinaItems.length > 4) s.vitrinaLayout = 'grid';
       renderVitrinaControls();
       drawCanvas();
-      buildCaption(false);
+      if (!s.captionManual) buildCaption(false);
     };
 
     window.removeVitrinaItem = (idx) => {
@@ -2138,26 +2168,28 @@
       renderVitrinaControls();
       updateTaintedBanner();
       drawCanvas();
-      buildCaption(false);
+      if (!s.captionManual) buildCaption(false);
     };
 
     window.moveVitrinaItem = (idx, delta) => {
-      const arr = cur().vitrinaItems;
+      const s = cur();
+      const arr = s.vitrinaItems;
       const n = idx + delta;
       if (n < 0 || n >= arr.length) return;
       const [moved] = arr.splice(idx, 1);
       arr.splice(n, 0, moved);
       renderVitrinaControls();
       drawCanvas();
-      buildCaption(false);
+      if (!s.captionManual) buildCaption(false);
     };
 
     window.updateVitrinaField = (idx, field, val) => {
-      const it = cur().vitrinaItems[idx];
+      const s = cur();
+      const it = s.vitrinaItems[idx];
       if (!it) return;
       it[field] = val;
       drawCanvas();
-      buildCaption(false);
+      if (!s.captionManual) buildCaption(false);
     };
 
     window.uploadVitrinaImage = (idx, inputEl) => {
@@ -2171,6 +2203,10 @@
         img.onload = () => {
           targetItem.img = img;
           targetItem.tainted = false;
+          targetItem.fit = 'cover';
+          targetItem.zoom = 100;
+          targetItem.panx = 0;
+          targetItem.pany = 0;
           if (targetSlide === cur()) {
             renderVitrinaControls();
             updateTaintedBanner();
@@ -2199,9 +2235,59 @@
       it.img = null;
       it.imgUrl = '';
       it.tainted = false;
+      it.fit = 'cover';
+      it.zoom = 100;
+      it.panx = 0;
+      it.pany = 0;
       renderVitrinaControls();
       updateTaintedBanner();
       drawCanvas();
+    };
+
+    window.updateVitrinaImgProp = (idx, prop, val) => {
+      const it = cur().vitrinaItems[idx];
+      if (!it) return;
+      it[prop] = prop === 'fit' ? val : Number(val);
+      if (prop === 'fit') renderVitrinaControls();
+      drawCanvas();
+    };
+
+    window.resetVitrinaImg = (idx) => {
+      const it = cur().vitrinaItems[idx];
+      if (!it) return;
+      it.fit = 'cover';
+      it.zoom = 100;
+      it.panx = 0;
+      it.pany = 0;
+      renderVitrinaControls();
+      drawCanvas();
+    };
+
+    window.autoFetchVitrinaPhoto = async (idx) => {
+      const targetSlide = cur();
+      const it = targetSlide.vitrinaItems[idx];
+      if (!it || !it.title.trim()) {
+        showToast('Escribí primero el título del juego', '⚠️');
+        return;
+      }
+      const q = cleanRawgQuery(it.title) || it.title.trim();
+      showToast(`Buscando portada de "${q}" en RAWG...`, '🔍');
+      try {
+        const res = await fetch(`https://api.rawg.io/api/games?key=${RAWG_KEY}&search=${encodeURIComponent(q)}&page_size=5`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const limpios = filtrarJuegosInapropiados(data.results).filter(g => g.background_image);
+        if (!limpios.length) {
+          showToast(`No se encontró foto en RAWG para "${q}"`, 'ℹ️');
+          return;
+        }
+        const imgUrl = limpios[0].background_image;
+        it.imgUrl = imgUrl;
+        loadVitrinaItemImage(targetSlide, it, imgUrl);
+        showToast(`Foto cargada: ${limpios[0].name}`, '🖼️');
+      } catch (e) {
+        showToast('Error consultando RAWG', '⚠️');
+      }
     };
 
     window.importRadarToVitrina = () => {
@@ -2211,24 +2297,42 @@
         return;
       }
       const s = cur();
-      s.vitrinaItems = items.slice(0, 6).map(it => makeVitrinaItem({
-        title: it.titulo,
-        desc: (it.nota || it.resumen || '').slice(0, 95),
-        date: it.fecha || 'Pronto',
-        plats: (it.plataformas || []).join(', ') || 'Multiplataforma'
-      }));
-      s.vitrinaLayout = s.vitrinaItems.length > 4 ? 'grid' : 'list';
+      const isDefaultPlaceholder = s.vitrinaItems.every(it => !it.img && /^Anuncio Destacado #\d+$/.test(it.title));
+      if (isDefaultPlaceholder) s.vitrinaItems = [];
+
+      const existingTitles = new Set(s.vitrinaItems.map(x => slugify(x.title)));
+      let added = 0;
+      for (const it of items) {
+        if (s.vitrinaItems.length >= 6) break;
+        if (existingTitles.has(slugify(it.titulo))) continue;
+        s.vitrinaItems.push(makeVitrinaItem({
+          title: it.titulo,
+          desc: (it.nota || it.resumen || '').slice(0, 95),
+          date: it.fecha || 'Pronto',
+          plats: (it.plataformas || []).join(', ') || 'Multiplataforma'
+        }));
+        existingTitles.add(slugify(it.titulo));
+        added++;
+      }
+
+      if (!added) {
+        showToast('La placa ya tiene 6 juegos o ya están todos los de Mi Radar', 'ℹ️');
+        return;
+      }
+      if (s.vitrinaItems.length > 4) s.vitrinaLayout = 'grid';
       renderVitrinaControls();
       drawCanvas();
-      buildCaption(false);
-      showToast(`Importados ${s.vitrinaItems.length} juegos desde Mi Radar`, '⚡');
+      if (!s.captionManual) buildCaption(false);
+      showToast(`Sumados ${added} juegos desde Mi Radar (fotos previas conservadas)`, '⚡');
     };
 
     function renderVitrinaControls() {
       const s = cur();
-      const wrap = document.getElementById('ig-vitrina-wrap');
       const isV = s.tpl === 'vitrina';
-      wrap.classList.toggle('hidden', !isV);
+      document.getElementById('ig-vitrina-wrap').classList.toggle('hidden', !isV);
+      document.getElementById('ig-tags-wrap')?.classList.toggle('hidden', isV);
+      document.getElementById('ig-stamps-wrap')?.classList.toggle('hidden', isV);
+      document.getElementById('ig-gamelogo-wrap')?.classList.toggle('hidden', isV);
       if (!isV) return;
 
       document.getElementById('vitrina-count-badge').textContent = `(${s.vitrinaItems.length} / 6)`;
@@ -2244,6 +2348,7 @@
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-extrabold text-soul">#${idx + 1} · Juego</span>
             <div class="flex items-center gap-1">
+              <button type="button" onclick="autoFetchVitrinaPhoto(${idx})" title="Buscar portada automática en RAWG" class="px-2 py-0.5 rounded bg-violetpv/20 border border-violetpv/45 text-[10px] text-purple-200 font-bold hover:bg-violetpv/35">🔍 Auto-foto</button>
               <button type="button" onclick="moveVitrinaItem(${idx},-1)" class="px-1.5 py-0.5 rounded bg-abyss border border-metal text-[10px] text-slate-300">▲</button>
               <button type="button" onclick="moveVitrinaItem(${idx},1)" class="px-1.5 py-0.5 rounded bg-abyss border border-metal text-[10px] text-slate-300">▼</button>
               <button type="button" onclick="removeVitrinaItem(${idx})" class="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/35 text-[10px] text-rose-300 font-bold">✕</button>
@@ -2265,6 +2370,22 @@
             ${it.img ? `<button type="button" onclick="clearVitrinaImage(${idx})" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[10px] font-bold">Quitar</button>` : ''}
             ${it.img ? `<span class="text-[10px] ${it.tainted ? 'text-amber-300' : 'text-emerald-300'} font-bold">${it.tainted ? '⚠️ Sin CORS' : '✓ Foto lista'}</span>` : ''}
           </div>
+          ${it.img ? `
+            <div class="pt-2 mt-1 border-t border-metal/70 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex gap-1">
+                  <button type="button" onclick="updateVitrinaImgProp(${idx},'fit','cover')" class="px-2 py-0.5 rounded text-[10px] font-bold border ${(it.fit || 'cover')==='cover' ? 'bg-soul/20 border-soul text-white' : 'bg-abyss border-metal text-slate-400'}">Llenar</button>
+                  <button type="button" onclick="updateVitrinaImgProp(${idx},'fit','contain')" class="px-2 py-0.5 rounded text-[10px] font-bold border ${it.fit==='contain' ? 'bg-soul/20 border-soul text-white' : 'bg-abyss border-metal text-slate-400'}">Completa</button>
+                </div>
+                <button type="button" onclick="resetVitrinaImg(${idx})" class="px-2 py-0.5 rounded bg-abyss border border-metal text-[10px] text-slate-300 hover:border-soul">↺ Centrar</button>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-[10px] text-slate-400">
+                <label>Zoom <input type="range" min="60" max="220" value="${it.zoom ?? 100}" oninput="updateVitrinaImgProp(${idx},'zoom',this.value)" class="w-full" /></label>
+                <label>Pos X <input type="range" min="-100" max="100" value="${it.panx ?? 0}" oninput="updateVitrinaImgProp(${idx},'panx',this.value)" class="w-full" /></label>
+                <label>Pos Y <input type="range" min="-100" max="100" value="${it.pany ?? 0}" oninput="updateVitrinaImgProp(${idx},'pany',this.value)" class="w-full" /></label>
+              </div>
+            </div>
+          ` : ''}
         </div>`).join('');
     }
 
@@ -2312,6 +2433,7 @@
       document.getElementById('ig-pany').value = s.pany;
       document.getElementById('ig-blur').value = s.blur;
       document.getElementById('ig-dark').value = s.dark;
+      document.getElementById('ig-bg-url').value = s.bgUrl || '';
       document.getElementById('ig-bg-clear').classList.toggle('hidden', !s.bgImg);
       document.getElementById('ig-gamelogo-clear').classList.toggle('hidden', !s.gameLogo);
       renderVitrinaControls();
@@ -2397,11 +2519,13 @@
 
     function loadBgUrlDirect(url) {
       const targetSlide = cur();
+      targetSlide.bgUrl = url;
       loadExternalImageCorsSafe(url)
         .then(({ img, tainted }) => {
           targetSlide.bgImg = img;
           targetSlide.bgTainted = tainted;
           if (targetSlide === cur()) {
+            document.getElementById('ig-bg-url').value = url;
             document.getElementById('ig-bg-clear').classList.remove('hidden');
             updateTaintedBanner();
             drawCanvas();
@@ -2417,6 +2541,10 @@
         .then(({ img, tainted }) => {
           targetItem.img = img;
           targetItem.tainted = tainted;
+          targetItem.fit = 'cover';
+          targetItem.zoom = 100;
+          targetItem.panx = 0;
+          targetItem.pany = 0;
           if (targetSlide === cur()) {
             renderVitrinaControls();
             updateTaintedBanner();
@@ -2489,14 +2617,39 @@
       ctx.closePath();
     }
 
-    function drawCoverImage(ctx, img, x, y, w, h, r = 14) {
+    function drawCoverImage(ctx, img, x, y, w, h, r = 14, opts = {}) {
+      const fit = opts.fit || 'cover';
+      const zoom = (opts.zoom ?? 100) / 100;
+      const panx = (opts.panx ?? 0) / 100;
+      const pany = (opts.pany ?? 0) / 100;
+
       ctx.save();
       roundRect(ctx, x, y, w, h, r);
       ctx.clip();
-      const scale = Math.max(w / img.width, h / img.height);
+
+      if (fit === 'contain' || zoom < 1) {
+        ctx.save();
+        ctx.fillStyle = '#070b12';
+        ctx.fillRect(x, y, w, h);
+        ctx.filter = 'blur(12px)';
+        ctx.globalAlpha = 0.45;
+        const bgScale = Math.max(w / img.width, h / img.height) * 1.1;
+        const bw = img.width * bgScale;
+        const bh = img.height * bgScale;
+        ctx.drawImage(img, x + (w - bw) / 2, y + (h - bh) / 2, bw, bh);
+        ctx.restore();
+      }
+
+      const baseScale = fit === 'contain'
+        ? Math.min(w / img.width, h / img.height)
+        : Math.max(w / img.width, h / img.height);
+      const scale = baseScale * zoom;
       const dw = img.width * scale;
       const dh = img.height * scale;
-      ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+      const dx = x + (w - dw) / 2 + panx * w * 0.45;
+      const dy = y + (h - dh) / 2 + pany * h * 0.45;
+
+      ctx.drawImage(img, dx, dy, dw, dh);
       ctx.restore();
     }
 
@@ -2543,10 +2696,41 @@
       ctx.restore();
     }
 
+    function getPlatePostLines(ctx, s, maxW) {
+      if (!s.showPostText || !s.postText) return [];
+      const rawLines = s.postText.split('\n').map(l => l.trim()).filter(Boolean);
+      const titleLow = (s.title || '').trim().toLowerCase();
+      const subLow = (s.sub || '').trim().toLowerCase();
+      const hashLine = rawLines.find(l => l.startsWith('#')) || '';
+      const vitrinaTitles = (s.vitrinaItems || []).map(it => (it.title || '').trim().toLowerCase()).filter(Boolean);
+      const vitrinaDescs = (s.vitrinaItems || []).map(it => (it.desc || '').trim().toLowerCase().slice(0, 28)).filter(d => d.length > 8);
+      const filtered = rawLines.filter(l => {
+        const low = l.toLowerCase();
+        if (l.startsWith('#') || l.startsWith('📌') || l.startsWith('📅') || l.startsWith('🕹️') || l.startsWith('⭐ Calificación')) return false;
+        if (/^\d+\.\s+/.test(l)) return false;
+        if (titleLow && low.includes(titleLow)) return false;
+        if (subLow && subLow.length > 10 && low.includes(subLow.slice(0, 30))) return false;
+        if (s.tpl === 'vitrina' && (vitrinaTitles.some(t => low.includes(t)) || vitrinaDescs.some(d => low.includes(d)))) return false;
+        if (low.startsWith('seguinos en') || low.startsWith('👉')) return false;
+        return true;
+      });
+      const out = [];
+      ctx.save();
+      ctx.font = '600 21px Inter, sans-serif';
+      const firstPart = filtered.join(' · ').replace(/\s+/g, ' ').trim();
+      if (firstPart) out.push(...wrapLines(ctx, firstPart, maxW).slice(0, hashLine ? 1 : 2));
+      if (hashLine && out.length < 2) out.push(...wrapLines(ctx, hashLine, maxW).slice(0, 2 - out.length));
+      ctx.restore();
+      return out.slice(0, 2);
+    }
+
     // Dibuja la plantilla Multi-Juegos / Resumen Evento
-    function drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2) {
+    function drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, pvLogoBottomY = topY) {
       const items = (s.vitrinaItems || []).slice(0, 6);
       let y = topY + (s.badge ? 68 : 10);
+      if (studio.pvLogo && stPrefs.pvPos === 'top-center') {
+        y = Math.max(y, pvLogoBottomY);
+      }
 
       // Encabezado compacto
       const hSize = Math.min(62, Math.max(38, Math.round(stPrefs.tsize * 0.8)));
@@ -2575,8 +2759,9 @@
       }
       ctx.restore();
 
+      const vPostLines = getPlatePostLines(ctx, s, maxW);
       const areaTop = y + 26;
-      const areaBottom = footY - 54;
+      const areaBottom = footY - 54 - (vPostLines.length ? vPostLines.length * 26 + 10 : 0);
       const areaH = Math.max(240, areaBottom - areaTop);
 
       if (!items.length) return;
@@ -2660,7 +2845,7 @@
           const imgW = cw - pad * 2;
 
           if (it.img) {
-            drawCoverImage(ctx, it.img, cx + pad, cy + pad, imgW, imgH, 13);
+            drawCoverImage(ctx, it.img, cx + pad, cy + pad, imgW, imgH, 13, it);
             // Degradado sutil inferior en la imagen
             ctx.save();
             roundRect(ctx, cx + pad, cy + pad, imgW, imgH, 13);
@@ -2747,7 +2932,7 @@
           const tw = maxW - (pad * 2 + thumbW + 26);
 
           if (it.img) {
-            drawCoverImage(ctx, it.img, mx + pad, cy + pad, thumbW, thumbH, 13);
+            drawCoverImage(ctx, it.img, mx + pad, cy + pad, thumbW, thumbH, 13, it);
           } else {
             drawThumbPlaceholder(mx + pad, cy + pad, thumbW, thumbH, idx);
           }
@@ -2806,6 +2991,16 @@
             drawMiniPills(it.plats, tx, cy + cardH - pad - pH, tw, cardH < 160 ? 15 : 17, pH);
           }
         });
+      }
+
+      if (vPostLines.length) {
+        ctx.save();
+        ctx.textAlign = 'left';
+        ctx.font = '600 20px Inter, sans-serif';
+        ctx.fillStyle = c1;
+        let py = footY - 48 - (vPostLines.length - 1) * 26;
+        vPostLines.forEach(pl => { ctx.fillText(pl, mx, py, maxW); py += 26; });
+        ctx.restore();
       }
     }
 
@@ -2889,7 +3084,7 @@
         if (stPrefs.pvScreen) ctx.globalCompositeOperation = 'screen';
         ctx.drawImage(studio.pvLogo, lx, ly, tw, th);
         ctx.restore();
-        if (stPrefs.pvPos === 'top-right') pvLogoBottomY = ly + th + 18;
+        if (stPrefs.pvPos === 'top-right' || stPrefs.pvPos === 'top-center') pvLogoBottomY = ly + th + 18;
       }
 
       // Badge superior
@@ -2922,7 +3117,7 @@
 
       // ==================== LAYOUTS EDITORIALES ====================
       if (s.tpl === 'vitrina') {
-        drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2);
+        drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, pvLogoBottomY);
       } else if (s.tpl === 'portada') {
         const tSize = Math.min(106, Math.round(stPrefs.tsize * 1.2));
         ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
@@ -2963,6 +3158,16 @@
         ctx.restore();
 
         if (tags.length) drawTagPills(ctx, tags, y + 30, w, mx, 'center');
+        const portPost = getPlatePostLines(ctx, s, maxW);
+        if (portPost.length) {
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.font = '600 21px Inter, sans-serif';
+          ctx.fillStyle = c1;
+          let py = y + (tags.length ? 96 : 38);
+          portPost.forEach(pl => { ctx.fillText(pl, w / 2, py, maxW); py += 28; });
+          ctx.restore();
+        }
 
       } else if (s.tpl === 'cta') {
         const tSize = Math.min(96, Math.round(stPrefs.tsize * 1.12));
@@ -3012,6 +3217,17 @@
         ctx.fillStyle = '#05070a'; ctx.fillText(ctaTxt, w / 2, y + 41);
         ctx.restore();
 
+        const ctaPost = getPlatePostLines(ctx, s, maxW);
+        if (ctaPost.length) {
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.font = '600 20px Inter, sans-serif';
+          ctx.fillStyle = c1;
+          let py = Math.min(footY - 52 - (ctaPost.length - 1) * 26, y + 106);
+          ctaPost.forEach(pl => { ctx.fillText(pl, w / 2, py, maxW); py += 26; });
+          ctx.restore();
+        }
+
       } else {
         // LAYOUT ESTÁNDAR + MINI-RESEÑA
         const tSize = stPrefs.tsize;
@@ -3020,12 +3236,7 @@
         ctx.font = s.tpl === 'resena' ? 'italic 500 30px Inter, sans-serif' : '500 30px Inter, sans-serif';
         const sLines = wrapLines(ctx, s.tpl === 'resena' ? `"${s.sub}"` : s.sub, maxW).slice(0, 4);
 
-        let pLines = [];
-        if (s.showPostText && s.postText) {
-          const limpioPost = s.postText.replace(/\s+/g, ' ').trim();
-          ctx.font = '600 22px Inter, sans-serif';
-          pLines = wrapLines(ctx, limpioPost, maxW).slice(0, 2);
-        }
+        const pLines = getPlatePostLines(ctx, s, maxW);
 
         const extraResena = s.tpl === 'resena' ? 86 : 0;
         const extraPost = pLines.length ? (12 + pLines.length * 30) : 0;
@@ -3408,8 +3619,10 @@
           const i = new Image();
           i.onload = () => {
             targetSlide.bgImg = i;
+            targetSlide.bgUrl = '';
             targetSlide.bgTainted = false;
             if (targetSlide === cur()) {
+              document.getElementById('ig-bg-url').value = '';
               document.getElementById('ig-bg-clear').classList.remove('hidden');
               updateTaintedBanner();
               drawCanvas();
@@ -3422,7 +3635,9 @@
       });
       document.getElementById('ig-bg-clear').addEventListener('click', () => {
         cur().bgImg = null;
+        cur().bgUrl = '';
         cur().bgTainted = false;
+        document.getElementById('ig-bg-url').value = '';
         document.getElementById('ig-bg-clear').classList.add('hidden');
         updateTaintedBanner();
         drawCanvas();
