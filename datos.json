@@ -1,5 +1,5 @@
 {
-  "actualizado": "06/12/2026 14:14 (UY)",
+  "actualizado": "06/12/2026 16:08 (UY)",
   "modelo": "RAWG + Steam + RSS + RSS(gemini-3.8-flash)",
   "lanzamientos": [
     {
@@ -35,20 +35,84 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=The+Comyths+official+trailer"
     },
     {
-      "id": "steam-hoy-5417970",
-      "titulo": "ConsoleMouse",
+      "id": "steam-hoy-5596640",
+      "titulo": "ART NOIRE: Christmas",
       "fecha": "6 dic",
       "fecha_iso": "2026-12-06",
       "categoria": "hoy",
       "plataformas": [
         "PC"
       ],
-      "genero": "Utilities",
+      "genero": "Casual",
       "indie": false,
-      "resumen": "Herramienta para controlar el cursor del ratón en PC usando mandos de consola.",
-      "urlTienda": "https://store.steampowered.com/app/5417970/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=ConsoleMouse",
-      "urlTrailer": "https://www.youtube.com/results?search_query=ConsoleMouse+official+trailer"
+      "resumen": "Aventura de objetos ocultos y acertijos detectivescos en una nevada atmósfera navideña.",
+      "urlTienda": "https://store.steampowered.com/app/5596640/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=ART+NOIRE%3A+Christmas",
+      "urlTrailer": "https://www.youtube.com/results?search_query=ART+NOIRE%3A+Christmas+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5532670",
+      "titulo": "ONE MILLION CUBES",
+      "fecha": "6 dic",
+      "fecha_iso": "2026-12-06",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Casual",
+      "indie": true,
+      "resumen": "Destrucción arcade masiva donde enfrentas oleadas de un millón de cubos.",
+      "urlTienda": "https://store.steampowered.com/app/5532670/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=ONE+MILLION+CUBES",
+      "urlTrailer": "https://www.youtube.com/results?search_query=ONE+MILLION+CUBES+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4314170",
+      "titulo": "Jibbers",
+      "fecha": "6 dic",
+      "fecha_iso": "2026-12-06",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Indie / Simulación",
+      "indie": true,
+      "resumen": "Simulador independiente de gestión y tareas cotidianas con una estética peculiar y relajante.",
+      "urlTienda": "https://store.steampowered.com/app/4314170/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Jibbers",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Jibbers+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5370530",
+      "titulo": "Spaceship Merchant Phouli",
+      "fecha": "6 dic",
+      "fecha_iso": "2026-12-06",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Indie",
+      "indie": true,
+      "resumen": "Aventura de acción espacial donde gestionas recursos y comercias entre diferentes estaciones estelares.",
+      "urlTienda": "https://store.steampowered.com/app/5370530/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Spaceship+Merchant+Phouli",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Spaceship+Merchant+Phouli+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5620120",
+      "titulo": "Sort & Sorcery",
+      "fecha": "6 dic",
+      "fecha_iso": "2026-12-06",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Divertido juego casual indie centrado en organizar objetos mágicos y resolver puzles rápidos.",
+      "urlTienda": "https://store.steampowered.com/app/5620120/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Sort+%26+Sorcery",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Sort+%26+Sorcery+official+trailer"
     },
     {
       "id": "steam-hoy-5608340",
@@ -67,20 +131,20 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=Little+Kingdom+Xiangqi+official+trailer"
     },
     {
-      "id": "steam-hoy-3521810",
-      "titulo": "Team Buddies",
+      "id": "steam-hoy-5417970",
+      "titulo": "ConsoleMouse",
       "fecha": "6 dic",
       "fecha_iso": "2026-12-06",
       "categoria": "hoy",
       "plataformas": [
         "PC"
       ],
-      "genero": "Acción / Aventura",
-      "indie": true,
-      "resumen": "Acción estratégica clásica donde simpáticos soldados crean armas y combaten en campos caóticos.",
-      "urlTienda": "https://store.steampowered.com/app/3521810/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Team+Buddies",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Team+Buddies+official+trailer"
+      "genero": "Utilities",
+      "indie": false,
+      "resumen": "Herramienta para controlar el cursor del ratón en PC usando mandos de consola.",
+      "urlTienda": "https://store.steampowered.com/app/5417970/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=ConsoleMouse",
+      "urlTrailer": "https://www.youtube.com/results?search_query=ConsoleMouse+official+trailer"
     },
     {
       "id": "steam-hoy-5618940",
@@ -97,6 +161,22 @@
       "urlTienda": "https://store.steampowered.com/app/5618940/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Diving+Club",
       "urlTrailer": "https://www.youtube.com/results?search_query=Diving+Club+official+trailer"
+    },
+    {
+      "id": "steam-hoy-3521810",
+      "titulo": "Team Buddies",
+      "fecha": "6 dic",
+      "fecha_iso": "2026-12-06",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Aventura",
+      "indie": true,
+      "resumen": "Acción estratégica clásica donde simpáticos soldados crean armas y combaten en campos caóticos.",
+      "urlTienda": "https://store.steampowered.com/app/3521810/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Team+Buddies",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Team+Buddies+official+trailer"
     },
     {
       "id": "steam-hoy-3420920",
@@ -131,22 +211,6 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=Its+Just+Rocks+official+trailer"
     },
     {
-      "id": "steam-hoy-5461770",
-      "titulo": "碧曦影韵2(Pixi Vibe2)",
-      "fecha": "6 dic",
-      "fecha_iso": "2026-12-06",
-      "categoria": "hoy",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual",
-      "indie": false,
-      "resumen": "Experiencia visual relajante con puzles casuales y estética inspirada en sombras orientales.",
-      "urlTienda": "https://store.steampowered.com/app/5461770/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=%E7%A2%A7%E6%9B%A6%E5%BD%B1%E9%9F%B52%28Pixi+Vibe2%29",
-      "urlTrailer": "https://www.youtube.com/results?search_query=%E7%A2%A7%E6%9B%A6%E5%BD%B1%E9%9F%B52%28Pixi+Vibe2%29+official+trailer"
-    },
-    {
       "id": "steam-hoy-5353020",
       "titulo": "3D Printing Store Simulator",
       "fecha": "6 dic",
@@ -161,6 +225,38 @@
       "urlTienda": "https://store.steampowered.com/app/5353020/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=3D+Printing+Store+Simulator",
       "urlTrailer": "https://www.youtube.com/results?search_query=3D+Printing+Store+Simulator+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5612980",
+      "titulo": "Infinite Bookshelf",
+      "fecha": "6 dic",
+      "fecha_iso": "2026-12-06",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual",
+      "indie": false,
+      "resumen": "Experiencia casual y relajante diseñada para ordenar estanterías repletas de libros coleccionables.",
+      "urlTienda": "https://store.steampowered.com/app/5612980/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Infinite+Bookshelf",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Infinite+Bookshelf+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5461770",
+      "titulo": "碧曦影韵2(Pixi Vibe2)",
+      "fecha": "6 dic",
+      "fecha_iso": "2026-12-06",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual",
+      "indie": false,
+      "resumen": "Experiencia visual relajante con puzles casuales y estética inspirada en sombras orientales.",
+      "urlTienda": "https://store.steampowered.com/app/5461770/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=%E7%A2%A7%E6%9B%A6%E5%BD%B1%E9%9F%B52%28Pixi+Vibe2%29",
+      "urlTrailer": "https://www.youtube.com/results?search_query=%E7%A2%A7%E6%9B%A6%E5%BD%B1%E9%9F%B52%28Pixi+Vibe2%29+official+trailer"
     },
     {
       "id": "steam-hoy-4067410",
@@ -179,52 +275,20 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=Steam+%26+Steel+Railway+Tycoon+official+trailer"
     },
     {
-      "id": "steam-hoy-5595950",
-      "titulo": "Pinball Bonanza Live",
+      "id": "steam-hoy-5434890",
+      "titulo": "Zombies Idle Defense Tycoon",
       "fecha": "6 dic",
       "fecha_iso": "2026-12-06",
       "categoria": "hoy",
       "plataformas": [
         "PC"
       ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Mesas temáticas de pinball con físicas dinámicas y divertidos desafíos de puntuación arcade.",
-      "urlTienda": "https://store.steampowered.com/app/5595950/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Pinball+Bonanza+Live",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Pinball+Bonanza+Live+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5451750",
-      "titulo": "Rope Untangle",
-      "fecha": "6 dic",
-      "fecha_iso": "2026-12-06",
-      "categoria": "hoy",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Adictivo puzle casual centrado en desenredar cuerdas y nudos de complejidad creciente.",
-      "urlTienda": "https://store.steampowered.com/app/5451750/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Rope+Untangle",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Rope+Untangle+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5596640",
-      "titulo": "ART NOIRE: Christmas",
-      "fecha": "6 dic",
-      "fecha_iso": "2026-12-06",
-      "categoria": "hoy",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual",
+      "genero": "Casual / Estrategia",
       "indie": false,
-      "resumen": "Aventura de objetos ocultos y acertijos detectivescos en una nevada atmósfera navideña.",
-      "urlTienda": "https://store.steampowered.com/app/5596640/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=ART+NOIRE%3A+Christmas",
-      "urlTrailer": "https://www.youtube.com/results?search_query=ART+NOIRE%3A+Christmas+official+trailer"
+      "resumen": "Estrategia incremental donde despliegas defensas y mejoras bases para repeler oleadas zombis incesantes.",
+      "urlTienda": "https://store.steampowered.com/app/5434890/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Zombies+Idle+Defense+Tycoon",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Zombies+Idle+Defense+Tycoon+official+trailer"
     },
     {
       "id": "steam-hoy-5609070",
@@ -243,20 +307,20 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=Aim+Trainer+official+trailer"
     },
     {
-      "id": "steam-hoy-5532670",
-      "titulo": "ONE MILLION CUBES",
+      "id": "steam-hoy-5595950",
+      "titulo": "Pinball Bonanza Live",
       "fecha": "6 dic",
       "fecha_iso": "2026-12-06",
       "categoria": "hoy",
       "plataformas": [
         "PC"
       ],
-      "genero": "Acción / Casual",
+      "genero": "Casual / Indie",
       "indie": true,
-      "resumen": "Destrucción arcade masiva donde enfrentas oleadas de un millón de cubos.",
-      "urlTienda": "https://store.steampowered.com/app/5532670/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=ONE+MILLION+CUBES",
-      "urlTrailer": "https://www.youtube.com/results?search_query=ONE+MILLION+CUBES+official+trailer"
+      "resumen": "Mesas temáticas de pinball con físicas dinámicas y divertidos desafíos de puntuación arcade.",
+      "urlTienda": "https://store.steampowered.com/app/5595950/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Pinball+Bonanza+Live",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Pinball+Bonanza+Live+official+trailer"
     },
     {
       "id": "steam-hoy-5524610",
@@ -273,6 +337,22 @@
       "urlTienda": "https://store.steampowered.com/app/5524610/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Goblin+Must+Clean",
       "urlTrailer": "https://www.youtube.com/results?search_query=Goblin+Must+Clean+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5451750",
+      "titulo": "Rope Untangle",
+      "fecha": "6 dic",
+      "fecha_iso": "2026-12-06",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Adictivo puzle casual centrado en desenredar cuerdas y nudos de complejidad creciente.",
+      "urlTienda": "https://store.steampowered.com/app/5451750/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Rope+Untangle",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Rope+Untangle+official+trailer"
     },
     {
       "id": "steam-hoy-4936590",
@@ -323,22 +403,6 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=The+Willing+official+trailer"
     },
     {
-      "id": "steam-hoy-5677630",
-      "titulo": "RookTalk",
-      "fecha": "6 dic",
-      "fecha_iso": "2026-12-06",
-      "categoria": "hoy",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Free To Play / Utilities",
-      "indie": false,
-      "resumen": "Utilidad gratuita de comunicación y mensajería optimizada para comunidades de jugadores.",
-      "urlTienda": "https://store.steampowered.com/app/5677630/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=RookTalk",
-      "urlTrailer": "https://www.youtube.com/results?search_query=RookTalk+official+trailer"
-    },
-    {
       "id": "steam-hoy-5641790",
       "titulo": "Corebreaker: The Sphere Demo",
       "fecha": "6 dic",
@@ -369,6 +433,22 @@
       "urlTienda": "https://store.steampowered.com/app/2583700/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Lucky+Dog+Rise",
       "urlTrailer": "https://www.youtube.com/results?search_query=Lucky+Dog+Rise+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5677630",
+      "titulo": "RookTalk",
+      "fecha": "6 dic",
+      "fecha_iso": "2026-12-06",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Free To Play / Utilities",
+      "indie": false,
+      "resumen": "Utilidad gratuita de comunicación y mensajería optimizada para comunidades de jugadores.",
+      "urlTienda": "https://store.steampowered.com/app/5677630/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=RookTalk",
+      "urlTrailer": "https://www.youtube.com/results?search_query=RookTalk+official+trailer"
     },
     {
       "id": "steam-hoy-4168190",
@@ -598,6 +678,41 @@
       "urlTienda": "https://store.steampowered.com/search/?term=Elements+Destiny",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Elements+Destiny",
       "urlTrailer": "https://www.youtube.com/results?search_query=Elements+Destiny+official+trailer"
+    },
+    {
+      "id": "rss-semana-1",
+      "titulo": "Attack on Titan 3",
+      "fecha": "Fecha por confirmar",
+      "fecha_iso": "",
+      "categoria": "semana",
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Switch",
+        "Xbox"
+      ],
+      "genero": "Acción / Hack and slash",
+      "indie": false,
+      "resumen": "Nueva adaptación del popular anime con combates aéreos y cacería de titanes colosales.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Attack+on+Titan+3",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Attack+on+Titan+3",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Attack+on+Titan+3+official+trailer"
+    },
+    {
+      "id": "rss-semana-2",
+      "titulo": "Professor Layton and the New World of Steam",
+      "fecha": "Fecha por confirmar",
+      "fecha_iso": "",
+      "categoria": "semana",
+      "plataformas": [
+        "Switch"
+      ],
+      "genero": "Aventura / Puzles",
+      "indie": false,
+      "resumen": "El célebre profesor regresa con intrincados acertijos ambientados en un mundo steampunk fascinante.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Professor+Layton+and+the+New+World+of+Steam",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Professor+Layton+and+the+New+World+of+Steam",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Professor+Layton+and+the+New+World+of+Steam+official+trailer"
     },
     {
       "id": "steam-hoy-5615060",
@@ -1344,54 +1459,6 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=Snowcraft+Multiplayer+official+trailer"
     },
     {
-      "id": "rss-reciente-1",
-      "titulo": "TR-49",
-      "fecha": "Fecha por confirmar",
-      "fecha_iso": "",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Puzles / Aventura narrativa",
-      "indie": true,
-      "resumen": "Aventura de deducción y descifrado de códigos explorando misteriosas bases de datos analógicas.",
-      "urlTienda": "https://store.steampowered.com/search/?term=TR-49",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=TR-49",
-      "urlTrailer": "https://www.youtube.com/results?search_query=TR-49+official+trailer"
-    },
-    {
-      "id": "steam-reciente-5275590",
-      "titulo": "Dirt Town",
-      "fecha": "4 dic",
-      "fecha_iso": "2026-12-04",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Indie / Simulación",
-      "indie": true,
-      "resumen": "Simulador indie de vida, cultivo y reconstrucción de una comunidad rural olvidada.",
-      "urlTienda": "https://store.steampowered.com/app/5275590/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Dirt+Town",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Dirt+Town+official+trailer"
-    },
-    {
-      "id": "steam-reciente-2272360",
-      "titulo": "Warhammer 40,000: Dawn of War IV",
-      "fecha": "3 dic",
-      "fecha_iso": "2026-12-03",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Estrategia",
-      "indie": false,
-      "resumen": "Estrategia bélica en tiempo real con brutales enfrentamientos en el milenio oscuro.",
-      "urlTienda": "https://store.steampowered.com/app/2272360/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Warhammer+40%2C000%3A+Dawn+of+War+IV",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Warhammer+40%2C000%3A+Dawn+of+War+IV+official+trailer"
-    },
-    {
       "id": "steam-reciente-4371490",
       "titulo": "XENOBLAST",
       "fecha": "5 dic",
@@ -1438,235 +1505,259 @@
       "urlTienda": "https://store.steampowered.com/app/5532830/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=New+Age+War%3A+Online",
       "urlTrailer": "https://www.youtube.com/results?search_query=New+Age+War%3A+Online+official+trailer"
+    },
+    {
+      "id": "rss-reciente-3",
+      "titulo": "Mouse Work",
+      "fecha": "Fecha por confirmar",
+      "fecha_iso": "",
+      "categoria": "reciente",
+      "plataformas": [
+        "Switch"
+      ],
+      "genero": "Party / Multijugador",
+      "indie": true,
+      "resumen": "Minijuegos multijugador competitivos que exprimen las funciones del ratón de la nueva consola.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Mouse+Work",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Mouse+Work",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Mouse+Work+official+trailer"
+    },
+    {
+      "id": "steam-reciente-2272360",
+      "titulo": "Warhammer 40,000: Dawn of War IV",
+      "fecha": "3 dic",
+      "fecha_iso": "2026-12-03",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Estrategia",
+      "indie": false,
+      "resumen": "Estrategia bélica en tiempo real con brutales enfrentamientos en el milenio oscuro.",
+      "urlTienda": "https://store.steampowered.com/app/2272360/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Warhammer+40%2C000%3A+Dawn+of+War+IV",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Warhammer+40%2C000%3A+Dawn+of+War+IV+official+trailer"
+    },
+    {
+      "id": "steam-reciente-5275590",
+      "titulo": "Dirt Town",
+      "fecha": "4 dic",
+      "fecha_iso": "2026-12-04",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Indie / Simulación",
+      "indie": true,
+      "resumen": "Simulador indie de vida, cultivo y reconstrucción de una comunidad rural olvidada.",
+      "urlTienda": "https://store.steampowered.com/app/5275590/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Dirt+Town",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Dirt+Town+official+trailer"
     }
   ],
   "wishlisteados": [],
   "noticias": [
     {
-      "titulo": "AMD FSR 4 llegará a No Man's Sky en Xbox junto a otras mejoras gráficas",
-      "tipo": "Industria",
-      "resumen": "Hello Games prepara la integración de la tecnología de reescalado FSR 4 en consolas Xbox.",
+      "titulo": "No Man's Sky sumará compatibilidad con AMD FSR 4 y nuevas funciones en consolas Xbox",
+      "tipo": "Indie",
+      "resumen": "Hello Games prepara una actualización técnica para optimizar el rendimiento y fidelidad visual en Series X/S.",
       "fuente": "Pure Xbox",
       "url": "https://www.purexbox.com/news/2026/12/amd-fsr-4-is-coming-to-no-mans-sky-on-xbox-plus-two-other-features",
       "id": "not-1"
     },
     {
-      "titulo": "El CEO de Techland celebrará una sesión de preguntas por el 35 aniversario del estudio",
-      "tipo": "Industria",
-      "resumen": "Pawel Marchewka responderá dudas de la comunidad en Discord con motivo del aniversario.",
-      "fuente": "Insider Gaming",
-      "url": "https://insider-gaming.com/dying-light-techland-ceo-ama-discord-coming-soon/",
+      "titulo": "The Talos Principle III confirma oficialmente su lanzamiento en Xbox Series X/S",
+      "tipo": "Indie",
+      "resumen": "Devolver Digital y Croteam ratifican que su esperada aventura filosófica de puzles llegará al ecosistema de Microsoft.",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/the-talos-principle-iii-tendra-tambien-version-para-xbox-series-xs",
       "id": "not-2"
     },
     {
-      "titulo": "The Talos Principle III confirma su estreno en Xbox Series X/S",
-      "tipo": "Indie",
-      "resumen": "Devolver Digital y Croteam llevarán la nueva entrega de su saga de puzles filosóficos a Xbox.",
-      "fuente": "Eurogamer ES",
-      "url": "https://www.eurogamer.es/the-talos-principle-iii-tendra-tambien-version-para-xbox-series-xs",
+      "titulo": "Activision compra Methodical Games para liderar el desarrollo de la próxima entrega de Halo",
+      "tipo": "Industria",
+      "resumen": "Un equipo de veteranos de la industria asume las riendas de la emblemática franquicia del Jefe Maestro.",
+      "fuente": "AnaitGames",
+      "url": "https://www.anaitgames.com/noticias/activision-methodical-games-nuevo-halo",
       "id": "not-3"
     },
     {
-      "titulo": "Activision adquiere Methodical Games para liderar el próximo juego de Halo",
+      "titulo": "Más de 9.000 juegos publicados en Steam no alcanzaron ni 10 jugadores concurrentes en noviembre",
       "tipo": "Industria",
-      "resumen": "El estudio formado por veteranos de la industria asumirá la responsabilidad del futuro de la franquicia.",
-      "fuente": "GamesIndustry.biz",
-      "url": "https://www.gamesindustry.biz/activision-acquires-methodical-games-to-lead-development-on-next-halo-title",
+      "resumen": "Un informe revela la enorme dificultad de visibilidad que afrontan los desarrolladores ante la saturación de la plataforma.",
+      "fuente": "VidaExtra",
+      "url": "https://www.vidaextra.com/pc/9-000-juegos-nuevos-steam-siquiera-superaron-10-jugadores-simultaneos-noviembre",
       "id": "not-4"
     },
     {
-      "titulo": "Devolver Digital prepara un nuevo proyecto con inspiración en Candy Crush",
+      "titulo": "El próximo metroidvania de los creadores de Guacamelee debutará en la primavera de 2027",
       "tipo": "Indie",
-      "resumen": "La editora busca replicar el éxito de Ball x Pit apostando por mecánicas accesibles y adictivas.",
-      "fuente": "VidaExtra",
-      "url": "https://www.vidaextra.com/aventura-plataformas/devolver-quiere-repetir-jugada-ball-x-pit-candy-crush-como-inspiracion",
+      "resumen": "Drinkbox Studios confirma la ventana de lanzamiento de su nuevo proyecto de exploración y plataformas en 2D.",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/el-proximo-metroidvania-de-los-creadores-de-guacamelee-saldra-en-primavera-de-2027",
       "id": "not-5"
     },
     {
-      "titulo": "Attack on Titan 3 para Switch 2 detalla tamaño de descarga, precio e idiomas",
+      "titulo": "PlayerUnknown Productions se declara en bancarrota tras cancelar Prologue: Go Wayback",
       "tipo": "Industria",
-      "resumen": "Koei Tecmo reveló las especificaciones técnicas y el espacio requerido para la secuela en Switch 2.",
-      "fuente": "Nintenderos",
-      "url": "https://www.nintenderos.com/nintendo-switch-2/attack-on-titan-3-para-nintendo-switch-2-tiene-este-tamano-precios-idiomas-y-mas-detalles-confirmados/",
+      "resumen": "El estudio fundado por Brendan Greene concluye definitivamente sus operaciones pocos meses después de sus últimos despidos.",
+      "fuente": "Rock Paper Shotgun",
+      "url": "https://www.rockpapershotgun.com/playerunknown-productions-are-seemingly-no-more-having-filed-for-bankruptcy-mere-months-after-ending-development-on-prologue-go-wayback",
       "id": "not-6"
     },
     {
-      "titulo": "Silver Palace presenta un modo multijugador gótico inspirado en Resident Evil",
-      "tipo": "Indie",
-      "resumen": "El RPG victoriano sumará de forma gratuita una modalidad multijugador cargada de tensión.",
-      "fuente": "Push Square",
-      "url": "https://www.pushsquare.com/news/2026/12/silver-palaces-resident-evil-inspired-gothic-multiplayer-mode-fully-revealed-for-ps5",
+      "titulo": "Xbox introduce cambios técnicos en el sistema de logros para agilizar el desarrollo en sus consolas",
+      "tipo": "Industria",
+      "resumen": "Microsoft modifica diversas herramientas internas con el objetivo de facilitar los trámites de certificación para creadores.",
+      "fuente": "AnaitGames",
+      "url": "https://www.anaitgames.com/podcast/recarga-activa/xbox-cambios-facilitar-desarrollo",
       "id": "not-7"
     },
     {
-      "titulo": "Veteranos de la industria advierten que el uso de IA deshumaniza la creación de videojuegos",
+      "titulo": "EA SPORTS FC 27 presenta Barclaysmen con David Silva como Ícono y más de 50 leyendas",
       "tipo": "Industria",
-      "resumen": "Bing Gordon y Danny Bilson critican la automatización y señalan que los estudios operan como fábricas.",
-      "fuente": "GamesIndustry.biz",
-      "url": "https://www.gamesindustry.biz/theyre-making-entertainment-in-a-factory-not-a-studio-veteran-execs-bing-gordon-and-danny-bilson-on-ai-tools-education-and-the-benefits-of-the-hollywood-model",
+      "resumen": "La nueva temporada de Ultimate Team rinde homenaje a la Premier League dorada de 2004 a 2016.",
+      "fuente": "IGN Latam",
+      "url": "https://latam.ign.com/ea-sports-fc-27/115603/ea-sports-fc-27-anuncia-barclaysmen-de-la-premier-league-con-david-silva-como-nuevo-icono-y-mas-de-5",
       "id": "not-8"
     },
     {
-      "titulo": "Nexon y IO DIVISION presentan 20 minutos de jugabilidad de Fareidolia",
+      "titulo": "Housemarque desvela cómo creó el universo y protagonista de su nuevo título Saros",
       "tipo": "Industria",
-      "resumen": "El nuevo título de acción mostró un extenso adelanto con comentarios directos de sus desarrolladores.",
-      "fuente": "Gematsu",
-      "url": "https://www.gematsu.com/2026/12/fareidolia-agf-2026-developer-commentary-demo-gameplay",
+      "resumen": "El estudio de PlayStation detalla el proceso creativo y narrativo para dar vida a su próximo héroe de acción.",
+      "fuente": "PlayStation Blog ES",
+      "url": "https://blog.es.playstation.com/2026/12/04/saros-como-rahul-kohli-y-housemarque-hicieron-que-arjun-devraj-cobrara-vida/",
       "id": "not-9"
     },
     {
-      "titulo": "El director de Crusader Kings 3 admite haber recurrido a IA generativa en eventos de su DLC",
+      "titulo": "El 45% de los menores británicos gasta dinero en cajas de botín según un informe gubernamental",
       "tipo": "Industria",
-      "resumen": "Paradox enfrenta críticas tras confirmarse textos creados con IA por debajo del estándar de calidad.",
-      "fuente": "Rock Paper Shotgun",
-      "url": "https://www.rockpapershotgun.com/crusader-kings-3s-director-admits-to-using-ai-to-help-write-its-latest-dlc-and-concludes-that-the-main-problem-is-the-writing-was-bad-not-how-it-was-written",
+      "resumen": "El organismo regulador británico plantea un plan de cuatro puntos para reforzar las salvaguardas a menores en videojuegos.",
+      "fuente": "GamesIndustry.biz",
+      "url": "https://www.gamesindustry.biz/45-of-uk-children-spend-money-on-loot-boxes-according-to-government-research-four-point-plan-implemented-to-strengthen-safeguards",
       "id": "not-10"
     },
     {
-      "titulo": "Andrew Hulshult, compositor de Doom y Dusk, roza las 5.000 horas en Hunt: Showdown",
+      "titulo": "Fareidolia estrena extenso adelanto con 20 minutos de jugabilidad comentada",
       "tipo": "Indie",
-      "resumen": "El célebre músico de shooters retro confesó su pasión por el shooter táctico de Crytek.",
-      "fuente": "PC Gamer",
-      "url": "https://www.pcgamer.com/gaming-industry/andrew-hulshult-composer-for-amid-evil-dusk-and-doom-has-almost-5-000-hours-in-hunt-showdown-i-feel-like-ive-corrupted-most-of-the-new-blood-developers/",
+      "resumen": "Nexon e IO DIVISION muestran en detalle las mecánicas y el universo visual de su prometedor proyecto.",
+      "fuente": "Gematsu",
+      "url": "https://www.gematsu.com/2026/12/fareidolia-agf-2026-developer-commentary-demo-gameplay",
       "id": "not-11"
     },
     {
-      "titulo": "El nuevo metroidvania de los creadores de Guacamelee llegará en primavera de 2027",
+      "titulo": "De Umurangi Generation a Penguin Colony: el estudio indígena Origame Digital aborda crisis globales",
       "tipo": "Indie",
-      "resumen": "Drinkbox Studios fijó la ventana de estreno para su próxima propuesta de acción y plataformas.",
-      "fuente": "Eurogamer ES",
-      "url": "https://www.eurogamer.es/el-proximo-metroidvania-de-los-creadores-de-guacamelee-saldra-en-primavera-de-2027",
+      "resumen": "Una entrevista en profundidad aborda la perspectiva crítica y única del equipo independiente en su nuevo trabajo.",
+      "fuente": "Eurogamer",
+      "url": "https://www.eurogamer.net/umurangi-generation-penguin-colony-origame-digital-interview",
       "id": "not-12"
     },
     {
-      "titulo": "Xbox anuncia cambios en el sistema de logros para facilitar el desarrollo en sus consolas",
-      "tipo": "Industria",
-      "resumen": "Microsoft flexibilizó la certificación de logros para agilizar las actualizaciones de los creadores.",
-      "fuente": "AnaitGames",
-      "url": "https://www.anaitgames.com/podcast/recarga-activa/xbox-cambios-facilitar-desarrollo",
+      "titulo": "Toby Fox responde públicamente ante comentarios sobre su vida privada y el futuro de Deltarune",
+      "tipo": "Indie",
+      "resumen": "El creador de Undertale aclara su situación personal pidiendo respeto a su privacidad mientras continúa el desarrollo.",
+      "fuente": "Kotaku",
+      "url": "https://kotaku.com/deltarune-creator-toby-fox-issues-appropriate-response-to-fans-upset-about-his-personal-life-2001005254",
       "id": "not-13"
     },
     {
-      "titulo": "EA SPORTS FC 27 incorpora la campaña Barclaysmen con David Silva como Ícono",
-      "tipo": "Industria",
-      "resumen": "Ultimate Team conmemora la era dorada de la Premier League con medio centenar de cartas clásicas.",
-      "fuente": "IGN Latam",
-      "url": "https://latam.ign.com/ea-sports-fc-27/115603/ea-sports-fc-27-anuncia-barclaysmen-de-la-premier-league-con-david-silva-como-nuevo-icono-y-mas-de-5",
+      "titulo": "Forager: Kingdoms replantea la fórmula de supervivencia incremental con construcción de ciudades",
+      "tipo": "Indie",
+      "resumen": "El nuevo título de la saga apuesta por una jugabilidad estratégica accesible inspirada en clásicos de gestión casual.",
+      "fuente": "Rock Paper Shotgun",
+      "url": "https://www.rockpapershotgun.com/forager-kingdoms-is-an-incremental-city-building-take-on-the-survival-idle-original-that-has-echoes-of-farmville-of-all-games",
       "id": "not-14"
     },
     {
-      "titulo": "Housemarque y Rahul Kohli revelan cómo cobró vida el protagonista de Saros",
-      "tipo": "Industria",
-      "resumen": "El equipo detalla la captura de movimiento y la personalidad de Arjun Devraj para su nueva obra.",
-      "fuente": "PlayStation Blog ES",
-      "url": "https://blog.es.playstation.com/2026/12/04/saros-como-rahul-kohli-y-housemarque-hicieron-que-arjun-devraj-cobrara-vida/",
+      "titulo": "Broken Sword: The Smoking Mirror – Reforged concreta su estreno para enero",
+      "tipo": "Indie",
+      "resumen": "Revolution Software confirma la fecha definitiva para la remasterización gráfica de la célebre aventura gráfica clásica.",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/broken-sword-the-smoking-mirror-reforged-se-publicara-en-enero",
       "id": "not-15"
     },
     {
-      "titulo": "El Reino Unido reforzará las medidas de protección ante el gasto infantil en cajas de botín",
+      "titulo": "Kirby and the World Beyond adoptará el controvertido formato de tarjeta llave en formato físico",
       "tipo": "Industria",
-      "resumen": "Un informe oficial detectó que el 45% de los menores británicos gastan dinero en microtransacciones de azar.",
-      "fuente": "GamesIndustry.biz",
-      "url": "https://www.gamesindustry.biz/45-of-uk-children-spend-money-on-loot-boxes-according-to-government-research-four-point-plan-implemented-to-strengthen-safeguards",
+      "resumen": "La medida despierta inquietud entre la comunidad al exigir descarga digital obligatoria para un título first-party.",
+      "fuente": "AnaitGames",
+      "url": "https://www.anaitgames.com/podcast/recarga-activa/kirby-and-the-world-beyond-tarjeta-llave",
       "id": "not-16"
     },
     {
-      "titulo": "El estudio indígena Origame Digital aborda problemáticas globales en sus obras",
-      "tipo": "Indie",
-      "resumen": "Los creadores de Umurangi Generation reflexionan sobre el activismo cultural a través del diseño indie.",
-      "fuente": "Eurogamer",
-      "url": "https://www.eurogamer.net/umurangi-generation-penguin-colony-origame-digital-interview",
+      "titulo": "Sony expande el protocolo inalámbrico PlayStation Link a una mayor variedad de accesorios",
+      "tipo": "Industria",
+      "resumen": "La compañía busca ampliar el ecosistema de audio de baja latencia para periféricos licenciados más allá de Pulse.",
+      "fuente": "PlayStation Blog ES",
+      "url": "https://blog.es.playstation.com/2026/12/03/la-tecnologia-inalambrica-playstation-link-se-expande-a-mas-accesorios-de-gaming/",
       "id": "not-17"
     },
     {
-      "titulo": "Toby Fox responde de forma tajante a comentarios invasivos sobre su vida privada",
-      "tipo": "Indie",
-      "resumen": "El creador de Undertale y Deltarune puso límites a usuarios tras el anuncio del inicio de su familia.",
-      "fuente": "Kotaku",
-      "url": "https://kotaku.com/deltarune-creator-toby-fox-issues-appropriate-response-to-fans-upset-about-his-personal-life-2001005254",
+      "titulo": "Más de 15 juegos cerrarán servidores o serán retirados de PlayStation Store en diciembre",
+      "tipo": "Industria",
+      "resumen": "Varias obras veteranas perderán soporte online y acceso digital en PlayStation 5 antes de finalizar el año.",
+      "fuente": "Push Square",
+      "url": "https://www.pushsquare.com/news/2026/12/these-15plus-ps5-games-will-be-delisted-in-december-2026",
       "id": "not-18"
     },
     {
-      "titulo": "Inkle reinventa la deducción analógica con su juego de descifrado TR-49",
-      "tipo": "Indie",
-      "resumen": "El estudio británico combina narrativa y resolución de enigmas explorando viejos registros informáticos.",
-      "fuente": "Rock Paper Shotgun",
-      "url": "https://www.rockpapershotgun.com/delving-through-databases-has-never-been-as-fascinating-as-in-tr-49-inkles-evocative-codebreaking-puzzler",
+      "titulo": "Power Rangers: Battle for the Grid desconectará sus servidores multijugador este mes",
+      "tipo": "Industria",
+      "resumen": "El juego de lucha de 2019 culmina su ciclo de vida cerrando la infraestructura online tras ser retirado de tiendas.",
+      "fuente": "Polygon",
+      "url": "https://www.polygon.com/power-rangers-battle-for-the-grid-delisted/",
       "id": "not-19"
     },
     {
-      "titulo": "Broken Sword: The Smoking Mirror – Reforged confirma su estreno para enero",
+      "titulo": "El director de Crusader Kings 3 admite el uso de IA en su último contenido y genera polémica",
       "tipo": "Industria",
-      "resumen": "Revolution Software oficializó la fecha de lanzamiento para la remasterización de la clásica aventura gráfica.",
-      "fuente": "Eurogamer ES",
-      "url": "https://www.eurogamer.es/broken-sword-the-smoking-mirror-reforged-se-publicara-en-enero",
+      "resumen": "La dirección del juego reconoce textos de baja calidad generados artificialmente sin suficiente revisión previa.",
+      "fuente": "Rock Paper Shotgun",
+      "url": "https://www.rockpapershotgun.com/crusader-kings-3s-director-admits-to-using-ai-to-help-write-its-latest-dlc-and-concludes-that-the-main-problem-is-the-writing-was-bad-not-how-it-was-written",
       "id": "not-20"
     },
     {
-      "titulo": "Kirby and the World Beyond incluirá solo un código de descarga en su edición física",
+      "titulo": "Andrew Hulshult confiesa su pasión por Hunt: Showdown acumulando cerca de 5.000 horas de juego",
       "tipo": "Industria",
-      "resumen": "Nintendo suscita polémica al prescindir del cartucho completo en el lanzamiento físico del título.",
-      "fuente": "AnaitGames",
-      "url": "https://www.anaitgames.com/podcast/recarga-activa/kirby-and-the-world-beyond-tarjeta-llave",
+      "resumen": "El reconocido compositor de Doom y Dusk habla sobre su prolongada fascinación por la atmósfera del shooter táctico.",
+      "fuente": "PC Gamer",
+      "url": "https://www.pcgamer.com/gaming-industry/andrew-hulshult-composer-for-amid-evil-dusk-and-doom-has-almost-5-000-hours-in-hunt-showdown-i-feel-like-ive-corrupted-most-of-the-new-blood-developers/",
       "id": "not-21"
-    },
-    {
-      "titulo": "El próximo Mortal Kombat continuará la historia actual y no será un reinicio",
-      "tipo": "Industria",
-      "resumen": "NetherRealm Studios confirmó que la narrativa seguirá los eventos directos de Mortal Kombat 1.",
-      "fuente": "Nintenderos",
-      "url": "https://www.nintenderos.com/nintendo-switch-2/mortal-kombat-confirma-que-su-proximo-juego-continuara-la-historia-de-la-ultima-entrega-y-no-sera-un-reinicio/",
-      "id": "not-22"
-    },
-    {
-      "titulo": "Sony expande el protocolo PlayStation Link a una mayor gama de accesorios",
-      "tipo": "Industria",
-      "resumen": "La tecnología de audio de baja latencia estará disponible en periféricos adicionales para PS5 y PC.",
-      "fuente": "PlayStation Blog ES",
-      "url": "https://blog.es.playstation.com/2026/12/03/la-tecnologia-inalambrica-playstation-link-se-expande-a-mas-accesorios-de-gaming/",
-      "id": "not-23"
-    },
-    {
-      "titulo": "Alientrap presenta Merky Bay, una acogedora aventura marina para PC",
-      "tipo": "Indie",
-      "resumen": "Los creadores de Wytchwood anunciaron una colorida propuesta centrada en la vida submarina.",
-      "fuente": "Gematsu",
-      "url": "https://www.gematsu.com/2026/12/cozy-mermaid-adventure-game-merky-bay-announced-for-pc",
-      "id": "not-24"
     }
   ],
   "rumores": [
     {
-      "titulo": "Rocksteady lanzaría su nuevo juego de Batman en 2028 y WB Montreal trabajaría en Superman (No confirmado)",
-      "resumen": "Un filtrador con antecedentes acertados sostiene que ambos títulos de DC están en desarrollo activo.",
-      "fuente": "HobbyConsolas",
-      "url": "https://www.hobbyconsolas.com/videojuegos/nuevo-juego-batman-por-rocksteady-se-lanzaria-2028-tras-casi-cuatro-anos-desarrollo-wb-montreal-estaria-con-un-proyecto-superman_7070321_0.html",
+      "titulo": "No confirmado: The Game Awards 2026 podría emitir el primer adelanto de la película de The Legend of Zelda",
+      "resumen": "Reportes y especulaciones señalan que Sony y Nintendo aprovecharían la gala de Keighley para un primer vistazo live-action.",
+      "fuente": "Nintenderos",
+      "url": "https://www.nintenderos.com/2026/12/veremos-el-primer-teaser-de-la-pelicula-live-action-de-zelda-en-the-game-awards-2026-estas-son-las-posibilidades-reales/",
       "id": "rum-1"
     },
     {
-      "titulo": "Spyro: A Realm Beyond presentaría novedades y fecha en The Game Awards (No confirmado)",
-      "resumen": "Reportes indican que Activision y Toys for Bob mostrarían jugabilidad de la aventura en la gala anual.",
-      "fuente": "Nintenderos",
-      "url": "https://www.nintenderos.com/nintendo-switch-2/spyro-a-realm-beyond-confirmaria-estos-detalles-en-los-game-awards-2026/",
+      "titulo": "Filtración: Rocksteady lanzaría su nuevo juego de Batman en 2028 y WB Montreal trabajaría en Superman",
+      "resumen": "Insiders aseguran que ambos proyectos de Warner Bros. Games están en marcha con metas de estreno a medio plazo sin confirmación oficial.",
+      "fuente": "HobbyConsolas",
+      "url": "https://www.hobbyconsolas.com/videojuegos/nuevo-juego-batman-por-rocksteady-se-lanzaria-2028-tras-casi-cuatro-anos-desarrollo-wb-montreal-estaria-con-un-proyecto-superman_7070321_0.html",
       "id": "rum-2"
     },
     {
-      "titulo": "Clips filtrados en internet revelarían mecánicas de clima nevado en GTA 6 (No confirmado)",
-      "resumen": "Videos viralizados en redes sociales muestran supuestos efectos dinámicos de nieve en el motor del juego.",
-      "fuente": "Insider Gaming",
-      "url": "https://insider-gaming.com/gta-6-snow-weather-showcased-online-clips-reveal/",
+      "titulo": "Rumor: Spyro: A Realm Beyond concretaría jugabilidad y fecha en The Game Awards 2026",
+      "resumen": "Trascendidos indican que Toys for Bob y Activision presentarían los detalles jugables clave para la nueva entrega en el evento anual.",
+      "fuente": "Nintenderos",
+      "url": "https://www.nintenderos.com/nintendo-switch-2/spyro-a-realm-beyond-confirmaria-estos-detalles-en-los-game-awards-2026/",
       "id": "rum-3"
     },
     {
-      "titulo": "Pistas anticipan un posible anuncio de Resident Evil Veronica en The Game Awards (No confirmado)",
-      "resumen": "Diversos teasers en redes alimentan la especulación sobre el remake del clásico de Capcom en Rockfort Island.",
+      "titulo": "Reporte no oficial: Capcom prepararía el anuncio de Resident Evil Code Veronica para The Game Awards",
+      "resumen": "Pistas compartidas en redes e informaciones de la industria apuntan a una posible revelación del ansiado remake en la gala.",
       "fuente": "Nintendo Life",
       "url": "https://www.nintendolife.com/news/2026/12/resident-evil-veronica-teased-for-the-game-awards",
       "id": "rum-4"
     },
     {
-      "titulo": "YouTube planea desmonetizar canciones generadas con inteligencia artificial (No confirmado)",
-      "resumen": "Reportes señalan que la plataforma introducirá herramientas automáticas para sancionar música creada con IA.",
+      "titulo": "Rumor: YouTube planea herramientas para desmonetizar música generada enteramente por IA",
+      "resumen": "Fuentes cercanas a la plataforma de video afirman que se preparan filtros estrictos para limitar ganancias a composiciones automatizadas.",
       "fuente": "Kotaku",
       "url": "https://kotaku.com/youtube-reportedly-planning-to-demonetize-ai-generated-music-2001005247",
       "id": "rum-5"
