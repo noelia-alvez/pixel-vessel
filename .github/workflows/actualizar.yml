@@ -2,12 +2,18 @@ name: Actualizar Radar Pixel Vessel
 
 on:
   schedule:
-    # 11:30 UTC = 06:00 AM hora de Uruguay (UTC-3)
-    - cron: '0 9 * * *'
+    # 09:17 UTC = 06:17 AM hora de Uruguay (UTC-3) — minuto impar para evitar congestión en GitHub Actions
+    - cron: '17 9 * * *'
+    # 21:17 UTC = 18:17 PM hora de Uruguay (UTC-3) — refuerzo vespertino con noticias y estrenos del día
+    - cron: '17 21 * * *'
   workflow_dispatch: # Permite ejecutarlo manualmente con un botón
 
 permissions:
   contents: write
+
+concurrency:
+  group: actualizar-radar-pixel-vessel
+  cancel-in-progress: false
 
 jobs:
   actualizar:
@@ -22,11 +28,12 @@ jobs:
           python-version: '3.11'
 
       - name: Instalar librería de Gemini
-        run: pip install google-genai
+        run: pip install --upgrade google-genai
 
       - name: Ejecutar búsqueda y curación
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RAWG_API_KEY: ${{ secrets.RAWG_API_KEY }}
         run: python actualizar_datos.py
 
       - name: Guardar datos.json actualizado
@@ -34,5 +41,10 @@ jobs:
           git config user.name "Pixel Vessel Bot"
           git config user.email "bot@pixelvessel.local"
           git add datos.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "Actualización diaria automática"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "Actualización automática del radar ($(date -u '+%d/%m/%Y %H:%M UTC'))"
+            git pull --rebase --autostash || true
+            git push
+          else
+            echo "Sin cambios en datos.json"
+          fi
