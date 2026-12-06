@@ -544,8 +544,16 @@
               <input id="ig-title" type="text" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-sm font-semibold text-white" />
             </div>
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Subtítulo / Veredicto / Resumen</label>
-              <textarea id="ig-sub" rows="2" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-xs text-slate-200"></textarea>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label for="ig-sub" class="text-[11px] text-slate-400">Subtítulo / Veredicto / Resumen</label>
+                <div class="flex items-center gap-1 text-[10px]">
+                  <span class="text-slate-500">Texto:</span>
+                  <button type="button" onclick="nudgeSubSize(-2)" title="Achicar subtítulo" class="px-1.5 py-0.5 rounded bg-abyss border border-metal hover:border-soul text-slate-200 font-bold">A−</button>
+                  <span id="v-ssize-quick" class="font-mono text-soul font-bold w-8 text-center">28px</span>
+                  <button type="button" onclick="nudgeSubSize(2)" title="Agrandar subtítulo" class="px-1.5 py-0.5 rounded bg-abyss border border-metal hover:border-soul text-slate-200 font-bold">A+</button>
+                </div>
+              </div>
+              <textarea id="ig-sub" rows="4" placeholder="Podés escribir varios renglones o presionar Enter para separar párrafos..." class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-xs text-slate-200 resize-y leading-relaxed"></textarea>
             </div>
 
             <!-- PANEL VIDEO / TRÁILER (solo visible en plantilla 'video') -->
@@ -701,6 +709,10 @@
             <label class="block text-xs text-slate-300">
               <span class="flex justify-between mb-1"><span>Tamaño Título</span><span id="v-tsize" class="text-soul font-bold">64px</span></span>
               <input id="ig-tsize" type="range" min="32" max="110" value="64" class="w-full" />
+            </label>
+            <label class="block text-xs text-slate-300">
+              <span class="flex justify-between mb-1"><span>Tamaño Subtítulo / Veredicto / Resumen</span><span id="v-ssize" class="text-violetpv font-bold">28px</span></span>
+              <input id="ig-ssize" type="range" min="16" max="44" value="28" class="w-full" />
             </label>
             <div class="grid grid-cols-2 gap-3">
               <div>
@@ -1979,7 +1991,7 @@
       if (!expGame) return;
       const imgUrl = expScreens[expSlideIdx] || expGame.background_image || '';
       const isIndie = (expGame.genres || []).some(g => g.slug === 'indie') || (expGame.tags || []).some(t => t.slug === 'indie');
-      const excerpt = (expSinopsis || '').replace(/\s+/g, ' ').trim().slice(0, 175) + ((expSinopsis || '').length > 175 ? '...' : '');
+      const excerpt = (expSinopsis || '').replace(/\s+/g, ' ').trim().slice(0, 280) + ((expSinopsis || '').length > 280 ? '...' : '');
       const plats = (expGame.parent_platforms || expGame.platforms || []).map(p => p.platform.name).slice(0, 4).join(', ');
       closeExpediente();
       studio.slides[studio.idx] = makeSlide({
@@ -2310,7 +2322,7 @@
     };
 
     const DEF_STYLE = {
-      font: 'Rajdhani', tsize: 64, align: 'left', vpos: 'bottom',
+      font: 'Rajdhani', tsize: 64, ssize: 28, align: 'left', vpos: 'bottom',
       acc: '#32e0ff', acc2: '#9d4edd', txt: '#d4e1f5', bg: '#05070a',
       handle: '@pixel.vessel', footSwipe: 'DESLIZÁ →', footEnd: 'GUARDÁ Y SEGUINOS',
       hud: true, scan: true, glow: 65
@@ -2318,6 +2330,7 @@
     let stPrefs = { ...DEF_STYLE, ...loadWithMigration(KEYS.STYLE, 'pv4_style', {}) };
     if (typeof stPrefs.footSwipe !== 'string') stPrefs.footSwipe = DEF_STYLE.footSwipe;
     if (typeof stPrefs.footEnd !== 'string') stPrefs.footEnd = DEF_STYLE.footEnd;
+    if (!Number.isFinite(Number(stPrefs.ssize))) stPrefs.ssize = DEF_STYLE.ssize;
 
     function makeVitrinaItem(o = {}) {
       return {
@@ -2960,6 +2973,10 @@
       document.getElementById('ig-font').value = stPrefs.font;
       document.getElementById('ig-tsize').value = stPrefs.tsize;
       document.getElementById('v-tsize').textContent = stPrefs.tsize + 'px';
+      document.getElementById('ig-ssize').value = stPrefs.ssize;
+      document.getElementById('v-ssize').textContent = stPrefs.ssize + 'px';
+      const qs = document.getElementById('v-ssize-quick');
+      if (qs) qs.textContent = stPrefs.ssize + 'px';
       document.getElementById('ig-c-acc').value = stPrefs.acc;
       document.getElementById('ig-c-txt').value = stPrefs.txt;
       document.getElementById('ig-c-bg').value = stPrefs.bg;
@@ -3129,6 +3146,11 @@
       studio.idx = studio.slides.length - 1;
       syncSlideUI();
     };
+    window.nudgeSubSize = (delta) => {
+      stPrefs.ssize = Math.max(16, Math.min(44, (Number(stPrefs.ssize) || 28) + delta));
+      syncStyleUI();
+      drawCanvas();
+    };
     window.applyPreset = (k) => { const p = PRESETS[k]; if (!p) return; stPrefs.acc = p.acc; stPrefs.acc2 = p.acc2; stPrefs.txt = p.txt; stPrefs.bg = p.bg; syncStyleUI(); drawCanvas(); };
     window.saveStyle = () => { try { localStorage.setItem(KEYS.STYLE, JSON.stringify(stPrefs)); } catch (e) {} showToast('Estilo guardado', '💾'); };
 
@@ -3234,13 +3256,18 @@
     }
 
     function wrapLines(ctx, text, maxW) {
-      const words = (text || '').split(/\s+/).filter(Boolean);
-      const lines = []; let c = '';
-      for (const w of words) {
-        const t = c ? c + ' ' + w : w;
-        if (ctx.measureText(t).width > maxW && c) { lines.push(c); c = w; } else c = t;
+      const paras = String(text || '').split(/\r?\n/);
+      const lines = [];
+      for (const para of paras) {
+        const words = para.trim().split(/\s+/).filter(Boolean);
+        if (!words.length) continue;
+        let c = '';
+        for (const w of words) {
+          const t = c ? c + ' ' + w : w;
+          if (ctx.measureText(t).width > maxW && c) { lines.push(c); c = w; } else c = t;
+        }
+        if (c) lines.push(c);
       }
-      if (c) lines.push(c);
       return lines;
     }
 
@@ -3348,11 +3375,13 @@
       ctx.shadowBlur = 0;
 
       if (s.sub) {
-        ctx.font = '500 24px Inter, sans-serif';
+        const vSubSz = Math.max(16, Math.min(30, Math.round((stPrefs.ssize || 28) * 0.86)));
+        const vSubLh = Math.round(vSubSz * 1.3);
+        ctx.font = `500 ${vSubSz}px Inter, sans-serif`;
         ctx.fillStyle = '#94a3b8';
-        const subLines = wrapLines(ctx, s.sub, maxW).slice(0, 2);
+        const subLines = wrapLines(ctx, s.sub, maxW).slice(0, 3);
         y += 8;
-        subLines.forEach(l => { y += 30; ctx.fillText(l, mx, y); });
+        subLines.forEach(l => { y += vSubLh; ctx.fillText(l, mx, y); });
       }
       ctx.restore();
 
@@ -3823,13 +3852,15 @@
       ctx.restore();
 
       // Cálculo de bloque inferior (subtítulo + postText + tags)
+      const vidSubSz = Math.max(16, Math.min(34, Math.round((stPrefs.ssize || 28) * 0.92)));
+      const vidSubLh = Math.round(vidSubSz * 1.3);
       ctx.save();
-      ctx.font = '500 26px Inter, sans-serif';
-      const sLines = s.sub ? wrapLines(ctx, s.sub, maxW).slice(0, 2) : [];
+      ctx.font = `500 ${vidSubSz}px Inter, sans-serif`;
+      const sLines = s.sub ? wrapLines(ctx, s.sub, maxW).slice(0, 5) : [];
       ctx.restore();
       const vPostLines = getPlatePostLines(ctx, s, maxW);
 
-      const bottomNeed = (sLines.length ? sLines.length * 34 + 16 : 0)
+      const bottomNeed = (sLines.length ? sLines.length * vidSubLh + 16 : 0)
         + (vPostLines.length ? vPostLines.length * 26 + 10 : 0)
         + (tags.length ? 54 : 0) + 18;
 
@@ -3907,9 +3938,9 @@
       ctx.save();
       ctx.textAlign = 'left';
       if (sLines.length) {
-        ctx.font = '500 26px Inter, sans-serif';
+        ctx.font = `500 ${vidSubSz}px Inter, sans-serif`;
         ctx.fillStyle = subCol;
-        sLines.forEach(l => { by += 32; ctx.fillText(l, mx, by, maxW); });
+        sLines.forEach(l => { by += vidSubLh; ctx.fillText(l, mx, by, maxW); });
       }
       if (vPostLines.length) {
         by += 10;
@@ -4144,13 +4175,15 @@
         drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2);
       } else if (s.tpl === 'portada') {
         const tSize = Math.min(106, Math.round(stPrefs.tsize * 1.2));
+        const pSubSz = Math.max(16, Math.min(44, Math.round((stPrefs.ssize || 28) * 1.06)));
+        const pSubLh = Math.round(pSubSz * 1.34);
         ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
         const tLines = wrapLines(ctx, s.title, maxW - 40).slice(0, 4);
-        ctx.font = '500 32px Inter, sans-serif';
-        const sLines = wrapLines(ctx, s.sub, maxW - 60).slice(0, 3);
+        ctx.font = `500 ${pSubSz}px Inter, sans-serif`;
+        const sLines = wrapLines(ctx, s.sub, maxW - 60).slice(0, 7);
 
-        const blockH = 74 + 34 + (tLines.length * tSize * 1.14) + 34 + (sLines.length * 44) + (tags.length ? 70 : 0);
-        let y = (h - blockH) / 2;
+        const blockH = 74 + 34 + (tLines.length * tSize * 1.14) + 34 + (sLines.length * pSubLh) + (tags.length ? 70 : 0);
+        let y = Math.max(topY + 24, (h - blockH) / 2);
 
         if (s.badge) {
           ctx.save(); ctx.font = '800 24px Inter, sans-serif';
@@ -4186,8 +4219,8 @@
         tLines.forEach(l => { y += tSize * 1.14; ctx.fillText(l, w / 2, y); });
         ctx.shadowBlur = 0; y += 26;
 
-        ctx.font = '500 32px Inter, sans-serif'; ctx.fillStyle = subCol;
-        sLines.forEach(l => { y += 44; ctx.fillText(l, w / 2, y); });
+        ctx.font = `500 ${pSubSz}px Inter, sans-serif`; ctx.fillStyle = subCol;
+        sLines.forEach(l => { y += pSubLh; ctx.fillText(l, w / 2, y); });
         ctx.restore();
 
         if (tags.length) drawTagPills(ctx, tags, y + 30, w, mx, 'center');
@@ -4205,16 +4238,18 @@
       } else if (s.tpl === 'cta') {
         // CIERRE CTA LIMPIO Y 100% EDITABLE (sin logo PV ni estrellita)
         const tSize = Math.min(96, Math.round(stPrefs.tsize * 1.15));
+        const cSubSz = Math.max(16, Math.min(44, Math.round((stPrefs.ssize || 28) * 1.06)));
+        const cSubLh = Math.round(cSubSz * 1.34);
         ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
         const tLines = wrapLines(ctx, s.title, maxW - 60).slice(0, 3);
-        ctx.font = '500 32px Inter, sans-serif';
-        const sLines = wrapLines(ctx, s.sub, maxW - 80).slice(0, 3);
+        ctx.font = `500 ${cSubSz}px Inter, sans-serif`;
+        const sLines = wrapLines(ctx, s.sub, maxW - 80).slice(0, 6);
         const ctaTxt = (s.ctaBtn !== undefined && s.ctaBtn !== null) ? String(s.ctaBtn).trim() : '';
 
         const hasBadge = !!s.badge;
         const hasBtn = ctaTxt.length > 0;
-        const blockH = (hasBadge ? 78 : 0) + 28 + (tLines.length * tSize * 1.15) + 22 + (sLines.length * 44) + (hasBtn ? 110 : 0) + (tags.length ? 68 : 0);
-        let y = (h - blockH) / 2;
+        const blockH = (hasBadge ? 78 : 0) + 28 + (tLines.length * tSize * 1.15) + 22 + (sLines.length * cSubLh) + (hasBtn ? 110 : 0) + (tags.length ? 68 : 0);
+        let y = Math.max(topY + 24, (h - blockH) / 2);
 
         if (hasBadge) {
           ctx.save(); ctx.font = '800 22px Inter, sans-serif';
@@ -4238,8 +4273,8 @@
         tLines.forEach(l => { y += tSize * 1.15; ctx.fillText(l, w / 2, y); });
         ctx.shadowBlur = 0; y += 22;
 
-        ctx.font = '500 32px Inter, sans-serif'; ctx.fillStyle = subCol;
-        sLines.forEach(l => { y += 44; ctx.fillText(l, w / 2, y); });
+        ctx.font = `500 ${cSubSz}px Inter, sans-serif`; ctx.fillStyle = subCol;
+        sLines.forEach(l => { y += cSubLh; ctx.fillText(l, w / 2, y); });
 
         if (hasBtn) {
           y += 44;
@@ -4273,24 +4308,34 @@
       } else {
         // LAYOUT ESTÁNDAR + DISTINTIVOS POR PLANTILLA (Lanzamiento, Noticia, Indie, Evento, Aniversario, Mini-Reseña)
         const tSize = stPrefs.tsize;
+        const sSize = Math.max(16, Math.min(44, Number(stPrefs.ssize) || 28));
+        const sLineH = Math.round(sSize * 1.33);
         const hasSideBar = (s.tpl === 'noticia' || s.tpl === 'lanzamiento') && stPrefs.align === 'left';
         const contentX = hasSideBar ? mx + 24 : mx;
         const contentMaxW = hasSideBar ? maxW - 24 : maxW;
 
         ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
         const tLines = wrapLines(ctx, s.title, contentMaxW).slice(0, 4);
-        ctx.font = s.tpl === 'resena' ? 'italic 500 30px Inter, sans-serif' : '500 30px Inter, sans-serif';
-        const sLines = wrapLines(ctx, s.tpl === 'resena' ? `"${s.sub}"` : s.sub, contentMaxW).slice(0, 4);
 
         const pLines = getPlatePostLines(ctx, s, contentMaxW);
-
         const extraResena = s.tpl === 'resena' ? 88 : 0;
         const extraDate = s.date ? (s.tpl === 'evento' ? 56 : 42) : 0;
         const extraPost = pLines.length ? (12 + pLines.length * 30) : 0;
-        const blockH = extraResena + extraDate + (tLines.length * tSize * 1.18) + 18 + (sLines.length * 40) + extraPost + (tags.length ? 68 : 0);
-        let y = h - (studio.fmt === '9:16' ? 290 : 150) - blockH;
-        if (stPrefs.vpos === 'top') y = topY + 95;
+        const extraTags = tags.length ? 68 : 0;
+        const minTopY = topY + (s.tpl === 'aniversario' ? 186 : 82);
+        const bottomSafeY = h - (studio.fmt === '9:16' ? 260 : 138);
+        const fixedH = extraResena + extraDate + (tLines.length * tSize * 1.18) + 18 + extraPost + extraTags;
+        const maxSubLines = Math.max(3, Math.min(16, Math.floor((bottomSafeY - minTopY - fixedH) / sLineH)));
+
+        ctx.font = s.tpl === 'resena' ? `italic 500 ${sSize}px Inter, sans-serif` : `500 ${sSize}px Inter, sans-serif`;
+        const subFormatted = (s.tpl === 'resena' && s.sub) ? `"${s.sub}"` : s.sub;
+        const sLines = wrapLines(ctx, subFormatted, contentMaxW).slice(0, maxSubLines);
+
+        const blockH = fixedH + (sLines.length * sLineH);
+        let y = bottomSafeY - blockH;
+        if (stPrefs.vpos === 'top') y = minTopY;
         else if (stPrefs.vpos === 'middle') y = (h - blockH) / 2;
+        y = Math.max(minTopY, Math.min(y, bottomSafeY - blockH));
 
         const blockStartY = y;
         const tx = stPrefs.align === 'center' ? w / 2 : (stPrefs.align === 'right' ? w - mx : contentX);
@@ -4363,9 +4408,9 @@
         tLines.forEach(l => { y += tSize * 1.18; ctx.fillText(l, tx, y); });
         ctx.shadowBlur = 0; y += 18;
 
-        ctx.font = s.tpl === 'resena' ? 'italic 500 30px Inter, sans-serif' : '500 30px Inter, sans-serif';
+        ctx.font = s.tpl === 'resena' ? `italic 500 ${sSize}px Inter, sans-serif` : `500 ${sSize}px Inter, sans-serif`;
         ctx.fillStyle = subCol;
-        sLines.forEach(l => { y += 40; ctx.fillText(l, tx, y); });
+        sLines.forEach(l => { y += sLineH; ctx.fillText(l, tx, y); });
 
         if (pLines.length) {
           y += 12;
@@ -4966,6 +5011,13 @@
 
       document.getElementById('ig-font').addEventListener('change', e => { stPrefs.font = e.target.value; drawCanvas(); });
       document.getElementById('ig-tsize').addEventListener('input', e => { stPrefs.tsize = +e.target.value; document.getElementById('v-tsize').textContent = stPrefs.tsize + 'px'; drawCanvas(); });
+      document.getElementById('ig-ssize').addEventListener('input', e => {
+        stPrefs.ssize = +e.target.value;
+        document.getElementById('v-ssize').textContent = stPrefs.ssize + 'px';
+        const qs = document.getElementById('v-ssize-quick');
+        if (qs) qs.textContent = stPrefs.ssize + 'px';
+        drawCanvas();
+      });
       document.querySelectorAll('.al-btn').forEach(b => b.addEventListener('click', () => { stPrefs.align = b.dataset.al; syncStyleUI(); drawCanvas(); }));
       document.querySelectorAll('.vp-btn').forEach(b => b.addEventListener('click', () => { stPrefs.vpos = b.dataset.vp; syncStyleUI(); drawCanvas(); }));
       document.getElementById('ig-c-acc').addEventListener('input', e => { stPrefs.acc = e.target.value; drawCanvas(); });
