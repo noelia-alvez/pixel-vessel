@@ -2346,6 +2346,7 @@
         zoom: 100,
         panx: 0,
         pany: 0,
+        descSize: 0,
         ...o
       };
     }
@@ -2772,6 +2773,33 @@
       if (!s.captionManual) buildCaption(false);
     };
 
+    function getDefaultVitrinaDescPx(s) {
+      const count = (s.vitrinaItems || []).length;
+      if (s.vitrinaLayout === 'grid') {
+        const rows = Math.ceil(Math.max(1, count) / 2);
+        return rows >= 3 ? 17 : 19;
+      }
+      return count >= 5 ? 18 : 21;
+    }
+
+    window.nudgeVitrinaDescSize = (idx, delta) => {
+      const s = cur();
+      const it = s.vitrinaItems[idx];
+      if (!it) return;
+      const base = it.descSize ? Number(it.descSize) : getDefaultVitrinaDescPx(s);
+      it.descSize = Math.max(11, Math.min(28, base + delta));
+      renderVitrinaControls();
+      drawCanvas();
+    };
+
+    window.resetVitrinaDescSize = (idx) => {
+      const it = cur().vitrinaItems[idx];
+      if (!it) return;
+      it.descSize = 0;
+      renderVitrinaControls();
+      drawCanvas();
+    };
+
     window.uploadVitrinaImage = (idx, inputEl) => {
       const file = inputEl.files?.[0];
       if (!file) return;
@@ -2938,7 +2966,19 @@
             <input type="text" value="${escHtml(it.title)}" oninput="updateVitrinaField(${idx},'title',this.value)" placeholder="Título del juego" class="sm:col-span-2 px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-xs font-semibold text-white" />
             <input type="text" value="${escHtml(it.date)}" oninput="updateVitrinaField(${idx},'date',this.value)" placeholder="Fecha (ej: 11 dic)" class="px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-xs text-soul" />
           </div>
-          <input type="text" value="${escHtml(it.desc)}" oninput="updateVitrinaField(${idx},'desc',this.value)" placeholder="Breve descripción del anuncio..." class="w-full px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-xs text-slate-200" />
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] text-slate-400">Descripción</span>
+              <div class="flex items-center gap-1 text-[10px]">
+                <span class="text-slate-500">Letra:</span>
+                <button type="button" onclick="nudgeVitrinaDescSize(${idx},-1)" title="Achicar letra de la descripción" class="px-1.5 py-0.5 rounded bg-abyss border border-metal hover:border-soul text-slate-200 font-bold">A−</button>
+                <span class="font-mono text-soul font-bold min-w-[34px] text-center">${it.descSize ? it.descSize + 'px' : 'Auto'}</span>
+                <button type="button" onclick="nudgeVitrinaDescSize(${idx},1)" title="Agrandar letra de la descripción" class="px-1.5 py-0.5 rounded bg-abyss border border-metal hover:border-soul text-slate-200 font-bold">A+</button>
+                ${it.descSize ? `<button type="button" onclick="resetVitrinaDescSize(${idx})" title="Volver a tamaño automático" class="px-1.5 py-0.5 rounded bg-abyss border border-metal hover:border-soul text-slate-400">↺</button>` : ''}
+              </div>
+            </div>
+            <textarea rows="2" oninput="updateVitrinaField(${idx},'desc',this.value)" placeholder="Breve descripción del anuncio..." class="w-full px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-xs text-slate-200 resize-y leading-snug">${escHtml(it.desc)}</textarea>
+          </div>
           <input type="text" value="${escHtml(it.plats)}" oninput="updateVitrinaField(${idx},'plats',this.value)" placeholder="Plataformas (ej: PC, PS5, Switch)" class="w-full px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-xs text-slate-300" />
           <div class="flex flex-wrap items-center gap-1.5 pt-1">
             <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-abyss hover:border-soul border border-metal text-[11px] font-bold text-soul shrink-0">
@@ -3335,25 +3375,6 @@
     function drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2) {
       const items = (s.vitrinaItems || []).slice(0, 6);
 
-      // Distintivo Multi-Juegos: contador de anuncios arriba a la derecha
-      if (items.length) {
-        ctx.save();
-        ctx.font = '800 20px Inter, sans-serif';
-        const cntTxt = `${items.length} ${items.length === 1 ? 'TÍTULO' : 'TÍTULOS'}`;
-        const cw = ctx.measureText(cntTxt).width + 34;
-        const cx = w - 76 - cw;
-        ctx.fillStyle = 'rgba(13,18,29,0.92)';
-        roundRect(ctx, cx, topY, cw, 46, 12);
-        ctx.fill();
-        ctx.strokeStyle = c2;
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
-        ctx.fillStyle = '#f1f5f9';
-        ctx.textAlign = 'center';
-        ctx.fillText(cntTxt, cx + cw / 2, topY + 30);
-        ctx.restore();
-      }
-
       let y = topY + (s.badge ? 68 : 10);
 
       // Encabezado compacto
@@ -3406,7 +3427,7 @@
         ctx.restore();
       };
 
-      const drawThumbPlaceholder = (x, cy, tw, th, idx) => {
+      const drawThumbPlaceholder = (x, cy, tw, th) => {
         ctx.save();
         const pg = ctx.createLinearGradient(x, cy, x + tw, cy + th);
         pg.addColorStop(0, '#0a1220');
@@ -3417,10 +3438,10 @@
         ctx.strokeStyle = 'rgba(50,224,255,0.28)';
         ctx.lineWidth = 1.5;
         ctx.stroke();
-        ctx.font = '800 34px Rajdhani, sans-serif';
-        ctx.fillStyle = c1;
+        ctx.font = '700 18px Inter, sans-serif';
+        ctx.fillStyle = 'rgba(212,225,245,0.45)';
         ctx.textAlign = 'center';
-        ctx.fillText(`#${idx + 1}`, x + tw / 2, cy + th / 2 + 12);
+        ctx.fillText('SIN FOTO', x + tw / 2, cy + th / 2 + 6);
         ctx.restore();
       };
 
@@ -3483,23 +3504,8 @@
             ctx.fillRect(cx + pad, cy + pad, imgW, imgH);
             ctx.restore();
           } else {
-            drawThumbPlaceholder(cx + pad, cy + pad, imgW, imgH, idx);
+            drawThumbPlaceholder(cx + pad, cy + pad, imgW, imgH);
           }
-
-          // Distintivo numérico sobre la foto
-          ctx.save();
-          ctx.font = '900 16px Rajdhani, Inter, sans-serif';
-          const numLbl = '#' + String(idx + 1).padStart(2, '0');
-          ctx.fillStyle = 'rgba(5,7,10,0.88)';
-          roundRect(ctx, cx + pad + 8, cy + pad + 8, 44, 28, 7);
-          ctx.fill();
-          ctx.strokeStyle = c2;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-          ctx.fillStyle = '#ffffff';
-          ctx.textAlign = 'center';
-          ctx.fillText(numLbl, cx + pad + 30, cy + pad + 27);
-          ctx.restore();
 
           // Etiqueta de fecha flotante sobre la foto
           if (it.date) {
@@ -3526,7 +3532,9 @@
           const tx = cx + pad + 4;
           const tw = cw - (pad + 4) * 2;
           const titlePx = rows >= 3 ? 25 : 29;
-          const descPx = rows >= 3 ? 17 : 19;
+          const autoDescPx = rows >= 3 ? 17 : 19;
+          const descPx = it.descSize ? Math.max(11, Math.min(28, Number(it.descSize))) : autoDescPx;
+          const descLineH = Math.round(descPx * 1.28);
 
           ctx.save();
           ctx.textAlign = 'left';
@@ -3538,16 +3546,20 @@
             ctx.fillText(l, tx, ty, tw);
           });
 
-          if (it.desc && cardH > 235) {
+          if (it.desc) {
             ctx.font = `400 ${descPx}px Inter, sans-serif`;
             ctx.fillStyle = '#cbd5e1';
-            const maxDescLines = rows >= 3 ? 1 : 2;
-            const dLines = wrapLines(ctx, it.desc, tw).slice(0, maxDescLines);
-            ty += 6;
-            dLines.forEach(l => {
-              ty += descPx + 5;
-              ctx.fillText(l, tx, ty, tw);
-            });
+            const descBottomLimit = it.plats ? (cy + cardH - 42) : (cy + cardH - 12);
+            const availH = descBottomLimit - (ty + 4);
+            const maxDescLines = Math.max(0, Math.min(6, Math.floor(availH / descLineH)));
+            if (maxDescLines > 0) {
+              const dLines = wrapLines(ctx, it.desc, tw).slice(0, maxDescLines);
+              ty += 4;
+              dLines.forEach(l => {
+                ty += descLineH;
+                ctx.fillText(l, tx, ty, tw);
+              });
+            }
           }
           ctx.restore();
 
@@ -3574,21 +3586,8 @@
 
           if (it.img) {
             drawCoverImage(ctx, it.img, mx + pad, cy + pad, thumbW, thumbH, 13, it);
-            ctx.save();
-            ctx.font = '900 16px Rajdhani, Inter, sans-serif';
-            const numLbl = '#' + String(idx + 1).padStart(2, '0');
-            ctx.fillStyle = 'rgba(5,7,10,0.88)';
-            roundRect(ctx, mx + pad + 8, cy + pad + 8, 44, 28, 7);
-            ctx.fill();
-            ctx.strokeStyle = c2;
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-            ctx.fillStyle = '#ffffff';
-            ctx.textAlign = 'center';
-            ctx.fillText(numLbl, mx + pad + 30, cy + pad + 27);
-            ctx.restore();
           } else {
-            drawThumbPlaceholder(mx + pad, cy + pad, thumbW, thumbH, idx);
+            drawThumbPlaceholder(mx + pad, cy + pad, thumbW, thumbH);
           }
 
           // Pastilla de fecha arriba a la derecha de la fila
@@ -3613,7 +3612,10 @@
           }
 
           const titlePx = count >= 5 ? 28 : (cardH < 175 ? 31 : 36);
-          const descPx = count >= 5 ? 18 : 21;
+          const autoDescPx = count >= 5 ? 18 : 21;
+          const descPx = it.descSize ? Math.max(11, Math.min(28, Number(it.descSize))) : autoDescPx;
+          const descLineH = Math.round(descPx * 1.28);
+          const pH = cardH < 160 ? 25 : 30;
           let ty = cy + pad + 4;
 
           ctx.save();
@@ -3630,18 +3632,21 @@
           if (it.desc) {
             ctx.font = `400 ${descPx}px Inter, sans-serif`;
             ctx.fillStyle = '#cbd5e1';
-            const maxDescLines = cardH >= 200 ? 2 : 1;
-            const dLines = wrapLines(ctx, it.desc, tw).slice(0, maxDescLines);
-            ty += 8;
-            dLines.forEach(l => {
-              ty += descPx + 6;
-              ctx.fillText(l, tx, ty, tw);
-            });
+            const descBottomLimit = it.plats ? (cy + cardH - pad - pH - 8) : (cy + cardH - pad);
+            const availH = descBottomLimit - (ty + 6);
+            const maxDescLines = Math.max(0, Math.min(6, Math.floor(availH / descLineH)));
+            if (maxDescLines > 0) {
+              const dLines = wrapLines(ctx, it.desc, tw).slice(0, maxDescLines);
+              ty += 6;
+              dLines.forEach(l => {
+                ty += descLineH;
+                ctx.fillText(l, tx, ty, tw);
+              });
+            }
           }
           ctx.restore();
 
           if (it.plats) {
-            const pH = cardH < 160 ? 25 : 30;
             drawMiniPills(it.plats, tx, cy + cardH - pad - pH, tw, cardH < 160 ? 15 : 17, pH);
           }
         });
