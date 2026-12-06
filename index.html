@@ -188,8 +188,56 @@
               <option value="Switch">Switch / Switch 2</option>
               <option value="Xbox">Xbox</option>
             </select>
+            <select id="radar-sort-filter" class="px-3 py-1.5 rounded-xl bg-abyss border border-metal text-xs font-semibold text-soul">
+              <option value="relevancia">Orden: Prioridad</option>
+              <option value="fecha">Orden: Fecha</option>
+              <option value="az">Orden: A–Z</option>
+            </select>
             <label class="inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl bg-violetpv/15 border border-violetpv/40">
               <input id="radar-indie-toggle" type="checkbox" class="sr-only peer" />
+              <div class="w-8 h-4 bg-slate-700 rounded-full peer peer-checked:bg-violetpv relative transition after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
+              <span class="text-xs font-bold text-purple-200">Solo Indies</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros Wishlisteados -->
+      <div id="radar-wish-filters" class="hidden bg-slatecard border border-metal rounded-2xl p-4 pv-glow">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <input id="wish-text-filter" type="text" placeholder="Buscar en wishlisteados..."
+                 class="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl bg-abyss border border-metal text-xs text-white placeholder-slate-500 focus:outline-none focus:border-soul" />
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="wish-plat-filter" class="px-3 py-1.5 rounded-xl bg-abyss border border-metal text-xs font-semibold text-white">
+              <option value="Todas">Plataforma: Todas</option>
+              <option value="Steam">PC / Steam</option>
+              <option value="PS5">PS5</option>
+              <option value="Switch">Switch / Switch 2</option>
+              <option value="Xbox">Xbox</option>
+            </select>
+            <label class="inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl bg-violetpv/15 border border-violetpv/40">
+              <input id="wish-indie-toggle" type="checkbox" class="sr-only peer" />
+              <div class="w-8 h-4 bg-slate-700 rounded-full peer peer-checked:bg-violetpv relative transition after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
+              <span class="text-xs font-bold text-purple-200">Solo Indies</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros Noticias Confirmadas (Prioridad) -->
+      <div id="radar-news-filters" class="hidden bg-slatecard border border-metal rounded-2xl p-4 pv-glow">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5 bg-abyss p-1 rounded-xl border border-metal">
+            <button data-nprio="todas" class="nprio-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">Todas</button>
+            <button data-nprio="alta" class="nprio-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">🔥 Portada</button>
+            <button data-nprio="media" class="nprio-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">⭐ Destacadas</button>
+            <button data-nprio="normal" class="nprio-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">📰 Radar</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
+            <input id="news-text-filter" type="text" placeholder="Filtrar noticia o fuente..."
+                   class="w-full sm:w-52 px-3 py-1.5 rounded-xl bg-abyss border border-metal text-xs text-white placeholder-slate-500 focus:outline-none focus:border-soul" />
+            <label class="inline-flex items-center gap-2 cursor-pointer px-3 py-1.5 rounded-xl bg-violetpv/15 border border-violetpv/40">
+              <input id="news-indie-toggle" type="checkbox" class="sr-only peer" />
               <div class="w-8 h-4 bg-slate-700 rounded-full peer peer-checked:bg-violetpv relative transition after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
               <span class="text-xs font-bold text-purple-200">Solo Indies</span>
             </label>
@@ -208,6 +256,11 @@
 
       <!-- Grid del Radar -->
       <div id="radar-content-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="radar-more-wrap" class="hidden text-center pt-2">
+        <button id="radar-more-btn" onclick="loadMoreRadar()" class="px-6 py-2.5 rounded-xl text-xs font-bold bg-slatecard hover:bg-slatehover border border-soul/40 text-soul transition">
+          Ver más resultados ⬇
+        </button>
+      </div>
     </section>
 
     <!-- ==================== TAB 2: BUSCADOR & EXPLORADOR (RAWG) ==================== -->
@@ -462,6 +515,28 @@
               </select>
             </div>
 
+            <!-- Estilo metálico / tributo solo visible en Aniversario -->
+            <div id="ig-aniv-wrap" class="hidden p-3 rounded-xl bg-abyss border border-amber-400/40 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-amber-300">🎂 Acabado Placa Aniversario:</span>
+                <span class="text-[10px] text-slate-400">Medallón automático según año</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                <button type="button" data-aniv="gold" class="aniv-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🥇 Oro</button>
+                <button type="button" data-aniv="silver" class="aniv-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🥈 Plata</button>
+                <button type="button" data-aniv="bronze" class="aniv-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🥉 Bronce</button>
+                <button type="button" data-aniv="retro" class="aniv-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🕹️ Retro</button>
+                <button type="button" data-aniv="neon" class="aniv-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">⚡ Neón</button>
+              </div>
+            </div>
+
+            <!-- Botón editable solo visible en Cierre CTA -->
+            <div id="ig-cta-wrap" class="hidden p-3 rounded-xl bg-abyss border border-soul/40 space-y-1.5">
+              <label class="block text-xs font-bold text-soul">Texto del botón de cierre (CTA)</label>
+              <input id="ig-cta-btn" type="text" placeholder="SEGUINOS EN @PIXEL.VESSEL" class="w-full px-3 py-2 rounded-xl bg-slatecard border border-metal text-xs font-bold text-white" />
+              <p class="text-[10px] text-slate-400">Dejalo vacío si no querés mostrar el botón en la placa de cierre.</p>
+            </div>
+
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">Título Principal (o Encabezado de Evento)</label>
               <input id="ig-title" type="text" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-sm font-semibold text-white" />
@@ -586,36 +661,6 @@
               </div>
             </div>
 
-            <div class="p-3 rounded-xl bg-abyss border border-metal space-y-2.5">
-              <div class="flex justify-between items-center">
-                <span class="text-xs font-bold text-violetpv">Logo Pixel Vessel (auto ./logo.png.jpg o local)</span>
-                <button id="ig-pvlogo-clear" class="hidden text-[11px] text-rose-300 font-bold">Quitar</button>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slatecard border border-metal text-xs font-bold text-soul">
-                  📁 Subir Logo
-                  <input id="ig-pvlogo-file" type="file" accept="image/*" class="hidden" />
-                </label>
-                <button onclick="loadRepoLogo(true)" class="px-3 py-1.5 rounded-lg bg-slatecard border border-violetpv/40 text-xs font-bold text-purple-200">
-                  🔄 Usar logo del repo
-                </button>
-                <label class="inline-flex items-center gap-1.5 text-xs text-slate-300">
-                  <input id="ig-pvlogo-screen" type="checkbox" checked class="accent-soul" /> Modo Screen (quita negro)
-                </label>
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-400">
-                <label>Posición
-                  <select id="ig-pvlogo-pos" class="w-full mt-1 px-2 py-1 rounded bg-slatecard border border-metal text-xs text-white">
-                    <option value="top-right">Arriba Derecha</option>
-                    <option value="bottom-right">Abajo Derecha</option>
-                    <option value="top-center">Centro Arriba</option>
-                    <option value="hidden">Oculto</option>
-                  </select>
-                </label>
-                <label>Tamaño <input id="ig-pvlogo-size" type="range" min="80" max="380" value="170" class="w-full mt-2" /></label>
-              </div>
-            </div>
-
             <div id="ig-gamelogo-wrap" class="p-3 rounded-xl bg-abyss border border-metal space-y-2">
               <div class="flex justify-between items-center">
                 <span class="text-xs font-bold text-slate-200">Logo PNG del Juego (opcional)</span>
@@ -633,6 +678,16 @@
             <div>
               <label class="block text-xs text-slate-400 mb-1">Usuario en pie de placa</label>
               <input id="ig-handle" type="text" value="@pixel.vessel" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-sm font-bold text-soul" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-metal/70">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Texto pie carrusel (placas 1..N-1)</label>
+                <input id="ig-foot-swipe" type="text" value="DESLIZÁ →" placeholder="Ej: DESLIZÁ → (o vacío)" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-xs font-semibold text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Texto pie carrusel (última placa)</label>
+                <input id="ig-foot-end" type="text" value="GUARDÁ Y SEGUINOS" placeholder="Ej: GUARDÁ Y SEGUINOS (o vacío)" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-xs font-semibold text-white" />
+              </div>
             </div>
             <div class="flex flex-wrap gap-4 text-xs">
               <label class="inline-flex items-center gap-2 cursor-pointer"><input id="ig-hud" type="checkbox" checked class="accent-soul" /> Esquinas HUD</label>
@@ -1144,7 +1199,19 @@
     // =========================================================================
     // 4. NAVEGACIÓN PRINCIPAL Y RADAR DIARIO/SEMANAL
     // =========================================================================
-    const ui = { mainTab: 'radar-diario', rSub: 'lanzamientos', rCat: 'todos', rPlat: 'Todas', rIndie: false, rText: '', profSub: 'planificador', igTab: 'contenido' };
+    const ui = {
+      mainTab: 'radar-diario', rSub: 'lanzamientos',
+      rCat: 'todos', rPlat: 'Todas', rIndie: false, rText: '', rSort: 'relevancia', rLimit: 24,
+      wPlat: 'Todas', wIndie: false, wText: '',
+      nPrio: 'todas', nIndie: false, nText: '', nLimit: 18,
+      profSub: 'planificador', igTab: 'contenido'
+    };
+
+    window.loadMoreRadar = () => {
+      if (ui.rSub === 'lanzamientos') ui.rLimit += 24;
+      else if (ui.rSub === 'noticias') ui.nLimit += 18;
+      renderRadarSection();
+    };
 
     function switchMainTab(name) {
       ui.mainTab = name;
@@ -1237,6 +1304,8 @@
         }`;
       });
       document.getElementById('radar-rel-filters').classList.toggle('hidden', ui.rSub !== 'lanzamientos');
+      document.getElementById('radar-wish-filters').classList.toggle('hidden', ui.rSub !== 'wishlisteados');
+      document.getElementById('radar-news-filters').classList.toggle('hidden', ui.rSub !== 'noticias');
       document.getElementById('rumor-warning-banner').classList.toggle('hidden', ui.rSub !== 'rumores');
 
       document.querySelectorAll('.rcat-btn').forEach(b => {
@@ -1244,13 +1313,22 @@
           b.dataset.rcat === ui.rCat ? 'bg-soul text-abyss' : 'text-slate-400 hover:text-white'
         }`;
       });
+      document.querySelectorAll('.nprio-btn').forEach(b => {
+        b.className = `nprio-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+          b.dataset.nprio === ui.nPrio ? 'bg-soul text-abyss' : 'text-slate-400 hover:text-white'
+        }`;
+      });
 
       const grid = document.getElementById('radar-content-grid');
+      const moreWrap = document.getElementById('radar-more-wrap');
+      const moreBtn = document.getElementById('radar-more-btn');
+      moreWrap.classList.add('hidden');
       const sub = ui.rSub;
 
       if (sub === 'lanzamientos') {
         const kw = ui.rText.trim().toLowerCase();
-        const list = (datos.lanzamientos || []).filter(g => {
+        const catRank = { hoy: 0, semana: 1, reciente: 2 };
+        let list = (datos.lanzamientos || []).filter(g => {
           if (ui.rCat !== 'todos' && g.categoria !== ui.rCat) return false;
           if (ui.rIndie && !g.indie) return false;
           if (kw && !(`${g.titulo} ${g.genero || ''} ${g.resumen || ''}`).toLowerCase().includes(kw)) return false;
@@ -1263,15 +1341,27 @@
           }
           return true;
         });
-        grid.innerHTML = list.map(g => {
+
+        list = [...list].sort((a, b) => {
+          if (ui.rSort === 'az') return (a.titulo || '').localeCompare(b.titulo || '');
+          if (ui.rSort === 'fecha') return (a.fecha_iso || '9999').localeCompare(b.fecha_iso || '9999');
+          const ca = catRank[a.categoria] ?? 9, cb = catRank[b.categoria] ?? 9;
+          if (ui.rCat === 'todos' && ca !== cb) return ca - cb;
+          return (b.relevancia || 50) - (a.relevancia || 50);
+        });
+
+        const visible = list.slice(0, ui.rLimit);
+        grid.innerHTML = visible.map(g => {
           const saved = !!radarMap[g.id];
+          const isTop = g.destacado || (g.relevancia || 0) >= 82;
           return `
-            <article class="bg-slatecard hover:bg-slatehover border border-metal hover:border-soul/40 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+            <article class="bg-slatecard hover:bg-slatehover border ${isTop ? 'border-soul/35' : 'border-metal'} hover:border-soul/60 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded bg-soul/15 text-soul border border-soul/30">${escHtml(g.fecha)}</span>
-                    ${g.indie ? `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded bg-violetpv/20 text-purple-300 border border-violetpv/40">INDIE</span>` : ''}
+                    ${isTop ? `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded ${g.indie ? 'bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/40' : 'bg-amber-400/15 text-amber-300 border border-amber-400/35'}">${g.indie ? '💎 INDIE TOP' : '🔥 DESTACADO'}</span>` : ''}
+                    ${g.indie && !isTop ? `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded bg-violetpv/20 text-purple-300 border border-violetpv/40">INDIE</span>` : ''}
                     ${g._manual ? `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">MANUAL</span>` : ''}
                   </div>
                   <div class="flex items-center gap-1">
@@ -1303,13 +1393,31 @@
               </div>
             </article>`;
         }).join('') || `<p class="text-sm text-slate-400 col-span-full py-8 text-center">No hay lanzamientos con estos filtros.</p>`;
+        if (visible.length < list.length) {
+          moreWrap.classList.remove('hidden');
+          moreBtn.textContent = `Ver más lanzamientos (${visible.length} de ${list.length}) ⬇`;
+        }
       } else if (sub === 'wishlisteados') {
-        grid.innerHTML = (datos.wishlisteados || []).map(w => `
-          <article class="bg-slatecard hover:bg-slatehover border border-metal hover:border-soul/40 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+        const wkw = ui.wText.trim().toLowerCase();
+        const wList = (datos.wishlisteados || []).filter(w => {
+          if (ui.wIndie && !w.indie) return false;
+          if (wkw && !(`${w.titulo} ${w.plataforma || ''} ${w.resumen || ''}`).toLowerCase().includes(wkw)) return false;
+          if (ui.wPlat !== 'Todas') {
+            const p = (w.plataforma || '').toLowerCase();
+            if (ui.wPlat === 'Steam' && !p.includes('steam') && !p.includes('pc')) return false;
+            if (ui.wPlat === 'PS5' && !p.includes('ps5') && !p.includes('playstation')) return false;
+            if (ui.wPlat === 'Switch' && !p.includes('switch')) return false;
+            if (ui.wPlat === 'Xbox' && !p.includes('xbox')) return false;
+          }
+          return true;
+        });
+        grid.innerHTML = wList.map(w => `
+          <article class="bg-slatecard hover:bg-slatehover border ${w.destacado ? 'border-amber-400/35' : 'border-metal'} hover:border-soul/40 rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-soul/15 text-soul border border-soul/30">${escHtml(w.plataforma)} · ${escHtml(w.fecha)}</span>
+                  ${w.destacado ? `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-amber-400/15 text-amber-300 border border-amber-400/35">🔥 TOP</span>` : ''}
                   ${w.indie ? `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-violetpv/20 text-purple-300 border border-violetpv/40">INDIE</span>` : ''}
                   ${w._manual ? `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">MANUAL</span>` : ''}
                 </div>
@@ -1335,15 +1443,34 @@
                 <button onclick="sendRadarToIG('wishlisteados','${w.id}',true)" class="py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200">➕ Carrusel</button>
               </div>
             </div>
-          </article>`).join('') || `<p class="text-sm text-slate-400 col-span-full py-8 text-center">No hay juegos wishlisteados todavía.</p>`;
+          </article>`).join('') || `<p class="text-sm text-slate-400 col-span-full py-8 text-center">No hay juegos wishlisteados con esos filtros.</p>`;
       } else if (sub === 'noticias' || sub === 'rumores') {
         const isRumor = sub === 'rumores';
-        grid.innerHTML = (datos[sub] || []).map(n => `
-          <article class="bg-slatecard hover:bg-slatehover border ${isRumor ? 'border-amber-500/40' : 'border-metal'} rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+        let nList = datos[sub] || [];
+        if (!isRumor) {
+          const nkw = ui.nText.trim().toLowerCase();
+          nList = nList.filter(n => {
+            const p = (n.prioridad || 'media').toLowerCase();
+            if (ui.nPrio !== 'todas' && p !== ui.nPrio) return false;
+            if (ui.nIndie && (n.tipo || '').toLowerCase() !== 'indie') return false;
+            if (nkw && !(`${n.titulo} ${n.resumen || ''} ${n.fuente || ''}`).toLowerCase().includes(nkw)) return false;
+            return true;
+          });
+        }
+        const visibleN = isRumor ? nList : nList.slice(0, ui.nLimit);
+        const prioBadge = (p) => {
+          if (p === 'alta') return `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded bg-rose-500/20 text-rose-200 border border-rose-400/40">🔥 PORTADA</span>`;
+          if (p === 'media') return `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded bg-amber-400/15 text-amber-300 border border-amber-400/35">⭐ DESTACADA</span>`;
+          return '';
+        };
+        grid.innerHTML = visibleN.map(n => `
+          <article class="bg-slatecard hover:bg-slatehover border ${isRumor ? 'border-amber-500/40' : (n.prioridad === 'alta' ? 'border-soul/45' : 'border-metal')} rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-center gap-1.5">
-                  <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded ${isRumor ? 'bg-amber-500/20 text-amber-300' : 'bg-soul/15 text-soul'}">${isRumor ? 'RUMOR' : escHtml(n.tipo || 'Noticia')}</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded ${isRumor ? 'bg-amber-500/20 text-amber-300' : ((n.tipo||'').toLowerCase()==='indie' ? 'bg-violetpv/20 text-purple-300' : 'bg-soul/15 text-soul')}">${isRumor ? 'RUMOR' : escHtml(n.tipo || 'Noticia')}</span>
+                  ${!isRumor ? prioBadge(n.prioridad) : ''}
+                  ${(n.cobertura || 0) >= 2 ? `<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-abyss border border-metal text-slate-300">${n.cobertura} medios</span>` : ''}
                   ${n._manual ? `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-emerald-500/15 text-emerald-300">MANUAL</span>` : ''}
                 </div>
                 <div class="flex items-center gap-1">
@@ -1362,7 +1489,11 @@
                 <button onclick="sendRadarToIG('${sub}','${n.id}',true)" class="py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200">➕ Carrusel</button>
               </div>
             </div>
-          </article>`).join('') || `<p class="text-sm text-slate-400 col-span-full py-8 text-center">No hay elementos en esta sección.</p>`;
+          </article>`).join('') || `<p class="text-sm text-slate-400 col-span-full py-8 text-center">No hay elementos con estos filtros.</p>`;
+        if (!isRumor && visibleN.length < nList.length) {
+          moreWrap.classList.remove('hidden');
+          moreBtn.textContent = `Ver más noticias (${visibleN.length} de ${nList.length}) ⬇`;
+        }
       } else if (sub === 'eventos') {
         grid.innerHTML = (datos.eventos || []).map(ev => `
           <article class="bg-slatecard hover:bg-slatehover border border-metal rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
@@ -2048,8 +2179,23 @@
       ice:    { acc: '#38bdf8', acc2: '#32e0ff', txt: '#f8fafc', bg: '#040a14' }
     };
 
-    const DEF_STYLE = { font: 'Rajdhani', tsize: 64, align: 'left', vpos: 'bottom', acc: '#32e0ff', acc2: '#9d4edd', txt: '#d4e1f5', bg: '#05070a', handle: '@pixel.vessel', hud: true, scan: true, glow: 65, pvScreen: true, pvPos: 'top-right', pvSize: 170 };
+    const ANIV_THEMES = {
+      gold:   { c1: '#f8d568', c2: '#b8860b', sheen: '#fff3c4', txt: '#fffbeb', bg: '#0d0904', sub: '#f5deb3', darkRgb: '14,10,4' },
+      silver: { c1: '#e2e8f0', c2: '#64748b', sheen: '#ffffff', txt: '#f8fafc', bg: '#080b10', sub: '#cbd5e1', darkRgb: '8,11,16' },
+      bronze: { c1: '#f0a96b', c2: '#8c4a1c', sheen: '#ffd7b0', txt: '#fff7ed', bg: '#100805', sub: '#fed7aa', darkRgb: '16,8,5' },
+      retro:  { c1: '#ff3c78', c2: '#00f5d4', sheen: '#ffe066', txt: '#f8fafc', bg: '#0b0514', sub: '#e2e8f0', darkRgb: '11,5,20' },
+      neon:   null
+    };
+
+    const DEF_STYLE = {
+      font: 'Rajdhani', tsize: 64, align: 'left', vpos: 'bottom',
+      acc: '#32e0ff', acc2: '#9d4edd', txt: '#d4e1f5', bg: '#05070a',
+      handle: '@pixel.vessel', footSwipe: 'DESLIZÁ →', footEnd: 'GUARDÁ Y SEGUINOS',
+      hud: true, scan: true, glow: 65
+    };
     let stPrefs = { ...DEF_STYLE, ...loadWithMigration(KEYS.STYLE, 'pv4_style', {}) };
+    if (typeof stPrefs.footSwipe !== 'string') stPrefs.footSwipe = DEF_STYLE.footSwipe;
+    if (typeof stPrefs.footEnd !== 'string') stPrefs.footEnd = DEF_STYLE.footEnd;
 
     function makeVitrinaItem(o = {}) {
       return {
@@ -2074,13 +2220,14 @@
         tpl: 'lanzamiento', badge: 'LANZAMIENTO', title: 'Hollow Knight: Silksong — Sea of Sorrow',
         sub: 'Primera gran actualización gratuita de expansión para Hollow Knight: Silksong.',
         date: '11 DIC 2026', tags: 'PC, PS5, Switch, Xbox', stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️',
-        rating: 4, postText: '', showPostText: false, captionManual: false,
+        rating: 4, anivStyle: 'gold', ctaBtn: '', ctaBtnCustom: false,
+        postText: '', showPostText: false, captionManual: false,
         vitrinaLayout: 'list', vitrinaItems: [],
         bgImg: null, bgUrl: '', bgTainted: false, zoom: 100, panx: 0, pany: 0, blur: 0, dark: 72, gameLogo: null, ...o
       };
     }
 
-    const studio = { fmt: '4:5', safe: false, pvLogo: null, slides: [makeSlide()], idx: 0 };
+    const studio = { fmt: '4:5', safe: false, slides: [makeSlide()], idx: 0 };
     function cur() { return studio.slides[studio.idx]; }
 
     function itemToSlide(sec, it) {
@@ -2397,13 +2544,12 @@
       document.getElementById('ig-c-txt').value = stPrefs.txt;
       document.getElementById('ig-c-bg').value = stPrefs.bg;
       document.getElementById('ig-handle').value = stPrefs.handle;
+      document.getElementById('ig-foot-swipe').value = stPrefs.footSwipe;
+      document.getElementById('ig-foot-end').value = stPrefs.footEnd;
       document.getElementById('ig-hud').checked = stPrefs.hud;
       document.getElementById('ig-scan').checked = stPrefs.scan;
       document.getElementById('ig-glow').value = stPrefs.glow;
       document.getElementById('v-glow').textContent = stPrefs.glow + '%';
-      document.getElementById('ig-pvlogo-screen').checked = stPrefs.pvScreen;
-      document.getElementById('ig-pvlogo-pos').value = stPrefs.pvPos;
-      document.getElementById('ig-pvlogo-size').value = stPrefs.pvSize;
       document.querySelectorAll('.al-btn').forEach(b => b.className = `al-btn py-1.5 rounded-lg text-xs font-bold border ${b.dataset.al===stPrefs.align?'bg-soul/20 border-soul text-white':'bg-abyss border-metal text-slate-400'}`);
       document.querySelectorAll('.vp-btn').forEach(b => b.className = `vp-btn py-1.5 rounded-lg text-xs font-bold border ${b.dataset.vp===stPrefs.vpos?'bg-violetpv/25 border-violetpv text-white':'bg-abyss border-metal text-slate-400'}`);
     }
@@ -2427,6 +2573,16 @@
       document.getElementById('ig-stamp-txt').value = s.stamp;
       document.getElementById('ig-rating').value = s.rating || 4;
       document.getElementById('ig-rating-wrap').classList.toggle('hidden', s.tpl !== 'resena');
+      document.getElementById('ig-aniv-wrap').classList.toggle('hidden', s.tpl !== 'aniversario');
+      document.getElementById('ig-cta-wrap').classList.toggle('hidden', s.tpl !== 'cta');
+      if (s.tpl === 'cta' && !s.ctaBtnCustom && !s.ctaBtn) {
+        s.ctaBtn = `SEGUINOS EN ${(stPrefs.handle || '@pixel.vessel').toUpperCase()}`;
+      }
+      document.getElementById('ig-cta-btn').value = s.ctaBtn ?? '';
+      document.querySelectorAll('.aniv-btn').forEach(b => {
+        const active = b.dataset.aniv === (s.anivStyle || 'gold');
+        b.className = `aniv-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border ${active ? 'bg-amber-400/20 border-amber-400 text-amber-200' : 'bg-slatecard border-metal text-slate-400 hover:text-white'}`;
+      });
       document.getElementById('ig-show-post').checked = !!s.showPostText;
       document.getElementById('ig-zoom').value = s.zoom;
       document.getElementById('ig-panx').value = s.panx;
@@ -2497,7 +2653,16 @@
     };
     window.moveSlide = (d) => { const n = studio.idx + d; if (n < 0 || n >= studio.slides.length) return; const [m] = studio.slides.splice(studio.idx, 1); studio.slides.splice(n, 0, m); studio.idx = n; syncSlideUI(); };
     window.deleteSlide = () => { if (studio.slides.length <= 1) return; studio.slides.splice(studio.idx, 1); studio.idx = Math.max(0, studio.idx - 1); syncSlideUI(); };
-    window.addCtaSlide = () => { studio.slides.push(makeSlide({ tpl: 'cta', badge: 'COMUNIDAD', title: '¿Cuál vas a jugar?', sub: 'Guardá este post y seguinos en @pixel.vessel.', date: '', tags: 'Guardar, Compartir', stamp: '' })); studio.idx = studio.slides.length - 1; syncSlideUI(); };
+    window.addCtaSlide = () => {
+      studio.slides.push(makeSlide({
+        tpl: 'cta', badge: 'COMUNIDAD', title: '¿Cuál vas a jugar?',
+        sub: `Guardá este post y seguinos en ${stPrefs.handle || '@pixel.vessel'}.`,
+        ctaBtn: `SEGUINOS EN ${(stPrefs.handle || '@pixel.vessel').toUpperCase()}`,
+        date: '', tags: 'Guardar, Compartir', stamp: ''
+      }));
+      studio.idx = studio.slides.length - 1;
+      syncSlideUI();
+    };
     window.applyPreset = (k) => { const p = PRESETS[k]; if (!p) return; stPrefs.acc = p.acc; stPrefs.acc2 = p.acc2; stPrefs.txt = p.txt; stPrefs.bg = p.bg; syncStyleUI(); drawCanvas(); };
     window.saveStyle = () => { try { localStorage.setItem(KEYS.STYLE, JSON.stringify(stPrefs)); } catch (e) {} showToast('Estilo guardado', '💾'); };
 
@@ -2553,57 +2718,6 @@
           if (tainted) showToast('Miniatura sin CORS: si falla la descarga, subila local', '⚠️');
         })
         .catch(() => showToast('No se pudo cargar la imagen de ese juego', '⚠️'));
-    }
-
-    // Carga automática del logo del repo (prueba ./logo.png.jpg y luego ./logo.png)
-    window.loadRepoLogo = (notify = false) => {
-      const tryLoad = (path, nextPath) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-          studio.pvLogo = img;
-          document.getElementById('ig-pvlogo-clear').classList.remove('hidden');
-          drawCanvas();
-          if (notify) showToast(`Logo cargado desde ${path}`, '✦');
-        };
-        img.onerror = () => {
-          if (nextPath) tryLoad(nextPath, null);
-          else if (notify) showToast('No se encontró logo.png.jpg ni logo.png en el repositorio', 'ℹ️');
-        };
-        img.src = `${path}?t=${Date.now()}`;
-      };
-      tryLoad('./logo.png.jpg', './logo.png');
-    };
-
-    function compressLogoAndSave(file) {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 800;
-          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-          const off = document.createElement('canvas');
-          off.width = Math.max(1, Math.round(img.width * scale));
-          off.height = Math.max(1, Math.round(img.height * scale));
-          off.getContext('2d').drawImage(img, 0, 0, off.width, off.height);
-          const dataUrl = off.toDataURL('image/png');
-          const compressedImg = new Image();
-          compressedImg.onload = () => {
-            studio.pvLogo = compressedImg;
-            try {
-              localStorage.setItem(KEYS.LOGO, dataUrl);
-              showToast('Logo optimizado y guardado', '✦');
-            } catch (err) {
-              showToast('Logo cargado (muy pesado para caché local)', 'ℹ️');
-            }
-            document.getElementById('ig-pvlogo-clear').classList.remove('hidden');
-            drawCanvas();
-          };
-          compressedImg.src = dataUrl;
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
     }
 
     function roundRect(ctx, x, y, w, h, r) {
@@ -2725,12 +2839,29 @@
     }
 
     // Dibuja la plantilla Multi-Juegos / Resumen Evento
-    function drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, pvLogoBottomY = topY) {
+    function drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2) {
       const items = (s.vitrinaItems || []).slice(0, 6);
-      let y = topY + (s.badge ? 68 : 10);
-      if (studio.pvLogo && stPrefs.pvPos === 'top-center') {
-        y = Math.max(y, pvLogoBottomY);
+
+      // Distintivo Multi-Juegos: contador de anuncios arriba a la derecha
+      if (items.length) {
+        ctx.save();
+        ctx.font = '800 20px Inter, sans-serif';
+        const cntTxt = `${items.length} ${items.length === 1 ? 'TÍTULO' : 'TÍTULOS'}`;
+        const cw = ctx.measureText(cntTxt).width + 34;
+        const cx = w - 76 - cw;
+        ctx.fillStyle = 'rgba(13,18,29,0.92)';
+        roundRect(ctx, cx, topY, cw, 46, 12);
+        ctx.fill();
+        ctx.strokeStyle = c2;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        ctx.fillStyle = '#f1f5f9';
+        ctx.textAlign = 'center';
+        ctx.fillText(cntTxt, cx + cw / 2, topY + 30);
+        ctx.restore();
       }
+
+      let y = topY + (s.badge ? 68 : 10);
 
       // Encabezado compacto
       const hSize = Math.min(62, Math.max(38, Math.round(stPrefs.tsize * 0.8)));
@@ -2743,7 +2874,7 @@
         y += 30;
       }
       ctx.font = `900 ${hSize}px "${stPrefs.font}", Inter, sans-serif`;
-      const tLines = wrapLines(ctx, s.title || 'Anuncios Destacados', maxW - (studio.pvLogo && stPrefs.pvPos === 'top-right' ? 170 : 0)).slice(0, 2);
+      const tLines = wrapLines(ctx, s.title || 'Anuncios Destacados', maxW).slice(0, 2);
       ctx.fillStyle = stPrefs.txt;
       ctx.shadowColor = 'rgba(0,0,0,0.85)';
       ctx.shadowBlur = 14;
@@ -2860,6 +2991,21 @@
             drawThumbPlaceholder(cx + pad, cy + pad, imgW, imgH, idx);
           }
 
+          // Distintivo numérico sobre la foto
+          ctx.save();
+          ctx.font = '900 16px Rajdhani, Inter, sans-serif';
+          const numLbl = '#' + String(idx + 1).padStart(2, '0');
+          ctx.fillStyle = 'rgba(5,7,10,0.88)';
+          roundRect(ctx, cx + pad + 8, cy + pad + 8, 44, 28, 7);
+          ctx.fill();
+          ctx.strokeStyle = c2;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.fillText(numLbl, cx + pad + 30, cy + pad + 27);
+          ctx.restore();
+
           // Etiqueta de fecha flotante sobre la foto
           if (it.date) {
             ctx.save();
@@ -2933,6 +3079,19 @@
 
           if (it.img) {
             drawCoverImage(ctx, it.img, mx + pad, cy + pad, thumbW, thumbH, 13, it);
+            ctx.save();
+            ctx.font = '900 16px Rajdhani, Inter, sans-serif';
+            const numLbl = '#' + String(idx + 1).padStart(2, '0');
+            ctx.fillStyle = 'rgba(5,7,10,0.88)';
+            roundRect(ctx, mx + pad + 8, cy + pad + 8, 44, 28, 7);
+            ctx.fill();
+            ctx.strokeStyle = c2;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.fillText(numLbl, mx + pad + 30, cy + pad + 27);
+            ctx.restore();
           } else {
             drawThumbPlaceholder(mx + pad, cy + pad, thumbW, thumbH, idx);
           }
@@ -3004,6 +3163,149 @@
       }
     }
 
+    function drawTemplateEmblemIcon(ctx, tpl, isRumor, x, y, c1) {
+      ctx.save();
+      ctx.fillStyle = c1;
+      ctx.strokeStyle = c1;
+      ctx.lineWidth = 2.4;
+      if (isRumor) {
+        // Triángulo de advertencia
+        ctx.beginPath();
+        ctx.moveTo(x + 9, y - 9);
+        ctx.lineTo(x + 19, y + 8);
+        ctx.lineTo(x - 1, y + 8);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.fillRect(x + 8, y - 3, 2.2, 6);
+        ctx.fillRect(x + 8, y + 4.5, 2.2, 2.2);
+      } else if (tpl === 'noticia') {
+        // Punto de boletín en vivo
+        ctx.beginPath();
+        ctx.arc(x + 9, y, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.35;
+        ctx.beginPath();
+        ctx.arc(x + 9, y, 10.5, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (tpl === 'evento') {
+        // Señal de transmisión ((●))
+        ctx.beginPath();
+        ctx.arc(x + 9, y, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x + 9, y, 8.5, -0.7, 0.7);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x + 9, y, 8.5, Math.PI - 0.7, Math.PI + 0.7);
+        ctx.stroke();
+      } else if (tpl === 'indie') {
+        // Diamante / gema indie
+        ctx.beginPath();
+        ctx.moveTo(x + 9, y - 9);
+        ctx.lineTo(x + 18, y);
+        ctx.lineTo(x + 9, y + 9);
+        ctx.lineTo(x, y);
+        ctx.closePath();
+        ctx.fill();
+      } else if (tpl === 'aniversario') {
+        // Medalla conmemorativa pequeña
+        ctx.beginPath();
+        ctx.arc(x + 9, y - 1, 7.5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x + 9, y - 1, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (tpl === 'resena') {
+        // Estrella sólida de reseña
+        ctx.font = '900 20px Inter, sans-serif';
+        ctx.fillText('★', x, y + 7);
+      } else if (tpl === 'vitrina') {
+        // Grilla 2x2
+        ctx.fillRect(x + 1, y - 7, 6.5, 6.5);
+        ctx.fillRect(x + 10, y - 7, 6.5, 6.5);
+        ctx.fillRect(x + 1, y + 2, 6.5, 6.5);
+        ctx.fillRect(x + 10, y + 2, 6.5, 6.5);
+      } else {
+        // Flecha de lanzamiento
+        ctx.beginPath();
+        ctx.moveTo(x + 3, y - 8);
+        ctx.lineTo(x + 17, y);
+        ctx.lineTo(x + 3, y + 8);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawAnniversaryMedallion(ctx, s, w, topY, c1, c2, sheen) {
+      const mYear = String(s.date || '').match(/\b(19\d{2}|20\d{2})\b/);
+      const yearNum = mYear ? parseInt(mYear[1], 10) : null;
+      const nowYear = new Date().getFullYear();
+      const yearsAgo = (yearNum && nowYear >= yearNum) ? (nowYear - yearNum) : null;
+
+      const r = 82;
+      const cx = w - 76 - r;
+      const cy = topY + r - 4;
+
+      ctx.save();
+      // Fondo oscuro translúcido del medallón
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(10, 10, 14, 0.90)';
+      ctx.fill();
+
+      // Aro metálico exterior con brillo
+      const mg = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+      mg.addColorStop(0, sheen || c1);
+      mg.addColorStop(0.5, c1);
+      mg.addColorStop(1, c2);
+      ctx.lineWidth = 4.5;
+      ctx.strokeStyle = mg;
+      ctx.shadowColor = c1;
+      ctx.shadowBlur = 18;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Aro interior punteado
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 11, 0, Math.PI * 2);
+      ctx.setLineDash([4, 5]);
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = c1;
+      ctx.globalAlpha = 0.7;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+
+      ctx.textAlign = 'center';
+      if (yearsAgo !== null && yearsAgo > 0) {
+        ctx.font = '900 54px Rajdhani, Inter, sans-serif';
+        ctx.fillStyle = sheen || c1;
+        ctx.fillText(String(yearsAgo), cx, cy + 4);
+        ctx.font = '800 17px Inter, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(yearsAgo === 1 ? 'AÑO' : 'AÑOS', cx, cy + 28);
+        ctx.font = '700 15px Inter, sans-serif';
+        ctx.fillStyle = c1;
+        ctx.fillText(String(yearNum), cx, cy + 50);
+      } else if (yearNum) {
+        ctx.font = '900 40px Rajdhani, Inter, sans-serif';
+        ctx.fillStyle = sheen || c1;
+        ctx.fillText(String(yearNum), cx, cy + 12);
+        ctx.font = '800 14px Inter, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('TRIBUTO', cx, cy + 36);
+      } else {
+        ctx.font = '900 22px Rajdhani, Inter, sans-serif';
+        ctx.fillStyle = sheen || c1;
+        ctx.fillText('CLÁSICO', cx, cy + 4);
+        ctx.font = '700 14px Inter, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('ANIVERSARIO', cx, cy + 28);
+      }
+      ctx.restore();
+    }
+
     function drawCanvas(includeSafe = studio.safe) {
       const canvas = document.getElementById('ig-canvas'); if (!canvas) return;
       const w = 1080, h = studio.fmt === '1:1' ? 1080 : (studio.fmt === '9:16' ? 1920 : 1350);
@@ -3013,10 +3315,16 @@
       const ctx = canvas.getContext('2d');
       const s = cur();
       const isRumor = (s.badge + s.stamp).toUpperCase().includes('RUMOR');
-      const c1 = isRumor ? '#f59e0b' : stPrefs.acc;
-      const c2 = stPrefs.acc2 || '#9d4edd';
+      const anivTheme = (s.tpl === 'aniversario' && ANIV_THEMES[s.anivStyle || 'gold']) ? ANIV_THEMES[s.anivStyle || 'gold'] : null;
 
-      ctx.fillStyle = stPrefs.bg;
+      const c1 = anivTheme ? anivTheme.c1 : (isRumor ? '#f59e0b' : stPrefs.acc);
+      const c2 = anivTheme ? anivTheme.c2 : (stPrefs.acc2 || '#9d4edd');
+      const titleCol = anivTheme ? anivTheme.txt : stPrefs.txt;
+      const subCol = anivTheme ? anivTheme.sub : '#cbd5e1';
+      const bgCol = anivTheme ? anivTheme.bg : stPrefs.bg;
+      const darkRgb = anivTheme ? anivTheme.darkRgb : '5,7,10';
+
+      ctx.fillStyle = bgCol;
       ctx.fillRect(0, 0, w, h);
 
       if (s.bgImg) {
@@ -3031,14 +3339,14 @@
       const da = s.dark / 100;
       const ov = ctx.createLinearGradient(0, 0, 0, h);
       if (s.tpl === 'portada' || s.tpl === 'cta' || s.tpl === 'vitrina') {
-        ov.addColorStop(0, `rgba(5,7,10,${Math.min(0.92, da + 0.1)})`);
-        ov.addColorStop(0.5, `rgba(5,7,10,${Math.min(0.88, da + 0.05)})`);
-        ov.addColorStop(1, 'rgba(5,7,10,0.97)');
+        ov.addColorStop(0, `rgba(${darkRgb},${Math.min(0.92, da + 0.1)})`);
+        ov.addColorStop(0.5, `rgba(${darkRgb},${Math.min(0.88, da + 0.05)})`);
+        ov.addColorStop(1, `rgba(${darkRgb},0.97)`);
       } else {
-        ov.addColorStop(0, `rgba(5,7,10,${da*0.45})`);
-        ov.addColorStop(0.45, `rgba(5,7,10,${da*0.3})`);
-        ov.addColorStop(0.75, `rgba(5,7,10,${Math.min(0.95, da + 0.15)})`);
-        ov.addColorStop(1, 'rgba(5,7,10,0.98)');
+        ov.addColorStop(0, `rgba(${darkRgb},${da * 0.45})`);
+        ov.addColorStop(0.45, `rgba(${darkRgb},${da * 0.3})`);
+        ov.addColorStop(0.75, `rgba(${darkRgb},${Math.min(0.95, da + 0.15)})`);
+        ov.addColorStop(1, `rgba(${darkRgb},0.98)`);
       }
       ctx.fillStyle = ov; ctx.fillRect(0, 0, w, h);
 
@@ -3047,23 +3355,82 @@
         for (let y = 0; y < h; y += 8) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
       }
 
-      // Marco neón
+      // Marco principal (metálico doble en Aniversario, neón estándar en los demás)
       const pad = 36;
       const fg = ctx.createLinearGradient(pad, pad, w - pad, h - pad);
-      fg.addColorStop(0, c1); fg.addColorStop(1, c2);
+      if (anivTheme) {
+        fg.addColorStop(0, anivTheme.sheen);
+        fg.addColorStop(0.32, c1);
+        fg.addColorStop(0.68, c2);
+        fg.addColorStop(1, anivTheme.sheen);
+      } else {
+        fg.addColorStop(0, c1);
+        fg.addColorStop(1, c2);
+      }
       ctx.save();
-      ctx.strokeStyle = fg; ctx.lineWidth = 3.5;
+      ctx.strokeStyle = fg;
+      ctx.lineWidth = anivTheme ? 4.5 : 3.5;
       if (stPrefs.glow > 0) { ctx.shadowColor = c1; ctx.shadowBlur = (stPrefs.glow / 100) * 26; }
       roundRect(ctx, pad, pad, w - pad * 2, h - pad * 2, 26); ctx.stroke();
       ctx.restore();
 
-      if (stPrefs.hud) {
+      // Doble marco interior + rombos ornamentales para Aniversario
+      if (s.tpl === 'aniversario') {
+        ctx.save();
+        ctx.strokeStyle = c1;
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 1.6;
+        roundRect(ctx, pad + 11, pad + 11, w - (pad + 11) * 2, h - (pad + 11) * 2, 19);
+        ctx.stroke();
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = anivTheme ? anivTheme.sheen : c1;
+        const pts = [[w / 2, pad], [w / 2, h - pad]];
+        pts.forEach(([px, py]) => {
+          ctx.beginPath();
+          ctx.moveTo(px, py - 7); ctx.lineTo(px + 9, py); ctx.lineTo(px, py + 7); ctx.lineTo(px - 9, py);
+          ctx.closePath(); ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      // Distintivo Rumor: franjas diagonales sutiles de precaución en bordes superior e inferior
+      if (isRumor) {
+        ctx.save();
+        roundRect(ctx, pad + 4, pad + 4, w - (pad + 4) * 2, h - (pad + 4) * 2, 22);
+        ctx.clip();
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.28)';
+        for (let sx = -40; sx < w + 40; sx += 28) {
+          ctx.beginPath();
+          ctx.moveTo(sx, pad + 4); ctx.lineTo(sx + 14, pad + 4); ctx.lineTo(sx + 4, pad + 18); ctx.lineTo(sx - 10, pad + 18);
+          ctx.closePath(); ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(sx, h - pad - 18); ctx.lineTo(sx + 14, h - pad - 18); ctx.lineTo(sx + 4, h - pad - 4); ctx.lineTo(sx - 10, h - pad - 4);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Distintivo Indie: acentos pixelados sutiles en las esquinas
+      if (s.tpl === 'indie') {
+        ctx.save();
+        ctx.fillStyle = c1;
+        ctx.globalAlpha = 0.65;
+        const sz = 7, m = 54;
+        [[m, m], [m + 10, m], [m, m + 10],
+         [w - m - sz, m], [w - m - sz - 10, m], [w - m - sz, m + 10],
+         [m, h - m - sz], [m + 10, h - m - sz], [m, h - m - sz - 10],
+         [w - m - sz, h - m - sz], [w - m - sz - 10, h - m - sz], [w - m - sz, h - m - sz - 10]]
+          .forEach(([px, py]) => ctx.fillRect(px, py, sz, sz));
+        ctx.restore();
+      }
+
+      if (stPrefs.hud && s.tpl !== 'indie') {
         const m = 56, l = 42;
         ctx.save(); ctx.strokeStyle = c1; ctx.lineWidth = 5;
-        ctx.beginPath(); ctx.moveTo(m, m+l); ctx.lineTo(m, m); ctx.lineTo(m+l, m); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(w-m-l, m); ctx.lineTo(w-m, m); ctx.lineTo(w-m, m+l); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(m, h-m-l); ctx.lineTo(m, h-m); ctx.lineTo(m+l, h-m); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(w-m-l, h-m); ctx.lineTo(w-m, h-m); ctx.lineTo(w-m, h-m-l); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(m, m + l); ctx.lineTo(m, m); ctx.lineTo(m + l, m); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w - m - l, m); ctx.lineTo(w - m, m); ctx.lineTo(w - m, m + l); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(m, h - m - l); ctx.lineTo(m, h - m); ctx.lineTo(m + l, h - m); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w - m - l, h - m); ctx.lineTo(w - m, h - m); ctx.lineTo(w - m, h - m - l); ctx.stroke();
         ctx.restore();
       }
 
@@ -3072,52 +3439,59 @@
       const footY = h - (studio.fmt === '9:16' ? 210 : 76);
       const tags = (s.tags || '').split(',').map(x => x.trim()).filter(Boolean);
 
-      // Logo PV (excepto en CTA, que lo dibuja grande y centrado en el cuerpo)
-      let pvLogoBottomY = topY;
-      if (studio.pvLogo && stPrefs.pvPos !== 'hidden' && s.tpl !== 'cta') {
-        const tw = s.tpl === 'vitrina' ? Math.min(140, stPrefs.pvSize) : stPrefs.pvSize;
-        const th = (studio.pvLogo.height / studio.pvLogo.width) * tw;
-        let lx = w - tw - 76, ly = topY - 8;
-        if (stPrefs.pvPos === 'top-center') { lx = (w - tw) / 2; ly = topY; }
-        else if (stPrefs.pvPos === 'bottom-right') { lx = w - tw - 76; ly = h - th - 125; }
-        ctx.save();
-        if (stPrefs.pvScreen) ctx.globalCompositeOperation = 'screen';
-        ctx.drawImage(studio.pvLogo, lx, ly, tw, th);
-        ctx.restore();
-        if (stPrefs.pvPos === 'top-right' || stPrefs.pvPos === 'top-center') pvLogoBottomY = ly + th + 18;
-      }
-
-      // Badge superior
+      // Badge superior con ícono distintivo por tipo de placa
       if (s.badge && s.tpl !== 'portada' && s.tpl !== 'cta') {
-        ctx.save(); ctx.font = '800 22px Inter, sans-serif';
-        const bt = s.badge.toUpperCase(), bw = ctx.measureText(bt).width + 36;
-        ctx.fillStyle = 'rgba(13,18,29,0.9)'; roundRect(ctx, 76, topY, bw, 46, 12); ctx.fill();
+        ctx.save();
+        ctx.font = '800 22px Inter, sans-serif';
+        const bt = s.badge.toUpperCase();
+        const iconSpace = 30;
+        const bw = ctx.measureText(bt).width + 38 + iconSpace;
+        ctx.fillStyle = 'rgba(13,18,29,0.92)';
+        roundRect(ctx, 76, topY, bw, 46, 12);
+        ctx.fill();
         ctx.strokeStyle = c1; ctx.lineWidth = 2.5; ctx.stroke();
-        ctx.fillStyle = c1; ctx.fillText(bt, 94, topY + 30); ctx.restore();
+        drawTemplateEmblemIcon(ctx, s.tpl, isRumor, 92, topY + 23, c1);
+        ctx.fillStyle = c1;
+        ctx.fillText(bt, 94 + iconSpace, topY + 30);
+        ctx.restore();
       }
 
-      // Logo PNG del juego (no en modo vitrina)
-      if (s.gameLogo && s.tpl !== 'vitrina') {
+      // Medallón conmemorativo en Aniversario (sin logo PV)
+      if (s.tpl === 'aniversario') {
+        drawAnniversaryMedallion(ctx, s, w, topY, c1, c2, anivTheme?.sheen);
+      }
+
+      // Logo PNG del juego (no en modo vitrina ni CTA)
+      if (s.gameLogo && s.tpl !== 'vitrina' && s.tpl !== 'cta') {
         const gw = 420, gh = (s.gameLogo.height / s.gameLogo.width) * gw;
         ctx.drawImage(s.gameLogo, (w - gw) / 2, h * 0.28 - gh / 2, gw, gh);
       }
 
-      // Sello rápido con altura dinámica anti-solapamiento
+      // Sello rápido (baja automáticamente en Aniversario para no tapar el medallón)
       if (s.stamp && s.tpl !== 'vitrina') {
         ctx.save(); ctx.font = '800 20px Inter, sans-serif';
         const stTxt = s.stamp.toUpperCase(), sw = Math.min(w - 160, ctx.measureText(stTxt).width + 36);
         const sx = w - sw - 76;
-        const sy = (studio.pvLogo && stPrefs.pvPos === 'top-right' && s.tpl !== 'cta')
-          ? Math.max(topY + 56, pvLogoBottomY)
-          : topY;
+        const sy = s.tpl === 'aniversario' ? topY + 178 : topY;
         ctx.fillStyle = 'rgba(13,18,29,0.92)'; roundRect(ctx, sx, sy, sw, 44, 22); ctx.fill();
-        ctx.strokeStyle = c2; ctx.lineWidth = 2.5; ctx.stroke();
-        ctx.fillStyle = '#fff'; ctx.fillText(stTxt, sx + 18, sy + 29, sw - 36); ctx.restore();
+        ctx.strokeStyle = isRumor ? '#f59e0b' : c2; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.fillStyle = isRumor ? '#fde68a' : '#fff';
+        ctx.fillText(stTxt, sx + 18, sy + 29, sw - 36);
+        ctx.restore();
+      } else if (isRumor && s.tpl !== 'vitrina') {
+        ctx.save(); ctx.font = '800 18px Inter, sans-serif';
+        const warnTxt = 'NO CONFIRMADO';
+        const sw = ctx.measureText(warnTxt).width + 34;
+        const sx = w - sw - 76;
+        ctx.fillStyle = 'rgba(245,158,11,0.18)'; roundRect(ctx, sx, topY, sw, 44, 10); ctx.fill();
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.2; ctx.stroke();
+        ctx.fillStyle = '#fde68a'; ctx.fillText(warnTxt, sx + 17, topY + 28);
+        ctx.restore();
       }
 
       // ==================== LAYOUTS EDITORIALES ====================
       if (s.tpl === 'vitrina') {
-        drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, pvLogoBottomY);
+        drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2);
       } else if (s.tpl === 'portada') {
         const tSize = Math.min(106, Math.round(stPrefs.tsize * 1.2));
         ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
@@ -3138,10 +3512,19 @@
           y += 74;
         }
 
-        const barG = ctx.createLinearGradient(w / 2 - 140, y, w / 2 + 140, y);
+        // Barra acento superior con rombo central
+        const barG = ctx.createLinearGradient(w / 2 - 160, y, w / 2 + 160, y);
         barG.addColorStop(0, c1); barG.addColorStop(1, c2);
-        ctx.fillStyle = barG; roundRect(ctx, w / 2 - 140, y, 280, 6, 3); ctx.fill();
-        y += 30;
+        ctx.fillStyle = barG;
+        roundRect(ctx, w / 2 - 160, y, 140, 5, 3); ctx.fill();
+        roundRect(ctx, w / 2 + 20, y, 140, 5, 3); ctx.fill();
+        ctx.save();
+        ctx.fillStyle = c1;
+        ctx.beginPath();
+        ctx.moveTo(w / 2, y - 6); ctx.lineTo(w / 2 + 9, y + 2.5); ctx.lineTo(w / 2, y + 11); ctx.lineTo(w / 2 - 9, y + 2.5);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+        y += 32;
 
         ctx.save(); ctx.textAlign = 'center';
         if (s.date) {
@@ -3149,11 +3532,11 @@
           ctx.fillText(s.date.toUpperCase(), w / 2, y + 18); y += 36;
         }
         ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
-        ctx.fillStyle = stPrefs.txt; ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 20;
+        ctx.fillStyle = titleCol; ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 20;
         tLines.forEach(l => { y += tSize * 1.14; ctx.fillText(l, w / 2, y); });
         ctx.shadowBlur = 0; y += 26;
 
-        ctx.font = '500 32px Inter, sans-serif'; ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 32px Inter, sans-serif'; ctx.fillStyle = subCol;
         sLines.forEach(l => { y += 44; ctx.fillText(l, w / 2, y); });
         ctx.restore();
 
@@ -3170,52 +3553,61 @@
         }
 
       } else if (s.tpl === 'cta') {
-        const tSize = Math.min(96, Math.round(stPrefs.tsize * 1.12));
+        // CIERRE CTA LIMPIO Y 100% EDITABLE (sin logo PV ni estrellita)
+        const tSize = Math.min(96, Math.round(stPrefs.tsize * 1.15));
         ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
         const tLines = wrapLines(ctx, s.title, maxW - 60).slice(0, 3);
         ctx.font = '500 32px Inter, sans-serif';
         const sLines = wrapLines(ctx, s.sub, maxW - 80).slice(0, 3);
+        const ctaTxt = (s.ctaBtn !== undefined && s.ctaBtn !== null) ? String(s.ctaBtn).trim() : '';
 
-        const emblemH = 220;
-        const blockH = emblemH + 36 + (tLines.length * tSize * 1.15) + 22 + (sLines.length * 44) + 100;
+        const hasBadge = !!s.badge;
+        const hasBtn = ctaTxt.length > 0;
+        const blockH = (hasBadge ? 78 : 0) + 28 + (tLines.length * tSize * 1.15) + 22 + (sLines.length * 44) + (hasBtn ? 110 : 0) + (tags.length ? 68 : 0);
         let y = (h - blockH) / 2;
 
-        if (studio.pvLogo) {
-          const tw = 240, th = Math.min(220, (studio.pvLogo.height / studio.pvLogo.width) * tw);
-          ctx.save(); if (stPrefs.pvScreen) ctx.globalCompositeOperation = 'screen';
-          ctx.drawImage(studio.pvLogo, (w - tw) / 2, y + (emblemH - th) / 2, tw, th);
+        if (hasBadge) {
+          ctx.save(); ctx.font = '800 22px Inter, sans-serif';
+          const bt = s.badge.toUpperCase(), bw = ctx.measureText(bt).width + 44;
+          ctx.fillStyle = 'rgba(13,18,29,0.92)'; roundRect(ctx, (w - bw) / 2, y, bw, 48, 24); ctx.fill();
+          ctx.strokeStyle = c1; ctx.lineWidth = 2.5; ctx.stroke();
+          ctx.fillStyle = c1; ctx.textAlign = 'center'; ctx.fillText(bt, w / 2, y + 31);
           ctx.restore();
-        } else {
-          ctx.save();
-          const eg = ctx.createLinearGradient(w/2 - 90, y, w/2 + 90, y + 180);
-          eg.addColorStop(0, c1); eg.addColorStop(1, c2);
-          ctx.fillStyle = 'rgba(13,18,29,0.92)';
-          roundRect(ctx, w/2 - 90, y + 20, 180, 180, 40); ctx.fill();
-          ctx.strokeStyle = eg; ctx.lineWidth = 4; ctx.stroke();
-          ctx.font = '900 84px Rajdhani, sans-serif'; ctx.fillStyle = c1; ctx.textAlign = 'center';
-          ctx.fillText('PV', w / 2, y + 138);
-          ctx.restore();
+          y += 76;
         }
-        y += emblemH + 30;
+
+        // Línea ornamental superior
+        const barG = ctx.createLinearGradient(w / 2 - 120, y, w / 2 + 120, y);
+        barG.addColorStop(0, c1); barG.addColorStop(1, c2);
+        ctx.fillStyle = barG; roundRect(ctx, w / 2 - 120, y, 240, 5, 3); ctx.fill();
+        y += 28;
 
         ctx.save(); ctx.textAlign = 'center';
         ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
-        ctx.fillStyle = stPrefs.txt; ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 18;
+        ctx.fillStyle = titleCol; ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 18;
         tLines.forEach(l => { y += tSize * 1.15; ctx.fillText(l, w / 2, y); });
-        ctx.shadowBlur = 0; y += 20;
+        ctx.shadowBlur = 0; y += 22;
 
-        ctx.font = '500 32px Inter, sans-serif'; ctx.fillStyle = '#cbd5e1';
+        ctx.font = '500 32px Inter, sans-serif'; ctx.fillStyle = subCol;
         sLines.forEach(l => { y += 44; ctx.fillText(l, w / 2, y); });
 
-        y += 42;
-        const ctaTxt = `SEGUINOS EN ${(stPrefs.handle || '@pixel.vessel').toUpperCase()}  ★`;
-        ctx.font = '800 26px Inter, sans-serif';
-        const cw = Math.min(maxW, ctx.measureText(ctaTxt).width + 72);
-        const cg = ctx.createLinearGradient((w - cw) / 2, y, (w + cw) / 2, y);
-        cg.addColorStop(0, c1); cg.addColorStop(1, c2);
-        ctx.fillStyle = cg; roundRect(ctx, (w - cw) / 2, y, cw, 64, 32); ctx.fill();
-        ctx.fillStyle = '#05070a'; ctx.fillText(ctaTxt, w / 2, y + 41);
+        if (hasBtn) {
+          y += 44;
+          ctx.font = '800 26px Inter, sans-serif';
+          const cw = Math.min(maxW, ctx.measureText(ctaTxt).width + 76);
+          const cg = ctx.createLinearGradient((w - cw) / 2, y, (w + cw) / 2, y);
+          cg.addColorStop(0, c1); cg.addColorStop(1, c2);
+          ctx.fillStyle = cg; roundRect(ctx, (w - cw) / 2, y, cw, 64, 32); ctx.fill();
+          ctx.fillStyle = '#05070a';
+          ctx.fillText(ctaTxt, w / 2, y + 41, cw - 36);
+          y += 64;
+        }
         ctx.restore();
+
+        if (tags.length) {
+          drawTagPills(ctx, tags, y + 32, w, mx, 'center');
+          y += 72;
+        }
 
         const ctaPost = getPlatePostLines(ctx, s, maxW);
         if (ctaPost.length) {
@@ -3223,53 +3615,106 @@
           ctx.textAlign = 'center';
           ctx.font = '600 20px Inter, sans-serif';
           ctx.fillStyle = c1;
-          let py = Math.min(footY - 52 - (ctaPost.length - 1) * 26, y + 106);
+          let py = Math.min(footY - 52 - (ctaPost.length - 1) * 26, y + 44);
           ctaPost.forEach(pl => { ctx.fillText(pl, w / 2, py, maxW); py += 26; });
           ctx.restore();
         }
 
       } else {
-        // LAYOUT ESTÁNDAR + MINI-RESEÑA
+        // LAYOUT ESTÁNDAR + DISTINTIVOS POR PLANTILLA (Lanzamiento, Noticia, Indie, Evento, Aniversario, Mini-Reseña)
         const tSize = stPrefs.tsize;
+        const hasSideBar = (s.tpl === 'noticia' || s.tpl === 'lanzamiento') && stPrefs.align === 'left';
+        const contentX = hasSideBar ? mx + 24 : mx;
+        const contentMaxW = hasSideBar ? maxW - 24 : maxW;
+
         ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
-        const tLines = wrapLines(ctx, s.title, maxW).slice(0, 4);
+        const tLines = wrapLines(ctx, s.title, contentMaxW).slice(0, 4);
         ctx.font = s.tpl === 'resena' ? 'italic 500 30px Inter, sans-serif' : '500 30px Inter, sans-serif';
-        const sLines = wrapLines(ctx, s.tpl === 'resena' ? `"${s.sub}"` : s.sub, maxW).slice(0, 4);
+        const sLines = wrapLines(ctx, s.tpl === 'resena' ? `"${s.sub}"` : s.sub, contentMaxW).slice(0, 4);
 
-        const pLines = getPlatePostLines(ctx, s, maxW);
+        const pLines = getPlatePostLines(ctx, s, contentMaxW);
 
-        const extraResena = s.tpl === 'resena' ? 86 : 0;
+        const extraResena = s.tpl === 'resena' ? 88 : 0;
+        const extraDate = s.date ? (s.tpl === 'evento' ? 56 : 42) : 0;
         const extraPost = pLines.length ? (12 + pLines.length * 30) : 0;
-        const blockH = extraResena + (s.date ? 40 : 0) + (tLines.length * tSize * 1.18) + 18 + (sLines.length * 40) + extraPost + (tags.length ? 68 : 0);
+        const blockH = extraResena + extraDate + (tLines.length * tSize * 1.18) + 18 + (sLines.length * 40) + extraPost + (tags.length ? 68 : 0);
         let y = h - (studio.fmt === '9:16' ? 290 : 150) - blockH;
         if (stPrefs.vpos === 'top') y = topY + 95;
         else if (stPrefs.vpos === 'middle') y = (h - blockH) / 2;
 
-        const tx = stPrefs.align === 'center' ? w / 2 : (stPrefs.align === 'right' ? w - mx : mx);
+        const blockStartY = y;
+        const tx = stPrefs.align === 'center' ? w / 2 : (stPrefs.align === 'right' ? w - mx : contentX);
+
+        // Barra editorial vertical para Noticia / Lanzamiento (cuando alinea a la izquierda)
+        if (hasSideBar) {
+          ctx.save();
+          const barH = Math.max(80, blockH - (tags.length ? 68 : 0));
+          const bgBar = ctx.createLinearGradient(mx, blockStartY, mx, blockStartY + barH);
+          bgBar.addColorStop(0, c1);
+          bgBar.addColorStop(1, c2);
+          ctx.fillStyle = bgBar;
+          roundRect(ctx, mx, blockStartY + 4, s.tpl === 'noticia' ? 8 : 6, barH, 4);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Comilla editorial grande translúcida en Mini-Reseña
+        if (s.tpl === 'resena') {
+          ctx.save();
+          ctx.font = '900 180px Georgia, serif';
+          ctx.fillStyle = c1;
+          ctx.globalAlpha = 0.14;
+          ctx.textAlign = 'right';
+          ctx.fillText('“', w - mx, blockStartY + 125);
+          ctx.restore();
+        }
+
         ctx.save(); ctx.textAlign = stPrefs.align;
 
         if (s.tpl === 'resena') {
           const r = Number(s.rating || 4);
-          ctx.font = '900 58px Inter, sans-serif';
+          ctx.font = '900 54px Inter, sans-serif';
           ctx.fillStyle = '#fbbf24';
           ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 18;
-          ctx.fillText(`${'★'.repeat(r)}${'☆'.repeat(5 - r)}  ${r}/5`, tx, y + 54);
+          ctx.fillText(`${'★'.repeat(r)}${'☆'.repeat(5 - r)}  ${r}/5`, tx, y + 52);
           ctx.shadowBlur = 0;
-          y += 86;
+          y += 88;
         }
 
         if (s.date) {
-          ctx.font = '700 22px Inter, sans-serif'; ctx.fillStyle = c1;
-          ctx.fillText(s.date.toUpperCase(), tx, y + 22); y += 40;
+          if (s.tpl === 'evento') {
+            // Pastilla destacada estilo pase/horario para Eventos (UY)
+            ctx.save();
+            ctx.font = '800 22px Inter, sans-serif';
+            const dt = `📅 ${s.date.toUpperCase()}`;
+            const dw = Math.min(contentMaxW, ctx.measureText(dt).width + 34);
+            let dx = tx;
+            if (stPrefs.align === 'center') dx = w / 2 - dw / 2;
+            else if (stPrefs.align === 'right') dx = w - mx - dw;
+            ctx.fillStyle = 'rgba(50, 224, 255, 0.15)';
+            roundRect(ctx, dx, y, dw, 42, 10);
+            ctx.fill();
+            ctx.strokeStyle = c1; ctx.lineWidth = 2; ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'left';
+            ctx.fillText(dt, dx + 17, y + 28, dw - 34);
+            ctx.restore();
+            y += 56;
+          } else {
+            ctx.font = '700 22px Inter, sans-serif';
+            ctx.fillStyle = anivTheme ? anivTheme.sheen : c1;
+            ctx.fillText(s.date.toUpperCase(), tx, y + 22);
+            y += 42;
+          }
         }
 
         ctx.font = `900 ${tSize}px "${stPrefs.font}", Inter, sans-serif`;
-        ctx.fillStyle = stPrefs.txt; ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 16;
+        ctx.fillStyle = titleCol; ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 16;
         tLines.forEach(l => { y += tSize * 1.18; ctx.fillText(l, tx, y); });
         ctx.shadowBlur = 0; y += 18;
 
         ctx.font = s.tpl === 'resena' ? 'italic 500 30px Inter, sans-serif' : '500 30px Inter, sans-serif';
-        ctx.fillStyle = '#cbd5e1';
+        ctx.fillStyle = subCol;
         sLines.forEach(l => { y += 40; ctx.fillText(l, tx, y); });
 
         if (pLines.length) {
@@ -3286,7 +3731,7 @@
         if (tags.length) drawTagPills(ctx, tags, y + 28, w, mx, stPrefs.align);
       }
 
-      // Pie de placa siempre abajo: @pixel.vessel + contador inteligente
+      // Pie de placa siempre abajo: @pixel.vessel + contador automático + texto editable (sin estrellita)
       const lg = ctx.createLinearGradient(mx, footY - 36, w - mx, footY - 36);
       lg.addColorStop(0, c1); lg.addColorStop(1, c2);
       ctx.fillStyle = lg; ctx.fillRect(mx, footY - 36, maxW, 2.5);
@@ -3295,8 +3740,10 @@
       if (studio.slides.length > 1) {
         const isLast = studio.idx === studio.slides.length - 1;
         const num = `${String(studio.idx + 1).padStart(2, '0')} / ${String(studio.slides.length).padStart(2, '0')}`;
-        ctx.textAlign = 'right'; ctx.fillStyle = isLast ? '#fbbf24' : c1;
-        ctx.fillText(isLast ? `${num}  ·  GUARDÁ Y SEGUINOS ★` : `${num}  ·  DESLIZÁ →`, w - mx, footY);
+        const rightTxt = (isLast ? (stPrefs.footEnd ?? '') : (stPrefs.footSwipe ?? '')).trim();
+        ctx.textAlign = 'right';
+        ctx.fillStyle = isLast ? (anivTheme ? anivTheme.sheen : '#fbbf24') : c1;
+        ctx.fillText(rightTxt ? `${num}  ·  ${rightTxt}` : num, w - mx, footY);
       }
       ctx.restore();
 
@@ -3525,20 +3972,6 @@
       document.getElementById('rawg-start').value = `${y}-${m}-01`;
       document.getElementById('rawg-end').value = `${y}-${m}-${lastD}`;
 
-      // Recuperar logo guardado o intentar auto-cargar del repositorio
-      const slogo = localStorage.getItem(KEYS.LOGO) || localStorage.getItem('pv4_logo');
-      if (slogo) {
-        const i = new Image();
-        i.onload = () => {
-          studio.pvLogo = i;
-          document.getElementById('ig-pvlogo-clear').classList.remove('hidden');
-          drawCanvas();
-        };
-        i.src = slogo;
-      } else {
-        loadRepoLogo(false);
-      }
-
       // Cerrar modales al hacer clic en backdrop o tecla Escape
       document.getElementById('expediente-modal').addEventListener('click', (e) => {
         if (e.target.id === 'expediente-modal') closeExpediente();
@@ -3555,11 +3988,18 @@
 
       // Listeners navegación
       document.querySelectorAll('.main-tab').forEach(b => b.addEventListener('click', () => switchMainTab(b.dataset.tab)));
-      document.querySelectorAll('.radar-sub').forEach(b => b.addEventListener('click', () => { ui.rSub = b.dataset.rsub; renderRadarSection(); }));
-      document.querySelectorAll('.rcat-btn').forEach(b => b.addEventListener('click', () => { ui.rCat = b.dataset.rcat; renderRadarSection(); }));
-      document.getElementById('radar-text-filter').addEventListener('input', e => { ui.rText = e.target.value; renderRadarSection(); });
-      document.getElementById('radar-plat-filter').addEventListener('change', e => { ui.rPlat = e.target.value; renderRadarSection(); });
-      document.getElementById('radar-indie-toggle').addEventListener('change', e => { ui.rIndie = e.target.checked; renderRadarSection(); });
+      document.querySelectorAll('.radar-sub').forEach(b => b.addEventListener('click', () => { ui.rSub = b.dataset.rsub; ui.rLimit = 24; ui.nLimit = 18; renderRadarSection(); }));
+      document.querySelectorAll('.rcat-btn').forEach(b => b.addEventListener('click', () => { ui.rCat = b.dataset.rcat; ui.rLimit = 24; renderRadarSection(); }));
+      document.getElementById('radar-text-filter').addEventListener('input', e => { ui.rText = e.target.value; ui.rLimit = 24; renderRadarSection(); });
+      document.getElementById('radar-plat-filter').addEventListener('change', e => { ui.rPlat = e.target.value; ui.rLimit = 24; renderRadarSection(); });
+      document.getElementById('radar-sort-filter').addEventListener('change', e => { ui.rSort = e.target.value; ui.rLimit = 24; renderRadarSection(); });
+      document.getElementById('radar-indie-toggle').addEventListener('change', e => { ui.rIndie = e.target.checked; ui.rLimit = 24; renderRadarSection(); });
+      document.getElementById('wish-text-filter').addEventListener('input', e => { ui.wText = e.target.value; renderRadarSection(); });
+      document.getElementById('wish-plat-filter').addEventListener('change', e => { ui.wPlat = e.target.value; renderRadarSection(); });
+      document.getElementById('wish-indie-toggle').addEventListener('change', e => { ui.wIndie = e.target.checked; renderRadarSection(); });
+      document.querySelectorAll('.nprio-btn').forEach(b => b.addEventListener('click', () => { ui.nPrio = b.dataset.nprio; ui.nLimit = 18; renderRadarSection(); }));
+      document.getElementById('news-text-filter').addEventListener('input', e => { ui.nText = e.target.value; ui.nLimit = 18; renderRadarSection(); });
+      document.getElementById('news-indie-toggle').addEventListener('change', e => { ui.nIndie = e.target.checked; ui.nLimit = 18; renderRadarSection(); });
       document.querySelectorAll('.prof-sub').forEach(b => b.addEventListener('click', () => { ui.profSub = b.dataset.psub; renderProfileSection(); }));
 
       // Estudio IG sub-tabs
@@ -3579,14 +4019,38 @@
 
       document.getElementById('ig-safe').addEventListener('change', e => { studio.safe = e.target.checked; drawCanvas(); });
       document.getElementById('ig-tpl').addEventListener('change', e => {
-        cur().tpl = e.target.value;
-        ensureVitrinaDefaults(cur());
-        document.getElementById('ig-rating-wrap').classList.toggle('hidden', cur().tpl !== 'resena');
+        const s = cur();
+        s.tpl = e.target.value;
+        ensureVitrinaDefaults(s);
+        if (s.tpl === 'cta' && !s.ctaBtnCustom && !s.ctaBtn) {
+          s.ctaBtn = `SEGUINOS EN ${(stPrefs.handle || '@pixel.vessel').toUpperCase()}`;
+          document.getElementById('ig-cta-btn').value = s.ctaBtn;
+        }
+        document.getElementById('ig-rating-wrap').classList.toggle('hidden', s.tpl !== 'resena');
+        document.getElementById('ig-aniv-wrap').classList.toggle('hidden', s.tpl !== 'aniversario');
+        document.getElementById('ig-cta-wrap').classList.toggle('hidden', s.tpl !== 'cta');
+        document.querySelectorAll('.aniv-btn').forEach(b => {
+          const active = b.dataset.aniv === (s.anivStyle || 'gold');
+          b.className = `aniv-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border ${active ? 'bg-amber-400/20 border-amber-400 text-amber-200' : 'bg-slatecard border-metal text-slate-400 hover:text-white'}`;
+        });
         renderVitrinaControls();
         renderSlidesStrip();
         updateTaintedBanner();
         drawCanvas();
-        if (!cur().captionManual) buildCaption(false);
+        if (!s.captionManual) buildCaption(false);
+      });
+      document.querySelectorAll('.aniv-btn').forEach(b => b.addEventListener('click', () => {
+        cur().anivStyle = b.dataset.aniv;
+        document.querySelectorAll('.aniv-btn').forEach(x => {
+          const active = x.dataset.aniv === cur().anivStyle;
+          x.className = `aniv-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border ${active ? 'bg-amber-400/20 border-amber-400 text-amber-200' : 'bg-slatecard border-metal text-slate-400 hover:text-white'}`;
+        });
+        drawCanvas();
+      }));
+      document.getElementById('ig-cta-btn').addEventListener('input', e => {
+        cur().ctaBtn = e.target.value;
+        cur().ctaBtnCustom = true;
+        drawCanvas();
       });
       document.getElementById('ig-rating').addEventListener('change', e => { cur().rating = +e.target.value; drawCanvas(); if (!cur().captionManual) buildCaption(false); });
       ['badge', 'title', 'sub', 'date', 'tags'].forEach(k => document.getElementById(`ig-${k}`).addEventListener('input', e => {
@@ -3644,22 +4108,6 @@
       });
       ['zoom', 'panx', 'pany', 'blur', 'dark'].forEach(k => document.getElementById(`ig-${k}`).addEventListener('input', e => { cur()[k] = +e.target.value; drawCanvas(); }));
 
-      document.getElementById('ig-pvlogo-file').addEventListener('change', e => {
-        const f = e.target.files[0]; if (!f) return;
-        compressLogoAndSave(f);
-        e.target.value = '';
-      });
-      document.getElementById('ig-pvlogo-clear').addEventListener('click', () => {
-        studio.pvLogo = null;
-        localStorage.removeItem(KEYS.LOGO);
-        localStorage.removeItem('pv4_logo');
-        document.getElementById('ig-pvlogo-clear').classList.add('hidden');
-        drawCanvas();
-      });
-      document.getElementById('ig-pvlogo-screen').addEventListener('change', e => { stPrefs.pvScreen = e.target.checked; drawCanvas(); });
-      document.getElementById('ig-pvlogo-pos').addEventListener('change', e => { stPrefs.pvPos = e.target.value; drawCanvas(); });
-      document.getElementById('ig-pvlogo-size').addEventListener('input', e => { stPrefs.pvSize = +e.target.value; drawCanvas(); });
-
       document.getElementById('ig-gamelogo-file').addEventListener('change', e => {
         const f = e.target.files[0]; if (!f) return;
         const targetSlide = cur();
@@ -3680,7 +4128,17 @@
       });
       document.getElementById('ig-gamelogo-clear').addEventListener('click', () => { cur().gameLogo = null; document.getElementById('ig-gamelogo-clear').classList.add('hidden'); drawCanvas(); });
 
-      document.getElementById('ig-handle').addEventListener('input', e => { stPrefs.handle = e.target.value; drawCanvas(); if (!cur().captionManual) buildCaption(false); });
+      document.getElementById('ig-handle').addEventListener('input', e => {
+        stPrefs.handle = e.target.value;
+        if (cur().tpl === 'cta' && !cur().ctaBtnCustom) {
+          cur().ctaBtn = `SEGUINOS EN ${(stPrefs.handle || '@pixel.vessel').toUpperCase()}`;
+          document.getElementById('ig-cta-btn').value = cur().ctaBtn;
+        }
+        drawCanvas();
+        if (!cur().captionManual) buildCaption(false);
+      });
+      document.getElementById('ig-foot-swipe').addEventListener('input', e => { stPrefs.footSwipe = e.target.value; drawCanvas(); });
+      document.getElementById('ig-foot-end').addEventListener('input', e => { stPrefs.footEnd = e.target.value; drawCanvas(); });
       document.getElementById('ig-hud').addEventListener('change', e => { stPrefs.hud = e.target.checked; drawCanvas(); });
       document.getElementById('ig-scan').addEventListener('change', e => { stPrefs.scan = e.target.checked; drawCanvas(); });
       document.getElementById('ig-glow').addEventListener('input', e => { stPrefs.glow = +e.target.value; document.getElementById('v-glow').textContent = stPrefs.glow + '%'; drawCanvas(); });
