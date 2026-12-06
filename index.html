@@ -448,6 +448,7 @@
           <div class="flex flex-wrap gap-1.5">
             <button onclick="addSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-soul hover:border-soul">＋ Placa</button>
             <button onclick="addVitrinaSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-soul/15 border border-soul/45 text-soul hover:bg-soul/25">＋ Multi-Juegos</button>
+            <button onclick="addVideoSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 border border-rose-400/45 text-rose-200 hover:bg-rose-500/25">＋ Video / Tráiler</button>
             <button onclick="duplicateSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-slate-200">Duplicar</button>
             <button onclick="moveSlide(-1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-slate-200">◀</button>
             <button onclick="moveSlide(1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-slate-200">▶</button>
@@ -495,6 +496,7 @@
                   <option value="cta">Cierre CTA</option>
                   <option value="resena">⭐ Mini-Reseña</option>
                   <option value="vitrina">🎮 Multi-Juegos / Evento</option>
+                  <option value="video">🎬 Video / Tráiler</option>
                 </select>
               </div>
               <div>
@@ -544,6 +546,103 @@
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">Subtítulo / Veredicto / Resumen</label>
               <textarea id="ig-sub" rows="2" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-xs text-slate-200"></textarea>
+            </div>
+
+            <!-- PANEL VIDEO / TRÁILER (solo visible en plantilla 'video') -->
+            <div id="ig-video-wrap" class="hidden p-3.5 rounded-2xl bg-abyss border border-rose-400/40 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-rose-300">🎬 Video / Tráiler en Placa</span>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="setVideoLayout('cinema')" data-vidlay="cinema" class="vidlay-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">🎬 Cine 16:9</button>
+                  <button type="button" onclick="setVideoLayout('full')" data-vidlay="full" class="vidlay-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">📱 Completa</button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="flex-1 min-w-[180px] text-center cursor-pointer py-2 px-3 rounded-xl border border-dashed border-rose-400/50 hover:border-soul bg-slatecard text-xs font-bold text-rose-200 transition">
+                  📁 Subir Video (.mp4 / .mov / .webm)
+                  <input id="ig-video-file" type="file" accept="video/*" class="hidden" />
+                </label>
+                <button id="ig-video-clear" type="button" onclick="clearSlideVideo()" class="hidden px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs font-bold text-rose-300">Quitar</button>
+              </div>
+
+              <div id="ig-video-meta" class="hidden space-y-3 pt-1 border-t border-metal/80">
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                  <span id="ig-video-name" class="text-slate-200 font-semibold truncate">—</span>
+                  <span id="ig-video-dur-badge" class="shrink-0 px-2 py-0.5 rounded bg-soul/15 border border-soul/35 text-soul font-mono font-bold">00:00</span>
+                </div>
+
+                <!-- Reproductor y línea de tiempo -->
+                <div class="p-2.5 rounded-xl bg-slatecard border border-metal space-y-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button id="ig-vid-play-btn" type="button" onclick="toggleVideoPreview()" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-gradient-to-r from-soul to-violetpv text-abyss">▶ Reproducir tramo</button>
+                    <span id="ig-vid-curtime" class="text-[11px] font-mono text-slate-300">00:00.0 / 00:00.0</span>
+                  </div>
+                  <input id="ig-vid-scrub" type="range" min="0" max="100" step="0.1" value="0" class="w-full" />
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="markVideoTrim('start')" class="px-2 py-1 rounded-lg bg-abyss border border-soul/40 text-[10px] font-bold text-soul hover:bg-soul/15">📍 Inicio aquí</button>
+                    <button type="button" onclick="markVideoTrim('end')" class="px-2 py-1 rounded-lg bg-abyss border border-violetpv/45 text-[10px] font-bold text-purple-200 hover:bg-violetpv/20">📍 Fin aquí</button>
+                    <button type="button" onclick="trimVideoTo60()" class="px-2 py-1 rounded-lg bg-abyss border border-amber-400/45 text-[10px] font-bold text-amber-300 hover:bg-amber-400/15">⏱️ Ajustar 60s (IG)</button>
+                    <button type="button" onclick="resetVideoTrim()" class="px-2 py-1 rounded-lg bg-abyss border border-metal text-[10px] font-bold text-slate-300 hover:border-soul">↺ Completo</button>
+                  </div>
+                </div>
+
+                <!-- Recorte exacto Inicio / Fin -->
+                <div class="grid grid-cols-2 gap-2.5 text-[11px] text-slate-300">
+                  <div class="p-2 rounded-xl bg-slatecard border border-metal space-y-1">
+                    <div class="flex justify-between">
+                      <span class="font-bold text-soul">Inicio</span>
+                      <span id="ig-vid-start-lbl" class="font-mono text-white">00:00.0</span>
+                    </div>
+                    <input id="ig-vid-start" type="range" min="0" max="100" step="0.1" value="0" class="w-full" />
+                  </div>
+                  <div class="p-2 rounded-xl bg-slatecard border border-metal space-y-1">
+                    <div class="flex justify-between">
+                      <span class="font-bold text-violetpv">Fin</span>
+                      <span id="ig-vid-end-lbl" class="font-mono text-white">00:00.0</span>
+                    </div>
+                    <input id="ig-vid-end" type="range" min="0" max="100" step="0.1" value="0" class="w-full" />
+                  </div>
+                </div>
+
+                <div id="ig-vid-warn60" class="hidden p-2 rounded-lg bg-amber-950/40 border border-amber-500/45 text-[11px] text-amber-200">
+                  ⚠️ Este tramo supera los 60s (ideal para Reel; en carrusel Instagram suele limitar cada video a 60s). Podés tocar <strong>⏱️ Ajustar 60s (IG)</strong>.
+                </div>
+
+                <!-- Degradado visual y de audio (Fade In / Fade Out) -->
+                <div class="p-2.5 rounded-xl bg-slatecard border border-metal space-y-2">
+                  <div class="flex items-center justify-between flex-wrap gap-1">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-soul">✨ Degradado de entrada y salida</span>
+                    <span class="text-[10px] text-slate-400">Activo al reproducir y exportar</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5 text-[11px] text-slate-300">
+                    <label>
+                      <span class="flex justify-between mb-0.5"><span>Entrada (Fade In)</span><span id="v-vid-fi" class="text-soul font-mono font-bold">1.0s</span></span>
+                      <input id="ig-vid-fi" type="range" min="0" max="3" step="0.25" value="1" class="w-full" />
+                    </label>
+                    <label>
+                      <span class="flex justify-between mb-0.5"><span>Salida (Fade Out)</span><span id="v-vid-fo" class="text-violetpv font-mono font-bold">1.0s</span></span>
+                      <input id="ig-vid-fo" type="range" min="0" max="3" step="0.25" value="1" class="w-full" />
+                    </label>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-3 pt-1 text-[11px] text-slate-300">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                      <input id="ig-vid-audiofade" type="checkbox" checked class="accent-soul" /> Degradado de audio
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                      <input id="ig-vid-muted" type="checkbox" class="accent-rose-400" /> Silenciar
+                    </label>
+                    <label id="ig-vid-blurbg-wrap" class="inline-flex items-center gap-1.5 cursor-pointer">
+                      <input id="ig-vid-blurbg" type="checkbox" checked class="accent-violetpv" /> Fondo blur animado
+                    </label>
+                  </div>
+                  <div class="flex items-center gap-2 text-[11px] text-slate-300">
+                    <span class="shrink-0">🔊 Volumen</span>
+                    <input id="ig-vid-vol" type="range" min="0" max="100" value="100" class="flex-1" />
+                    <span id="v-vid-vol" class="font-mono text-soul w-9 text-right">100%</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- PANEL MULTI-JUEGOS / EVENTO (solo visible en plantilla 'vitrina') -->
@@ -734,6 +833,28 @@
             <div class="w-full flex justify-center bg-abyss rounded-xl p-3 border border-metal overflow-hidden">
               <canvas id="ig-canvas" width="1080" height="1350" class="max-w-full max-h-[540px] w-auto h-auto rounded-lg shadow-2xl border border-metal"></canvas>
             </div>
+            <!-- Barra de exportación de Video (solo visible en plantilla 'video') -->
+            <div id="ig-video-export-wrap" class="hidden space-y-2 p-2.5 rounded-xl bg-abyss border border-rose-400/40">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button id="btn-export-video" onclick="exportCurrentVideo()" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-rose-400 via-violetpv to-soul text-abyss shadow-lg transition active:scale-95">
+                  🎬 Exportar Video (marco + audio)
+                </button>
+                <button onclick="exportTransparentFramePNG()" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-slatecard hover:bg-slatehover text-rose-200 border border-rose-400/45 transition active:scale-95">
+                  🖼️ Marco Transparente (.PNG)
+                </button>
+              </div>
+              <div id="ig-vid-progress-wrap" class="hidden space-y-1.5 pt-1">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span id="ig-vid-progress-lbl" class="text-soul font-bold">Grabando video... 0%</span>
+                  <button type="button" onclick="cancelVideoExport()" class="px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 text-rose-300 font-bold text-[10px]">✕ Cancelar</button>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slatecard overflow-hidden border border-metal">
+                  <div id="ig-vid-progress-bar" class="h-full bg-gradient-to-r from-soul to-violetpv transition-all duration-100" style="width:0%"></div>
+                </div>
+                <p class="text-[10px] text-slate-400">Mantené esta pestaña abierta mientras se procesa en tiempo real (1x).</p>
+              </div>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button onclick="exportCurrentPNG()" class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-soul to-violetpv text-abyss shadow-lg transition active:scale-95">
                 ⬇ Descargar Placa (PNG)
@@ -1228,6 +1349,7 @@
       if (name === 'explorador' && !rawgLoadedOnce) { rawgLoadedOnce = true; exploreRAWG(); }
       if (name === 'rss' && !rssLoadedOnce) { rssLoadedOnce = true; loadAllRSS(false); }
       if (name === 'mi-perfil') renderProfileSection();
+      if (name !== 'estudio' && !vidRuntime.recording) stopAllVideoPlayback();
       if (name === 'estudio') syncSlideUI();
     }
 
@@ -2223,9 +2345,307 @@
         rating: 4, anivStyle: 'gold', ctaBtn: '', ctaBtnCustom: false,
         postText: '', showPostText: false, captionManual: false,
         vitrinaLayout: 'list', vitrinaItems: [],
+        videoEl: null, videoUrl: '', videoName: '', videoDuration: 0,
+        videoStart: 0, videoEnd: 0, videoLayout: 'cinema', videoBlurBg: true,
+        videoFadeIn: 1.0, videoFadeOut: 1.0, videoAudioFade: true,
+        videoMuted: false, videoVolume: 100, videoAudioGraph: null,
         bgImg: null, bgUrl: '', bgTainted: false, zoom: 100, panx: 0, pany: 0, blur: 0, dark: 72, gameLogo: null, ...o
       };
     }
+
+    const vidRuntime = {
+      rafId: null,
+      recording: false,
+      cancelled: false,
+      recorder: null
+    };
+
+    function fmtSec(sec) {
+      const n = Math.max(0, Number(sec) || 0);
+      const m = Math.floor(n / 60);
+      const s = n - m * 60;
+      return `${String(m).padStart(2, '0')}:${s < 10 ? '0' : ''}${s.toFixed(1)}`;
+    }
+
+    function smoothstep01(x) {
+      const t = Math.max(0, Math.min(1, x));
+      return t * t * (3 - 2 * t);
+    }
+
+    function computeVideoFadeFactor(s, t) {
+      const start = Number(s.videoStart) || 0;
+      const end = Number(s.videoEnd) || Number(s.videoDuration) || 0;
+      const clipDur = Math.max(0.1, end - start);
+      const fi = Math.min(Number(s.videoFadeIn) || 0, clipDur * 0.49);
+      const fo = Math.min(Number(s.videoFadeOut) || 0, clipDur * 0.49);
+      const tRel = Math.max(0, t - start);
+      const tRem = Math.max(0, end - t);
+      let f = 1;
+      if (fi > 0 && tRel < fi) f = Math.min(f, smoothstep01(tRel / fi));
+      if (fo > 0 && tRem < fo) f = Math.min(f, smoothstep01(tRem / fo));
+      return f;
+    }
+
+    function ensureVideoAudioGraph(s) {
+      if (!s || !s.videoEl) return null;
+      if (s.videoAudioGraph) return s.videoAudioGraph;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try {
+        const ctx = new AC();
+        const source = ctx.createMediaElementSource(s.videoEl);
+        const gain = ctx.createGain();
+        const dest = ctx.createMediaStreamDestination();
+        source.connect(gain);
+        gain.connect(ctx.destination);
+        gain.connect(dest);
+        s.videoAudioGraph = { ctx, source, gain, dest };
+        return s.videoAudioGraph;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function applySlideVideoGain(s, fadeFactor) {
+      const baseVol = s.videoMuted ? 0 : Math.max(0, Math.min(1, (s.videoVolume ?? 100) / 100));
+      const mult = s.videoAudioFade ? fadeFactor : 1;
+      const target = baseVol * mult;
+      if (s.videoAudioGraph && s.videoAudioGraph.gain) {
+        s.videoAudioGraph.gain.gain.value = target;
+        if (s.videoEl) s.videoEl.muted = false;
+      } else if (s.videoEl) {
+        s.videoEl.muted = target <= 0.001;
+        s.videoEl.volume = target;
+      }
+    }
+
+    function stopAllVideoPlayback() {
+      if (vidRuntime.rafId) {
+        cancelAnimationFrame(vidRuntime.rafId);
+        vidRuntime.rafId = null;
+      }
+      studio.slides.forEach(sl => {
+        if (sl.videoEl && !sl.videoEl.paused) {
+          try { sl.videoEl.pause(); } catch (e) {}
+        }
+      });
+      const playBtn = document.getElementById('ig-vid-play-btn');
+      if (playBtn) playBtn.textContent = '▶ Reproducir tramo';
+    }
+
+    function updateVideoPlayheadUI(s) {
+      if (!s || !s.videoEl) return;
+      const curT = s.videoEl.currentTime || 0;
+      const dur = s.videoDuration || s.videoEl.duration || 0;
+      const scrub = document.getElementById('ig-vid-scrub');
+      const lbl = document.getElementById('ig-vid-curtime');
+      if (scrub) scrub.value = curT;
+      if (lbl) lbl.textContent = `${fmtSec(curT)} / ${fmtSec(dur)}`;
+    }
+
+    function syncVideoControlsUI() {
+      const s = cur();
+      const isVid = s.tpl === 'video';
+      document.getElementById('ig-video-wrap')?.classList.toggle('hidden', !isVid);
+      document.getElementById('ig-video-export-wrap')?.classList.toggle('hidden', !isVid);
+      if (!isVid) return;
+
+      document.querySelectorAll('.vidlay-btn').forEach(b => {
+        b.className = `vidlay-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
+          b.dataset.vidlay === (s.videoLayout || 'cinema')
+            ? 'bg-rose-500/25 border-rose-400 text-white'
+            : 'bg-slatecard border-metal text-slate-400'
+        }`;
+      });
+
+      const hasVid = !!(s.videoEl && s.videoDuration > 0);
+      document.getElementById('ig-video-clear')?.classList.toggle('hidden', !hasVid);
+      document.getElementById('ig-video-meta')?.classList.toggle('hidden', !hasVid);
+      document.getElementById('ig-vid-blurbg-wrap')?.classList.toggle('hidden', (s.videoLayout || 'cinema') !== 'cinema');
+      if (!hasVid) return;
+
+      const dur = s.videoDuration;
+      const clipDur = Math.max(0, (s.videoEnd || dur) - (s.videoStart || 0));
+      document.getElementById('ig-video-name').textContent = s.videoName || 'Video cargado';
+      document.getElementById('ig-video-dur-badge').textContent = `Tramo: ${fmtSec(clipDur)}`;
+
+      const scrub = document.getElementById('ig-vid-scrub');
+      const sIn = document.getElementById('ig-vid-start');
+      const eIn = document.getElementById('ig-vid-end');
+      scrub.max = dur;
+      sIn.max = dur;
+      eIn.max = dur;
+      sIn.value = s.videoStart;
+      eIn.value = s.videoEnd;
+      document.getElementById('ig-vid-start-lbl').textContent = fmtSec(s.videoStart);
+      document.getElementById('ig-vid-end-lbl').textContent = fmtSec(s.videoEnd);
+      document.getElementById('ig-vid-warn60').classList.toggle('hidden', clipDur <= 60.1);
+
+      document.getElementById('ig-vid-fi').value = s.videoFadeIn;
+      document.getElementById('v-vid-fi').textContent = `${Number(s.videoFadeIn).toFixed(2).replace(/\.00$/, '.0')}s`;
+      document.getElementById('ig-vid-fo').value = s.videoFadeOut;
+      document.getElementById('v-vid-fo').textContent = `${Number(s.videoFadeOut).toFixed(2).replace(/\.00$/, '.0')}s`;
+      document.getElementById('ig-vid-audiofade').checked = !!s.videoAudioFade;
+      document.getElementById('ig-vid-muted').checked = !!s.videoMuted;
+      document.getElementById('ig-vid-blurbg').checked = s.videoBlurBg !== false;
+      document.getElementById('ig-vid-vol').value = s.videoVolume ?? 100;
+      document.getElementById('v-vid-vol').textContent = `${s.videoVolume ?? 100}%`;
+      updateVideoPlayheadUI(s);
+    }
+
+    function loadVideoFileToSlide(targetSlide, file) {
+      stopAllVideoPlayback();
+      const oldUrl = targetSlide.videoUrl;
+      const url = URL.createObjectURL(file);
+      const vid = document.createElement('video');
+      vid.playsInline = true;
+      vid.preload = 'auto';
+      vid.muted = false;
+      vid.src = url;
+
+      vid.onloadedmetadata = () => {
+        const dur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 0;
+        targetSlide.videoEl = vid;
+        targetSlide.videoUrl = url;
+        targetSlide.videoName = file.name || 'trailer.mp4';
+        targetSlide.videoDuration = dur;
+        targetSlide.videoStart = 0;
+        targetSlide.videoEnd = Math.round(dur * 10) / 10;
+        targetSlide.videoAudioGraph = null;
+        if (oldUrl && !studio.slides.some(sl => sl !== targetSlide && sl.videoUrl === oldUrl)) {
+          URL.revokeObjectURL(oldUrl);
+        }
+        vid.currentTime = Math.min(0.15, dur * 0.05);
+      };
+
+      vid.onseeked = () => {
+        if (targetSlide === cur()) {
+          syncVideoControlsUI();
+          drawCanvas();
+        }
+      };
+
+      vid.onerror = () => {
+        URL.revokeObjectURL(url);
+        showToast('No se pudo leer ese archivo de video. Probá con .MP4', '⚠️');
+      };
+    }
+
+    window.setVideoLayout = (lay) => {
+      cur().videoLayout = lay;
+      syncVideoControlsUI();
+      drawCanvas();
+    };
+
+    window.clearSlideVideo = () => {
+      if (vidRuntime.recording) return;
+      stopAllVideoPlayback();
+      const s = cur();
+      const oldUrl = s.videoUrl;
+      if (s.videoAudioGraph?.ctx) {
+        try { s.videoAudioGraph.ctx.close(); } catch (e) {}
+      }
+      s.videoEl = null;
+      s.videoUrl = '';
+      s.videoName = '';
+      s.videoDuration = 0;
+      s.videoStart = 0;
+      s.videoEnd = 0;
+      s.videoAudioGraph = null;
+      if (oldUrl && !studio.slides.some(sl => sl.videoUrl === oldUrl)) {
+        URL.revokeObjectURL(oldUrl);
+      }
+      syncVideoControlsUI();
+      drawCanvas();
+      showToast('Video quitado de la placa', '🗑️');
+    };
+
+    window.markVideoTrim = (which) => {
+      const s = cur();
+      if (!s.videoEl || !s.videoDuration) return;
+      const t = Math.round((s.videoEl.currentTime || 0) * 10) / 10;
+      if (which === 'start') {
+        s.videoStart = Math.min(t, Math.max(0, s.videoEnd - 0.5));
+      } else {
+        s.videoEnd = Math.max(t, Math.min(s.videoDuration, s.videoStart + 0.5));
+      }
+      syncVideoControlsUI();
+      drawCanvas();
+      showToast(which === 'start' ? `Inicio fijado en ${fmtSec(s.videoStart)}` : `Fin fijado en ${fmtSec(s.videoEnd)}`, '✂️');
+    };
+
+    window.trimVideoTo60 = () => {
+      const s = cur();
+      if (!s.videoDuration) return;
+      s.videoEnd = Math.min(s.videoDuration, Math.round((s.videoStart + 60) * 10) / 10);
+      syncVideoControlsUI();
+      drawCanvas();
+      showToast(`Recorte ajustado a ${fmtSec(s.videoEnd - s.videoStart)} (máx 60s)`, '⏱️');
+    };
+
+    window.resetVideoTrim = () => {
+      const s = cur();
+      if (!s.videoDuration) return;
+      s.videoStart = 0;
+      s.videoEnd = Math.round(s.videoDuration * 10) / 10;
+      syncVideoControlsUI();
+      drawCanvas();
+    };
+
+    window.toggleVideoPreview = async () => {
+      if (vidRuntime.recording) return;
+      const s = cur();
+      if (!s.videoEl || !s.videoDuration) {
+        showToast('Subí primero un video en la placa', '⚠️');
+        return;
+      }
+      const btn = document.getElementById('ig-vid-play-btn');
+      if (!s.videoEl.paused) {
+        stopAllVideoPlayback();
+        drawCanvas();
+        return;
+      }
+
+      const graph = ensureVideoAudioGraph(s);
+      if (graph && graph.ctx.state === 'suspended') {
+        try { await graph.ctx.resume(); } catch (e) {}
+      }
+
+      if (s.videoEl.currentTime < s.videoStart || s.videoEl.currentTime >= s.videoEnd - 0.1) {
+        s.videoEl.currentTime = s.videoStart;
+      }
+
+      try {
+        await s.videoEl.play();
+      } catch (e) {
+        showToast('El navegador bloqueó la reproducción automática. Tocá de nuevo.', '⚠️');
+        return;
+      }
+
+      if (btn) btn.textContent = '⏸ Pausar';
+
+      const tick = () => {
+        if (!s.videoEl || s.videoEl.paused || s !== cur() || vidRuntime.recording) {
+          if (!vidRuntime.recording) stopAllVideoPlayback();
+          return;
+        }
+        const t = s.videoEl.currentTime;
+        if (t >= s.videoEnd) {
+          s.videoEl.pause();
+          s.videoEl.currentTime = s.videoStart;
+          stopAllVideoPlayback();
+          updateVideoPlayheadUI(s);
+          drawCanvas();
+          return;
+        }
+        const f = computeVideoFadeFactor(s, t);
+        applySlideVideoGain(s, f);
+        updateVideoPlayheadUI(s);
+        drawCanvas(studio.safe, { activeVideoFade: f });
+        vidRuntime.rafId = requestAnimationFrame(tick);
+      };
+      vidRuntime.rafId = requestAnimationFrame(tick);
+    };
 
     const studio = { fmt: '4:5', safe: false, slides: [makeSlide()], idx: 0 };
     function cur() { return studio.slides[studio.idx]; }
@@ -2562,6 +2982,7 @@
     }
 
     function syncSlideUI() {
+      if (!vidRuntime.recording) stopAllVideoPlayback();
       const s = cur();
       ensureVitrinaDefaults(s);
       document.getElementById('ig-tpl').value = s.tpl;
@@ -2593,6 +3014,7 @@
       document.getElementById('ig-bg-clear').classList.toggle('hidden', !s.bgImg);
       document.getElementById('ig-gamelogo-clear').classList.toggle('hidden', !s.gameLogo);
       renderVitrinaControls();
+      syncVideoControlsUI();
       updateTaintedBanner();
       renderSlidesStrip();
       renderStamps();
@@ -2609,7 +3031,7 @@
       document.getElementById('slide-counter').textContent = `Placa ${studio.idx + 1} de ${studio.slides.length}`;
       document.getElementById('slides-strip').innerHTML = studio.slides.map((sl, i) => `
         <button onclick="studio.idx=${i}; syncSlideUI();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border max-w-[185px] truncate ${i===studio.idx?'bg-soul/20 border-soul text-white':'bg-abyss border-metal text-slate-400'}">
-          <span class="text-soul mr-1">#${i+1}</span>${sl.tpl==='vitrina' ? '🎮 ' : ''}${escHtml(sl.title || sl.badge)}
+          <span class="text-soul mr-1">#${i+1}</span>${sl.tpl==='vitrina' ? '🎮 ' : (sl.tpl==='video' ? '🎬 ' : '')}${escHtml(sl.title || sl.badge)}
         </button>`).join('');
     }
 
@@ -2644,15 +3066,59 @@
       studio.idx = studio.slides.length - 1;
       syncSlideUI();
     };
+    window.addVideoSlide = () => {
+      const prev = cur();
+      const sl = makeSlide({
+        tpl: 'video',
+        badge: 'TRÁILER OFICIAL',
+        title: prev?.title || 'Tráiler Destacado',
+        sub: 'Mirá el adelanto oficial con sonido.',
+        date: prev?.date || '',
+        tags: prev?.tags || 'PC, PS5, Switch, Xbox',
+        stamp: ''
+      });
+      studio.slides.push(sl);
+      studio.idx = studio.slides.length - 1;
+      syncSlideUI();
+      showToast('Placa de Video agregada. Subí tu .mp4 en 1. Contenido', '🎬');
+    };
     window.duplicateSlide = () => {
+      stopAllVideoPlayback();
       const s = cur();
-      const copy = { ...s, vitrinaItems: (s.vitrinaItems || []).map(it => ({ ...it })) };
+      const copy = {
+        ...s,
+        vitrinaItems: (s.vitrinaItems || []).map(it => ({ ...it })),
+        videoEl: null,
+        videoAudioGraph: null
+      };
+      if (s.videoUrl) {
+        const v2 = document.createElement('video');
+        v2.playsInline = true;
+        v2.preload = 'auto';
+        v2.src = s.videoUrl;
+        v2.onloadedmetadata = () => { v2.currentTime = s.videoStart || 0; };
+        v2.onseeked = () => { if (copy === cur()) drawCanvas(); };
+        copy.videoEl = v2;
+      }
       studio.slides.splice(studio.idx + 1, 0, copy);
       studio.idx++;
       syncSlideUI();
     };
-    window.moveSlide = (d) => { const n = studio.idx + d; if (n < 0 || n >= studio.slides.length) return; const [m] = studio.slides.splice(studio.idx, 1); studio.slides.splice(n, 0, m); studio.idx = n; syncSlideUI(); };
-    window.deleteSlide = () => { if (studio.slides.length <= 1) return; studio.slides.splice(studio.idx, 1); studio.idx = Math.max(0, studio.idx - 1); syncSlideUI(); };
+    window.moveSlide = (d) => { if (vidRuntime.recording) return; const n = studio.idx + d; if (n < 0 || n >= studio.slides.length) return; const [m] = studio.slides.splice(studio.idx, 1); studio.slides.splice(n, 0, m); studio.idx = n; syncSlideUI(); };
+    window.deleteSlide = () => {
+      if (vidRuntime.recording || studio.slides.length <= 1) return;
+      stopAllVideoPlayback();
+      const removed = studio.slides[studio.idx];
+      if (removed?.videoAudioGraph?.ctx) {
+        try { removed.videoAudioGraph.ctx.close(); } catch (e) {}
+      }
+      studio.slides.splice(studio.idx, 1);
+      if (removed?.videoUrl && !studio.slides.some(sl => sl.videoUrl === removed.videoUrl)) {
+        URL.revokeObjectURL(removed.videoUrl);
+      }
+      studio.idx = Math.max(0, studio.idx - 1);
+      syncSlideUI();
+    };
     window.addCtaSlide = () => {
       studio.slides.push(makeSlide({
         tpl: 'cta', badge: 'COMUNIDAD', title: '¿Cuál vas a jugar?',
@@ -3219,6 +3685,14 @@
         // Estrella sólida de reseña
         ctx.font = '900 20px Inter, sans-serif';
         ctx.fillText('★', x, y + 7);
+      } else if (tpl === 'video') {
+        // Botón play en marco de cine
+        roundRect(ctx, x - 1, y - 8, 21, 16, 4);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x + 7, y - 4); ctx.lineTo(x + 14, y); ctx.lineTo(x + 7, y + 4);
+        ctx.closePath();
+        ctx.fill();
       } else if (tpl === 'vitrina') {
         // Grilla 2x2
         ctx.fillRect(x + 1, y - 7, 6.5, 6.5);
@@ -3306,7 +3780,151 @@
       ctx.restore();
     }
 
-    function drawCanvas(includeSafe = studio.safe) {
+    function drawVideoFrameCover(ctx, videoEl, x, y, w, h, r, zoomPct = 100, panxPct = 0, panyPct = 0, mode = 'cover') {
+      const vw = videoEl.videoWidth || 16;
+      const vh = videoEl.videoHeight || 9;
+      ctx.save();
+      if (r > 0) {
+        roundRect(ctx, x, y, w, h, r);
+        ctx.clip();
+      }
+      const baseSc = mode === 'contain' ? Math.min(w / vw, h / vh) : Math.max(w / vw, h / vh);
+      const sc = baseSc * (zoomPct / 100);
+      const dw = vw * sc, dh = vh * sc;
+      const dx = x + (w - dw) / 2 + (panxPct / 100) * w * 0.4;
+      const dy = y + (h - dh) / 2 + (panyPct / 100) * h * 0.4;
+      ctx.drawImage(videoEl, dx, dy, dw, dh);
+      ctx.restore();
+    }
+
+    function drawVideoCinemaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, titleCol, subCol, tags, opts = {}) {
+      const transparentCutout = !!opts.transparentCutout;
+      const fadeFactor = typeof opts.activeVideoFade === 'number' ? opts.activeVideoFade : 1;
+      const hasReadyVideo = !!(s.videoEl && s.videoEl.readyState >= 2 && s.videoEl.videoWidth > 0);
+
+      // Bloque superior: fecha + título compacto
+      let y = topY + (s.badge ? 66 : 12);
+      const hSize = Math.min(58, Math.max(36, Math.round(stPrefs.tsize * 0.78)));
+      ctx.save();
+      ctx.textAlign = 'left';
+      if (s.date) {
+        ctx.font = '700 20px Inter, sans-serif';
+        ctx.fillStyle = c1;
+        ctx.fillText(s.date.toUpperCase(), mx, y + 18);
+        y += 30;
+      }
+      ctx.font = `900 ${hSize}px "${stPrefs.font}", Inter, sans-serif`;
+      const tLines = wrapLines(ctx, s.title || 'Tráiler Oficial', maxW).slice(0, 2);
+      ctx.fillStyle = titleCol;
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 14;
+      tLines.forEach(l => { y += hSize * 1.08; ctx.fillText(l, mx, y); });
+      ctx.shadowBlur = 0;
+      ctx.restore();
+
+      // Cálculo de bloque inferior (subtítulo + postText + tags)
+      ctx.save();
+      ctx.font = '500 26px Inter, sans-serif';
+      const sLines = s.sub ? wrapLines(ctx, s.sub, maxW).slice(0, 2) : [];
+      ctx.restore();
+      const vPostLines = getPlatePostLines(ctx, s, maxW);
+
+      const bottomNeed = (sLines.length ? sLines.length * 34 + 16 : 0)
+        + (vPostLines.length ? vPostLines.length * 26 + 10 : 0)
+        + (tags.length ? 54 : 0) + 18;
+
+      const slotTop = y + 26;
+      const slotMaxH = Math.max(280, (footY - 52 - bottomNeed) - slotTop);
+      const slotW = maxW;
+      const slotH = Math.min(slotMaxH, Math.round(slotW * 9 / 16));
+      const vx = mx;
+      const vy = slotTop + Math.max(0, Math.round((slotMaxH - slotH) / 2));
+
+      // Área del reproductor 16:9
+      if (transparentCutout) {
+        ctx.save();
+        roundRect(ctx, vx, vy, slotW, slotH, 20);
+        ctx.clip();
+        ctx.clearRect(vx, vy, slotW, slotH);
+        ctx.restore();
+      } else {
+        ctx.save();
+        ctx.fillStyle = '#05070a';
+        roundRect(ctx, vx, vy, slotW, slotH, 20);
+        ctx.fill();
+        ctx.restore();
+
+        if (hasReadyVideo) {
+          drawVideoFrameCover(ctx, s.videoEl, vx, vy, slotW, slotH, 20, s.zoom || 100, s.panx || 0, s.pany || 0, 'contain');
+          if (fadeFactor < 0.999) {
+            ctx.save();
+            roundRect(ctx, vx, vy, slotW, slotH, 20);
+            ctx.clip();
+            ctx.fillStyle = `rgba(5,7,10,${(1 - fadeFactor).toFixed(3)})`;
+            ctx.fillRect(vx, vy, slotW, slotH);
+            ctx.restore();
+          }
+        } else {
+          ctx.save();
+          const pg = ctx.createLinearGradient(vx, vy, vx + slotW, vy + slotH);
+          pg.addColorStop(0, '#0a1220');
+          pg.addColorStop(1, '#180d28');
+          ctx.fillStyle = pg;
+          roundRect(ctx, vx, vy, slotW, slotH, 20);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(vx + slotW / 2, vy + slotH / 2 - 14, 46, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(5,7,10,0.75)';
+          ctx.fill();
+          ctx.strokeStyle = c1; ctx.lineWidth = 3; ctx.stroke();
+          ctx.fillStyle = c1;
+          ctx.beginPath();
+          ctx.moveTo(vx + slotW / 2 - 12, vy + slotH / 2 - 32);
+          ctx.lineTo(vx + slotW / 2 + 22, vy + slotH / 2 - 14);
+          ctx.lineTo(vx + slotW / 2 - 12, vy + slotH / 2 + 4);
+          ctx.closePath(); ctx.fill();
+          ctx.font = '700 22px Inter, sans-serif';
+          ctx.fillStyle = '#cbd5e1';
+          ctx.textAlign = 'center';
+          ctx.fillText('SUBÍ UN VIDEO (.MP4) EN 1. CONTENIDO', vx + slotW / 2, vy + slotH / 2 + 66);
+          ctx.restore();
+        }
+      }
+
+      // Marco neón alrededor del reproductor 16:9
+      ctx.save();
+      const vg = ctx.createLinearGradient(vx, vy, vx + slotW, vy + slotH);
+      vg.addColorStop(0, c1); vg.addColorStop(1, c2);
+      ctx.strokeStyle = vg;
+      ctx.lineWidth = 3.5;
+      if (stPrefs.glow > 0) { ctx.shadowColor = c1; ctx.shadowBlur = (stPrefs.glow / 100) * 20; }
+      roundRect(ctx, vx, vy, slotW, slotH, 20);
+      ctx.stroke();
+      ctx.restore();
+
+      // Textos debajo del reproductor
+      let by = vy + slotH + 26;
+      ctx.save();
+      ctx.textAlign = 'left';
+      if (sLines.length) {
+        ctx.font = '500 26px Inter, sans-serif';
+        ctx.fillStyle = subCol;
+        sLines.forEach(l => { by += 32; ctx.fillText(l, mx, by, maxW); });
+      }
+      if (vPostLines.length) {
+        by += 10;
+        ctx.font = '600 20px Inter, sans-serif';
+        ctx.fillStyle = c1;
+        vPostLines.forEach(pl => { by += 26; ctx.fillText(pl, mx, by, maxW); });
+      }
+      ctx.restore();
+
+      if (tags.length) {
+        drawTagPills(ctx, tags, Math.min(footY - 94, by + 20), w, mx, 'left');
+      }
+    }
+
+    function drawCanvas(includeSafe = studio.safe, opts = {}) {
       const canvas = document.getElementById('ig-canvas'); if (!canvas) return;
       const w = 1080, h = studio.fmt === '1:1' ? 1080 : (studio.fmt === '9:16' ? 1920 : 1350);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -3316,6 +3934,10 @@
       const s = cur();
       const isRumor = (s.badge + s.stamp).toUpperCase().includes('RUMOR');
       const anivTheme = (s.tpl === 'aniversario' && ANIV_THEMES[s.anivStyle || 'gold']) ? ANIV_THEMES[s.anivStyle || 'gold'] : null;
+      const transparentCutout = !!opts.transparentCutout;
+      const fadeFactor = typeof opts.activeVideoFade === 'number' ? opts.activeVideoFade : 1;
+      const isVideoFull = s.tpl === 'video' && (s.videoLayout || 'cinema') === 'full';
+      const hasReadyVideo = !!(s.tpl === 'video' && s.videoEl && s.videoEl.readyState >= 2 && s.videoEl.videoWidth > 0);
 
       const c1 = anivTheme ? anivTheme.c1 : (isRumor ? '#f59e0b' : stPrefs.acc);
       const c2 = anivTheme ? anivTheme.c2 : (stPrefs.acc2 || '#9d4edd');
@@ -3324,31 +3946,57 @@
       const bgCol = anivTheme ? anivTheme.bg : stPrefs.bg;
       const darkRgb = anivTheme ? anivTheme.darkRgb : '5,7,10';
 
-      ctx.fillStyle = bgCol;
-      ctx.fillRect(0, 0, w, h);
+      ctx.clearRect(0, 0, w, h);
 
-      if (s.bgImg) {
-        ctx.save();
-        if (s.blur > 0) ctx.filter = `blur(${s.blur}px)`;
-        const sc = Math.max(w / s.bgImg.width, h / s.bgImg.height) * (s.zoom / 100);
-        const dw = s.bgImg.width * sc, dh = s.bgImg.height * sc;
-        ctx.drawImage(s.bgImg, (w - dw) / 2 + (s.panx / 100) * w * 0.4, (h - dh) / 2 + (s.pany / 100) * h * 0.4, dw, dh);
-        ctx.restore();
-      }
-
-      const da = s.dark / 100;
-      const ov = ctx.createLinearGradient(0, 0, 0, h);
-      if (s.tpl === 'portada' || s.tpl === 'cta' || s.tpl === 'vitrina') {
-        ov.addColorStop(0, `rgba(${darkRgb},${Math.min(0.92, da + 0.1)})`);
-        ov.addColorStop(0.5, `rgba(${darkRgb},${Math.min(0.88, da + 0.05)})`);
-        ov.addColorStop(1, `rgba(${darkRgb},0.97)`);
+      if (transparentCutout && isVideoFull) {
+        const ovFull = ctx.createLinearGradient(0, h * 0.55, 0, h);
+        ovFull.addColorStop(0, 'rgba(5,7,10,0)');
+        ovFull.addColorStop(0.55, 'rgba(5,7,10,0.45)');
+        ovFull.addColorStop(1, 'rgba(5,7,10,0.92)');
+        ctx.fillStyle = ovFull;
+        ctx.fillRect(0, 0, w, h);
       } else {
-        ov.addColorStop(0, `rgba(${darkRgb},${da * 0.45})`);
-        ov.addColorStop(0.45, `rgba(${darkRgb},${da * 0.3})`);
-        ov.addColorStop(0.75, `rgba(${darkRgb},${Math.min(0.95, da + 0.15)})`);
-        ov.addColorStop(1, `rgba(${darkRgb},0.98)`);
+        ctx.fillStyle = bgCol;
+        ctx.fillRect(0, 0, w, h);
+
+        if (isVideoFull && hasReadyVideo) {
+          ctx.save();
+          if (s.blur > 0) ctx.filter = `blur(${s.blur}px)`;
+          drawVideoFrameCover(ctx, s.videoEl, 0, 0, w, h, 0, s.zoom || 100, s.panx || 0, s.pany || 0, 'cover');
+          ctx.restore();
+          if (fadeFactor < 0.999) {
+            ctx.fillStyle = `rgba(${darkRgb},${(1 - fadeFactor).toFixed(3)})`;
+            ctx.fillRect(0, 0, w, h);
+          }
+        } else if (s.tpl === 'video' && (s.videoLayout || 'cinema') === 'cinema' && hasReadyVideo && s.videoBlurBg !== false && !transparentCutout) {
+          ctx.save();
+          ctx.filter = 'blur(26px)';
+          ctx.globalAlpha = 0.52 * fadeFactor;
+          drawVideoFrameCover(ctx, s.videoEl, 0, 0, w, h, 0, 115, 0, 0, 'cover');
+          ctx.restore();
+        } else if (s.bgImg) {
+          ctx.save();
+          if (s.blur > 0) ctx.filter = `blur(${s.blur}px)`;
+          const sc = Math.max(w / s.bgImg.width, h / s.bgImg.height) * (s.zoom / 100);
+          const dw = s.bgImg.width * sc, dh = s.bgImg.height * sc;
+          ctx.drawImage(s.bgImg, (w - dw) / 2 + (s.panx / 100) * w * 0.4, (h - dh) / 2 + (s.pany / 100) * h * 0.4, dw, dh);
+          ctx.restore();
+        }
+
+        const da = s.dark / 100;
+        const ov = ctx.createLinearGradient(0, 0, 0, h);
+        if (s.tpl === 'portada' || s.tpl === 'cta' || s.tpl === 'vitrina' || (s.tpl === 'video' && !isVideoFull)) {
+          ov.addColorStop(0, `rgba(${darkRgb},${Math.min(0.92, da + 0.1)})`);
+          ov.addColorStop(0.5, `rgba(${darkRgb},${Math.min(0.88, da + 0.05)})`);
+          ov.addColorStop(1, `rgba(${darkRgb},0.97)`);
+        } else {
+          ov.addColorStop(0, `rgba(${darkRgb},${da * 0.45})`);
+          ov.addColorStop(0.45, `rgba(${darkRgb},${da * 0.3})`);
+          ov.addColorStop(0.75, `rgba(${darkRgb},${Math.min(0.95, da + 0.15)})`);
+          ov.addColorStop(1, `rgba(${darkRgb},0.98)`);
+        }
+        ctx.fillStyle = ov; ctx.fillRect(0, 0, w, h);
       }
-      ctx.fillStyle = ov; ctx.fillRect(0, 0, w, h);
 
       if (stPrefs.scan) {
         ctx.strokeStyle = 'rgba(255,255,255,0.035)'; ctx.lineWidth = 1;
@@ -3490,7 +4138,9 @@
       }
 
       // ==================== LAYOUTS EDITORIALES ====================
-      if (s.tpl === 'vitrina') {
+      if (s.tpl === 'video' && !isVideoFull) {
+        drawVideoCinemaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, titleCol, subCol, tags, opts);
+      } else if (s.tpl === 'vitrina') {
         drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2);
       } else if (s.tpl === 'portada') {
         const tSize = Math.min(106, Math.round(stPrefs.tsize * 1.2));
@@ -3793,6 +4443,186 @@
       });
     }
 
+    function pickBestVideoMime() {
+      if (typeof MediaRecorder === 'undefined') return null;
+      const candidates = [
+        { mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4' },
+        { mime: 'video/mp4;codecs=avc1,mp4a.40.2', ext: 'mp4' },
+        { mime: 'video/mp4', ext: 'mp4' },
+        { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' },
+        { mime: 'video/webm;codecs=vp8,opus', ext: 'webm' },
+        { mime: 'video/webm', ext: 'webm' }
+      ];
+      for (const c of candidates) {
+        try {
+          if (MediaRecorder.isTypeSupported(c.mime)) return c;
+        } catch (e) {}
+      }
+      return { mime: '', ext: 'webm' };
+    }
+
+    window.exportTransparentFramePNG = async () => {
+      const s = cur();
+      if (s.tpl !== 'video') return;
+      stopAllVideoPlayback();
+      drawCanvas(false, { transparentCutout: true });
+      try {
+        const blob = await canvasToBlobAsync(document.getElementById('ig-canvas'));
+        triggerDownloadBlob(blob, `pixel-vessel-marco-${String(studio.idx + 1).padStart(2, '0')}.png`);
+        showToast('Marco transparente PNG descargado (listo para CapCut/Edits)', '🖼️');
+      } catch (e) {
+        showToast('No se pudo exportar el marco transparente', '⚠️');
+      } finally {
+        drawCanvas(studio.safe);
+      }
+    };
+
+    window.cancelVideoExport = () => {
+      if (!vidRuntime.recording) return;
+      vidRuntime.cancelled = true;
+      try {
+        if (vidRuntime.recorder && vidRuntime.recorder.state !== 'inactive') {
+          vidRuntime.recorder.stop();
+        }
+      } catch (e) {}
+    };
+
+    window.exportCurrentVideo = async () => {
+      if (vidRuntime.recording) return;
+      const s = cur();
+      if (s.tpl !== 'video' || !s.videoEl || !s.videoDuration) {
+        showToast('Subí primero un video en 1. Contenido', '⚠️');
+        return;
+      }
+      const mimeInfo = pickBestVideoMime();
+      if (!mimeInfo) {
+        showToast('Tu navegador no soporta grabación de video. Usá 🖼️ Marco Transparente (.PNG).', '⚠️');
+        return;
+      }
+
+      stopAllVideoPlayback();
+      const canvas = document.getElementById('ig-canvas');
+      if (!canvas.captureStream) {
+        showToast('Tu navegador no soporta captura de lienzo. Usá 🖼️ Marco Transparente (.PNG).', '⚠️');
+        return;
+      }
+
+      const start = Math.max(0, Number(s.videoStart) || 0);
+      const end = Math.min(s.videoDuration, Number(s.videoEnd) || s.videoDuration);
+      const clipDur = Math.max(0.5, end - start);
+
+      const btn = document.getElementById('btn-export-video');
+      const progWrap = document.getElementById('ig-vid-progress-wrap');
+      const progLbl = document.getElementById('ig-vid-progress-lbl');
+      const progBar = document.getElementById('ig-vid-progress-bar');
+
+      vidRuntime.recording = true;
+      vidRuntime.cancelled = false;
+      btn.disabled = true;
+      btn.textContent = '⏳ Grabando video...';
+      progWrap.classList.remove('hidden');
+      progBar.style.width = '0%';
+      progLbl.textContent = `Preparando tramo (${fmtSec(clipDur)})...`;
+
+      try {
+        const graph = ensureVideoAudioGraph(s);
+        if (graph && graph.ctx.state === 'suspended') {
+          await graph.ctx.resume();
+        }
+
+        await new Promise((resolve) => {
+          const onSeek = () => { s.videoEl.removeEventListener('seeked', onSeek); resolve(); };
+          s.videoEl.addEventListener('seeked', onSeek);
+          s.videoEl.currentTime = start;
+          setTimeout(resolve, 600);
+        });
+
+        const f0 = computeVideoFadeFactor(s, start);
+        applySlideVideoGain(s, f0);
+        drawCanvas(false, { activeVideoFade: f0 });
+
+        const canvasStream = canvas.captureStream(30);
+        const tracks = [...canvasStream.getVideoTracks()];
+        if (graph && !s.videoMuted && graph.dest?.stream) {
+          tracks.push(...graph.dest.stream.getAudioTracks());
+        }
+        const combined = new MediaStream(tracks);
+
+        const recOpts = { videoBitsPerSecond: 6_000_000 };
+        if (mimeInfo.mime) recOpts.mimeType = mimeInfo.mime;
+        const recorder = new MediaRecorder(combined, recOpts);
+        vidRuntime.recorder = recorder;
+
+        const chunks = [];
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+        };
+
+        const donePromise = new Promise((resolve) => {
+          recorder.onstop = () => resolve();
+        });
+
+        recorder.start(250);
+        await s.videoEl.play();
+
+        const loop = () => {
+          if (!vidRuntime.recording || vidRuntime.cancelled) return;
+          const t = s.videoEl.currentTime;
+          const pct = Math.max(0, Math.min(100, ((t - start) / clipDur) * 100));
+          progBar.style.width = `${pct.toFixed(1)}%`;
+          progLbl.textContent = `Grabando con degradado... ${Math.round(pct)}% (${fmtSec(Math.max(0, t - start))} / ${fmtSec(clipDur)})`;
+
+          const f = computeVideoFadeFactor(s, t);
+          applySlideVideoGain(s, f);
+          drawCanvas(false, { activeVideoFade: f });
+
+          if (t >= end || s.videoEl.ended) {
+            s.videoEl.pause();
+            applySlideVideoGain(s, 0);
+            drawCanvas(false, { activeVideoFade: 0 });
+            if (recorder.state !== 'inactive') recorder.stop();
+            return;
+          }
+          vidRuntime.rafId = requestAnimationFrame(loop);
+        };
+        vidRuntime.rafId = requestAnimationFrame(loop);
+
+        await donePromise;
+        s.videoEl.pause();
+        if (vidRuntime.rafId) {
+          cancelAnimationFrame(vidRuntime.rafId);
+          vidRuntime.rafId = null;
+        }
+        canvasStream.getTracks().forEach(tr => tr.stop());
+
+        if (vidRuntime.cancelled) {
+          showToast('Exportación de video cancelada', 'ℹ️');
+        } else if (chunks.length) {
+          const outBlob = new Blob(chunks, { type: mimeInfo.mime || `video/${mimeInfo.ext}` });
+          const fname = `pixel-vessel-video-${String(studio.idx + 1).padStart(2, '0')}.${mimeInfo.ext}`;
+          triggerDownloadBlob(outBlob, fname);
+          if (mimeInfo.ext === 'webm') {
+            showToast('Video .WEBM descargado (si IG pide MP4, convertilo o usá 🖼️ Marco Transparente)', '🎬');
+          } else {
+            showToast(`Video .MP4 descargado (${fmtSec(clipDur)} con degradados)`, '🎬');
+          }
+        } else {
+          showToast('No se capturaron datos de video. Probá 🖼️ Marco Transparente (.PNG).', '⚠️');
+        }
+      } catch (err) {
+        showToast('No se pudo grabar el video en este navegador. Usá 🖼️ Marco Transparente (.PNG).', '⚠️');
+      } finally {
+        vidRuntime.recording = false;
+        vidRuntime.cancelled = false;
+        vidRuntime.recorder = null;
+        btn.disabled = false;
+        btn.textContent = '🎬 Exportar Video (marco + audio)';
+        progWrap.classList.add('hidden');
+        if (s.videoEl) s.videoEl.currentTime = start;
+        drawCanvas(studio.safe);
+      }
+    };
+
     window.exportCurrentPNG = async () => {
       drawCanvas(false);
       try {
@@ -3816,16 +4646,20 @@
       btn.disabled = true;
       btn.textContent = '⏳ Generando .ZIP...';
 
+      stopAllVideoPlayback();
       const prevIdx = studio.idx;
       const zip = new JSZip();
       const failedSlides = [];
+      const videoSlides = [];
 
       for (let i = 0; i < studio.slides.length; i++) {
         studio.idx = i;
-        drawCanvas(false);
+        const isVid = studio.slides[i].tpl === 'video';
+        if (isVid) videoSlides.push(i + 1);
+        drawCanvas(false, isVid && !studio.slides[i].videoEl ? { transparentCutout: true } : {});
         try {
           const blob = await canvasToBlobAsync(document.getElementById('ig-canvas'));
-          zip.file(`pixel-vessel-${String(i + 1).padStart(2, '0')}.png`, blob);
+          zip.file(`pixel-vessel-${String(i + 1).padStart(2, '0')}${isVid ? '-portada' : ''}.png`, blob);
         } catch (err) {
           failedSlides.push(i + 1);
         }
@@ -3846,6 +4680,8 @@
         triggerDownloadBlob(zipBlob, 'pixel-vessel-carrusel.zip');
         if (failedSlides.length > 0) {
           showToast(`ZIP listo, pero fallaron las placas #${failedSlides.join(', #')} por CORS.`, '⚠️');
+        } else if (videoSlides.length > 0) {
+          showToast(`ZIP descargado. Exportá el video animado de la placa #${videoSlides.join(', #')} con 🎬 Exportar Video.`, '📦');
         } else {
           showToast(`Carrusel completo descargado (${studio.slides.length} placas en .ZIP)`, '📦');
         }
@@ -3890,7 +4726,8 @@
         aniversario: ['#AniversarioGamer', '#HistoriaDeLosVideojuegos'],
         portada: ['#RadarSemanal', '#Lanzamientos'],
         cta: ['#ComunidadGamer', '#IndieGames'],
-        vitrina: ['#EventosGaming', '#Showcase', '#AnunciosGamer']
+        vitrina: ['#EventosGaming', '#Showcase', '#AnunciosGamer'],
+        video: ['#Trailer', '#Gameplay', '#GamingTrailer']
       };
       (tplMap[s.tpl] || ['#Lanzamientos']).forEach(h => set.add(h));
       if ((s.badge + s.stamp).toUpperCase().includes('RUMOR')) set.add('#RumoresGaming');
@@ -4033,11 +4870,71 @@
           const active = b.dataset.aniv === (s.anivStyle || 'gold');
           b.className = `aniv-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border ${active ? 'bg-amber-400/20 border-amber-400 text-amber-200' : 'bg-slatecard border-metal text-slate-400 hover:text-white'}`;
         });
+        if (s.tpl !== 'video') stopAllVideoPlayback();
         renderVitrinaControls();
+        syncVideoControlsUI();
         renderSlidesStrip();
         updateTaintedBanner();
         drawCanvas();
         if (!s.captionManual) buildCaption(false);
+      });
+
+      // Listeners controles de Video / Tráiler
+      document.getElementById('ig-video-file').addEventListener('change', e => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        loadVideoFileToSlide(cur(), f);
+        e.target.value = '';
+      });
+      document.getElementById('ig-vid-scrub').addEventListener('input', e => {
+        const s = cur();
+        if (!s.videoEl) return;
+        stopAllVideoPlayback();
+        const t = Math.max(0, Math.min(s.videoDuration, Number(e.target.value) || 0));
+        s.videoEl.currentTime = t;
+        updateVideoPlayheadUI(s);
+      });
+      document.getElementById('ig-vid-start').addEventListener('input', e => {
+        const s = cur();
+        if (!s.videoEl) return;
+        stopAllVideoPlayback();
+        let val = Number(e.target.value) || 0;
+        val = Math.max(0, Math.min(val, Math.max(0, s.videoEnd - 0.5)));
+        s.videoStart = Math.round(val * 10) / 10;
+        s.videoEl.currentTime = s.videoStart;
+        syncVideoControlsUI();
+      });
+      document.getElementById('ig-vid-end').addEventListener('input', e => {
+        const s = cur();
+        if (!s.videoEl) return;
+        stopAllVideoPlayback();
+        let val = Number(e.target.value) || 0;
+        val = Math.min(s.videoDuration, Math.max(val, s.videoStart + 0.5));
+        s.videoEnd = Math.round(val * 10) / 10;
+        s.videoEl.currentTime = s.videoEnd;
+        syncVideoControlsUI();
+      });
+      document.getElementById('ig-vid-fi').addEventListener('input', e => {
+        cur().videoFadeIn = Number(e.target.value) || 0;
+        document.getElementById('v-vid-fi').textContent = `${cur().videoFadeIn.toFixed(2).replace(/\.00$/, '.0')}s`;
+      });
+      document.getElementById('ig-vid-fo').addEventListener('input', e => {
+        cur().videoFadeOut = Number(e.target.value) || 0;
+        document.getElementById('v-vid-fo').textContent = `${cur().videoFadeOut.toFixed(2).replace(/\.00$/, '.0')}s`;
+      });
+      document.getElementById('ig-vid-audiofade').addEventListener('change', e => { cur().videoAudioFade = e.target.checked; });
+      document.getElementById('ig-vid-muted').addEventListener('change', e => {
+        cur().videoMuted = e.target.checked;
+        applySlideVideoGain(cur(), 1);
+      });
+      document.getElementById('ig-vid-blurbg').addEventListener('change', e => {
+        cur().videoBlurBg = e.target.checked;
+        drawCanvas();
+      });
+      document.getElementById('ig-vid-vol').addEventListener('input', e => {
+        cur().videoVolume = Number(e.target.value) || 0;
+        document.getElementById('v-vid-vol').textContent = `${cur().videoVolume}%`;
+        applySlideVideoGain(cur(), 1);
       });
       document.querySelectorAll('.aniv-btn').forEach(b => b.addEventListener('click', () => {
         cur().anivStyle = b.dataset.aniv;
