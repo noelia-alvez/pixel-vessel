@@ -1,7 +1,40 @@
 {
-  "actualizado": "09/12/2026 08:25 (UY)",
+  "actualizado": "09/12/2026 09:50 (UY)",
   "modelo": "Curado en Gemini",
   "lanzamientos": [
+    {
+      "titulo": "Riders Republic (Switch 2)",
+      "fecha": "9 dic",
+      "fecha_iso": "2026-12-09",
+      "categoria": "hoy",
+      "plataformas": [
+        "Switch 2"
+      ],
+      "genero": "Deportes extremos / Multijugador",
+      "indie": false,
+      "relevancia": 93,
+      "destacado": true,
+      "resumen": "El juego multijugador de deportes extremos de Ubisoft debuta hoy en Nintendo Switch 2 con ciclismo, esquí, wingsuit y skate.",
+      "urlTienda": "https://news.instant-gaming.com/en/articles/23386-new-releases-for-the-week-of-december-7-13-2026"
+    },
+    {
+      "titulo": "Ninja Baseball League-Man: Bases Loaded",
+      "fecha": "9 dic",
+      "fecha_iso": "2026-12-09",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox",
+        "Switch 2"
+      ],
+      "genero": "Beat 'em up / Arcade HD",
+      "indie": false,
+      "relevancia": 91,
+      "destacado": true,
+      "resumen": "Regreso en HD del clásico beat 'em up arcade de los 90 de Irem con nuevos personajes, niveles, música y cooperativo para 4 jugadores.",
+      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/"
+    },
     {
       "titulo": "There Are No Ghosts at the Grand",
       "fecha": "9 dic",
@@ -11,12 +44,29 @@
         "PC",
         "Xbox"
       ],
-      "genero": "Aventura narrativa / Misterio / Indie",
+      "genero": "Aventura musical / Lovecraftiano / Indie",
       "indie": true,
       "relevancia": 90,
       "destacado": true,
-      "resumen": "Aventura narrativa de misterio que llega hoy en Game Preview y Día 1 a Game Pass.",
+      "resumen": "Aventura musical y lovecraftiana donde restaurás un hotel inglés de día y enfrentás fantasmas de noche. Día 1 en Game Pass (Game Preview).",
       "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/"
+    },
+    {
+      "titulo": "Robert on Earth",
+      "fecha": "9 dic",
+      "fecha_iso": "2026-12-09",
+      "categoria": "hoy",
+      "plataformas": [
+        "PS5",
+        "Xbox",
+        "Switch"
+      ],
+      "genero": "Farming RPG / Simulación / Indie",
+      "indie": true,
+      "relevancia": 86,
+      "destacado": true,
+      "resumen": "RPG cozy de granja y exploración en un mundo postapocalíptico con aliados robots y refugio personalizable.",
+      "urlTienda": "https://www.gamespress.com/en-US/Robert-on-Earth-Arrives-on-PlayStation-5-Xbox-and-Nintendo-Switch-Toda"
     },
     {
       "titulo": "Wish Upon A Llama",
@@ -53,6 +103,21 @@
       "urlTienda": "https://www.gamespot.com/articles/the-biggest-new-game-releases-of-december-2026/"
     },
     {
+      "titulo": "Parcel Simulator",
+      "fecha": "9 dic",
+      "fecha_iso": "2026-12-09",
+      "categoria": "hoy",
+      "plataformas": [
+        "Xbox"
+      ],
+      "genero": "Simulación / Gestión / Indie",
+      "indie": true,
+      "relevancia": 80,
+      "destacado": false,
+      "resumen": "Simulador de logística e inspección de paquetes que se estrena hoy en consolas Xbox.",
+      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/"
+    },
+    {
       "titulo": "Mad Games Tycoon 2",
       "fecha": "9 dic",
       "fecha_iso": "2026-12-09",
@@ -64,7 +129,7 @@
       "indie": true,
       "relevancia": 79,
       "destacado": false,
-      "resumen": "El popular simulador de gestión de estudios de videojuegos debuta hoy en consolas Xbox.",
+      "resumen": "El popular simulador de gestión de estudios de videojuegos debuta hoy en Xbox con Smart Delivery y Play Anywhere.",
       "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/"
     },
     {
@@ -77,10 +142,25 @@
       ],
       "genero": "Terror / Supervivencia 2D / Indie",
       "indie": true,
+      "relevancia": 76,
+      "destacado": false,
+      "resumen": "Aventura lateral de terror y supervivencia en pixel art clásico con retratos dibujados a mano.",
+      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/"
+    },
+    {
+      "titulo": "How to Hunt",
+      "fecha": "9 dic",
+      "fecha_iso": "2026-12-09",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Shooter cooperativo / Comedia / Indie",
+      "indie": true,
       "relevancia": 75,
       "destacado": false,
-      "resumen": "Juego indie de terror y supervivencia en 2D pixel art ambientado en un bosque maldito.",
-      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/"
+      "resumen": "Shooter cooperativo online de acción y comedia que se estrena hoy en Steam.",
+      "urlTienda": "https://store.steampowered.com/explore/upcoming/"
     },
     {
       "titulo": "Abyssal Lapidary",
@@ -113,6 +193,21 @@
       "urlTienda": "https://store.steampowered.com/explore/upcoming/"
     },
     {
+      "titulo": "Books & Blood",
+      "fecha": "9 dic",
+      "fecha_iso": "2026-12-09",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Aventura / Indie",
+      "indie": true,
+      "relevancia": 72,
+      "destacado": false,
+      "resumen": "Aventura independiente que llega hoy a PC.",
+      "urlTienda": "https://indiebunny.com/calendar"
+    },
+    {
       "titulo": "Carpet Forge",
       "fecha": "9 dic",
       "fecha_iso": "2026-12-09",
@@ -128,20 +223,88 @@
       "urlTienda": "https://store.steampowered.com/explore/upcoming/"
     },
     {
+      "titulo": "Darkest Darkness",
+      "fecha": "9 dic",
+      "fecha_iso": "2026-12-09",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Estrategia / Casual / Indie",
+      "indie": true,
+      "relevancia": 70,
+      "destacado": false,
+      "resumen": "Título independiente de estrategia y partidas rápidas en PC.",
+      "urlTienda": "https://indiebunny.com/calendar"
+    },
+    {
+      "titulo": "GAEKGWI",
+      "fecha": "9 dic",
+      "fecha_iso": "2026-12-09",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Terror psicológico / Aventura / Indie",
+      "indie": true,
+      "relevancia": 69,
+      "destacado": false,
+      "resumen": "Aventura indie de terror psicológico que debuta hoy en Steam.",
+      "urlTienda": "https://store.steampowered.com/explore/upcoming/"
+    },
+    {
       "titulo": "Professor Layton and the New World of Steam",
       "fecha": "10 dic",
       "fecha_iso": "2026-12-10",
       "categoria": "semana",
       "plataformas": [
         "Switch",
+        "Switch 2",
+        "PS5",
         "PC"
       ],
       "genero": "Aventura / Puzles",
       "indie": false,
-      "relevancia": 95,
+      "relevancia": 96,
       "destacado": true,
       "resumen": "El esperado regreso de Layton y Luke en una nueva aventura de misterios en Steam Bison.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Professor+Layton+New+World+of+Steam"
+      "urlTienda": "https://www.gamespot.com/articles/the-biggest-new-game-releases-of-december-2026/"
+    },
+    {
+      "titulo": "Attack on Titan 3",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "semana",
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox",
+        "Switch 2"
+      ],
+      "genero": "Acción 3D",
+      "indie": false,
+      "relevancia": 93,
+      "destacado": true,
+      "resumen": "Nueva entrega de acción de Koei Tecmo que recorre la historia completa del anime.",
+      "urlTienda": "https://news.instant-gaming.com/en/articles/23386-new-releases-for-the-week-of-december-7-13-2026"
+    },
+    {
+      "titulo": "Stage Tour",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "semana",
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox",
+        "Switch 2"
+      ],
+      "genero": "Ritmo / Música",
+      "indie": false,
+      "relevancia": 87,
+      "destacado": true,
+      "resumen": "Juego musical de RedOctane con más de 90 canciones licenciadas y modo gira.",
+      "urlTienda": "https://news.instant-gaming.com/en/articles/23386-new-releases-for-the-week-of-december-7-13-2026"
     },
     {
       "titulo": "Path of Exile 2 (Versión 1.0)",
@@ -155,10 +318,10 @@
       ],
       "genero": "Action RPG (v1.0)",
       "indie": false,
-      "relevancia": 94,
+      "relevancia": 95,
       "destacado": true,
-      "resumen": "Lanzamiento completo 1.0 con actos finales y nueva liga.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Path+of+Exile+2"
+      "resumen": "Lanzamiento completo 1.0 con dos nuevos actos, 24 zonas, 18 jefes y dos clases nuevas.",
+      "urlTienda": "https://news.instant-gaming.com/en/articles/23386-new-releases-for-the-week-of-december-7-13-2026"
     },
     {
       "titulo": "Hollow Knight: Silksong — Sea of Sorrow",
