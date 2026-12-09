@@ -452,6 +452,7 @@
           <div class="flex flex-wrap gap-1.5">
             <button onclick="addSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-soul hover:border-soul">＋ Placa</button>
             <button onclick="addVitrinaSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-soul/15 border border-soul/45 text-soul hover:bg-soul/25">＋ Multi-Juegos</button>
+            <button onclick="addPremioSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-400/15 border border-amber-400/45 text-amber-200 hover:bg-amber-400/25">＋ Premios / Gala</button>
             <button onclick="addVideoSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 border border-rose-400/45 text-rose-200 hover:bg-rose-500/25">＋ Video / Tráiler</button>
             <button onclick="duplicateSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-slate-200">Duplicar</button>
             <button onclick="moveSlide(-1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-slate-200">◀</button>
@@ -500,6 +501,7 @@
                   <option value="cta">Cierre CTA</option>
                   <option value="resena">⭐ Mini-Reseña</option>
                   <option value="vitrina">🎮 Multi-Juegos / Evento</option>
+                  <option value="premio">🏆 Premios / Ganadores</option>
                   <option value="video">🎬 Video / Tráiler</option>
                 </select>
               </div>
@@ -534,6 +536,35 @@
                 <button type="button" data-aniv="retro" class="aniv-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🕹️ Retro</button>
                 <button type="button" data-aniv="neon" class="aniv-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">⚡ Neón</button>
               </div>
+            </div>
+
+            <!-- Panel Premios / Ganadores (solo visible en plantilla 'premio') -->
+            <div id="ig-premio-wrap" class="hidden p-3.5 rounded-xl bg-abyss border border-amber-400/45 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-amber-300">🏆 Placa de Premios / Gala</span>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="setPremioMode('single')" data-pmode="single" class="pmode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">🏆 1 Ganador</button>
+                  <button type="button" onclick="setPremioMode('multi')" data-pmode="multi" class="pmode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">🎖️ Varios (2–6)</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                <button type="button" data-pstyle="gold" class="pstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🥇 Oro</button>
+                <button type="button" data-pstyle="silver" class="pstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🥈 Plata</button>
+                <button type="button" data-pstyle="bronze" class="pstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🥉 Bronce</button>
+                <button type="button" data-pstyle="retro" class="pstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🕹️ Retro</button>
+                <button type="button" data-pstyle="neon" class="pstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">⚡ Neón</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] text-slate-400 mb-0.5">Evento / Gala</label>
+                  <input id="ig-premio-event" type="text" placeholder="Ej: The Game Awards 2026 / LAGS Awards" class="w-full px-2.5 py-1.5 rounded-lg bg-slatecard border border-metal text-xs font-semibold text-amber-200" />
+                </div>
+                <div id="ig-premio-cat-wrap">
+                  <label class="block text-[10px] text-slate-400 mb-0.5">Categoría / Premio</label>
+                  <input id="ig-premio-cat" type="text" placeholder="Ej: JUEGO DEL AÑO / MEJOR INDIE" class="w-full px-2.5 py-1.5 rounded-lg bg-slatecard border border-metal text-xs font-semibold text-white" />
+                </div>
+              </div>
+              <p id="ig-premio-multi-hint" class="hidden text-[10px] text-amber-200/80">En modo <strong>Varios</strong>, usá el campo de fecha de cada juego abajo para escribir la <strong>Categoría ganada</strong> (ej: <em>GOTY</em>, <em>MEJOR INDIE</em>, <em>MEJOR ARTE</em>).</p>
             </div>
 
             <!-- Botón editable solo visible en Cierre CTA -->
@@ -2447,7 +2478,7 @@
         tpl: 'lanzamiento', badge: 'LANZAMIENTO', title: 'Hollow Knight: Silksong — Sea of Sorrow',
         sub: 'Primera gran actualización gratuita de expansión para Hollow Knight: Silksong.',
         date: '11 DIC 2026', tags: 'PC, PS5, Switch, Xbox', stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️',
-        rating: 4, anivStyle: 'gold', ctaBtn: '', ctaBtnCustom: false,
+        rating: 4, anivStyle: 'gold', premioStyle: 'gold', premioMode: 'single', awardEvent: 'THE GAME AWARDS 2026', awardCategory: 'JUEGO DEL AÑO', ctaBtn: '', ctaBtnCustom: false,
         postText: '', showPostText: false, captionManual: false,
         vitrinaLayout: 'list', vitrinaItems: [],
         videoEl: null, videoUrl: '', videoName: '', videoDuration: 0,
@@ -2808,7 +2839,50 @@
           makeVitrinaItem({ title: 'Anuncio Destacado #1', desc: 'World Premiere con gameplay inédito.', date: '2026', plats: 'PC, PS5, Xbox' }),
           makeVitrinaItem({ title: 'Anuncio Destacado #2', desc: 'Nuevo indie anunciado con demo disponible.', date: '11 DIC', plats: 'PC, Switch' })
         );
+      } else if (slide.tpl === 'premio' && slide.premioMode === 'multi' && slide.vitrinaItems.length === 0) {
+        slide.vitrinaItems.push(
+          makeVitrinaItem({ title: 'Ganador #1', desc: 'Consagrado en la gala por su dirección y propuesta.', date: 'MEJOR INDIE', plats: 'PC, PS5, Switch' }),
+          makeVitrinaItem({ title: 'Ganador #2', desc: 'Destacado por su apartado artístico y banda sonora.', date: 'MEJOR ARTE', plats: 'PC, Xbox' })
+        );
       }
+    }
+
+    function isMultiCardSlide(s) {
+      return s.tpl === 'vitrina' || (s.tpl === 'premio' && s.premioMode === 'multi');
+    }
+
+    window.setPremioMode = (mode) => {
+      const s = cur();
+      s.premioMode = mode;
+      ensureVitrinaDefaults(s);
+      syncPremioControlsUI();
+      renderVitrinaControls();
+      updateTaintedBanner();
+      drawCanvas();
+      if (!s.captionManual) buildCaption(false);
+    };
+
+    function syncPremioControlsUI() {
+      const s = cur();
+      const isP = s.tpl === 'premio';
+      document.getElementById('ig-premio-wrap')?.classList.toggle('hidden', !isP);
+      if (!isP) return;
+      const mode = s.premioMode || 'single';
+      const style = s.premioStyle || 'gold';
+      document.querySelectorAll('.pmode-btn').forEach(b => {
+        b.className = `pmode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
+          b.dataset.pmode === mode ? 'bg-amber-400/25 border-amber-400 text-amber-200' : 'bg-slatecard border-metal text-slate-400'
+        }`;
+      });
+      document.querySelectorAll('.pstyle-btn').forEach(b => {
+        b.className = `pstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border ${
+          b.dataset.pstyle === style ? 'bg-amber-400/20 border-amber-400 text-amber-200' : 'bg-slatecard border-metal text-slate-400 hover:text-white'
+        }`;
+      });
+      document.getElementById('ig-premio-event').value = s.awardEvent || '';
+      document.getElementById('ig-premio-cat').value = s.awardCategory || '';
+      document.getElementById('ig-premio-cat-wrap')?.classList.toggle('hidden', mode === 'multi');
+      document.getElementById('ig-premio-multi-hint')?.classList.toggle('hidden', mode !== 'multi');
     }
 
     window.setVitrinaLayout = (lay) => {
@@ -3027,7 +3101,7 @@
 
     function renderVitrinaControls() {
       const s = cur();
-      const isV = s.tpl === 'vitrina';
+      const isV = isMultiCardSlide(s);
       document.getElementById('ig-vitrina-wrap').classList.toggle('hidden', !isV);
       document.getElementById('ig-tags-wrap')?.classList.toggle('hidden', isV);
       document.getElementById('ig-stamps-wrap')?.classList.toggle('hidden', isV);
@@ -3124,7 +3198,7 @@
 
     function updateTaintedBanner() {
       const s = cur();
-      const anyVitrinaTainted = s.tpl === 'vitrina' && (s.vitrinaItems || []).some(it => it.tainted);
+      const anyVitrinaTainted = isMultiCardSlide(s) && (s.vitrinaItems || []).some(it => it.tainted);
       const warn = document.getElementById('ig-tainted-warning');
       if (warn) warn.classList.toggle('hidden', !(s.bgTainted || anyVitrinaTainted));
     }
@@ -3161,6 +3235,7 @@
       document.getElementById('ig-bg-url').value = s.bgUrl || '';
       document.getElementById('ig-bg-clear').classList.toggle('hidden', !s.bgImg);
       document.getElementById('ig-gamelogo-clear').classList.toggle('hidden', !s.gameLogo);
+      syncPremioControlsUI();
       renderVitrinaControls();
       syncVideoControlsUI();
       updateTaintedBanner();
@@ -3179,7 +3254,7 @@
       document.getElementById('slide-counter').textContent = `Placa ${studio.idx + 1} de ${studio.slides.length}`;
       document.getElementById('slides-strip').innerHTML = studio.slides.map((sl, i) => `
         <button onclick="studio.idx=${i}; syncSlideUI();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border max-w-[185px] truncate ${i===studio.idx?'bg-soul/20 border-soul text-white':'bg-abyss border-metal text-slate-400'}">
-          <span class="text-soul mr-1">#${i+1}</span>${sl.tpl==='vitrina' ? '🎮 ' : (sl.tpl==='video' ? '🎬 ' : '')}${escHtml(sl.title || sl.badge)}
+          <span class="text-soul mr-1">#${i+1}</span>${sl.tpl==='vitrina' ? '🎮 ' : (sl.tpl==='video' ? '🎬 ' : (sl.tpl==='premio' ? '🏆 ' : ''))}${escHtml(sl.title || sl.badge)}
         </button>`).join('');
     }
 
@@ -3213,6 +3288,25 @@
       studio.slides.push(sl);
       studio.idx = studio.slides.length - 1;
       syncSlideUI();
+    };
+    window.addPremioSlide = () => {
+      const sl = makeSlide({
+        tpl: 'premio',
+        premioMode: 'single',
+        premioStyle: 'gold',
+        badge: 'GANADOR',
+        awardEvent: 'THE GAME AWARDS 2026',
+        awardCategory: 'JUEGO DEL AÑO',
+        title: 'Título Premiado',
+        sub: 'Consagrado en la gala por su propuesta inolvidable.',
+        date: '2026',
+        tags: 'PC, PS5, Switch, Xbox',
+        stamp: ''
+      });
+      studio.slides.push(sl);
+      studio.idx = studio.slides.length - 1;
+      syncSlideUI();
+      showToast('Placa de Premios agregada (elegí 1 Ganador o Varios en 1. Contenido)', '🏆');
     };
     window.addVideoSlide = () => {
       const prev = cur();
@@ -3479,10 +3573,11 @@
       const hSize = Math.min(62, Math.max(38, Math.round(stPrefs.tsize * 0.8)));
       ctx.save();
       ctx.textAlign = 'left';
-      if (s.date) {
+      const vKicker = (s.tpl === 'premio' ? (s.awardEvent || s.date) : s.date) || '';
+      if (vKicker) {
         ctx.font = '700 20px Inter, sans-serif';
         ctx.fillStyle = c1;
-        ctx.fillText(s.date.toUpperCase(), mx, y + 18);
+        ctx.fillText(vKicker.toUpperCase(), mx, y + 18);
         y += 30;
       }
       ctx.font = `900 ${hSize}px "${stPrefs.font}", Inter, sans-serif`;
@@ -3813,6 +3908,14 @@
         ctx.beginPath();
         ctx.arc(x + 9, y - 1, 3.2, 0, Math.PI * 2);
         ctx.fill();
+      } else if (tpl === 'premio') {
+        // Copa / Trofeo pequeño
+        ctx.beginPath();
+        ctx.moveTo(x + 2, y - 8); ctx.lineTo(x + 16, y - 8);
+        ctx.lineTo(x + 14, y + 1); ctx.lineTo(x + 4, y + 1);
+        ctx.closePath(); ctx.fill();
+        ctx.fillRect(x + 7.8, y + 1, 2.4, 5);
+        ctx.fillRect(x + 4, y + 6, 10, 2.2);
       } else if (tpl === 'resena') {
         // Estrella sólida de reseña
         ctx.font = '900 20px Inter, sans-serif';
@@ -3908,6 +4011,75 @@
         ctx.font = '700 14px Inter, sans-serif';
         ctx.fillStyle = '#ffffff';
         ctx.fillText('ANIVERSARIO', cx, cy + 28);
+      }
+      ctx.restore();
+    }
+    function drawAwardMedallion(ctx, s, w, topY, c1, c2, sheen) {
+      const mYear = String((s.awardEvent || '') + ' ' + (s.date || '')).match(/\b(19\d{2}|20\d{2})\b/);
+      const yearTxt = mYear ? mYear[1] : '';
+
+      const r = 82;
+      const cx = w - 76 - r;
+      const cy = topY + r - 4;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(10, 10, 14, 0.90)';
+      ctx.fill();
+
+      const mg = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+      mg.addColorStop(0, sheen || c1);
+      mg.addColorStop(0.5, c1);
+      mg.addColorStop(1, c2);
+      ctx.lineWidth = 4.5;
+      ctx.strokeStyle = mg;
+      ctx.shadowColor = c1;
+      ctx.shadowBlur = 18;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 11, 0, Math.PI * 2);
+      ctx.setLineDash([4, 5]);
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = c1;
+      ctx.globalAlpha = 0.7;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+
+      // Copa vectorial centrada arriba
+      ctx.fillStyle = sheen || c1;
+      ctx.strokeStyle = sheen || c1;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(cx - 20, cy - 42);
+      ctx.lineTo(cx + 20, cy - 42);
+      ctx.quadraticCurveTo(cx + 18, cy - 12, cx, cy - 8);
+      ctx.quadraticCurveTo(cx - 18, cy - 12, cx - 20, cy - 42);
+      ctx.closePath();
+      ctx.fill();
+      // Asas de la copa
+      ctx.beginPath();
+      ctx.arc(cx - 20, cy - 31, 7, Math.PI * 0.5, Math.PI * 1.5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx + 20, cy - 31, 7, -Math.PI * 0.5, Math.PI * 0.5);
+      ctx.stroke();
+      // Base de la copa
+      ctx.fillRect(cx - 3.5, cy - 9, 7, 13);
+      roundRect(ctx, cx - 15, cy + 3, 30, 6, 3);
+      ctx.fill();
+
+      ctx.textAlign = 'center';
+      ctx.font = '800 16px Inter, sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('GANADOR', cx, cy + 30);
+      if (yearTxt) {
+        ctx.font = '800 17px Rajdhani, Inter, sans-serif';
+        ctx.fillStyle = c1;
+        ctx.fillText(yearTxt, cx, cy + 51);
       }
       ctx.restore();
     }
@@ -4067,7 +4239,8 @@
       const ctx = canvas.getContext('2d');
       const s = cur();
       const isRumor = (s.badge + s.stamp).toUpperCase().includes('RUMOR');
-      const anivTheme = (s.tpl === 'aniversario' && ANIV_THEMES[s.anivStyle || 'gold']) ? ANIV_THEMES[s.anivStyle || 'gold'] : null;
+      const metallicStyleKey = s.tpl === 'aniversario' ? (s.anivStyle || 'gold') : (s.tpl === 'premio' ? (s.premioStyle || 'gold') : null);
+      const anivTheme = (metallicStyleKey && ANIV_THEMES[metallicStyleKey]) ? ANIV_THEMES[metallicStyleKey] : null;
       const transparentCutout = !!opts.transparentCutout;
       const fadeFactor = typeof opts.activeVideoFade === 'number' ? opts.activeVideoFade : 1;
       const isVideoFull = s.tpl === 'video' && (s.videoLayout || 'cinema') === 'full';
@@ -4119,7 +4292,7 @@
 
         const da = s.dark / 100;
         const ov = ctx.createLinearGradient(0, 0, 0, h);
-        if (s.tpl === 'portada' || s.tpl === 'cta' || s.tpl === 'vitrina' || (s.tpl === 'video' && !isVideoFull)) {
+        if (s.tpl === 'portada' || s.tpl === 'cta' || isMultiCardSlide(s) || (s.tpl === 'video' && !isVideoFull)) {
           ov.addColorStop(0, `rgba(${darkRgb},${Math.min(0.92, da + 0.1)})`);
           ov.addColorStop(0.5, `rgba(${darkRgb},${Math.min(0.88, da + 0.05)})`);
           ov.addColorStop(1, `rgba(${darkRgb},0.97)`);
@@ -4156,8 +4329,8 @@
       roundRect(ctx, pad, pad, w - pad * 2, h - pad * 2, 26); ctx.stroke();
       ctx.restore();
 
-      // Doble marco interior + rombos ornamentales para Aniversario
-      if (s.tpl === 'aniversario') {
+      // Doble marco interior + rombos ornamentales para Aniversario y Premios
+      if (s.tpl === 'aniversario' || s.tpl === 'premio') {
         ctx.save();
         ctx.strokeStyle = c1;
         ctx.globalAlpha = 0.45;
@@ -4238,23 +4411,25 @@
         ctx.restore();
       }
 
-      // Medallón conmemorativo en Aniversario (sin logo PV)
+      // Medallón conmemorativo en Aniversario o Trofeo en Premios (modo 1 ganador)
       if (s.tpl === 'aniversario') {
         drawAnniversaryMedallion(ctx, s, w, topY, c1, c2, anivTheme?.sheen);
+      } else if (s.tpl === 'premio' && (s.premioMode || 'single') === 'single') {
+        drawAwardMedallion(ctx, s, w, topY, c1, c2, anivTheme?.sheen);
       }
 
-      // Logo PNG del juego (no en modo vitrina ni CTA)
-      if (s.gameLogo && s.tpl !== 'vitrina' && s.tpl !== 'cta') {
+      // Logo PNG del juego (no en modo multi-juegos ni CTA)
+      if (s.gameLogo && !isMultiCardSlide(s) && s.tpl !== 'cta') {
         const gw = 420, gh = (s.gameLogo.height / s.gameLogo.width) * gw;
         ctx.drawImage(s.gameLogo, (w - gw) / 2, h * 0.28 - gh / 2, gw, gh);
       }
 
-      // Sello rápido (baja automáticamente en Aniversario para no tapar el medallón)
-      if (s.stamp && s.tpl !== 'vitrina') {
+      // Sello rápido (baja automáticamente en Aniversario / Premios 1 ganador para no tapar el medallón)
+      if (s.stamp && !isMultiCardSlide(s)) {
         ctx.save(); ctx.font = '800 20px Inter, sans-serif';
         const stTxt = s.stamp.toUpperCase(), sw = Math.min(w - 160, ctx.measureText(stTxt).width + 36);
         const sx = w - sw - 76;
-        const sy = s.tpl === 'aniversario' ? topY + 178 : topY;
+        const sy = (s.tpl === 'aniversario' || (s.tpl === 'premio' && (s.premioMode || 'single') === 'single')) ? topY + 178 : topY;
         ctx.fillStyle = 'rgba(13,18,29,0.92)'; roundRect(ctx, sx, sy, sw, 44, 22); ctx.fill();
         ctx.strokeStyle = isRumor ? '#f59e0b' : c2; ctx.lineWidth = 2.5; ctx.stroke();
         ctx.fillStyle = isRumor ? '#fde68a' : '#fff';
@@ -4274,7 +4449,7 @@
       // ==================== LAYOUTS EDITORIALES ====================
       if (s.tpl === 'video' && !isVideoFull) {
         drawVideoCinemaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, titleCol, subCol, tags, opts);
-      } else if (s.tpl === 'vitrina') {
+      } else if (isMultiCardSlide(s)) {
         drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2);
       } else if (s.tpl === 'portada') {
         const tSize = Math.min(106, Math.round(stPrefs.tsize * 1.2));
@@ -4421,11 +4596,12 @@
         const tLines = wrapLines(ctx, s.title, contentMaxW).slice(0, 4);
 
         const pLines = getPlatePostLines(ctx, s, contentMaxW);
-        const extraResena = s.tpl === 'resena' ? 88 : 0;
-        const extraDate = s.date ? (s.tpl === 'evento' ? 56 : 42) : 0;
+        const extraResena = s.tpl === 'resena' ? 88 : (s.tpl === 'premio' && s.awardCategory ? 60 : 0);
+        const effDateTxt = s.tpl === 'premio' ? (s.awardEvent || s.date || '') : (s.date || '');
+        const extraDate = effDateTxt ? (s.tpl === 'evento' ? 56 : 42) : 0;
         const extraPost = pLines.length ? (12 + pLines.length * 30) : 0;
         const extraTags = tags.length ? 68 : 0;
-        const minTopY = topY + (s.tpl === 'aniversario' ? 186 : 82);
+        const minTopY = topY + ((s.tpl === 'aniversario' || s.tpl === 'premio') ? 186 : 82);
         const bottomSafeY = h - (studio.fmt === '9:16' ? 260 : 138);
         const fixedH = extraResena + extraDate + (tLines.length * tSize * 1.18) + 18 + extraPost + extraTags;
         const maxSubLines = Math.max(3, Math.min(16, Math.floor((bottomSafeY - minTopY - fixedH) / sLineH)));
@@ -4477,9 +4653,28 @@
           ctx.fillText(`${'★'.repeat(r)}${'☆'.repeat(5 - r)}  ${r}/5`, tx, y + 52);
           ctx.shadowBlur = 0;
           y += 88;
+        } else if (s.tpl === 'premio' && s.awardCategory) {
+          ctx.save();
+          ctx.font = '800 22px Inter, sans-serif';
+          const catTxt = `🏆 ${s.awardCategory.toUpperCase()}`;
+          const cw = Math.min(contentMaxW, ctx.measureText(catTxt).width + 38);
+          let cxp = tx;
+          if (stPrefs.align === 'center') cxp = w / 2 - cw / 2;
+          else if (stPrefs.align === 'right') cxp = w - mx - cw;
+          const cg = ctx.createLinearGradient(cxp, y, cxp + cw, y);
+          cg.addColorStop(0, anivTheme ? anivTheme.sheen : c1);
+          cg.addColorStop(1, c2);
+          ctx.fillStyle = cg;
+          roundRect(ctx, cxp, y, cw, 44, 11);
+          ctx.fill();
+          ctx.fillStyle = '#05070a';
+          ctx.textAlign = 'left';
+          ctx.fillText(catTxt, cxp + 19, y + 29, cw - 38);
+          ctx.restore();
+          y += 60;
         }
 
-        if (s.date) {
+        if (effDateTxt) {
           if (s.tpl === 'evento') {
             // Pastilla destacada estilo pase/horario para Eventos (UY)
             ctx.save();
@@ -4501,7 +4696,7 @@
           } else {
             ctx.font = '700 22px Inter, sans-serif';
             ctx.fillStyle = anivTheme ? anivTheme.sheen : c1;
-            ctx.fillText(s.date.toUpperCase(), tx, y + 22);
+            ctx.fillText(effDateTxt.toUpperCase(), tx, y + 22);
             y += 42;
           }
         }
@@ -4875,6 +5070,7 @@
         portada: ['#RadarSemanal', '#Lanzamientos'],
         cta: ['#ComunidadGamer', '#IndieGames'],
         vitrina: ['#EventosGaming', '#Showcase', '#AnunciosGamer'],
+        premio: ['#PremiosGaming', '#Ganadores', '#TheGameAwards'],
         video: ['#Trailer', '#Gameplay', '#GamingTrailer']
       };
       (tplMap[s.tpl] || ['#Lanzamientos']).forEach(h => set.add(h));
@@ -4906,7 +5102,7 @@
       const hashtags = buildDynamicHashtags(s);
       let texto = '';
 
-      if (s.tpl === 'vitrina' && (s.vitrinaItems || []).length > 0) {
+      if (isMultiCardSlide(s) && (s.vitrinaItems || []).length > 0) {
         const lista = s.vitrinaItems.map((it, i) =>
           `${i + 1}. ${it.title}${it.date ? ` (${it.date})` : ''}${it.plats ? ` — ${it.plats}` : ''}${it.desc ? `\n   ${it.desc}` : ''}`
         ).join('\n');
@@ -5464,6 +5660,7 @@
           b.className = `aniv-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border ${active ? 'bg-amber-400/20 border-amber-400 text-amber-200' : 'bg-slatecard border-metal text-slate-400 hover:text-white'}`;
         });
         if (s.tpl !== 'video') stopAllVideoPlayback();
+        syncPremioControlsUI();
         renderVitrinaControls();
         syncVideoControlsUI();
         renderSlidesStrip();
@@ -5537,6 +5734,21 @@
         });
         drawCanvas();
       }));
+      document.querySelectorAll('.pstyle-btn').forEach(b => b.addEventListener('click', () => {
+        cur().premioStyle = b.dataset.pstyle;
+        syncPremioControlsUI();
+        drawCanvas();
+      }));
+      document.getElementById('ig-premio-event').addEventListener('input', e => {
+        cur().awardEvent = e.target.value;
+        drawCanvas();
+        if (!cur().captionManual) buildCaption(false);
+      });
+      document.getElementById('ig-premio-cat').addEventListener('input', e => {
+        cur().awardCategory = e.target.value;
+        drawCanvas();
+        if (!cur().captionManual) buildCaption(false);
+      });
       document.getElementById('ig-cta-btn').addEventListener('input', e => {
         cur().ctaBtn = e.target.value;
         cur().ctaBtnCustom = true;
