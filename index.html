@@ -453,6 +453,7 @@
             <button onclick="addSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-soul hover:border-soul">＋ Placa</button>
             <button onclick="addVitrinaSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-soul/15 border border-soul/45 text-soul hover:bg-soul/25">＋ Multi-Juegos</button>
             <button onclick="addPremioSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-400/15 border border-amber-400/45 text-amber-200 hover:bg-amber-400/25">＋ Premios / Gala</button>
+            <button onclick="addRedaccionSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-400/15 border border-sky-400/45 text-sky-200 hover:bg-sky-400/25">＋ Redacción / Lista</button>
             <button onclick="addVideoSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 border border-rose-400/45 text-rose-200 hover:bg-rose-500/25">＋ Video / Tráiler</button>
             <button onclick="duplicateSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-slate-200">Duplicar</button>
             <button onclick="moveSlide(-1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-slate-200">◀</button>
@@ -502,6 +503,7 @@
                   <option value="resena">⭐ Mini-Reseña</option>
                   <option value="vitrina">🎮 Multi-Juegos / Evento</option>
                   <option value="premio">🏆 Premios / Ganadores</option>
+                  <option value="redaccion">📝 Redacción / Lista</option>
                   <option value="video">🎬 Video / Tráiler</option>
                 </select>
               </div>
@@ -565,6 +567,36 @@
                 </div>
               </div>
               <p id="ig-premio-multi-hint" class="hidden text-[10px] text-amber-200/80">En modo <strong>Varios</strong>, usá el campo de fecha de cada juego abajo para escribir la <strong>Categoría ganada</strong> (ej: <em>GOTY</em>, <em>MEJOR INDIE</em>, <em>MEJOR ARTE</em>).</p>
+            </div>
+
+            <!-- Panel Redacción / Lista (solo visible en plantilla 'redaccion') -->
+            <div id="ig-redaccion-wrap" class="hidden p-3.5 rounded-xl bg-abyss border border-sky-400/45 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-sky-300">📝 Placa de Redacción / Resumen</span>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="setRedaccionMode('list')" data-rmode="list" class="rmode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">📋 Lista</button>
+                  <button type="button" onclick="setRedaccionMode('prose')" data-rmode="prose" class="rmode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">¶ Párrafos</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                <button type="button" data-rstyle="neon" class="rstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">⚡ Neón</button>
+                <button type="button" data-rstyle="gold" class="rstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🥇 Oro</button>
+                <button type="button" data-rstyle="silver" class="rstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🥈 Plata</button>
+                <button type="button" data-rstyle="bronze" class="rstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🥉 Bronce</button>
+                <button type="button" data-rstyle="retro" class="rstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🕹️ Retro</button>
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] text-slate-300 font-semibold">Contenido (1 ítem por renglón; usá <code>Categoría: Juego</code> para resaltar)</span>
+                  <div class="flex items-center gap-1 text-[10px] shrink-0">
+                    <span class="text-slate-500">Letra:</span>
+                    <button type="button" onclick="nudgeRedaccionSize(-1)" title="Achicar letra" class="px-1.5 py-0.5 rounded bg-slatecard border border-metal hover:border-soul text-slate-200 font-bold">A−</button>
+                    <span id="v-red-size" class="font-mono text-soul font-bold min-w-[34px] text-center">24px</span>
+                    <button type="button" onclick="nudgeRedaccionSize(1)" title="Agrandar letra" class="px-1.5 py-0.5 rounded bg-slatecard border border-metal hover:border-soul text-slate-200 font-bold">A+</button>
+                  </div>
+                </div>
+                <textarea id="ig-red-body" rows="8" placeholder="Juego del Año: Tenebris Somnia&#10;Mejor Dirección de Arte: Tenebris Somnia&#10;Mejor Campaña de Marketing: Tenebris Somnia&#10;Mejor Narrativa: ..." class="w-full px-3 py-2 rounded-xl bg-slatecard border border-metal text-xs text-slate-200 resize-y leading-relaxed"></textarea>
+              </div>
             </div>
 
             <!-- Botón editable solo visible en Cierre CTA -->
@@ -2478,7 +2510,7 @@
         tpl: 'lanzamiento', badge: 'LANZAMIENTO', title: 'Hollow Knight: Silksong — Sea of Sorrow',
         sub: 'Primera gran actualización gratuita de expansión para Hollow Knight: Silksong.',
         date: '11 DIC 2026', tags: 'PC, PS5, Switch, Xbox', stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️',
-        rating: 4, anivStyle: 'gold', premioStyle: 'gold', premioMode: 'single', awardEvent: 'THE GAME AWARDS 2026', awardCategory: 'JUEGO DEL AÑO', ctaBtn: '', ctaBtnCustom: false,
+        rating: 4, anivStyle: 'gold', premioStyle: 'gold', premioMode: 'single', awardEvent: 'THE GAME AWARDS 2026', awardCategory: 'JUEGO DEL AÑO', redaccionStyle: 'gold', redaccionMode: 'list', redaccionSize: 24, redaccionBody: '', ctaBtn: '', ctaBtnCustom: false,
         postText: '', showPostText: false, captionManual: false,
         vitrinaLayout: 'list', vitrinaItems: [],
         videoEl: null, videoUrl: '', videoName: '', videoDuration: 0,
@@ -2885,6 +2917,40 @@
       document.getElementById('ig-premio-multi-hint')?.classList.toggle('hidden', mode !== 'multi');
     }
 
+    window.setRedaccionMode = (mode) => {
+      cur().redaccionMode = mode;
+      syncRedaccionControlsUI();
+      drawCanvas();
+    };
+
+    window.nudgeRedaccionSize = (delta) => {
+      const s = cur();
+      s.redaccionSize = Math.max(15, Math.min(38, (Number(s.redaccionSize) || 24) + delta));
+      syncRedaccionControlsUI();
+      drawCanvas();
+    };
+
+    function syncRedaccionControlsUI() {
+      const s = cur();
+      const isR = s.tpl === 'redaccion';
+      document.getElementById('ig-redaccion-wrap')?.classList.toggle('hidden', !isR);
+      if (!isR) return;
+      const mode = s.redaccionMode || 'list';
+      const style = s.redaccionStyle || 'gold';
+      document.querySelectorAll('.rmode-btn').forEach(b => {
+        b.className = `rmode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
+          b.dataset.rmode === mode ? 'bg-sky-400/25 border-sky-400 text-sky-200' : 'bg-slatecard border-metal text-slate-400'
+        }`;
+      });
+      document.querySelectorAll('.rstyle-btn').forEach(b => {
+        b.className = `rstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border ${
+          b.dataset.rstyle === style ? 'bg-amber-400/20 border-amber-400 text-amber-200' : 'bg-slatecard border-metal text-slate-400 hover:text-white'
+        }`;
+      });
+      document.getElementById('v-red-size').textContent = (Number(s.redaccionSize) || 24) + 'px';
+      document.getElementById('ig-red-body').value = s.redaccionBody || '';
+    }
+
     window.setVitrinaLayout = (lay) => {
       cur().vitrinaLayout = lay;
       renderVitrinaControls();
@@ -3236,6 +3302,7 @@
       document.getElementById('ig-bg-clear').classList.toggle('hidden', !s.bgImg);
       document.getElementById('ig-gamelogo-clear').classList.toggle('hidden', !s.gameLogo);
       syncPremioControlsUI();
+      syncRedaccionControlsUI();
       renderVitrinaControls();
       syncVideoControlsUI();
       updateTaintedBanner();
@@ -3254,7 +3321,7 @@
       document.getElementById('slide-counter').textContent = `Placa ${studio.idx + 1} de ${studio.slides.length}`;
       document.getElementById('slides-strip').innerHTML = studio.slides.map((sl, i) => `
         <button onclick="studio.idx=${i}; syncSlideUI();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border max-w-[185px] truncate ${i===studio.idx?'bg-soul/20 border-soul text-white':'bg-abyss border-metal text-slate-400'}">
-          <span class="text-soul mr-1">#${i+1}</span>${sl.tpl==='vitrina' ? '🎮 ' : (sl.tpl==='video' ? '🎬 ' : (sl.tpl==='premio' ? '🏆 ' : ''))}${escHtml(sl.title || sl.badge)}
+          <span class="text-soul mr-1">#${i+1}</span>${sl.tpl==='vitrina' ? '🎮 ' : (sl.tpl==='video' ? '🎬 ' : (sl.tpl==='premio' ? '🏆 ' : (sl.tpl==='redaccion' ? '📝 ' : '')))}${escHtml(sl.title || sl.badge)}
         </button>`).join('');
     }
 
@@ -3307,6 +3374,25 @@
       studio.idx = studio.slides.length - 1;
       syncSlideUI();
       showToast('Placa de Premios agregada (elegí 1 Ganador o Varios en 1. Contenido)', '🏆');
+    };
+    window.addRedaccionSlide = () => {
+      const sl = makeSlide({
+        tpl: 'redaccion',
+        redaccionStyle: 'gold',
+        redaccionMode: 'list',
+        redaccionSize: 24,
+        badge: 'RESUMEN DE GANADORES',
+        title: 'LAGS Awards 2026',
+        sub: 'Todos los juegos premiados de la noche.',
+        date: '8 DIC 2026',
+        tags: '',
+        stamp: '',
+        redaccionBody: 'Juego del Año: Juego ganador\nMejor Dirección de Arte: Juego ganador\nMejor Narrativa: Juego ganador\nMejor Música / Audio: Juego ganador\nMejor Jugabilidad: Juego ganador'
+      });
+      studio.slides.push(sl);
+      studio.idx = studio.slides.length - 1;
+      syncSlideUI();
+      showToast('Placa de Redacción agregada (pegá tu lista en 1. Contenido)', '📝');
     };
     window.addVideoSlide = () => {
       const prev = cur();
@@ -3916,6 +4002,11 @@
         ctx.closePath(); ctx.fill();
         ctx.fillRect(x + 7.8, y + 1, 2.4, 5);
         ctx.fillRect(x + 4, y + 6, 10, 2.2);
+      } else if (tpl === 'redaccion') {
+        // Líneas de lista / redacción
+        ctx.fillRect(x + 1, y - 7, 16, 2.6);
+        ctx.fillRect(x + 1, y - 1, 16, 2.6);
+        ctx.fillRect(x + 1, y + 5, 11, 2.6);
       } else if (tpl === 'resena') {
         // Estrella sólida de reseña
         ctx.font = '900 20px Inter, sans-serif';
@@ -4230,6 +4321,186 @@
       }
     }
 
+
+    function drawRedaccionLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, titleCol, subCol) {
+      let y = topY + (s.badge ? 68 : 10);
+      const hSize = Math.min(60, Math.max(36, Math.round(stPrefs.tsize * 0.82)));
+
+      ctx.save();
+      ctx.textAlign = 'left';
+      if (s.date) {
+        ctx.font = '700 20px Inter, sans-serif';
+        ctx.fillStyle = c1;
+        ctx.fillText(s.date.toUpperCase(), mx, y + 18);
+        y += 30;
+      }
+      ctx.font = `900 ${hSize}px "${stPrefs.font}", Inter, sans-serif`;
+      const tLines = wrapLines(ctx, s.title || 'Resumen', maxW).slice(0, 2);
+      ctx.fillStyle = titleCol;
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 14;
+      tLines.forEach(l => { y += hSize * 1.08; ctx.fillText(l, mx, y); });
+      ctx.shadowBlur = 0;
+
+      if (s.sub) {
+        const rSubSz = Math.max(16, Math.min(28, Math.round((stPrefs.ssize || 28) * 0.84)));
+        const rSubLh = Math.round(rSubSz * 1.28);
+        ctx.font = `500 ${rSubSz}px Inter, sans-serif`;
+        ctx.fillStyle = subCol;
+        const subLines = wrapLines(ctx, s.sub, maxW).slice(0, 2);
+        y += 6;
+        subLines.forEach(l => { y += rSubLh; ctx.fillText(l, mx, y); });
+      }
+      ctx.restore();
+
+      const tags = (s.tags || '').split(',').map(x => x.trim()).filter(Boolean);
+      const boxTop = y + 24;
+      const boxBottom = footY - 52 - (tags.length ? 54 : 0);
+      const boxH = Math.max(220, boxBottom - boxTop);
+
+      // Caja editorial translúcida
+      ctx.save();
+      ctx.fillStyle = 'rgba(13, 18, 29, 0.86)';
+      roundRect(ctx, mx, boxTop, maxW, boxH, 22);
+      ctx.fill();
+      const bgGrad = ctx.createLinearGradient(mx, boxTop, mx + maxW, boxTop + boxH);
+      bgGrad.addColorStop(0, c1 + '99');
+      bgGrad.addColorStop(1, c2 + '88');
+      ctx.strokeStyle = bgGrad;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.restore();
+
+      const padX = 34, padY = 30;
+      const innerX = mx + padX;
+      const innerW = maxW - padX * 2;
+      const maxY = boxTop + boxH - padY;
+      const bodySz = Math.max(15, Math.min(38, Number(s.redaccionSize) || 24));
+      const lineH = Math.round(bodySz * 1.38);
+      const mode = s.redaccionMode || 'list';
+      const rawBody = String(s.redaccionBody || '').trim();
+      if (!rawBody) return;
+
+      const rawLines = rawBody.split(/\r?\n/);
+      let cy = boxTop + padY;
+
+      ctx.save();
+      ctx.textAlign = 'left';
+
+      if (mode === 'prose') {
+        ctx.font = `500 ${bodySz}px Inter, sans-serif`;
+        ctx.fillStyle = '#e2e8f0';
+        for (const rl of rawLines) {
+          const trimmed = rl.trim();
+          if (!trimmed) {
+            cy += Math.round(lineH * 0.55);
+            continue;
+          }
+          const wrapped = wrapLines(ctx, trimmed, innerW);
+          for (const wl of wrapped) {
+            if (cy + bodySz > maxY) break;
+            cy += lineH;
+            ctx.fillText(wl, innerX, cy - Math.round(bodySz * 0.2), innerW);
+          }
+          if (cy + bodySz > maxY) break;
+        }
+      } else {
+        const itemGap = Math.max(8, Math.round(bodySz * 0.42));
+        const bulletIndent = Math.round(bodySz * 1.05);
+        for (const rl of rawLines) {
+          const trimmed = rl.trim();
+          if (!trimmed) {
+            cy += Math.round(lineH * 0.45);
+            continue;
+          }
+          if (cy + bodySz > maxY) break;
+
+          // Rombo / viñeta en color acento
+          const bY = cy + Math.round(lineH * 0.52);
+          ctx.fillStyle = c1;
+          ctx.beginPath();
+          ctx.moveTo(innerX + 6, bY - 6);
+          ctx.lineTo(innerX + 12, bY);
+          ctx.lineTo(innerX + 6, bY + 6);
+          ctx.lineTo(innerX, bY);
+          ctx.closePath();
+          ctx.fill();
+
+          const colonIdx = trimmed.indexOf(':');
+          const hasLabel = colonIdx > 0 && colonIdx < 48 && colonIdx < trimmed.length - 1;
+          const textX = innerX + bulletIndent;
+          const textW = innerW - bulletIndent;
+
+          if (hasLabel) {
+            const label = trimmed.slice(0, colonIdx + 1).trim() + ' ';
+            const val = trimmed.slice(colonIdx + 1).trim();
+            ctx.font = `800 ${bodySz}px Inter, sans-serif`;
+            const lblW = ctx.measureText(label).width;
+
+            if (lblW < textW * 0.68) {
+              ctx.fillStyle = c1;
+              ctx.fillText(label, textX, cy + Math.round(lineH * 0.72));
+              ctx.font = `600 ${bodySz}px Inter, sans-serif`;
+              ctx.fillStyle = '#f8fafc';
+              const remW = textW - lblW;
+              const words = val.split(/\s+/);
+              let firstLine = '', restWords = [];
+              for (let wi = 0; wi < words.length; wi++) {
+                const cand = firstLine ? firstLine + ' ' + words[wi] : words[wi];
+                if (ctx.measureText(cand).width <= remW || !firstLine) {
+                  firstLine = cand;
+                } else {
+                  restWords = words.slice(wi);
+                  break;
+                }
+              }
+              ctx.fillText(firstLine, textX + lblW, cy + Math.round(lineH * 0.72), remW);
+              cy += lineH;
+              if (restWords.length) {
+                const restLines = wrapLines(ctx, restWords.join(' '), textW);
+                for (const wl of restLines) {
+                  if (cy + bodySz > maxY) break;
+                  ctx.fillText(wl, textX, cy + Math.round(lineH * 0.72), textW);
+                  cy += lineH;
+                }
+              }
+            } else {
+              ctx.fillStyle = c1;
+              const lblLines = wrapLines(ctx, label.trim(), textW);
+              for (const ll of lblLines) {
+                if (cy + bodySz > maxY) break;
+                ctx.fillText(ll, textX, cy + Math.round(lineH * 0.72), textW);
+                cy += lineH;
+              }
+              ctx.font = `600 ${bodySz}px Inter, sans-serif`;
+              ctx.fillStyle = '#f8fafc';
+              const valLines = wrapLines(ctx, val, textW);
+              for (const vl of valLines) {
+                if (cy + bodySz > maxY) break;
+                ctx.fillText(vl, textX, cy + Math.round(lineH * 0.72), textW);
+                cy += lineH;
+              }
+            }
+          } else {
+            ctx.font = `600 ${bodySz}px Inter, sans-serif`;
+            ctx.fillStyle = '#f1f5f9';
+            const wrapped = wrapLines(ctx, trimmed, textW);
+            for (const wl of wrapped) {
+              if (cy + bodySz > maxY) break;
+              ctx.fillText(wl, textX, cy + Math.round(lineH * 0.72), textW);
+              cy += lineH;
+            }
+          }
+          cy += itemGap;
+        }
+      }
+      ctx.restore();
+
+      if (tags.length) {
+        drawTagPills(ctx, tags, boxTop + boxH + 14, w, mx, 'left');
+      }
+    }
+
     function drawCanvas(includeSafe = studio.safe, opts = {}) {
       const canvas = document.getElementById('ig-canvas'); if (!canvas) return;
       const w = 1080, h = studio.fmt === '1:1' ? 1080 : (studio.fmt === '9:16' ? 1920 : 1350);
@@ -4239,7 +4510,7 @@
       const ctx = canvas.getContext('2d');
       const s = cur();
       const isRumor = (s.badge + s.stamp).toUpperCase().includes('RUMOR');
-      const metallicStyleKey = s.tpl === 'aniversario' ? (s.anivStyle || 'gold') : (s.tpl === 'premio' ? (s.premioStyle || 'gold') : null);
+      const metallicStyleKey = s.tpl === 'aniversario' ? (s.anivStyle || 'gold') : (s.tpl === 'premio' ? (s.premioStyle || 'gold') : (s.tpl === 'redaccion' ? (s.redaccionStyle || 'gold') : null));
       const anivTheme = (metallicStyleKey && ANIV_THEMES[metallicStyleKey]) ? ANIV_THEMES[metallicStyleKey] : null;
       const transparentCutout = !!opts.transparentCutout;
       const fadeFactor = typeof opts.activeVideoFade === 'number' ? opts.activeVideoFade : 1;
@@ -4292,7 +4563,7 @@
 
         const da = s.dark / 100;
         const ov = ctx.createLinearGradient(0, 0, 0, h);
-        if (s.tpl === 'portada' || s.tpl === 'cta' || isMultiCardSlide(s) || (s.tpl === 'video' && !isVideoFull)) {
+        if (s.tpl === 'portada' || s.tpl === 'cta' || s.tpl === 'redaccion' || isMultiCardSlide(s) || (s.tpl === 'video' && !isVideoFull)) {
           ov.addColorStop(0, `rgba(${darkRgb},${Math.min(0.92, da + 0.1)})`);
           ov.addColorStop(0.5, `rgba(${darkRgb},${Math.min(0.88, da + 0.05)})`);
           ov.addColorStop(1, `rgba(${darkRgb},0.97)`);
@@ -4329,8 +4600,8 @@
       roundRect(ctx, pad, pad, w - pad * 2, h - pad * 2, 26); ctx.stroke();
       ctx.restore();
 
-      // Doble marco interior + rombos ornamentales para Aniversario y Premios
-      if (s.tpl === 'aniversario' || s.tpl === 'premio') {
+      // Doble marco interior + rombos ornamentales para Aniversario, Premios y Redacción metálica
+      if (s.tpl === 'aniversario' || s.tpl === 'premio' || (s.tpl === 'redaccion' && anivTheme)) {
         ctx.save();
         ctx.strokeStyle = c1;
         ctx.globalAlpha = 0.45;
@@ -4449,6 +4720,8 @@
       // ==================== LAYOUTS EDITORIALES ====================
       if (s.tpl === 'video' && !isVideoFull) {
         drawVideoCinemaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, titleCol, subCol, tags, opts);
+      } else if (s.tpl === 'redaccion') {
+        drawRedaccionLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, titleCol, subCol);
       } else if (isMultiCardSlide(s)) {
         drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2);
       } else if (s.tpl === 'portada') {
@@ -5071,6 +5344,7 @@
         cta: ['#ComunidadGamer', '#IndieGames'],
         vitrina: ['#EventosGaming', '#Showcase', '#AnunciosGamer'],
         premio: ['#PremiosGaming', '#Ganadores', '#TheGameAwards'],
+        redaccion: ['#ResumenGamer', '#Videojuegos', '#Gaming'],
         video: ['#Trailer', '#Gameplay', '#GamingTrailer']
       };
       (tplMap[s.tpl] || ['#Lanzamientos']).forEach(h => set.add(h));
@@ -5661,6 +5935,7 @@
         });
         if (s.tpl !== 'video') stopAllVideoPlayback();
         syncPremioControlsUI();
+        syncRedaccionControlsUI();
         renderVitrinaControls();
         syncVideoControlsUI();
         renderSlidesStrip();
@@ -5748,6 +6023,15 @@
         cur().awardCategory = e.target.value;
         drawCanvas();
         if (!cur().captionManual) buildCaption(false);
+      });
+      document.querySelectorAll('.rstyle-btn').forEach(b => b.addEventListener('click', () => {
+        cur().redaccionStyle = b.dataset.rstyle;
+        syncRedaccionControlsUI();
+        drawCanvas();
+      }));
+      document.getElementById('ig-red-body').addEventListener('input', e => {
+        cur().redaccionBody = e.target.value;
+        drawCanvas();
       });
       document.getElementById('ig-cta-btn').addEventListener('input', e => {
         cur().ctaBtn = e.target.value;
