@@ -956,6 +956,14 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL DETALLE DE EVENTO (ANUNCIOS, TRÁILERS Y PREMIOS) ==================== -->
+  <div id="event-detail-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div id="event-detail-card" class="max-w-4xl mx-auto bg-slatecard border border-metal rounded-2xl overflow-hidden shadow-2xl my-4 relative">
+      <button onclick="closeEventDetail()" aria-label="Cerrar detalle del evento" class="absolute right-4 top-4 z-20 w-9 h-9 rounded-full bg-abyss/85 hover:bg-soul hover:text-abyss text-white font-bold border border-metal transition">✕</button>
+      <div id="event-detail-body" class="p-5 sm:p-6 space-y-4"></div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL AGREGAR MANUAL ==================== -->
   <div id="manual-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
     <div id="manual-card" class="max-w-lg mx-auto bg-slatecard border border-metal rounded-2xl overflow-hidden shadow-2xl my-8 relative p-5 sm:p-6 space-y-4">
@@ -1783,12 +1791,18 @@
           moreBtn.textContent = `Ver más noticias (${visibleN.length} de ${nList.length}) ⬇`;
         }
       } else if (sub === 'eventos') {
-        grid.innerHTML = (datos.eventos || []).map(ev => `
-          <article class="bg-slatecard hover:bg-slatehover border border-metal rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+        grid.innerHTML = (datos.eventos || []).map(ev => {
+          const nAnun = Array.isArray(ev.anuncios) ? ev.anuncios.length : 0;
+          const nGan = Array.isArray(ev.ganadores) ? ev.ganadores.length : 0;
+          const hasDetails = nAnun > 0 || nGan > 0;
+          return `
+          <article class="bg-slatecard hover:bg-slatehover border ${hasDetails ? 'border-soul/40' : 'border-metal'} rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
             <div class="space-y-2">
               <div class="flex justify-between items-center gap-2 flex-wrap">
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-soul/15 text-soul">${escHtml(ev.fecha)}</span>
+                  ${nAnun ? `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-violetpv/20 text-purple-200 border border-violetpv/40">🎬 ${nAnun} anuncios</span>` : ''}
+                  ${nGan ? `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-amber-400/15 text-amber-300 border border-amber-400/35">🏆 ${nGan} premios</span>` : ''}
                   ${ev._manual ? `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-emerald-500/15 text-emerald-300">MANUAL</span>` : ''}
                 </div>
                 <div class="flex items-center gap-1">
@@ -1798,6 +1812,10 @@
               </div>
               <h3 class="font-display text-lg font-bold text-white">${escHtml(ev.titulo)}</h3>
               <p class="text-xs text-slate-300 leading-relaxed">${escHtml(ev.resumen)}</p>
+              ${hasDetails ? `
+                <button onclick="openEventDetail('${ev.id}')" class="w-full mt-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-gradient-to-r from-soul/20 to-violetpv/25 hover:from-soul/30 hover:to-violetpv/35 border border-soul/45 text-white transition flex items-center justify-center gap-1.5">
+                  <span>📋</span> Ver ${nAnun && nGan ? 'anuncios, tráilers y ganadores' : (nAnun ? 'anuncios y tráilers' : 'ganadores')}
+                </button>` : ''}
             </div>
             <div class="space-y-2 pt-2 border-t border-metal">
               ${ev.url && /^https?:\/\//i.test(ev.url) ? `<a href="${escHtml(ev.url)}" target="_blank" rel="noopener" class="inline-block text-xs font-semibold text-soul hover:underline">Sitio / Transmisión oficial ↗</a>` : ''}
@@ -1807,7 +1825,8 @@
                 <button onclick="sendRadarToIG('eventos','${ev.id}',true)" class="py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200">➕ Carrusel</button>
               </div>
             </div>
-          </article>`).join('') || `<p class="text-sm text-slate-400 col-span-full py-8 text-center">No hay eventos próximos.</p>`;
+          </article>`;
+        }).join('') || `<p class="text-sm text-slate-400 col-span-full py-8 text-center">No hay eventos próximos.</p>`;
       } else if (sub === 'aniversarios') {
         grid.innerHTML = (datos.aniversarios || []).map(a => `
           <article class="bg-slatecard hover:bg-slatehover border border-metal rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
@@ -1865,6 +1884,278 @@
       renderRadarSection();
       if (ui.mainTab === 'rss') renderRSS();
       if (ui.mainTab === 'mi-perfil') renderProfileSection();
+    };
+
+
+    // --- DETALLE DE EVENTO (ANUNCIOS, TRÁILERS, FECHAS Y GANADORES) ---
+    let activeEventDetailId = null;
+    let activeEventTab = 'anuncios';
+    let activeEventFilter = '';
+
+    window.openEventDetail = (evId, tab = null) => {
+      const ev = (datos.eventos || []).find(x => x.id === evId);
+      if (!ev) return;
+      activeEventDetailId = evId;
+      const hasAnun = Array.isArray(ev.anuncios) && ev.anuncios.length > 0;
+      const hasGan = Array.isArray(ev.ganadores) && ev.ganadores.length > 0;
+      activeEventTab = tab || (hasAnun ? 'anuncios' : (hasGan ? 'ganadores' : 'anuncios'));
+      activeEventFilter = '';
+      renderEventDetailModal();
+      document.getElementById('event-detail-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeEventDetail = () => {
+      document.getElementById('event-detail-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    window.switchEventDetailTab = (tab) => {
+      activeEventTab = tab;
+      renderEventDetailModal();
+    };
+
+    window.filterEventDetailText = (val) => {
+      activeEventFilter = val;
+      renderEventDetailModal(true);
+    };
+
+    function renderEventDetailModal(keepFocus = false) {
+      const ev = (datos.eventos || []).find(x => x.id === activeEventDetailId);
+      if (!ev) return;
+      const anuncios = Array.isArray(ev.anuncios) ? ev.anuncios : [];
+      const ganadores = Array.isArray(ev.ganadores) ? ev.ganadores : [];
+      const kw = activeEventFilter.trim().toLowerCase();
+
+      const filteredAnun = anuncios.filter(a => !kw || (`${a.titulo} ${a.tipo || ''} ${a.fecha || ''} ${a.resumen || ''} ${(a.plataformas || []).join(' ')}`).toLowerCase().includes(kw));
+      const filteredGan = ganadores.filter(g => !kw || (`${g.categoria} ${g.juego}`).toLowerCase().includes(kw));
+
+      const tipoBadge = (t) => {
+        const up = String(t || 'Anuncio').toUpperCase();
+        if (up.includes('PREMIERE') || up.includes('ESTRENO')) return `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-amber-400/20 text-amber-200 border border-amber-400/45">🌍 ${escHtml(up)}</span>`;
+        if (up.includes('DEMO')) return `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">🎮 ${escHtml(up)}</span>`;
+        if (up.includes('FECHA')) return `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-sky-500/20 text-sky-200 border border-sky-400/40">📅 ${escHtml(up)}</span>`;
+        return `<span class="px-2 py-0.5 text-[10px] font-extrabold rounded bg-violetpv/25 text-purple-200 border border-violetpv/45">🎬 ${escHtml(up)}</span>`;
+      };
+
+      const body = document.getElementById('event-detail-body');
+      const prevCursor = keepFocus ? document.getElementById('ev-search-input')?.selectionStart : null;
+
+      body.innerHTML = `
+        <div class="pr-10 space-y-1.5 border-b border-metal pb-3.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded bg-soul/15 text-soul border border-soul/35">${escHtml(ev.fecha)}</span>
+            ${ev.url && /^https?:\/\//i.test(ev.url) ? `<a href="${escHtml(ev.url)}" target="_blank" rel="noopener" class="text-[11px] font-bold text-soul hover:underline">Sitio / Resumen oficial ↗</a>` : ''}
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">${escHtml(ev.titulo)}</h2>
+          <p class="text-xs text-slate-300 leading-relaxed">${escHtml(ev.resumen)}</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-1.5 bg-abyss p-1 rounded-xl border border-metal">
+            ${anuncios.length ? `<button onclick="switchEventDetailTab('anuncios')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${activeEventTab==='anuncios'?'bg-gradient-to-r from-soul to-violetdeep text-abyss':'text-slate-400 hover:text-white'}">🎬 Anuncios y Tráilers (${anuncios.length})</button>` : ''}
+            ${ganadores.length ? `<button onclick="switchEventDetailTab('ganadores')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${activeEventTab==='ganadores'?'bg-gradient-to-r from-amber-400 to-violetpv text-abyss':'text-slate-400 hover:text-white'}">🏆 Ganadores (${ganadores.length})</button>` : ''}
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${activeEventTab === 'anuncios' && anuncios.length ? `<button onclick="sendEventAnnouncementsToVitrina('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-soul/15 hover:bg-soul/25 border border-soul/45 text-soul">🎮 Llevar top 6 a Multi-Juegos</button>` : ''}
+            ${activeEventTab === 'ganadores' && ganadores.length ? `
+              <button onclick="sendEventWinnerToPremio('${ev.id}', 0)" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/50 text-amber-200">🏆 Placa Ganador #1</button>
+              <button onclick="sendEventWinnersToRedaccion('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-sky-400/20 hover:bg-sky-400/30 border border-sky-400/50 text-sky-200">📝 Pasar lista a Redacción</button>
+            ` : ''}
+          </div>
+        </div>
+
+        <input id="ev-search-input" type="text" value="${escHtml(activeEventFilter)}" oninput="filterEventDetailText(this.value)" placeholder="Filtrar juego, categoría o plataforma..." class="w-full px-3.5 py-2 rounded-xl bg-abyss border border-metal text-xs text-white placeholder-slate-500 focus:outline-none focus:border-soul" />
+
+        ${activeEventTab === 'anuncios' ? `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[55vh] overflow-y-auto pr-1">
+            ${filteredAnun.map(a => {
+              const origIdx = anuncios.indexOf(a);
+              const plats = Array.isArray(a.plataformas) ? a.plataformas : (a.plataformas ? String(a.plataformas).split(',').map(x => x.trim()).filter(Boolean) : []);
+              return `
+                <article class="p-3.5 rounded-xl bg-abyss border border-metal hover:border-soul/50 flex flex-col justify-between gap-2.5 transition">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                      ${tipoBadge(a.tipo)}
+                      ${a.fecha ? `<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-slatecard border border-metal text-soul">📅 ${escHtml(a.fecha)}</span>` : ''}
+                    </div>
+                    <h4 class="font-display text-base font-bold text-white leading-snug">${escHtml(a.titulo)}</h4>
+                    ${a.resumen ? `<p class="text-xs text-slate-300 leading-relaxed">${escHtml(a.resumen)}</p>` : ''}
+                    ${plats.length ? `<div class="flex flex-wrap gap-1">${plats.map(p => `<span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-slatecard border border-metal text-slate-300">${escHtml(p)}</span>`).join('')}</div>` : ''}
+                  </div>
+                  <div class="space-y-1.5 pt-2 border-t border-metal/80">
+                    <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                      <a href="${escHtml(lnk.trailer(a.titulo, a.urlTrailer))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-slatecard border border-metal text-rose-300 hover:border-rose-400">▶ Tráiler ↗</a>
+                      <a href="${escHtml(lnk.store(a.titulo, a.urlTienda))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-slatecard border border-metal text-soul hover:border-soul">🛒 Tienda ↗</a>
+                      <button onclick="searchAnnouncementInRAWG('${ev.id}', ${origIdx})" class="px-2 py-1 rounded bg-soul/15 border border-soul/40 text-soul">🔍 Fotos RAWG</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
+                      <button onclick="sendAnnouncementToIG('${ev.id}', ${origIdx})" class="py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul">🎨 Placa IG</button>
+                      <button onclick="addAnnouncementToVitrina('${ev.id}', ${origIdx})" class="py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/45 text-purple-200">➕ Multi-Juegos</button>
+                    </div>
+                  </div>
+                </article>`;
+            }).join('') || '<p class="text-xs text-slate-400 col-span-full text-center py-6">Sin anuncios para ese filtro.</p>'}
+          </div>
+        ` : `
+          <div class="space-y-2 max-h-[55vh] overflow-y-auto pr-1">
+            ${filteredGan.map(g => {
+              const origIdx = ganadores.indexOf(g);
+              return `
+                <div class="p-3 rounded-xl bg-abyss border border-amber-400/25 flex flex-wrap items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">🏆 ${escHtml(g.categoria)}</p>
+                    <p class="font-display text-base font-bold text-white leading-tight">${escHtml(g.juego)}</p>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="sendEventWinnerToPremio('${ev.id}', ${origIdx})" class="px-2.5 py-1.5 rounded-lg bg-amber-400/15 border border-amber-400/45 text-amber-200 text-[11px] font-bold">🏆 Placa Premio</button>
+                  </div>
+                </div>`;
+            }).join('') || '<p class="text-xs text-slate-400 text-center py-6">Sin ganadores para ese filtro.</p>'}
+          </div>
+        `}
+      `;
+
+      if (keepFocus) {
+        const inp = document.getElementById('ev-search-input');
+        if (inp) {
+          inp.focus();
+          if (prevCursor !== null) inp.setSelectionRange(prevCursor, prevCursor);
+        }
+      }
+    }
+
+    window.searchAnnouncementInRAWG = (evId, idx) => {
+      const ev = (datos.eventos || []).find(x => x.id === evId);
+      const a = ev?.anuncios?.[idx];
+      if (!a) return;
+      closeEventDetail();
+      rawgLoadedOnce = true;
+      switchMainTab('explorador');
+      const cleaned = cleanRawgQuery(a.titulo) || a.titulo;
+      document.getElementById('rawg-search').value = cleaned;
+      searchRAWG();
+      showToast(`Buscando "${cleaned}" en RAWG...`, '🔍');
+    };
+
+    window.sendAnnouncementToIG = (evId, idx) => {
+      const ev = (datos.eventos || []).find(x => x.id === evId);
+      const a = ev?.anuncios?.[idx];
+      if (!a) return;
+      const plats = Array.isArray(a.plataformas) ? a.plataformas.join(', ') : (a.plataformas || '');
+      studio.slides[studio.idx] = makeSlide({
+        tpl: 'lanzamiento',
+        badge: (a.tipo || 'ANUNCIO').toUpperCase(),
+        title: a.titulo,
+        sub: a.resumen || `Revelado en ${ev.titulo}.`,
+        date: a.fecha ? `${a.fecha} · ${ev.titulo}` : ev.titulo,
+        tags: plats,
+        stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️'
+      });
+      closeEventDetail();
+      switchMainTab('estudio');
+      showToast(`Cargado en Estudio IG: ${a.titulo}`, '🎨');
+    };
+
+    window.addAnnouncementToVitrina = (evId, idx) => {
+      const ev = (datos.eventos || []).find(x => x.id === evId);
+      const a = ev?.anuncios?.[idx];
+      if (!a) return;
+      const plats = Array.isArray(a.plataformas) ? a.plataformas.join(', ') : (a.plataformas || 'Multiplataforma');
+      let target = cur();
+      if (!isMultiCardSlide(target)) {
+        target.tpl = 'vitrina';
+        target.badge = 'RESUMEN EVENTO';
+        target.title = ev.titulo;
+        target.sub = 'Anuncios destacados del evento.';
+        target.vitrinaItems = [];
+      } else if (target.vitrinaItems.length >= 6) {
+        studio.slides.push(makeSlide({ tpl: 'vitrina', badge: 'RESUMEN EVENTO', title: ev.titulo, sub: 'Más anuncios destacados.', vitrinaItems: [] }));
+        studio.idx = studio.slides.length - 1;
+        target = cur();
+      }
+      target.vitrinaItems.push(makeVitrinaItem({
+        title: a.titulo,
+        desc: (a.resumen || a.tipo || '').slice(0, 95),
+        date: a.fecha || a.tipo || 'TBA',
+        plats
+      }));
+      if (target.vitrinaItems.length > 4) target.vitrinaLayout = 'grid';
+      closeEventDetail();
+      switchMainTab('estudio');
+      showToast(`"${a.titulo}" sumado a Multi-Juegos (${target.vitrinaItems.length}/6)`, '🎮');
+    };
+
+    window.sendEventAnnouncementsToVitrina = (evId) => {
+      const ev = (datos.eventos || []).find(x => x.id === evId);
+      if (!ev || !Array.isArray(ev.anuncios) || !ev.anuncios.length) return;
+      const top6 = ev.anuncios.slice(0, 6);
+      const sl = makeSlide({
+        tpl: 'vitrina',
+        badge: 'ANUNCIOS DEL EVENTO',
+        title: ev.titulo,
+        sub: 'Los estrenos y tráilers más destacados del showcase.',
+        date: ev.fecha || '',
+        tags: '',
+        stamp: '',
+        vitrinaLayout: top6.length > 4 ? 'grid' : 'list',
+        vitrinaItems: top6.map(a => makeVitrinaItem({
+          title: a.titulo,
+          desc: (a.resumen || a.tipo || '').slice(0, 90),
+          date: a.fecha || a.tipo || 'TBA',
+          plats: Array.isArray(a.plataformas) ? a.plataformas.join(', ') : (a.plataformas || '')
+        }))
+      });
+      studio.slides[studio.idx] = sl;
+      closeEventDetail();
+      switchMainTab('estudio');
+      showToast(`${top6.length} anuncios de "${ev.titulo}" cargados en Multi-Juegos`, '🎮');
+    };
+
+    window.sendEventWinnerToPremio = (evId, gIdx = 0) => {
+      const ev = (datos.eventos || []).find(x => x.id === evId);
+      const g = ev?.ganadores?.[gIdx];
+      if (!g) return;
+      studio.slides[studio.idx] = makeSlide({
+        tpl: 'premio',
+        premioMode: 'single',
+        premioStyle: 'gold',
+        badge: 'GANADOR',
+        awardEvent: ev.titulo.toUpperCase(),
+        awardCategory: g.categoria.toUpperCase(),
+        title: g.juego,
+        sub: `Ganador de ${g.categoria} en ${ev.titulo}.`,
+        date: ev.fecha || '2026',
+        tags: '',
+        stamp: ''
+      });
+      closeEventDetail();
+      switchMainTab('estudio');
+      showToast(`Placa de Premio creada para ${g.juego}`, '🏆');
+    };
+
+    window.sendEventWinnersToRedaccion = (evId) => {
+      const ev = (datos.eventos || []).find(x => x.id === evId);
+      if (!ev || !Array.isArray(ev.ganadores) || !ev.ganadores.length) return;
+      const bodyTxt = ev.ganadores.map(g => `${g.categoria}: ${g.juego}`).join('\n');
+      const sl = makeSlide({
+        tpl: 'redaccion',
+        redaccionStyle: 'gold',
+        redaccionMode: 'list',
+        redaccionSize: ev.ganadores.length > 10 ? 18 : 22,
+        badge: 'GANADORES',
+        title: ev.titulo,
+        sub: 'Resumen completo de premiados.',
+        date: ev.fecha || '',
+        tags: '',
+        stamp: '',
+        redaccionBody: bodyTxt
+      });
+      studio.slides.push(sl);
+      studio.idx = studio.slides.length - 1;
+      closeEventDetail();
+      switchMainTab('estudio');
+      showToast(`Lista de ${ev.ganadores.length} ganadores cargada en Placa de Redacción`, '📝');
     };
 
     // =========================================================================
@@ -5878,11 +6169,15 @@
       document.getElementById('cloud-modal').addEventListener('click', (e) => {
         if (e.target.id === 'cloud-modal') closeCloudModal();
       });
+      document.getElementById('event-detail-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'event-detail-modal') closeEventDetail();
+      });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (!document.getElementById('expediente-modal').classList.contains('hidden')) closeExpediente();
           if (!document.getElementById('manual-modal').classList.contains('hidden')) closeManualModal();
           if (!document.getElementById('cloud-modal').classList.contains('hidden')) closeCloudModal();
+          if (!document.getElementById('event-detail-modal').classList.contains('hidden')) closeEventDetail();
         }
       });
 
