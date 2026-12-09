@@ -127,7 +127,11 @@
         </div>
 
         <!-- Header Actions -->
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="openCloudModal('radar')" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/45 text-emerald-200 transition flex items-center gap-1.5 active:scale-95">
+            <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+            <span>☁️ Sync &amp; JSON</span>
+          </button>
           <button onclick="openManualModal()" class="px-3 py-2 rounded-xl text-xs font-bold bg-violetpv/20 hover:bg-violetpv/30 border border-violetpv/45 text-purple-200 transition flex items-center gap-1.5 active:scale-95">
             <span>＋</span> Agregar manual
           </button>
@@ -964,6 +968,89 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL CLOUD SYNC & ACTUALIZAR RADAR (JSON) ==================== -->
+  <div id="cloud-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div id="cloud-card" class="max-w-2xl mx-auto bg-slatecard border border-metal rounded-2xl overflow-hidden shadow-2xl my-6 relative p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-metal pb-3">
+        <div>
+          <h2 class="font-display text-xl font-bold text-white">☁️ GitHub Sync &amp; Radar JSON</h2>
+          <p id="cloud-subtitle" class="text-[11px] text-slate-400">Actualizá datos.json desde Gemini en 1 clic y sincronizá tu perfil entre PC y tablet.</p>
+        </div>
+        <button onclick="closeCloudModal()" class="w-8 h-8 rounded-full bg-abyss hover:bg-soul hover:text-abyss text-white font-bold border border-metal transition">✕</button>
+      </div>
+
+      <!-- Sub-tabs del modal -->
+      <div class="grid grid-cols-2 gap-1.5 bg-abyss p-1 rounded-xl border border-metal">
+        <button type="button" data-ctab="radar" onclick="switchCloudTab('radar')" class="cloud-tab py-2 px-3 rounded-lg text-xs font-bold transition">⚡ Actualizar Radar (JSON)</button>
+        <button type="button" data-ctab="sync" onclick="switchCloudTab('sync')" class="cloud-tab py-2 px-3 rounded-lg text-xs font-bold transition">☁️ Sincronizar Dispositivos</button>
+      </div>
+
+      <!-- PANEL A: ACTUALIZAR RADAR DESDE JSON -->
+      <div id="cpanel-radar" class="space-y-3 text-xs">
+        <div class="p-3 rounded-xl bg-abyss border border-metal text-[11px] text-slate-300 leading-relaxed">
+          Pegá acá el bloque <strong>JSON</strong> generado en Gemini (con o sin comillas <code>```json</code>). Al tocar <strong>Publicar en GitHub</strong>, se guarda en tu <code>datos.json</code> y se actualiza la pantalla al instante.
+        </div>
+        <textarea id="gh-radar-json" rows="9" oninput="previewPastedRadarJson()" placeholder='{
+  "actualizado": "08/12/2026 22:00 (UY)",
+  "lanzamientos": [...],
+  "noticias": [...]
+}' class="w-full px-3 py-2.5 rounded-xl bg-abyss border border-metal text-[11px] font-mono text-slate-200 focus:outline-none focus:border-soul resize-y"></textarea>
+        <div id="gh-radar-preview" class="text-[11px] text-slate-400 min-h-[18px]"></div>
+        <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-metal">
+          <button type="button" onclick="applyPastedRadarLocal()" class="px-3.5 py-2 rounded-xl bg-abyss hover:bg-slatehover border border-metal text-slate-200 font-bold transition">👁️ Aplicar solo aquí</button>
+          <button id="btn-gh-push-radar" type="button" onclick="publishRadarJsonToGitHub()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-soul to-violetpv text-abyss font-extrabold shadow transition active:scale-95">🚀 Publicar en GitHub (datos.json)</button>
+        </div>
+      </div>
+
+      <!-- PANEL B: SINCRONIZACIÓN ENTRE DISPOSITIVOS (GIST SECRETO) -->
+      <div id="cpanel-sync" class="hidden space-y-3.5 text-xs">
+        <div class="p-3 rounded-xl bg-abyss border border-soul/30 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="font-bold text-white">Estado: <span id="gh-sync-state" class="text-slate-400">Sin configurar</span></p>
+            <p id="gh-sync-last" class="text-[10px] text-slate-400">Última sincronización: —</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="syncWorkspaceNow(true)" class="px-3 py-1.5 rounded-lg bg-soul/20 hover:bg-soul/30 border border-soul/45 text-soul font-bold">🔄 Sincronizar ahora</button>
+            <button type="button" onclick="pushWorkspaceToGist(true)" class="px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-slate-200 font-bold" title="Subir datos de este dispositivo a la nube">⬆️ Subir</button>
+            <button type="button" onclick="pullWorkspaceFromGist(true)" class="px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-slate-200 font-bold" title="Traer datos desde la nube a este dispositivo">⬇️ Traer</button>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <label class="block space-y-1 text-slate-300">
+            <span class="font-bold">Token de GitHub (Personal Access Token — permisos <code>repo</code> y <code>gist</code>)</span>
+            <div class="flex gap-1.5">
+              <input id="gh-token" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" class="flex-1 px-3 py-2 rounded-xl bg-abyss border border-metal text-xs text-white font-mono" />
+              <button type="button" onclick="const i=document.getElementById('gh-token'); i.type=i.type==='password'?'text':'password';" class="px-3 py-2 rounded-xl bg-abyss border border-metal text-slate-300 font-bold">👁️</button>
+            </div>
+            <span class="text-[10px] text-slate-400">Se guarda únicamente en este dispositivo (nunca se sube a tu repositorio).</span>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <label class="sm:col-span-2 block space-y-1 text-slate-300">
+              <span>Repositorio (<code>usuario/repo</code>)</span>
+              <input id="gh-repo" type="text" placeholder="tu-usuario/pixel-vessel" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-xs text-white font-mono" />
+            </label>
+            <label class="block space-y-1 text-slate-300">
+              <span>Rama</span>
+              <input id="gh-branch" type="text" value="main" placeholder="main" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-xs text-white font-mono" />
+            </label>
+          </div>
+
+          <label class="block space-y-1 text-slate-300">
+            <span>ID del Gist secreto <span class="text-slate-500">(opcional — se detecta o crea solo)</span></span>
+            <input id="gh-gist-id" type="text" placeholder="Dejar vacío para detectar o crear automáticamente" class="w-full px-3 py-2 rounded-xl bg-abyss border border-metal text-xs text-white font-mono" />
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-metal">
+          <button type="button" onclick="clearGitHubConfig()" class="px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 font-bold">Desconectar</button>
+          <button id="btn-gh-save" type="button" onclick="saveAndConnectGitHub()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-soul to-violetpv text-abyss font-extrabold shadow transition active:scale-95">💾 Guardar y Conectar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 bg-slatecard border border-soul/50 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 max-w-[90vw]">
     <span id="toast-icon" class="text-soul shrink-0">✦</span>
@@ -981,7 +1068,9 @@
       PROFILE: 'pv5_profile',
       MANUAL: 'pv5_manual',
       LOGO: 'pv5_logo',
-      STYLE: 'pv5_style'
+      STYLE: 'pv5_style',
+      GH_CFG: 'pv5_gh_cfg',
+      LOCAL_TS: 'pv5_local_ts'
     };
 
     const FALLBACK_DATA = {
@@ -1102,17 +1191,19 @@
       return typeof entry === 'string' ? entry : (entry.status || 'none');
     }
 
-    function saveAllLocal() {
+    function saveAllLocal(skipCloud = false) {
       try {
         localStorage.setItem(KEYS.RADAR, JSON.stringify(radarMap));
         localStorage.setItem(KEYS.STATUS, JSON.stringify(statusMap));
         localStorage.setItem(KEYS.PROFILE, JSON.stringify(profileDB));
         localStorage.setItem(KEYS.MANUAL, JSON.stringify(manualItems));
+        if (!skipCloud) localStorage.setItem(KEYS.LOCAL_TS, String(Date.now()));
       } catch (e) {
         showToast('Espacio de almacenamiento local lleno. Exportá un backup.', '⚠️');
       }
       const badge = document.getElementById('radar-badge');
       if (badge) badge.textContent = Object.keys(radarMap).length;
+      if (!skipCloud && typeof scheduleCloudPush === 'function') scheduleCloudPush();
     }
 
     let toastTimer;
@@ -3192,7 +3283,14 @@
       drawCanvas();
     };
     window.applyPreset = (k) => { const p = PRESETS[k]; if (!p) return; stPrefs.acc = p.acc; stPrefs.acc2 = p.acc2; stPrefs.txt = p.txt; stPrefs.bg = p.bg; syncStyleUI(); drawCanvas(); };
-    window.saveStyle = () => { try { localStorage.setItem(KEYS.STYLE, JSON.stringify(stPrefs)); } catch (e) {} showToast('Estilo guardado', '💾'); };
+    window.saveStyle = () => {
+      try {
+        localStorage.setItem(KEYS.STYLE, JSON.stringify(stPrefs));
+        localStorage.setItem(KEYS.LOCAL_TS, String(Date.now()));
+      } catch (e) {}
+      if (typeof scheduleCloudPush === 'function') scheduleCloudPush();
+      showToast('Estilo guardado', '💾');
+    };
 
     // Cargador CORS-safe reutilizable (para fondo principal y miniaturas Multi-Juegos)
     function loadExternalImageCorsSafe(url) {
@@ -4847,6 +4945,447 @@
     };
 
     // =========================================================================
+    // 8B. GITHUB CLOUD SYNC (GIST SECRETO) + ACTUALIZAR datos.json EN 1 CLIC
+    // =========================================================================
+    const GIST_FILENAME = 'pixel-vessel-workspace.json';
+    const GIST_DESCRIPTION = 'Pixel Vessel Studio — Workspace Sync (privado)';
+    let cloudPushTimer = null;
+    let cloudBusy = false;
+
+    function detectDefaultRepo() {
+      try {
+        const host = window.location.hostname || '';
+        if (host.endsWith('.github.io')) {
+          const owner = host.split('.')[0];
+          const seg = (window.location.pathname || '').split('/').filter(Boolean)[0];
+          if (owner && seg) return `${owner}/${seg}`;
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    function getGhConfig() {
+      const def = { token: '', repo: detectDefaultRepo(), branch: 'main', gistId: '', lastSync: '' };
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEYS.GH_CFG) || 'null');
+        if (saved && typeof saved === 'object') {
+          return { ...def, ...saved, repo: saved.repo || def.repo, branch: saved.branch || 'main' };
+        }
+      } catch (e) {}
+      return def;
+    }
+
+    function setGhConfig(cfg) {
+      try { localStorage.setItem(KEYS.GH_CFG, JSON.stringify(cfg)); } catch (e) {}
+      updateCloudStatusUI();
+    }
+
+    function ghHeaders(token) {
+      return {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function updateCloudStatusUI(stateText = null, dotClass = null) {
+      const cfg = getGhConfig();
+      const dot = document.getElementById('cloud-status-dot');
+      const stEl = document.getElementById('gh-sync-state');
+      const lastEl = document.getElementById('gh-sync-last');
+      const connected = !!(cfg.token && cfg.gistId);
+
+      if (dot) {
+        dot.className = 'w-2 h-2 rounded-full ' + (dotClass || (connected ? 'bg-emerald-400' : (cfg.token ? 'bg-amber-400' : 'bg-slate-500')));
+      }
+      if (stEl) {
+        stEl.textContent = stateText || (connected ? 'Conectado (auto-sync activo)' : (cfg.token ? 'Token guardado (falta conectar)' : 'Sin configurar'));
+        stEl.className = connected ? 'text-emerald-300 font-bold' : (cfg.token ? 'text-amber-300 font-bold' : 'text-slate-400');
+      }
+      if (lastEl) {
+        lastEl.textContent = `Última sincronización: ${cfg.lastSync || '—'}`;
+      }
+    }
+
+    window.switchCloudTab = (tab) => {
+      document.querySelectorAll('.cloud-tab').forEach(b => {
+        const active = b.dataset.ctab === tab;
+        b.className = `cloud-tab py-2 px-3 rounded-lg text-xs font-bold transition ${active ? 'bg-gradient-to-r from-soul to-violetdeep text-abyss' : 'text-slate-400 hover:text-white'}`;
+      });
+      document.getElementById('cpanel-radar').classList.toggle('hidden', tab !== 'radar');
+      document.getElementById('cpanel-sync').classList.toggle('hidden', tab !== 'sync');
+    };
+
+    window.openCloudModal = (tab = 'radar') => {
+      const cfg = getGhConfig();
+      document.getElementById('gh-token').value = cfg.token || '';
+      document.getElementById('gh-repo').value = cfg.repo || detectDefaultRepo();
+      document.getElementById('gh-branch').value = cfg.branch || 'main';
+      document.getElementById('gh-gist-id').value = cfg.gistId || '';
+      updateCloudStatusUI();
+      switchCloudTab(tab);
+      document.getElementById('cloud-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeCloudModal = () => {
+      document.getElementById('cloud-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    function parsePastedJsonText(raw) {
+      let txt = String(raw || '').trim();
+      txt = txt.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      const firstBrace = txt.indexOf('{');
+      const lastBrace = txt.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace > firstBrace) {
+        txt = txt.slice(firstBrace, lastBrace + 1);
+      }
+      const obj = JSON.parse(txt);
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+        throw new Error('El texto debe ser un objeto JSON.');
+      }
+      return {
+        actualizado: obj.actualizado || `${new Date().toLocaleDateString('es-UY')} ${new Date().toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit' })} (UY)`,
+        modelo: obj.modelo || 'Curado en Gemini',
+        lanzamientos: Array.isArray(obj.lanzamientos) ? obj.lanzamientos : [],
+        wishlisteados: Array.isArray(obj.wishlisteados) ? obj.wishlisteados : [],
+        noticias: Array.isArray(obj.noticias) ? obj.noticias : [],
+        rumores: Array.isArray(obj.rumores) ? obj.rumores : [],
+        eventos: Array.isArray(obj.eventos) ? obj.eventos : [],
+        aniversarios: Array.isArray(obj.aniversarios) ? obj.aniversarios : []
+      };
+    }
+
+    window.previewPastedRadarJson = () => {
+      const raw = document.getElementById('gh-radar-json').value.trim();
+      const prev = document.getElementById('gh-radar-preview');
+      if (!raw) { prev.textContent = ''; return; }
+      try {
+        const d = parsePastedJsonText(raw);
+        prev.className = 'text-[11px] text-emerald-300 font-semibold';
+        prev.textContent = `✓ JSON válido: ${d.lanzamientos.length} lanzamientos · ${d.wishlisteados.length} wish · ${d.noticias.length} noticias · ${d.rumores.length} rumores · ${d.eventos.length} eventos · ${d.aniversarios.length} aniversarios.`;
+      } catch (e) {
+        prev.className = 'text-[11px] text-rose-300';
+        prev.textContent = '⚠️ JSON incompleto o con error de formato.';
+      }
+    };
+
+    function applyRadarDataInMemory(parsed) {
+      rawBotData = parsed;
+      rebuildDatosWithManual();
+      document.getElementById('last-updated-ts').textContent = datos.actualizado;
+      const badge = document.getElementById('data-source-badge');
+      badge.textContent = 'Datos actualizados (Gemini)';
+      badge.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35';
+      const modelBadge = document.getElementById('bot-model-badge');
+      if (datos.modelo) {
+        modelBadge.textContent = `Bot: ${datos.modelo}`;
+        modelBadge.classList.remove('hidden');
+      }
+      renderRadarSection();
+      if (ui.mainTab === 'mi-perfil') renderProfileSection();
+    }
+
+    window.applyPastedRadarLocal = () => {
+      try {
+        const parsed = parsePastedJsonText(document.getElementById('gh-radar-json').value);
+        applyRadarDataInMemory(parsed);
+        closeCloudModal();
+        showToast('Radar aplicado localmente en esta pantalla', '👁️');
+      } catch (e) {
+        showToast('Pegá un JSON válido primero', '⚠️');
+      }
+    };
+
+    window.publishRadarJsonToGitHub = async () => {
+      let parsed;
+      try {
+        parsed = parsePastedJsonText(document.getElementById('gh-radar-json').value);
+      } catch (e) {
+        showToast('El JSON pegado no es válido', '⚠️');
+        return;
+      }
+
+      const cfg = getGhConfig();
+      if (!cfg.token || !cfg.repo) {
+        showToast('Configurá primero tu Token y Repositorio en "Sincronizar Dispositivos"', '⚠️');
+        switchCloudTab('sync');
+        return;
+      }
+
+      const btn = document.getElementById('btn-gh-push-radar');
+      const prevTxt = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ Publicando en GitHub...';
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${cfg.repo}/contents/datos.json`;
+        let sha = undefined;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch || 'main')}&t=${Date.now()}`, {
+          headers: ghHeaders(cfg.token)
+        });
+        if (getRes.ok) {
+          const meta = await getRes.json();
+          sha = meta.sha;
+        } else if (getRes.status !== 404) {
+          throw new Error(`Error leyendo datos.json (HTTP ${getRes.status})`);
+        }
+
+        const pretty = JSON.stringify(parsed, null, 2);
+        const body = {
+          message: `Actualización Radar Pixel Vessel (${parsed.actualizado})`,
+          content: utf8ToBase64(pretty),
+          branch: cfg.branch || 'main'
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: ghHeaders(cfg.token),
+          body: JSON.stringify(body)
+        });
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `HTTP ${putRes.status}`);
+        }
+
+        applyRadarDataInMemory(parsed);
+        document.getElementById('gh-radar-json').value = '';
+        document.getElementById('gh-radar-preview').textContent = '';
+        closeCloudModal();
+        showToast('datos.json publicado en GitHub y actualizado aquí', '🚀');
+      } catch (err) {
+        showToast(`Error publicando en GitHub: ${err.message}`, '⚠️');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevTxt;
+      }
+    };
+
+    async function findOrCreateWorkspaceGist(cfg) {
+      if (cfg.gistId) return cfg.gistId;
+      // 1. Buscar si ya existe un Gist con nuestro archivo en la cuenta
+      const listRes = await fetch('https://api.github.com/gists?per_page=100', {
+        headers: ghHeaders(cfg.token)
+      });
+      if (!listRes.ok) throw new Error(`Token inválido o sin permiso gist (HTTP ${listRes.status})`);
+      const gists = await listRes.json();
+      const existing = (gists || []).find(g => g.files && g.files[GIST_FILENAME]);
+      if (existing) {
+        cfg.gistId = existing.id;
+        setGhConfig(cfg);
+        return existing.id;
+      }
+      // 2. Si no existe, crear Gist secreto nuevo
+      const payload = buildWorkspacePayload();
+      const createRes = await fetch('https://api.github.com/gists', {
+        method: 'POST',
+        headers: ghHeaders(cfg.token),
+        body: JSON.stringify({
+          description: GIST_DESCRIPTION,
+          public: false,
+          files: { [GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) } }
+        })
+      });
+      if (!createRes.ok) throw new Error(`No se pudo crear el Gist secreto (HTTP ${createRes.status})`);
+      const created = await createRes.json();
+      cfg.gistId = created.id;
+      cfg.lastSync = new Date().toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit' });
+      setGhConfig(cfg);
+      return created.id;
+    }
+
+    function buildWorkspacePayload() {
+      return {
+        version: 'pixel-vessel-v5',
+        updatedAt: Number(localStorage.getItem(KEYS.LOCAL_TS) || Date.now()),
+        radarMap,
+        statusMap,
+        profileDB,
+        manualItems,
+        stPrefs
+      };
+    }
+
+    function applyWorkspacePayload(data) {
+      if (!data || typeof data !== 'object') return;
+      if (data.radarMap && typeof data.radarMap === 'object') radarMap = data.radarMap;
+      if (data.statusMap && typeof data.statusMap === 'object') statusMap = data.statusMap;
+      if (data.profileDB && typeof data.profileDB === 'object') profileDB = data.profileDB;
+      if (Array.isArray(data.manualItems)) manualItems = data.manualItems;
+      if (data.stPrefs && typeof data.stPrefs === 'object') {
+        stPrefs = { ...DEF_STYLE, ...data.stPrefs };
+        try { localStorage.setItem(KEYS.STYLE, JSON.stringify(stPrefs)); } catch (e) {}
+      }
+      if (data.updatedAt) {
+        try { localStorage.setItem(KEYS.LOCAL_TS, String(data.updatedAt)); } catch (e) {}
+      }
+      saveAllLocal(true);
+      rebuildDatosWithManual();
+      syncStyleUI();
+      renderRadarSection();
+      if (ui.mainTab === 'mi-perfil') renderProfileSection();
+      if (ui.mainTab === 'estudio') drawCanvas();
+    }
+
+    window.pushWorkspaceToGist = async (notify = false) => {
+      const cfg = getGhConfig();
+      if (!cfg.token) {
+        if (notify) showToast('Configurá tu Token de GitHub primero', '⚠️');
+        return;
+      }
+      if (cloudBusy) return;
+      cloudBusy = true;
+      updateCloudStatusUI('Subiendo cambios...', 'bg-soul animate-pulse');
+      try {
+        const gistId = await findOrCreateWorkspaceGist(cfg);
+        const payload = buildWorkspacePayload();
+        const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+          method: 'PATCH',
+          headers: ghHeaders(cfg.token),
+          body: JSON.stringify({
+            files: { [GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) } }
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        cfg.gistId = gistId;
+        cfg.lastSync = new Date().toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit' });
+        setGhConfig(cfg);
+        if (notify) showToast('Workspace subido a la nube', '☁️');
+      } catch (err) {
+        updateCloudStatusUI('Error al subir', 'bg-rose-400');
+        if (notify) showToast(`Error subiendo a GitHub: ${err.message}`, '⚠️');
+      } finally {
+        cloudBusy = false;
+      }
+    };
+
+    window.pullWorkspaceFromGist = async (notify = false) => {
+      const cfg = getGhConfig();
+      if (!cfg.token) {
+        if (notify) showToast('Configurá tu Token de GitHub primero', '⚠️');
+        return;
+      }
+      if (cloudBusy) return;
+      cloudBusy = true;
+      updateCloudStatusUI('Sincronizando...', 'bg-soul animate-pulse');
+      try {
+        const gistId = await findOrCreateWorkspaceGist(cfg);
+        const res = await fetch(`https://api.github.com/gists/${gistId}?t=${Date.now()}`, {
+          headers: ghHeaders(cfg.token)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const gist = await res.json();
+        const fileObj = gist.files && gist.files[GIST_FILENAME];
+        if (fileObj && fileObj.content) {
+          const remote = JSON.parse(fileObj.content);
+          applyWorkspacePayload(remote);
+        }
+        cfg.gistId = gistId;
+        cfg.lastSync = new Date().toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit' });
+        setGhConfig(cfg);
+        if (notify) showToast('Workspace actualizado desde la nube', '☁️');
+      } catch (err) {
+        updateCloudStatusUI('Error al traer', 'bg-rose-400');
+        if (notify) showToast(`Error trayendo desde GitHub: ${err.message}`, '⚠️');
+      } finally {
+        cloudBusy = false;
+      }
+    };
+
+    window.syncWorkspaceNow = async (notify = false) => {
+      const cfg = getGhConfig();
+      if (!cfg.token) {
+        if (notify) showToast('Configurá tu Token de GitHub primero', '⚠️');
+        return;
+      }
+      if (cloudBusy) return;
+      cloudBusy = true;
+      updateCloudStatusUI('Sincronizando...', 'bg-soul animate-pulse');
+      try {
+        const gistId = await findOrCreateWorkspaceGist(cfg);
+        const res = await fetch(`https://api.github.com/gists/${gistId}?t=${Date.now()}`, {
+          headers: ghHeaders(cfg.token)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const gist = await res.json();
+        const fileObj = gist.files && gist.files[GIST_FILENAME];
+        const localTs = Number(localStorage.getItem(KEYS.LOCAL_TS) || 0);
+        const remote = (fileObj && fileObj.content) ? JSON.parse(fileObj.content) : null;
+        const remoteTs = Number(remote?.updatedAt || 0);
+
+        if (remote && remoteTs > localTs) {
+          applyWorkspacePayload(remote);
+          if (notify) showToast('Cambios traídos desde la nube', '⬇️');
+        } else {
+          const payload = buildWorkspacePayload();
+          const up = await fetch(`https://api.github.com/gists/${gistId}`, {
+            method: 'PATCH',
+            headers: ghHeaders(cfg.token),
+            body: JSON.stringify({
+              files: { [GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) } }
+            })
+          });
+          if (!up.ok) throw new Error(`HTTP ${up.status}`);
+          if (notify) showToast('Cambios sincronizados en la nube', '☁️');
+        }
+        cfg.gistId = gistId;
+        cfg.lastSync = new Date().toLocaleTimeString('es-UY', { hour: '2-digit', minute: '2-digit' });
+        setGhConfig(cfg);
+      } catch (err) {
+        updateCloudStatusUI('Error de sincronización', 'bg-rose-400');
+        if (notify) showToast(`Error de sincronización: ${err.message}`, '⚠️');
+      } finally {
+        cloudBusy = false;
+      }
+    };
+
+    function scheduleCloudPush() {
+      const cfg = getGhConfig();
+      if (!cfg.token) return;
+      clearTimeout(cloudPushTimer);
+      cloudPushTimer = setTimeout(() => {
+        pushWorkspaceToGist(false);
+      }, 1800);
+    }
+
+    window.saveAndConnectGitHub = async () => {
+      const token = document.getElementById('gh-token').value.trim();
+      const repo = document.getElementById('gh-repo').value.trim();
+      const branch = document.getElementById('gh-branch').value.trim() || 'main';
+      const gistId = document.getElementById('gh-gist-id').value.trim();
+      if (!token) {
+        showToast('Pegá tu Token de GitHub primero', '⚠️');
+        return;
+      }
+      const btn = document.getElementById('btn-gh-save');
+      btn.disabled = true;
+      btn.textContent = '⏳ Conectando...';
+      setGhConfig({ token, repo, branch, gistId, lastSync: '' });
+      await syncWorkspaceNow(true);
+      const updated = getGhConfig();
+      document.getElementById('gh-gist-id').value = updated.gistId || '';
+      btn.disabled = false;
+      btn.textContent = '💾 Guardar y Conectar';
+    };
+
+    window.clearGitHubConfig = () => {
+      localStorage.removeItem(KEYS.GH_CFG);
+      document.getElementById('gh-token').value = '';
+      document.getElementById('gh-gist-id').value = '';
+      updateCloudStatusUI();
+      showToast('Cuenta de GitHub desconectada de este dispositivo', '🔌');
+    };
+
+    // =========================================================================
     // 9. INIT & EVENT LISTENERS
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
@@ -4866,10 +5405,14 @@
       document.getElementById('manual-modal').addEventListener('click', (e) => {
         if (e.target.id === 'manual-modal') closeManualModal();
       });
+      document.getElementById('cloud-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'cloud-modal') closeCloudModal();
+      });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (!document.getElementById('expediente-modal').classList.contains('hidden')) closeExpediente();
           if (!document.getElementById('manual-modal').classList.contains('hidden')) closeManualModal();
+          if (!document.getElementById('cloud-modal').classList.contains('hidden')) closeCloudModal();
         }
       });
 
@@ -5100,7 +5643,9 @@
       switchMainTab('radar-diario');
       syncStyleUI();
       syncSlideUI();
+      updateCloudStatusUI();
       fetchDatosJson(false);
+      if (getGhConfig().token) syncWorkspaceNow(false);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawCanvas());
     });
   </script>
