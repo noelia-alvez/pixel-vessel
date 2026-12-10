@@ -454,6 +454,7 @@
             <button onclick="addVitrinaSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-soul/15 border border-soul/45 text-soul hover:bg-soul/25">＋ Multi-Juegos</button>
             <button onclick="addPremioSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-400/15 border border-amber-400/45 text-amber-200 hover:bg-amber-400/25">＋ Premios / Gala</button>
             <button onclick="addRedaccionSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-400/15 border border-sky-400/45 text-sky-200 hover:bg-sky-400/25">＋ Redacción / Lista</button>
+            <button onclick="addTarjetasSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-fuchsia-400/15 border border-fuchsia-400/45 text-fuchsia-200 hover:bg-fuchsia-400/25">＋ Categorías / Tarjetas</button>
             <button onclick="addVideoSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 border border-rose-400/45 text-rose-200 hover:bg-rose-500/25">＋ Video / Tráiler</button>
             <button onclick="duplicateSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-slate-200">Duplicar</button>
             <button onclick="moveSlide(-1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-slate-200">◀</button>
@@ -504,6 +505,7 @@
                   <option value="vitrina">🎮 Multi-Juegos / Evento</option>
                   <option value="premio">🏆 Premios / Ganadores</option>
                   <option value="redaccion">📝 Redacción / Lista</option>
+                  <option value="tarjetas">🗳️ Categorías / Nominados</option>
                   <option value="video">🎬 Video / Tráiler</option>
                 </select>
               </div>
@@ -597,6 +599,37 @@
                 </div>
                 <textarea id="ig-red-body" rows="8" placeholder="Juego del Año: Tenebris Somnia&#10;Mejor Dirección de Arte: Tenebris Somnia&#10;Mejor Campaña de Marketing: Tenebris Somnia&#10;Mejor Narrativa: ..." class="w-full px-3 py-2 rounded-xl bg-slatecard border border-metal text-xs text-slate-200 resize-y leading-relaxed"></textarea>
               </div>
+            </div>
+
+            <!-- Panel Categorías / Tarjetas sin foto (solo visible en plantilla 'tarjetas') -->
+            <div id="ig-tarjetas-wrap" class="hidden p-3.5 rounded-xl bg-abyss border border-fuchsia-400/45 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold text-fuchsia-300">🗳️ Categorías / Nominados (sin foto)</span>
+                  <span id="tarjetas-count-badge" class="ml-1.5 text-[10px] font-bold text-slate-400">(0 / 6)</span>
+                </div>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="setTarjetasLayout('grid')" data-tlay="grid" class="tlay-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">⊞ Grilla 2 col</button>
+                  <button type="button" onclick="setTarjetasLayout('list')" data-tlay="list" class="tlay-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">☰ Lista</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                <button type="button" data-tstyle="gold" class="tstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🥇 Oro</button>
+                <button type="button" data-tstyle="silver" class="tstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🥈 Plata</button>
+                <button type="button" data-tstyle="bronze" class="tstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🥉 Bronce</button>
+                <button type="button" data-tstyle="retro" class="tstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🕹️ Retro</button>
+                <button type="button" data-tstyle="neon" class="tstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">⚡ Neón</button>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button type="button" onclick="addTarjetaItem()" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-fuchsia-500/20 hover:bg-fuchsia-500/30 border border-fuchsia-400/45 text-fuchsia-200">＋ Agregar categoría</button>
+                <div class="flex items-center gap-1 text-[10px]">
+                  <span class="text-slate-400">Letra ítems:</span>
+                  <button type="button" onclick="nudgeTarjetasSize(-1)" title="Achicar letra" class="px-1.5 py-0.5 rounded bg-slatecard border border-metal hover:border-soul text-slate-200 font-bold">A−</button>
+                  <span id="v-tarj-size" class="font-mono text-soul font-bold min-w-[34px] text-center">20px</span>
+                  <button type="button" onclick="nudgeTarjetasSize(1)" title="Agrandar letra" class="px-1.5 py-0.5 rounded bg-slatecard border border-metal hover:border-soul text-slate-200 font-bold">A+</button>
+                </div>
+              </div>
+              <div id="ig-tarjetas-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
             </div>
 
             <!-- Botón editable solo visible en Cierre CTA -->
@@ -2796,12 +2829,23 @@
       };
     }
 
+    function makeTarjetaItem(o = {}) {
+      return {
+        id: 'ti-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+        title: 'Categoría',
+        tag: '',
+        items: 'Nominado 1\nNominado 2\nNominado 3\nNominado 4\nNominado 5',
+        note: '',
+        ...o
+      };
+    }
+
     function makeSlide(o = {}) {
       return {
         tpl: 'lanzamiento', badge: 'LANZAMIENTO', title: 'Hollow Knight: Silksong — Sea of Sorrow',
         sub: 'Primera gran actualización gratuita de expansión para Hollow Knight: Silksong.',
         date: '11 DIC 2026', tags: 'PC, PS5, Switch, Xbox', stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️',
-        rating: 4, anivStyle: 'gold', premioStyle: 'gold', premioMode: 'single', awardEvent: 'THE GAME AWARDS 2026', awardCategory: 'JUEGO DEL AÑO', redaccionStyle: 'gold', redaccionMode: 'list', redaccionSize: 24, redaccionBody: '', ctaBtn: '', ctaBtnCustom: false,
+        rating: 4, anivStyle: 'gold', premioStyle: 'gold', premioMode: 'single', awardEvent: 'THE GAME AWARDS 2026', awardCategory: 'JUEGO DEL AÑO', redaccionStyle: 'gold', redaccionMode: 'list', redaccionSize: 24, redaccionBody: '', tarjetasStyle: 'gold', tarjetasLayout: 'grid', tarjetasSize: 20, tarjetasItems: [], ctaBtn: '', ctaBtnCustom: false,
         postText: '', showPostText: false, captionManual: false,
         vitrinaLayout: 'list', vitrinaItems: [],
         videoEl: null, videoUrl: '', videoName: '', videoDuration: 0,
@@ -3241,6 +3285,118 @@
       document.getElementById('v-red-size').textContent = (Number(s.redaccionSize) || 24) + 'px';
       document.getElementById('ig-red-body').value = s.redaccionBody || '';
     }
+    function ensureTarjetasDefaults(slide) {
+      if (!Array.isArray(slide.tarjetasItems)) slide.tarjetasItems = [];
+      if (slide.tpl === 'tarjetas' && slide.tarjetasItems.length === 0) {
+        slide.tarjetasItems.push(
+          makeTarjetaItem({ title: 'Juego del Año', tag: 'GOTY', items: 'Nominado 1\nNominado 2\nNominado 3\nNominado 4\nNominado 5\nNominado 6', note: '' }),
+          makeTarjetaItem({ title: 'Mejor Dirección', tag: '', items: 'Nominado 1\nNominado 2\nNominado 3\nNominado 4\nNominado 5', note: '' }),
+          makeTarjetaItem({ title: 'Mejor Indie', tag: '', items: 'Nominado 1\nNominado 2\nNominado 3\nNominado 4\nNominado 5', note: '' }),
+          makeTarjetaItem({ title: 'Mejor Narrativa', tag: '', items: 'Nominado 1\nNominado 2\nNominado 3\nNominado 4\nNominado 5', note: '' })
+        );
+      }
+    }
+
+    window.setTarjetasLayout = (lay) => {
+      cur().tarjetasLayout = lay;
+      syncTarjetasControlsUI();
+      drawCanvas();
+    };
+
+    window.nudgeTarjetasSize = (delta) => {
+      const s = cur();
+      s.tarjetasSize = Math.max(13, Math.min(30, (Number(s.tarjetasSize) || 20) + delta));
+      syncTarjetasControlsUI();
+      drawCanvas();
+    };
+
+    window.addTarjetaItem = () => {
+      const s = cur();
+      if (!Array.isArray(s.tarjetasItems)) s.tarjetasItems = [];
+      if (s.tarjetasItems.length >= 6) {
+        showToast('Máximo 6 tarjetas por placa. Creá otra placa para seguir el carrusel.', 'ℹ️');
+        return;
+      }
+      s.tarjetasItems.push(makeTarjetaItem({ title: `Categoría #${s.tarjetasItems.length + 1}`, items: 'Nominado 1\nNominado 2\nNominado 3' }));
+      syncTarjetasControlsUI();
+      drawCanvas();
+      if (!s.captionManual) buildCaption(false);
+    };
+
+    window.removeTarjetaItem = (idx) => {
+      const s = cur();
+      if (s.tarjetasItems.length <= 1) {
+        showToast('Debe quedar al menos 1 tarjeta en la placa.', 'ℹ️');
+        return;
+      }
+      s.tarjetasItems.splice(idx, 1);
+      syncTarjetasControlsUI();
+      drawCanvas();
+      if (!s.captionManual) buildCaption(false);
+    };
+
+    window.moveTarjetaItem = (idx, delta) => {
+      const s = cur();
+      const arr = s.tarjetasItems;
+      const n = idx + delta;
+      if (n < 0 || n >= arr.length) return;
+      const [moved] = arr.splice(idx, 1);
+      arr.splice(n, 0, moved);
+      syncTarjetasControlsUI();
+      drawCanvas();
+      if (!s.captionManual) buildCaption(false);
+    };
+
+    window.updateTarjetaField = (idx, field, val) => {
+      const s = cur();
+      const it = s.tarjetasItems[idx];
+      if (!it) return;
+      it[field] = val;
+      drawCanvas();
+      if (!s.captionManual) buildCaption(false);
+    };
+
+    function syncTarjetasControlsUI() {
+      const s = cur();
+      const isT = s.tpl === 'tarjetas';
+      document.getElementById('ig-tarjetas-wrap')?.classList.toggle('hidden', !isT);
+      if (!isT) return;
+      ensureTarjetasDefaults(s);
+      const lay = s.tarjetasLayout || 'grid';
+      const style = s.tarjetasStyle || 'gold';
+      document.getElementById('tarjetas-count-badge').textContent = `(${s.tarjetasItems.length} / 6)`;
+      document.getElementById('v-tarj-size').textContent = (Number(s.tarjetasSize) || 20) + 'px';
+
+      document.querySelectorAll('.tlay-btn').forEach(b => {
+        b.className = `tlay-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
+          b.dataset.tlay === lay ? 'bg-fuchsia-500/25 border-fuchsia-400 text-fuchsia-200' : 'bg-slatecard border-metal text-slate-400'
+        }`;
+      });
+      document.querySelectorAll('.tstyle-btn').forEach(b => {
+        b.className = `tstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border ${
+          b.dataset.tstyle === style ? 'bg-amber-400/20 border-amber-400 text-amber-200' : 'bg-slatecard border-metal text-slate-400 hover:text-white'
+        }`;
+      });
+
+      const listEl = document.getElementById('ig-tarjetas-list');
+      listEl.innerHTML = s.tarjetasItems.map((it, idx) => `
+        <div class="p-2.5 rounded-xl bg-slatecard border border-metal space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold text-fuchsia-300">#${idx + 1} · Categoría / Tarjeta</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="moveTarjetaItem(${idx},-1)" class="px-1.5 py-0.5 rounded bg-abyss border border-metal text-[10px] text-slate-300">▲</button>
+              <button type="button" onclick="moveTarjetaItem(${idx},1)" class="px-1.5 py-0.5 rounded bg-abyss border border-metal text-[10px] text-slate-300">▼</button>
+              <button type="button" onclick="removeTarjetaItem(${idx})" class="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/35 text-[10px] text-rose-300 font-bold">✕</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+            <input type="text" value="${escHtml(it.title)}" oninput="updateTarjetaField(${idx},'title',this.value)" placeholder="Ej: Juego del Año" class="sm:col-span-2 px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-xs font-bold text-white" />
+            <input type="text" value="${escHtml(it.tag || '')}" oninput="updateTarjetaField(${idx},'tag',this.value)" placeholder="Etiqueta (opcional)" class="px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-xs text-amber-200" />
+          </div>
+          <textarea rows="4" oninput="updateTarjetaField(${idx},'items',this.value)" placeholder="Un nominado o ítem por renglón..." class="w-full px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-xs text-slate-200 resize-y leading-snug">${escHtml(it.items || '')}</textarea>
+          <input type="text" value="${escHtml(it.note || '')}" oninput="updateTarjetaField(${idx},'note',this.value)" placeholder="Comentario opcional (ej: Mi favorito: ... — dejar vacío si no querés)" class="w-full px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-xs text-soul placeholder-slate-500" />
+        </div>`).join('');
+    }
 
     window.setVitrinaLayout = (lay) => {
       cur().vitrinaLayout = lay;
@@ -3594,6 +3750,7 @@
       document.getElementById('ig-gamelogo-clear').classList.toggle('hidden', !s.gameLogo);
       syncPremioControlsUI();
       syncRedaccionControlsUI();
+      syncTarjetasControlsUI();
       renderVitrinaControls();
       syncVideoControlsUI();
       updateTaintedBanner();
@@ -3612,7 +3769,7 @@
       document.getElementById('slide-counter').textContent = `Placa ${studio.idx + 1} de ${studio.slides.length}`;
       document.getElementById('slides-strip').innerHTML = studio.slides.map((sl, i) => `
         <button onclick="studio.idx=${i}; syncSlideUI();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border max-w-[185px] truncate ${i===studio.idx?'bg-soul/20 border-soul text-white':'bg-abyss border-metal text-slate-400'}">
-          <span class="text-soul mr-1">#${i+1}</span>${sl.tpl==='vitrina' ? '🎮 ' : (sl.tpl==='video' ? '🎬 ' : (sl.tpl==='premio' ? '🏆 ' : (sl.tpl==='redaccion' ? '📝 ' : '')))}${escHtml(sl.title || sl.badge)}
+          <span class="text-soul mr-1">#${i+1}</span>${sl.tpl==='vitrina' ? '🎮 ' : (sl.tpl==='video' ? '🎬 ' : (sl.tpl==='premio' ? '🏆 ' : (sl.tpl==='redaccion' ? '📝 ' : (sl.tpl==='tarjetas' ? '🗳️ ' : ''))))}${escHtml(sl.title || sl.badge)}
         </button>`).join('');
     }
 
@@ -3685,6 +3842,25 @@
       syncSlideUI();
       showToast('Placa de Redacción agregada (pegá tu lista en 1. Contenido)', '📝');
     };
+    window.addTarjetasSlide = () => {
+      const sl = makeSlide({
+        tpl: 'tarjetas',
+        tarjetasStyle: 'gold',
+        tarjetasLayout: 'grid',
+        tarjetasSize: 20,
+        badge: 'NOMINADOS',
+        title: 'The Game Awards 2026',
+        sub: 'Categorías destacadas de la gala.',
+        date: '10 DIC 2026',
+        tags: '',
+        stamp: ''
+      });
+      ensureTarjetasDefaults(sl);
+      studio.slides.push(sl);
+      studio.idx = studio.slides.length - 1;
+      syncSlideUI();
+      showToast('Placa de Categorías/Tarjetas agregada (4 tarjetas listas en 1. Contenido)', '🗳️');
+    };
     window.addVideoSlide = () => {
       const prev = cur();
       const sl = makeSlide({
@@ -3707,6 +3883,7 @@
       const copy = {
         ...s,
         vitrinaItems: (s.vitrinaItems || []).map(it => ({ ...it })),
+        tarjetasItems: (s.tarjetasItems || []).map(it => ({ ...it })),
         videoEl: null,
         videoAudioGraph: null
       };
@@ -4298,6 +4475,12 @@
         ctx.fillRect(x + 1, y - 7, 16, 2.6);
         ctx.fillRect(x + 1, y - 1, 16, 2.6);
         ctx.fillRect(x + 1, y + 5, 11, 2.6);
+      } else if (tpl === 'tarjetas') {
+        // Tarjetas 2x2 con contorno
+        ctx.strokeRect(x + 1, y - 7, 7, 6);
+        ctx.strokeRect(x + 10, y - 7, 7, 6);
+        ctx.strokeRect(x + 1, y + 1, 7, 6);
+        ctx.strokeRect(x + 10, y + 1, 7, 6);
       } else if (tpl === 'resena') {
         // Estrella sólida de reseña
         ctx.font = '900 20px Inter, sans-serif';
@@ -4792,6 +4975,198 @@
       }
     }
 
+
+    function drawTarjetasLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, titleCol, subCol) {
+      const items = (s.tarjetasItems || []).slice(0, 6);
+      let y = topY + (s.badge ? 68 : 10);
+      const hSize = Math.min(58, Math.max(36, Math.round(stPrefs.tsize * 0.80)));
+
+      ctx.save();
+      ctx.textAlign = 'left';
+      if (s.date) {
+        ctx.font = '700 20px Inter, sans-serif';
+        ctx.fillStyle = c1;
+        ctx.fillText(s.date.toUpperCase(), mx, y + 18);
+        y += 30;
+      }
+      ctx.font = `900 ${hSize}px "${stPrefs.font}", Inter, sans-serif`;
+      const tLines = wrapLines(ctx, s.title || 'Nominados', maxW).slice(0, 2);
+      ctx.fillStyle = titleCol;
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 14;
+      tLines.forEach(l => { y += hSize * 1.08; ctx.fillText(l, mx, y); });
+      ctx.shadowBlur = 0;
+
+      if (s.sub) {
+        const tSubSz = Math.max(16, Math.min(28, Math.round((stPrefs.ssize || 28) * 0.84)));
+        const tSubLh = Math.round(tSubSz * 1.28);
+        ctx.font = `500 ${tSubSz}px Inter, sans-serif`;
+        ctx.fillStyle = subCol;
+        const subLines = wrapLines(ctx, s.sub, maxW).slice(0, 2);
+        y += 6;
+        subLines.forEach(l => { y += tSubLh; ctx.fillText(l, mx, y); });
+      }
+      ctx.restore();
+
+      if (!items.length) return;
+
+      const tags = (s.tags || '').split(',').map(x => x.trim()).filter(Boolean);
+      const areaTop = y + 22;
+      const areaBottom = footY - 52 - (tags.length ? 52 : 0);
+      const areaH = Math.max(240, areaBottom - areaTop);
+      const lay = s.tarjetasLayout || 'grid';
+      const itemPx = Math.max(13, Math.min(30, Number(s.tarjetasSize) || 20));
+      const lineH = Math.round(itemPx * 1.32);
+
+      const drawCard = (cx, cy, cw, ch, it) => {
+        ctx.save();
+        ctx.fillStyle = 'rgba(13, 18, 29, 0.88)';
+        roundRect(ctx, cx, cy, cw, ch, 18);
+        ctx.fill();
+        const borderG = ctx.createLinearGradient(cx, cy, cx + cw, cy + ch);
+        borderG.addColorStop(0, c1 + '99');
+        borderG.addColorStop(1, c2 + '88');
+        ctx.strokeStyle = borderG;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        // Barra acento superior de la tarjeta
+        ctx.fillStyle = borderG;
+        roundRect(ctx, cx + 18, cy + 12, Math.min(72, cw * 0.25), 4, 2);
+        ctx.fill();
+
+        const padX = 22;
+        let ty = cy + 28;
+        const innerX = cx + padX;
+        const innerW = cw - padX * 2;
+
+        // Tag opcional arriba a la derecha
+        let tagW = 0;
+        if (it.tag && it.tag.trim()) {
+          ctx.font = '800 14px Inter, sans-serif';
+          const tg = it.tag.trim().toUpperCase();
+          tagW = Math.min(130, ctx.measureText(tg).width + 18);
+          const txp = cx + cw - padX - tagW;
+          const typ = cy + 16;
+          ctx.fillStyle = 'rgba(5,7,10,0.85)';
+          roundRect(ctx, txp, typ, tagW, 26, 7);
+          ctx.fill();
+          ctx.strokeStyle = c1;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          ctx.fillStyle = c1;
+          ctx.textAlign = 'center';
+          ctx.fillText(tg, txp + tagW / 2, typ + 18, tagW - 10);
+        }
+
+        // Título de la categoría
+        const catPx = Math.max(20, Math.min(30, Math.round(itemPx * 1.28)));
+        ctx.textAlign = 'left';
+        ctx.font = `800 ${catPx}px "${stPrefs.font}", Inter, sans-serif`;
+        ctx.fillStyle = c1;
+        const titleMaxW = tagW ? innerW - tagW - 10 : innerW;
+        const cLines = wrapLines(ctx, (it.title || 'Categoría').toUpperCase(), titleMaxW).slice(0, 2);
+        cLines.forEach(l => {
+          ty += catPx * 1.05;
+          ctx.fillText(l, innerX, ty, titleMaxW);
+        });
+
+        // Línea divisoria sutil
+        ty += 10;
+        ctx.fillStyle = c1 + '44';
+        ctx.fillRect(innerX, ty, innerW, 1.5);
+        ty += 12;
+
+        // Comentario opcional reservado abajo
+        const noteTxt = (it.note || '').trim();
+        let noteLines = [];
+        const notePx = Math.max(13, itemPx - 2);
+        const noteLh = Math.round(notePx * 1.28);
+        if (noteTxt) {
+          ctx.font = `italic 600 ${notePx}px Inter, sans-serif`;
+          noteLines = wrapLines(ctx, noteTxt, innerW - 16).slice(0, 2);
+        }
+        const noteBoxH = noteLines.length ? (noteLines.length * noteLh + 16) : 0;
+        const itemsMaxY = cy + ch - 14 - (noteBoxH ? noteBoxH + 10 : 0);
+
+        // Lista de nominados / ítems
+        const rawEntries = String(it.items || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+        ctx.font = `600 ${itemPx}px Inter, sans-serif`;
+        const bIndent = Math.round(itemPx * 0.95);
+        for (const entry of rawEntries) {
+          if (ty + itemPx > itemsMaxY) break;
+          // Rombo pequeño
+          const by = ty + Math.round(itemPx * 0.48);
+          ctx.fillStyle = c1;
+          ctx.beginPath();
+          ctx.moveTo(innerX + 4, by - 4);
+          ctx.lineTo(innerX + 8, by);
+          ctx.lineTo(innerX + 4, by + 4);
+          ctx.lineTo(innerX, by);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#f1f5f9';
+          const wrapped = wrapLines(ctx, entry, innerW - bIndent).slice(0, 2);
+          for (const wl of wrapped) {
+            if (ty + itemPx > itemsMaxY) break;
+            ctx.fillText(wl, innerX + bIndent, ty + Math.round(itemPx * 0.82), innerW - bIndent);
+            ty += lineH;
+          }
+          ty += 3;
+        }
+
+        // Caja de comentario opcional al pie de la tarjeta
+        if (noteLines.length) {
+          const ny = cy + ch - 12 - noteBoxH;
+          ctx.fillStyle = 'rgba(5, 7, 10, 0.72)';
+          roundRect(ctx, innerX, ny, innerW, noteBoxH, 10);
+          ctx.fill();
+          ctx.strokeStyle = c1 + '55';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.font = `italic 600 ${notePx}px Inter, sans-serif`;
+          ctx.fillStyle = subCol;
+          let nty = ny + 8;
+          noteLines.forEach(nl => {
+            nty += noteLh - 2;
+            ctx.fillText(nl, innerX + 10, nty, innerW - 20);
+          });
+        }
+        ctx.restore();
+      };
+
+      if (lay === 'list') {
+        const count = items.length;
+        const gap = count >= 5 ? 14 : 18;
+        const cardH = Math.min(320, (areaH - gap * (count - 1)) / count);
+        const startY = areaTop + Math.max(0, (areaH - (cardH * count + gap * (count - 1))) / 2);
+        items.forEach((it, idx) => {
+          drawCard(mx, startY + idx * (cardH + gap), maxW, cardH, it);
+        });
+      } else {
+        const cols = 2;
+        const rows = Math.ceil(items.length / cols);
+        const gap = 18;
+        const cardW = (maxW - gap) / cols;
+        const cardH = Math.min(460, (areaH - gap * (rows - 1)) / rows);
+        const startY = areaTop + Math.max(0, (areaH - (cardH * rows + gap * (rows - 1))) / 2);
+        items.forEach((it, idx) => {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          const isLastSingle = items.length % 2 === 1 && idx === items.length - 1;
+          const cw = isLastSingle ? maxW : cardW;
+          const cx = mx + (isLastSingle ? 0 : col * (cardW + gap));
+          const cy = startY + row * (cardH + gap);
+          drawCard(cx, cy, cw, cardH, it);
+        });
+      }
+
+      if (tags.length) {
+        drawTagPills(ctx, tags, areaBottom + 12, w, mx, 'left');
+      }
+    }
+
     function drawCanvas(includeSafe = studio.safe, opts = {}) {
       const canvas = document.getElementById('ig-canvas'); if (!canvas) return;
       const w = 1080, h = studio.fmt === '1:1' ? 1080 : (studio.fmt === '9:16' ? 1920 : 1350);
@@ -4801,7 +5176,7 @@
       const ctx = canvas.getContext('2d');
       const s = cur();
       const isRumor = (s.badge + s.stamp).toUpperCase().includes('RUMOR');
-      const metallicStyleKey = s.tpl === 'aniversario' ? (s.anivStyle || 'gold') : (s.tpl === 'premio' ? (s.premioStyle || 'gold') : (s.tpl === 'redaccion' ? (s.redaccionStyle || 'gold') : null));
+      const metallicStyleKey = s.tpl === 'aniversario' ? (s.anivStyle || 'gold') : (s.tpl === 'premio' ? (s.premioStyle || 'gold') : (s.tpl === 'redaccion' ? (s.redaccionStyle || 'gold') : (s.tpl === 'tarjetas' ? (s.tarjetasStyle || 'gold') : null)));
       const anivTheme = (metallicStyleKey && ANIV_THEMES[metallicStyleKey]) ? ANIV_THEMES[metallicStyleKey] : null;
       const transparentCutout = !!opts.transparentCutout;
       const fadeFactor = typeof opts.activeVideoFade === 'number' ? opts.activeVideoFade : 1;
@@ -4854,7 +5229,7 @@
 
         const da = s.dark / 100;
         const ov = ctx.createLinearGradient(0, 0, 0, h);
-        if (s.tpl === 'portada' || s.tpl === 'cta' || s.tpl === 'redaccion' || isMultiCardSlide(s) || (s.tpl === 'video' && !isVideoFull)) {
+        if (s.tpl === 'portada' || s.tpl === 'cta' || s.tpl === 'redaccion' || s.tpl === 'tarjetas' || isMultiCardSlide(s) || (s.tpl === 'video' && !isVideoFull)) {
           ov.addColorStop(0, `rgba(${darkRgb},${Math.min(0.92, da + 0.1)})`);
           ov.addColorStop(0.5, `rgba(${darkRgb},${Math.min(0.88, da + 0.05)})`);
           ov.addColorStop(1, `rgba(${darkRgb},0.97)`);
@@ -4892,7 +5267,7 @@
       ctx.restore();
 
       // Doble marco interior + rombos ornamentales para Aniversario, Premios y Redacción metálica
-      if (s.tpl === 'aniversario' || s.tpl === 'premio' || (s.tpl === 'redaccion' && anivTheme)) {
+      if (s.tpl === 'aniversario' || s.tpl === 'premio' || ((s.tpl === 'redaccion' || s.tpl === 'tarjetas') && anivTheme)) {
         ctx.save();
         ctx.strokeStyle = c1;
         ctx.globalAlpha = 0.45;
@@ -5013,6 +5388,8 @@
         drawVideoCinemaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, titleCol, subCol, tags, opts);
       } else if (s.tpl === 'redaccion') {
         drawRedaccionLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, titleCol, subCol);
+      } else if (s.tpl === 'tarjetas') {
+        drawTarjetasLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, titleCol, subCol);
       } else if (isMultiCardSlide(s)) {
         drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2);
       } else if (s.tpl === 'portada') {
@@ -5636,6 +6013,7 @@
         vitrina: ['#EventosGaming', '#Showcase', '#AnunciosGamer'],
         premio: ['#PremiosGaming', '#Ganadores', '#TheGameAwards'],
         redaccion: ['#ResumenGamer', '#Videojuegos', '#Gaming'],
+        tarjetas: ['#TheGameAwards', '#Nominados', '#Gaming'],
         video: ['#Trailer', '#Gameplay', '#GamingTrailer']
       };
       (tplMap[s.tpl] || ['#Lanzamientos']).forEach(h => set.add(h));
@@ -6231,6 +6609,7 @@
         if (s.tpl !== 'video') stopAllVideoPlayback();
         syncPremioControlsUI();
         syncRedaccionControlsUI();
+        syncTarjetasControlsUI();
         renderVitrinaControls();
         syncVideoControlsUI();
         renderSlidesStrip();
@@ -6328,6 +6707,11 @@
         cur().redaccionBody = e.target.value;
         drawCanvas();
       });
+      document.querySelectorAll('.tstyle-btn').forEach(b => b.addEventListener('click', () => {
+        cur().tarjetasStyle = b.dataset.tstyle;
+        syncTarjetasControlsUI();
+        drawCanvas();
+      }));
       document.getElementById('ig-cta-btn').addEventListener('input', e => {
         cur().ctaBtn = e.target.value;
         cur().ctaBtnCustom = true;
