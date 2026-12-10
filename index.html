@@ -455,6 +455,7 @@
             <button onclick="addPremioSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-400/15 border border-amber-400/45 text-amber-200 hover:bg-amber-400/25">＋ Premios / Gala</button>
             <button onclick="addRedaccionSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-400/15 border border-sky-400/45 text-sky-200 hover:bg-sky-400/25">＋ Redacción / Lista</button>
             <button onclick="addTarjetasSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-fuchsia-400/15 border border-fuchsia-400/45 text-fuchsia-200 hover:bg-fuchsia-400/25">＋ Categorías / Tarjetas</button>
+            <button onclick="addBingoSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-400/15 border border-emerald-400/45 text-emerald-200 hover:bg-emerald-400/25">＋ Bingo</button>
             <button onclick="addVideoSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 border border-rose-400/45 text-rose-200 hover:bg-rose-500/25">＋ Video / Tráiler</button>
             <button onclick="duplicateSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-slate-200">Duplicar</button>
             <button onclick="moveSlide(-1)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-abyss border border-metal text-slate-200">◀</button>
@@ -506,6 +507,7 @@
                   <option value="premio">🏆 Premios / Ganadores</option>
                   <option value="redaccion">📝 Redacción / Lista</option>
                   <option value="tarjetas">🗳️ Categorías / Nominados</option>
+                  <option value="bingo">🎯 Bingo Gamer</option>
                   <option value="video">🎬 Video / Tráiler</option>
                 </select>
               </div>
@@ -630,6 +632,37 @@
                 </div>
               </div>
               <div id="ig-tarjetas-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- Panel Bingo (solo visible en plantilla 'bingo') -->
+            <div id="ig-bingo-wrap" class="hidden p-3.5 rounded-xl bg-abyss border border-emerald-400/45 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-emerald-300">🎯 Placa de Bingo</span>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="setBingoGrid(3)" data-bgrid="3" class="bgrid-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">3×3 (9)</button>
+                  <button type="button" onclick="setBingoGrid(4)" data-bgrid="4" class="bgrid-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">4×4 (16)</button>
+                  <button type="button" onclick="setBingoGrid(5)" data-bgrid="5" class="bgrid-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">5×5 (25)</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                <button type="button" data-bstyle="gold" class="bstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🥇 Oro</button>
+                <button type="button" data-bstyle="silver" class="bstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🥈 Plata</button>
+                <button type="button" data-bstyle="bronze" class="bstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🥉 Bronce</button>
+                <button type="button" data-bstyle="retro" class="bstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">🕹️ Retro</button>
+                <button type="button" data-bstyle="neon" class="bstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border">⚡ Neón</button>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <label id="ig-bingo-free-wrap" class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
+                  <input id="ig-bingo-free" type="checkbox" checked class="accent-emerald-400" /> Casilla central comodín (★)
+                </label>
+                <div class="flex items-center gap-1 text-[10px]">
+                  <span class="text-slate-400">Letra:</span>
+                  <button type="button" onclick="nudgeBingoSize(-1)" title="Achicar letra" class="px-1.5 py-0.5 rounded bg-slatecard border border-metal hover:border-soul text-slate-200 font-bold">A−</button>
+                  <span id="v-bingo-size" class="font-mono text-soul font-bold min-w-[34px] text-center">20px</span>
+                  <button type="button" onclick="nudgeBingoSize(1)" title="Agrandar letra" class="px-1.5 py-0.5 rounded bg-slatecard border border-metal hover:border-soul text-slate-200 font-bold">A+</button>
+                </div>
+              </div>
+              <div id="ig-bingo-cells" class="grid gap-1.5 max-h-[340px] overflow-y-auto pr-1"></div>
             </div>
 
             <!-- Botón editable solo visible en Cierre CTA -->
@@ -2845,7 +2878,7 @@
         tpl: 'lanzamiento', badge: 'LANZAMIENTO', title: 'Hollow Knight: Silksong — Sea of Sorrow',
         sub: 'Primera gran actualización gratuita de expansión para Hollow Knight: Silksong.',
         date: '11 DIC 2026', tags: 'PC, PS5, Switch, Xbox', stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️',
-        rating: 4, anivStyle: 'gold', premioStyle: 'gold', premioMode: 'single', awardEvent: 'THE GAME AWARDS 2026', awardCategory: 'JUEGO DEL AÑO', redaccionStyle: 'gold', redaccionMode: 'list', redaccionSize: 24, redaccionBody: '', tarjetasStyle: 'gold', tarjetasLayout: 'grid', tarjetasSize: 20, tarjetasItems: [], ctaBtn: '', ctaBtnCustom: false,
+        rating: 4, anivStyle: 'gold', premioStyle: 'gold', premioMode: 'single', awardEvent: 'THE GAME AWARDS 2026', awardCategory: 'JUEGO DEL AÑO', redaccionStyle: 'gold', redaccionMode: 'list', redaccionSize: 24, redaccionBody: '', tarjetasStyle: 'gold', tarjetasLayout: 'grid', tarjetasSize: 20, tarjetasItems: [], bingoStyle: 'gold', bingoGrid: 3, bingoFreeCenter: true, bingoSize: 0, bingoCells: [], ctaBtn: '', ctaBtnCustom: false,
         postText: '', showPostText: false, captionManual: false,
         vitrinaLayout: 'list', vitrinaItems: [],
         videoEl: null, videoUrl: '', videoName: '', videoDuration: 0,
@@ -3397,6 +3430,102 @@
           <input type="text" value="${escHtml(it.note || '')}" oninput="updateTarjetaField(${idx},'note',this.value)" placeholder="Comentario opcional (ej: Mi favorito: ... — dejar vacío si no querés)" class="w-full px-2.5 py-1.5 rounded-lg bg-abyss border border-metal text-xs text-soul placeholder-slate-500" />
         </div>`).join('');
     }
+    function ensureBingoDefaults(slide) {
+      const n = Number(slide.bingoGrid) || 3;
+      const total = n * n;
+      if (!Array.isArray(slide.bingoCells)) slide.bingoCells = [];
+      if (slide.bingoCells.length === 0) {
+        const samples = [
+          'Anuncio sorpresa', 'Silksong / DLC', 'Shadow drop hoy',
+          'Remake inesperado', '★ FREE', 'Tráiler sin fecha',
+          'Nuevo indie viral', 'Juego de 2027+', 'Orquesta épica'
+        ];
+        for (let i = 0; i < total; i++) {
+          slide.bingoCells.push({ text: samples[i] || `Casilla ${i + 1}`, marked: false });
+        }
+      } else {
+        while (slide.bingoCells.length < total) {
+          slide.bingoCells.push({ text: `Casilla ${slide.bingoCells.length + 1}`, marked: false });
+        }
+      }
+    }
+
+    function getDefaultBingoPx(n) {
+      return n === 3 ? 25 : (n === 4 ? 20 : 16);
+    }
+
+    window.setBingoGrid = (n) => {
+      const s = cur();
+      s.bingoGrid = n;
+      ensureBingoDefaults(s);
+      syncBingoControlsUI();
+      drawCanvas();
+    };
+
+    window.nudgeBingoSize = (delta) => {
+      const s = cur();
+      const base = s.bingoSize ? Number(s.bingoSize) : getDefaultBingoPx(Number(s.bingoGrid) || 3);
+      s.bingoSize = Math.max(11, Math.min(34, base + delta));
+      syncBingoControlsUI();
+      drawCanvas();
+    };
+
+    window.updateBingoCell = (idx, val) => {
+      const s = cur();
+      ensureBingoDefaults(s);
+      if (s.bingoCells[idx]) s.bingoCells[idx].text = val;
+      drawCanvas();
+    };
+
+    window.toggleBingoMark = (idx) => {
+      const s = cur();
+      ensureBingoDefaults(s);
+      if (s.bingoCells[idx]) s.bingoCells[idx].marked = !s.bingoCells[idx].marked;
+      syncBingoControlsUI();
+      drawCanvas();
+    };
+
+    function syncBingoControlsUI() {
+      const s = cur();
+      const isB = s.tpl === 'bingo';
+      document.getElementById('ig-bingo-wrap')?.classList.toggle('hidden', !isB);
+      if (!isB) return;
+      ensureBingoDefaults(s);
+      const n = Number(s.bingoGrid) || 3;
+      const total = n * n;
+      const centerIdx = (n % 2 === 1) ? Math.floor(total / 2) : -1;
+      const style = s.bingoStyle || 'gold';
+      const curPx = s.bingoSize ? Number(s.bingoSize) : getDefaultBingoPx(n);
+
+      document.getElementById('v-bingo-size').textContent = curPx + 'px';
+      document.getElementById('ig-bingo-free').checked = s.bingoFreeCenter !== false;
+      document.getElementById('ig-bingo-free-wrap')?.classList.toggle('hidden', n % 2 === 0);
+
+      document.querySelectorAll('.bgrid-btn').forEach(b => {
+        b.className = `bgrid-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
+          Number(b.dataset.bgrid) === n ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200' : 'bg-slatecard border-metal text-slate-400'
+        }`;
+      });
+      document.querySelectorAll('.bstyle-btn').forEach(b => {
+        b.className = `bstyle-btn py-1.5 px-2 rounded-lg text-[11px] font-bold border ${
+          b.dataset.bstyle === style ? 'bg-amber-400/20 border-amber-400 text-amber-200' : 'bg-slatecard border-metal text-slate-400 hover:text-white'
+        }`;
+      });
+
+      const gridEl = document.getElementById('ig-bingo-cells');
+      gridEl.className = `grid gap-1.5 max-h-[340px] overflow-y-auto pr-1 ${n === 3 ? 'grid-cols-3' : (n === 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2 sm:grid-cols-5')}`;
+      gridEl.innerHTML = s.bingoCells.slice(0, total).map((cell, idx) => {
+        const isFree = idx === centerIdx && s.bingoFreeCenter !== false;
+        return `
+          <div class="p-1.5 rounded-lg bg-slatecard border ${cell.marked ? 'border-emerald-400/70' : (isFree ? 'border-amber-400/60' : 'border-metal')} space-y-1">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-bold ${isFree ? 'text-amber-300' : 'text-slate-400'}">${isFree ? '★ Centro' : '#' + (idx + 1)}</span>
+              <button type="button" onclick="toggleBingoMark(${idx})" title="Marcar / tachar casilla" class="px-1.5 py-0.2 rounded text-[10px] font-bold ${cell.marked ? 'bg-emerald-500/30 text-emerald-200 border border-emerald-400/50' : 'bg-abyss text-slate-500 border border-metal hover:text-white'}">✓</button>
+            </div>
+            <textarea rows="2" oninput="updateBingoCell(${idx}, this.value)" placeholder="${isFree ? '★ FREE' : 'Texto...'}" class="w-full px-1.5 py-1 rounded bg-abyss border border-metal text-[11px] text-white resize-none leading-tight">${escHtml(cell.text || '')}</textarea>
+          </div>`;
+      }).join('');
+    }
 
     window.setVitrinaLayout = (lay) => {
       cur().vitrinaLayout = lay;
@@ -3751,6 +3880,7 @@
       syncPremioControlsUI();
       syncRedaccionControlsUI();
       syncTarjetasControlsUI();
+      syncBingoControlsUI();
       renderVitrinaControls();
       syncVideoControlsUI();
       updateTaintedBanner();
@@ -3769,7 +3899,7 @@
       document.getElementById('slide-counter').textContent = `Placa ${studio.idx + 1} de ${studio.slides.length}`;
       document.getElementById('slides-strip').innerHTML = studio.slides.map((sl, i) => `
         <button onclick="studio.idx=${i}; syncSlideUI();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border max-w-[185px] truncate ${i===studio.idx?'bg-soul/20 border-soul text-white':'bg-abyss border-metal text-slate-400'}">
-          <span class="text-soul mr-1">#${i+1}</span>${sl.tpl==='vitrina' ? '🎮 ' : (sl.tpl==='video' ? '🎬 ' : (sl.tpl==='premio' ? '🏆 ' : (sl.tpl==='redaccion' ? '📝 ' : (sl.tpl==='tarjetas' ? '🗳️ ' : ''))))}${escHtml(sl.title || sl.badge)}
+          <span class="text-soul mr-1">#${i+1}</span>${sl.tpl==='vitrina' ? '🎮 ' : (sl.tpl==='video' ? '🎬 ' : (sl.tpl==='premio' ? '🏆 ' : (sl.tpl==='redaccion' ? '📝 ' : (sl.tpl==='tarjetas' ? '🗳️ ' : (sl.tpl==='bingo' ? '🎯 ' : '')))))}${escHtml(sl.title || sl.badge)}
         </button>`).join('');
     }
 
@@ -3861,6 +3991,26 @@
       syncSlideUI();
       showToast('Placa de Categorías/Tarjetas agregada (4 tarjetas listas en 1. Contenido)', '🗳️');
     };
+    window.addBingoSlide = () => {
+      const sl = makeSlide({
+        tpl: 'bingo',
+        bingoStyle: 'gold',
+        bingoGrid: 3,
+        bingoFreeCenter: true,
+        bingoSize: 0,
+        badge: 'BINGO GAMER',
+        title: 'Bingo TGA 2026',
+        sub: 'Sacale captura y marcá tus predicciones.',
+        date: '10 DIC 2026',
+        tags: '',
+        stamp: ''
+      });
+      ensureBingoDefaults(sl);
+      studio.slides.push(sl);
+      studio.idx = studio.slides.length - 1;
+      syncSlideUI();
+      showToast('Placa de Bingo agregada (elegí 3×3, 4×4 o 5×5 en 1. Contenido)', '🎯');
+    };
     window.addVideoSlide = () => {
       const prev = cur();
       const sl = makeSlide({
@@ -3884,6 +4034,7 @@
         ...s,
         vitrinaItems: (s.vitrinaItems || []).map(it => ({ ...it })),
         tarjetasItems: (s.tarjetasItems || []).map(it => ({ ...it })),
+        bingoCells: (s.bingoCells || []).map(c => ({ ...c })),
         videoEl: null,
         videoAudioGraph: null
       };
@@ -4481,6 +4632,13 @@
         ctx.strokeRect(x + 10, y - 7, 7, 6);
         ctx.strokeRect(x + 1, y + 1, 7, 6);
         ctx.strokeRect(x + 10, y + 1, 7, 6);
+      } else if (tpl === 'bingo') {
+        // Grilla 3x3 de bingo
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            ctx.fillRect(x + 1 + c * 6, y - 7 + r * 6, 4, 4);
+          }
+        }
       } else if (tpl === 'resena') {
         // Estrella sólida de reseña
         ctx.font = '900 20px Inter, sans-serif';
@@ -5167,6 +5325,134 @@
       }
     }
 
+
+    function drawBingoLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, titleCol, subCol) {
+      ensureBingoDefaults(s);
+      const n = Number(s.bingoGrid) || 3;
+      const total = n * n;
+      const centerIdx = (n % 2 === 1) ? Math.floor(total / 2) : -1;
+      const cells = s.bingoCells.slice(0, total);
+
+      let y = topY + (s.badge ? 66 : 10);
+      const hSize = Math.min(58, Math.max(36, Math.round(stPrefs.tsize * 0.82)));
+
+      ctx.save();
+      ctx.textAlign = 'left';
+      if (s.date) {
+        ctx.font = '700 20px Inter, sans-serif';
+        ctx.fillStyle = c1;
+        ctx.fillText(s.date.toUpperCase(), mx, y + 18);
+        y += 28;
+      }
+      ctx.font = `900 ${hSize}px "${stPrefs.font}", Inter, sans-serif`;
+      const tLines = wrapLines(ctx, s.title || 'Bingo Gamer', maxW).slice(0, 2);
+      ctx.fillStyle = titleCol;
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 14;
+      tLines.forEach(l => { y += hSize * 1.06; ctx.fillText(l, mx, y); });
+      ctx.shadowBlur = 0;
+
+      if (s.sub) {
+        const bSubSz = Math.max(16, Math.min(26, Math.round((stPrefs.ssize || 28) * 0.82)));
+        const bSubLh = Math.round(bSubSz * 1.26);
+        ctx.font = `500 ${bSubSz}px Inter, sans-serif`;
+        ctx.fillStyle = subCol;
+        const subLines = wrapLines(ctx, s.sub, maxW).slice(0, 2);
+        y += 6;
+        subLines.forEach(l => { y += bSubLh; ctx.fillText(l, mx, y); });
+      }
+      ctx.restore();
+
+      const tags = (s.tags || '').split(',').map(x => x.trim()).filter(Boolean);
+      const areaTop = y + 22;
+      const areaBottom = footY - 52 - (tags.length ? 52 : 0);
+      const areaH = Math.max(260, areaBottom - areaTop);
+
+      // Cuadrícula cuadrada centrada si sobra alto, o adaptada al ancho disponible
+      const boardSize = Math.min(maxW, areaH);
+      const boardW = maxW;
+      const boardH = Math.min(areaH, Math.max(boardSize, Math.round(maxW * 0.94)));
+      const startX = mx;
+      const startY = areaTop + Math.max(0, Math.round((areaH - boardH) / 2));
+
+      const gap = n === 3 ? 16 : (n === 4 ? 13 : 10);
+      const cellW = (boardW - gap * (n - 1)) / n;
+      const cellH = (boardH - gap * (n - 1)) / n;
+      const radius = n === 3 ? 18 : (n === 4 ? 14 : 11);
+      const fontPx = s.bingoSize ? Math.max(11, Math.min(34, Number(s.bingoSize))) : getDefaultBingoPx(n);
+      const lineH = Math.round(fontPx * 1.24);
+
+      cells.forEach((cell, idx) => {
+        const col = idx % n;
+        const row = Math.floor(idx / n);
+        const cx = startX + col * (cellW + gap);
+        const cy = startY + row * (cellH + gap);
+        const isFree = idx === centerIdx && s.bingoFreeCenter !== false;
+        const isMarked = !!cell.marked;
+
+        ctx.save();
+        // Fondo de la casilla
+        if (isFree) {
+          const fg = ctx.createLinearGradient(cx, cy, cx + cellW, cy + cellH);
+          fg.addColorStop(0, c1 + '38');
+          fg.addColorStop(1, c2 + '38');
+          ctx.fillStyle = fg;
+        } else if (isMarked) {
+          ctx.fillStyle = c1 + '28';
+        } else {
+          ctx.fillStyle = 'rgba(13, 18, 29, 0.88)';
+        }
+        roundRect(ctx, cx, cy, cellW, cellH, radius);
+        ctx.fill();
+
+        // Borde de la casilla
+        const bg = ctx.createLinearGradient(cx, cy, cx + cellW, cy + cellH);
+        bg.addColorStop(0, isFree || isMarked ? c1 : c1 + '88');
+        bg.addColorStop(1, isFree || isMarked ? c2 : c2 + '77');
+        ctx.strokeStyle = bg;
+        ctx.lineWidth = (isFree || isMarked) ? 3 : 2;
+        ctx.stroke();
+
+        // Texto centrado vertical y horizontalmente
+        const pad = n === 3 ? 16 : (n === 4 ? 12 : 8);
+        const maxTxtW = cellW - pad * 2;
+        const txt = (cell.text || '').trim();
+        if (txt) {
+          ctx.textAlign = 'center';
+          ctx.font = `${isFree ? '800' : '700'} ${fontPx}px Inter, sans-serif`;
+          ctx.fillStyle = isFree ? c1 : '#f8fafc';
+          const maxLines = Math.max(1, Math.floor((cellH - pad * 2) / lineH));
+          const lines = wrapLines(ctx, txt, maxTxtW).slice(0, maxLines);
+          const totalTxtH = lines.length * lineH;
+          let ty = cy + (cellH - totalTxtH) / 2 + Math.round(fontPx * 0.85);
+          lines.forEach(l => {
+            ctx.fillText(l, cx + cellW / 2, ty, maxTxtW);
+            ty += lineH;
+          });
+        }
+
+        // Marca opcional de casilla cumplida (✓ arriba a la derecha)
+        if (isMarked) {
+          const mr = n === 5 ? 12 : 15;
+          const mcx = cx + cellW - mr - 6;
+          const mcy = cy + mr + 6;
+          ctx.beginPath();
+          ctx.arc(mcx, mcy, mr, 0, Math.PI * 2);
+          ctx.fillStyle = c1;
+          ctx.fill();
+          ctx.fillStyle = '#05070a';
+          ctx.font = `900 ${n === 5 ? 14 : 18}px Inter, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText('✓', mcx, mcy + (n === 5 ? 5 : 6));
+        }
+        ctx.restore();
+      });
+
+      if (tags.length) {
+        drawTagPills(ctx, tags, areaBottom + 12, w, mx, 'left');
+      }
+    }
+
     function drawCanvas(includeSafe = studio.safe, opts = {}) {
       const canvas = document.getElementById('ig-canvas'); if (!canvas) return;
       const w = 1080, h = studio.fmt === '1:1' ? 1080 : (studio.fmt === '9:16' ? 1920 : 1350);
@@ -5176,7 +5462,7 @@
       const ctx = canvas.getContext('2d');
       const s = cur();
       const isRumor = (s.badge + s.stamp).toUpperCase().includes('RUMOR');
-      const metallicStyleKey = s.tpl === 'aniversario' ? (s.anivStyle || 'gold') : (s.tpl === 'premio' ? (s.premioStyle || 'gold') : (s.tpl === 'redaccion' ? (s.redaccionStyle || 'gold') : (s.tpl === 'tarjetas' ? (s.tarjetasStyle || 'gold') : null)));
+      const metallicStyleKey = s.tpl === 'aniversario' ? (s.anivStyle || 'gold') : (s.tpl === 'premio' ? (s.premioStyle || 'gold') : (s.tpl === 'redaccion' ? (s.redaccionStyle || 'gold') : (s.tpl === 'tarjetas' ? (s.tarjetasStyle || 'gold') : (s.tpl === 'bingo' ? (s.bingoStyle || 'gold') : null))));
       const anivTheme = (metallicStyleKey && ANIV_THEMES[metallicStyleKey]) ? ANIV_THEMES[metallicStyleKey] : null;
       const transparentCutout = !!opts.transparentCutout;
       const fadeFactor = typeof opts.activeVideoFade === 'number' ? opts.activeVideoFade : 1;
@@ -5229,7 +5515,7 @@
 
         const da = s.dark / 100;
         const ov = ctx.createLinearGradient(0, 0, 0, h);
-        if (s.tpl === 'portada' || s.tpl === 'cta' || s.tpl === 'redaccion' || s.tpl === 'tarjetas' || isMultiCardSlide(s) || (s.tpl === 'video' && !isVideoFull)) {
+        if (s.tpl === 'portada' || s.tpl === 'cta' || s.tpl === 'redaccion' || s.tpl === 'tarjetas' || s.tpl === 'bingo' || isMultiCardSlide(s) || (s.tpl === 'video' && !isVideoFull)) {
           ov.addColorStop(0, `rgba(${darkRgb},${Math.min(0.92, da + 0.1)})`);
           ov.addColorStop(0.5, `rgba(${darkRgb},${Math.min(0.88, da + 0.05)})`);
           ov.addColorStop(1, `rgba(${darkRgb},0.97)`);
@@ -5267,7 +5553,7 @@
       ctx.restore();
 
       // Doble marco interior + rombos ornamentales para Aniversario, Premios y Redacción metálica
-      if (s.tpl === 'aniversario' || s.tpl === 'premio' || ((s.tpl === 'redaccion' || s.tpl === 'tarjetas') && anivTheme)) {
+      if (s.tpl === 'aniversario' || s.tpl === 'premio' || ((s.tpl === 'redaccion' || s.tpl === 'tarjetas' || s.tpl === 'bingo') && anivTheme)) {
         ctx.save();
         ctx.strokeStyle = c1;
         ctx.globalAlpha = 0.45;
@@ -5390,6 +5676,8 @@
         drawRedaccionLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, titleCol, subCol);
       } else if (s.tpl === 'tarjetas') {
         drawTarjetasLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, titleCol, subCol);
+      } else if (s.tpl === 'bingo') {
+        drawBingoLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2, titleCol, subCol);
       } else if (isMultiCardSlide(s)) {
         drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2);
       } else if (s.tpl === 'portada') {
@@ -6014,6 +6302,7 @@
         premio: ['#PremiosGaming', '#Ganadores', '#TheGameAwards'],
         redaccion: ['#ResumenGamer', '#Videojuegos', '#Gaming'],
         tarjetas: ['#TheGameAwards', '#Nominados', '#Gaming'],
+        bingo: ['#BingoGamer', '#TheGameAwards', '#Predicciones'],
         video: ['#Trailer', '#Gameplay', '#GamingTrailer']
       };
       (tplMap[s.tpl] || ['#Lanzamientos']).forEach(h => set.add(h));
@@ -6610,6 +6899,7 @@
         syncPremioControlsUI();
         syncRedaccionControlsUI();
         syncTarjetasControlsUI();
+        syncBingoControlsUI();
         renderVitrinaControls();
         syncVideoControlsUI();
         renderSlidesStrip();
@@ -6712,6 +7002,16 @@
         syncTarjetasControlsUI();
         drawCanvas();
       }));
+      document.querySelectorAll('.bstyle-btn').forEach(b => b.addEventListener('click', () => {
+        cur().bingoStyle = b.dataset.bstyle;
+        syncBingoControlsUI();
+        drawCanvas();
+      }));
+      document.getElementById('ig-bingo-free').addEventListener('change', e => {
+        cur().bingoFreeCenter = e.target.checked;
+        syncBingoControlsUI();
+        drawCanvas();
+      });
       document.getElementById('ig-cta-btn').addEventListener('input', e => {
         cur().ctaBtn = e.target.value;
         cur().ctaBtnCustom = true;
