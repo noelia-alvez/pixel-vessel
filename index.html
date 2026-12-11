@@ -5501,10 +5501,20 @@
             ctx.fillRect(0, 0, w, h);
           }
         } else if (s.tpl === 'video' && (s.videoLayout || 'cinema') === 'cinema' && hasReadyVideo && s.videoBlurBg !== false && !transparentCutout) {
+          if (!window._pvBlurCanvas) {
+            window._pvBlurCanvas = document.createElement('canvas');
+            window._pvBlurCanvas.width = 90;
+            window._pvBlurCanvas.height = 120;
+          }
+          const bc = window._pvBlurCanvas;
+          const bctx = bc.getContext('2d');
+          bctx.clearRect(0, 0, bc.width, bc.height);
+          drawVideoFrameCover(bctx, s.videoEl, 0, 0, bc.width, bc.height, 0, 115, 0, 0, 'cover');
           ctx.save();
-          ctx.filter = 'blur(26px)';
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
           ctx.globalAlpha = 0.52 * fadeFactor;
-          drawVideoFrameCover(ctx, s.videoEl, 0, 0, w, h, 0, 115, 0, 0, 'cover');
+          ctx.drawImage(bc, 0, 0, w, h);
           ctx.restore();
         } else if (s.bgImg) {
           ctx.save();
@@ -6217,7 +6227,7 @@
         codec: avcCodec,
         width,
         height,
-        bitrate: 6_000_000,
+        bitrate: 4_500_000,
         framerate: 30
       });
 
@@ -6282,8 +6292,10 @@
       let lastTsUs = -40000;
 
       const encodeFrameAt = (tSec) => {
+        if (videoEncoder.state !== 'configured') return;
+        if (videoEncoder.encodeQueueSize > 4) return;
         const tsUs = Math.max(0, Math.round((tSec - start) * 1_000_000));
-        if (frameIdx > 0 && tsUs - lastTsUs < 28000) return;
+        if (frameIdx > 0 && tsUs - lastTsUs < 30000) return;
         const safeTs = frameIdx === 0 ? 0 : Math.max(lastTsUs + 33333, tsUs);
         const f = computeVideoFadeFactor(s, tSec);
         drawCanvas(false, { activeVideoFade: f });
