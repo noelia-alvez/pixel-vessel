@@ -6160,11 +6160,12 @@
 
 
     async function pickSupportedAvcCodec(width, height) {
-      const codecs = ['avc1.64002a', 'avc1.4d002a', 'avc1.42002a', 'avc1.420028', 'avc1.42001f'];
+      const codecs = ['avc1.42002a', 'avc1.4d002a', 'avc1.42E028', 'avc1.64002a', 'avc1.42001f'];
       for (const codec of codecs) {
         try {
           const sup = await VideoEncoder.isConfigSupported({
-            codec, width, height, bitrate: 6_000_000, framerate: 30
+            codec, width, height, bitrate: 4_500_000, framerate: 24,
+            avc: { format: 'avc' }, latencyMode: 'realtime'
           });
           if (sup && sup.supported) return codec;
         } catch (e) {}
@@ -6219,8 +6220,12 @@
       });
 
       let encError = null;
+      let videoChunksAdded = 0;
       const videoEncoder = new VideoEncoder({
-        output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+        output: (chunk, meta) => {
+          videoChunksAdded++;
+          muxer.addVideoChunk(chunk, meta);
+        },
         error: (e) => { encError = e; }
       });
       videoEncoder.configure({
@@ -6228,11 +6233,14 @@
         width,
         height,
         bitrate: 4_500_000,
-        framerate: 30
+        framerate: 24,
+        avc: { format: 'avc' },
+        latencyMode: 'realtime'
       });
 
-      // 2. Codificar el tramo de audio completo con volumen + fade in/out
+      // 2. Codificar el tramo de audio completo con volumen + fade in/out (sin bloquear UI)
       if (hasAudio && audioBuf) {
+        progLbl.textContent = 'Procesando audio...';
         const audioEncoder = new AudioEncoder({
           output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
           error: (e) => { encError = e; }
@@ -6249,9 +6257,13 @@
         const totalSamples = Math.max(0, endSample - startSample);
         const baseVol = Math.max(0, Math.min(1, (s.videoVolume ?? 100) / 100));
         const chunkFrames = 4096;
+        let aStep = 0;
 
         for (let offset = 0; offset < totalSamples; offset += chunkFrames) {
           if (vidRuntime.cancelled || encError) break;
+          while (audioEncoder.encodeQueueSize > 8 && !vidRuntime.cancelled && !encError) {
+            await new Promise(r => setTimeout(r, 5));
+          }
           const frames = Math.min(chunkFrames, totalSamples - offset);
           const planar = new Float32Array(frames * audioChannels);
           for (let c = 0; c < audioChannels; c++) {
@@ -6273,71 +6285,68 @@
           });
           audioEncoder.encode(ad);
           ad.close();
+          if (++aStep % 40 === 0) await new Promise(r => setTimeout(r, 0));
         }
         await audioEncoder.flush();
         audioEncoder.close();
       }
 
-      // 3. Capturar video cuadro a cuadro sincronizado con la reproducción
+      // 3. Renderizado determinista cuadro a cuadro (sin reproducción en tiempo real para evitar trabas)
+      const fps = 24;
+      const totalFrames = Math.max(1, Math.round(clipDur * fps));
+      const frameDurUs = Math.round(1_000_000 / fps);
       const prevMuted = s.videoEl.muted;
+      s.videoEl.pause();
       s.videoEl.muted = true;
-      await new Promise((resolve) => {
-        const onSeek = () => { s.videoEl.removeEventListener('seeked', onSeek); resolve(); };
-        s.videoEl.addEventListener('seeked', onSeek);
-        s.videoEl.currentTime = start;
-        setTimeout(resolve, 600);
+
+      const seekTo = (tSec) => new Promise((resolve) => {
+        const targetT = Math.max(0, Math.min(s.videoDuration - 0.02, tSec));
+        if (Math.abs((s.videoEl.currentTime || 0) - targetT) < 0.008 && s.videoEl.readyState >= 2) {
+          resolve();
+          return;
+        }
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          s.videoEl.removeEventListener('seeked', finish);
+          resolve();
+        };
+        s.videoEl.addEventListener('seeked', finish, { once: true });
+        s.videoEl.currentTime = targetT;
+        setTimeout(finish, 350);
       });
 
-      let frameIdx = 0;
-      let lastTsUs = -40000;
+      for (let i = 0; i < totalFrames; i++) {
+        if (!vidRuntime.recording || vidRuntime.cancelled || encError) break;
 
-      const encodeFrameAt = (tSec) => {
-        if (videoEncoder.state !== 'configured') return;
-        if (videoEncoder.encodeQueueSize > 4) return;
-        const tsUs = Math.max(0, Math.round((tSec - start) * 1_000_000));
-        if (frameIdx > 0 && tsUs - lastTsUs < 30000) return;
-        const safeTs = frameIdx === 0 ? 0 : Math.max(lastTsUs + 33333, tsUs);
+        while (videoEncoder.encodeQueueSize > 3 && !vidRuntime.cancelled && !encError) {
+          await new Promise(r => setTimeout(r, 8));
+        }
+        if (vidRuntime.cancelled || encError) break;
+
+        const tSec = Math.min(end, start + i / fps);
+        await seekTo(tSec);
+
         const f = computeVideoFadeFactor(s, tSec);
         drawCanvas(false, { activeVideoFade: f });
-        const vf = new VideoFrame(canvas, { timestamp: safeTs });
-        videoEncoder.encode(vf, { keyFrame: frameIdx % 60 === 0 });
+
+        const vf = new VideoFrame(canvas, {
+          timestamp: i * frameDurUs,
+          duration: frameDurUs
+        });
+        videoEncoder.encode(vf, { keyFrame: i % (fps * 2) === 0 });
         vf.close();
-        lastTsUs = safeTs;
-        frameIdx++;
-      };
 
-      encodeFrameAt(start);
-      await s.videoEl.play();
-
-      await new Promise((resolve) => {
-        const loop = () => {
-          if (!vidRuntime.recording || vidRuntime.cancelled || encError) {
-            resolve();
-            return;
-          }
-          const t = s.videoEl.currentTime;
-          const pct = Math.max(0, Math.min(100, ((t - start) / clipDur) * 100));
+        if (i % 4 === 0 || i === totalFrames - 1) {
+          const pct = ((i + 1) / totalFrames) * 100;
           progBar.style.width = `${pct.toFixed(1)}%`;
-          progLbl.textContent = `Exportando MP4 estándar... ${Math.round(pct)}% (${fmtSec(Math.max(0, t - start))} / ${fmtSec(clipDur)})`;
-
-          encodeFrameAt(Math.min(t, end));
-
-          if (t >= end || s.videoEl.ended) {
-            s.videoEl.pause();
-            resolve();
-            return;
-          }
-          vidRuntime.rafId = requestAnimationFrame(loop);
-        };
-        vidRuntime.rafId = requestAnimationFrame(loop);
-      });
-
-      s.videoEl.pause();
-      s.videoEl.muted = prevMuted;
-      if (vidRuntime.rafId) {
-        cancelAnimationFrame(vidRuntime.rafId);
-        vidRuntime.rafId = null;
+          progLbl.textContent = `Exportando MP4 estándar... ${Math.round(pct)}% (${fmtSec(Math.min(clipDur, (i + 1) / fps))} / ${fmtSec(clipDur)})`;
+          await new Promise(r => setTimeout(r, 0));
+        }
       }
+
+      s.videoEl.muted = prevMuted;
 
       if (vidRuntime.cancelled) {
         try { videoEncoder.close(); } catch (e) {}
@@ -6351,6 +6360,9 @@
       progLbl.textContent = 'Finalizando archivo MP4...';
       await videoEncoder.flush();
       videoEncoder.close();
+      if (videoChunksAdded === 0) {
+        throw new Error('No se codificaron cuadros de video');
+      }
       muxer.finalize();
       return new Blob([target.buffer], { type: 'video/mp4' });
     }
