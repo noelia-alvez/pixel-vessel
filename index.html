@@ -6059,6 +6059,93 @@
       } catch (e) {}
     };
 
+
+    async function fixMp4Duration(blob, durationSec) {
+      try {
+        const buf = await blob.arrayBuffer();
+        const view = new DataView(buf);
+        const len = buf.byteLength;
+        let movieTimescale = 1000;
+
+        function readType(off) {
+          return String.fromCharCode(
+            view.getUint8(off), view.getUint8(off + 1),
+            view.getUint8(off + 2), view.getUint8(off + 3)
+          );
+        }
+
+        function setUint64(off, val) {
+          const big = Math.max(0, Math.round(val));
+          const hi = Math.floor(big / 4294967296);
+          const lo = big >>> 0;
+          view.setUint32(off, hi);
+          view.setUint32(off + 4, lo);
+        }
+
+        function walk(start, end, pass) {
+          let off = start;
+          while (off + 8 <= end) {
+            let size = view.getUint32(off);
+            const type = readType(off + 4);
+            let headerSize = 8;
+            if (size === 1) {
+              if (off + 16 > end) break;
+              size = view.getUint32(off + 8) * 4294967296 + view.getUint32(off + 12);
+              headerSize = 16;
+            } else if (size === 0) {
+              size = end - off;
+            }
+            if (size < headerSize || off + size > end) break;
+
+            if (type === 'moov' || type === 'trak' || type === 'mdia' || type === 'mvex') {
+              walk(off + headerSize, off + size, pass);
+            } else if (type === 'mvhd' && off + 28 <= off + size) {
+              const ver = view.getUint8(off + 8);
+              if (ver === 0) {
+                const ts = view.getUint32(off + 20) || 1000;
+                movieTimescale = ts;
+                if (pass === 2) view.setUint32(off + 24, Math.max(1, Math.round(durationSec * ts)));
+              } else if (ver === 1 && off + 40 <= off + size) {
+                const ts = view.getUint32(off + 28) || 1000;
+                movieTimescale = ts;
+                if (pass === 2) setUint64(off + 32, Math.max(1, Math.round(durationSec * ts)));
+              }
+            } else if (pass === 2 && type === 'tkhd' && off + 32 <= off + size) {
+              const ver = view.getUint8(off + 8);
+              if (ver === 0) {
+                view.setUint32(off + 28, Math.max(1, Math.round(durationSec * movieTimescale)));
+              } else if (ver === 1 && off + 44 <= off + size) {
+                setUint64(off + 36, Math.max(1, Math.round(durationSec * movieTimescale)));
+              }
+            } else if (pass === 2 && type === 'mdhd' && off + 28 <= off + size) {
+              const ver = view.getUint8(off + 8);
+              if (ver === 0) {
+                const ts = view.getUint32(off + 20) || 1000;
+                view.setUint32(off + 24, Math.max(1, Math.round(durationSec * ts)));
+              } else if (ver === 1 && off + 40 <= off + size) {
+                const ts = view.getUint32(off + 28) || 1000;
+                setUint64(off + 32, Math.max(1, Math.round(durationSec * ts)));
+              }
+            } else if (pass === 2 && type === 'mehd' && off + 16 <= off + size) {
+              const ver = view.getUint8(off + 8);
+              if (ver === 0) {
+                view.setUint32(off + 12, Math.max(1, Math.round(durationSec * movieTimescale)));
+              } else if (ver === 1 && off + 20 <= off + size) {
+                setUint64(off + 12, Math.max(1, Math.round(durationSec * movieTimescale)));
+              }
+            }
+            off += size;
+          }
+        }
+
+        walk(0, len, 1);
+        walk(0, len, 2);
+        return new Blob([buf], { type: blob.type || 'video/mp4' });
+      } catch (e) {
+        return blob;
+      }
+    }
+
     window.exportCurrentVideo = async () => {
       if (vidRuntime.recording) return;
       const s = cur();
@@ -6134,7 +6221,8 @@
           recorder.onstop = () => resolve();
         });
 
-        recorder.start();
+        const recStartMs = performance.now();
+        recorder.start(1000);
         await s.videoEl.play();
 
         const loop = () => {
@@ -6170,7 +6258,12 @@
         if (vidRuntime.cancelled) {
           showToast('Exportación de video cancelada', 'ℹ️');
         } else if (chunks.length) {
-          const outBlob = new Blob(chunks, { type: mimeInfo.mime || `video/${mimeInfo.ext}` });
+          const actualDur = Math.max(0.5, (performance.now() - recStartMs) / 1000);
+          const finalDur = Math.abs(actualDur - clipDur) < 2 ? clipDur : actualDur;
+          let outBlob = new Blob(chunks, { type: mimeInfo.mime || `video/${mimeInfo.ext}` });
+          if (mimeInfo.ext === 'mp4') {
+            outBlob = await fixMp4Duration(outBlob, finalDur);
+          }
           const fname = `pixel-vessel-video-${String(studio.idx + 1).padStart(2, '0')}.${mimeInfo.ext}`;
           triggerDownloadBlob(outBlob, fname);
           if (mimeInfo.ext === 'webm') {
