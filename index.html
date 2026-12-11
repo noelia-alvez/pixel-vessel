@@ -6134,7 +6134,7 @@
           recorder.onstop = () => resolve();
         });
 
-        recorder.start(250);
+        recorder.start();
         await s.videoEl.play();
 
         const loop = () => {
