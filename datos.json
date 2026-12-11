@@ -1,8 +1,9 @@
 {
-  "actualizado": "10/12/2026 07:00 (UY)",
-  "modelo": "Curado en Gemini",
+  "actualizado": "10/12/2026 23:37 (UY)",
+  "modelo": "RAWG + Steam + RSS + RSS(gemini-3.8-flash)",
   "lanzamientos": [
     {
+      "id": "prev-hoy-1",
       "titulo": "Professor Layton and the New World of Steam",
       "fecha": "10 dic",
       "fecha_iso": "2026-12-10",
@@ -15,12 +16,13 @@
       ],
       "genero": "Aventura / Puzles",
       "indie": false,
-      "relevancia": 98,
-      "destacado": true,
       "resumen": "El esperado regreso de Layton y Luke en una nueva aventura de misterios y puzles en la ciudad a vapor de Steam Bison.",
-      "urlTienda": "https://www.ign.com/articles/video-game-release-dates-ps4-ps5-xbox-one-series-x-nintendo-switch"
+      "urlTienda": "https://www.ign.com/articles/video-game-release-dates-ps4-ps5-xbox-one-series-x-nintendo-switch",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Professor+Layton+and+the+New+World+of+Steam",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Professor+Layton+and+the+New+World+of+Steam+official+trailer"
     },
     {
+      "id": "prev-hoy-2",
       "titulo": "Attack on Titan 3",
       "fecha": "10 dic",
       "fecha_iso": "2026-12-10",
@@ -33,12 +35,13 @@
       ],
       "genero": "Acción 3D",
       "indie": false,
-      "relevancia": 94,
-      "destacado": true,
       "resumen": "Nueva entrega de acción de Koei Tecmo que recorre la historia completa del anime con batallas reimaginadas.",
-      "urlTienda": "https://news.instant-gaming.com/en/articles/23386-new-releases-for-the-week-of-december-7-13-2026"
+      "urlTienda": "https://news.instant-gaming.com/en/articles/23386-new-releases-for-the-week-of-december-7-13-2026",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Attack+on+Titan+3",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Attack+on+Titan+3+official+trailer"
     },
     {
+      "id": "prev-hoy-3",
       "titulo": "Stage Tour",
       "fecha": "10 dic",
       "fecha_iso": "2026-12-10",
@@ -51,12 +54,13 @@
       ],
       "genero": "Ritmo / Música",
       "indie": false,
-      "relevancia": 91,
-      "destacado": true,
       "resumen": "Juego musical de RedOctane con más de 90 canciones licenciadas, guitarras desbloqueables y modo gira.",
-      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/"
+      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Stage+Tour",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Stage+Tour+official+trailer"
     },
     {
+      "id": "prev-hoy-4",
       "titulo": "Schedule I (Game Preview)",
       "fecha": "10 dic",
       "fecha_iso": "2026-12-10",
@@ -67,12 +71,13 @@
       ],
       "genero": "Simulación / Estrategia / Indie",
       "indie": true,
-      "relevancia": 89,
-      "destacado": true,
       "resumen": "El fenómeno independiente de simulación y gestión llega hoy en Game Preview y Día 1 a Xbox Game Pass.",
-      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/"
+      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Schedule+I+%28Game+Preview%29",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Schedule+I+%28Game+Preview%29+official+trailer"
     },
     {
+      "id": "prev-hoy-5",
       "titulo": "Donut Dodo",
       "fecha": "10 dic",
       "fecha_iso": "2026-12-10",
@@ -82,12 +87,13 @@
       ],
       "genero": "Arcade / Plataformas retro / Indie",
       "indie": true,
-      "relevancia": 82,
-      "destacado": true,
       "resumen": "Clásico moderno de plataformas arcade estilo años 80 con banda sonora chiptune que aterriza hoy en consolas Xbox.",
-      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/"
+      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Donut+Dodo",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Donut+Dodo+official+trailer"
     },
     {
+      "id": "prev-hoy-6",
       "titulo": "PixelJunk Monsters 3 (Demo)",
       "fecha": "10 dic",
       "fecha_iso": "2026-12-10",
@@ -97,12 +103,13 @@
       ],
       "genero": "Tower Defense / Cooperativo / Indie",
       "indie": true,
-      "relevancia": 81,
-      "destacado": true,
       "resumen": "Q-Games abre hoy una demo por tiempo limitado en Steam (hasta el 28 de diciembre) tras su paso por Day of the Devs.",
-      "urlTienda": "https://www.siliconera.com/all-day-of-the-devs-tga-2026-game-announcements/"
+      "urlTienda": "https://www.siliconera.com/all-day-of-the-devs-tga-2026-game-announcements/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=PixelJunk+Monsters+3+%28Demo%29",
+      "urlTrailer": "https://www.youtube.com/results?search_query=PixelJunk+Monsters+3+%28Demo%29+official+trailer"
     },
     {
+      "id": "prev-hoy-7",
       "titulo": "Meltdown Crew",
       "fecha": "10 dic",
       "fecha_iso": "2026-12-10",
@@ -112,12 +119,13 @@
       ],
       "genero": "Acción / Simulación / Party / Indie",
       "indie": true,
-      "relevancia": 76,
-      "destacado": false,
       "resumen": "Propuesta independiente de acción caótica, estrategia y simulación cooperativa en Steam.",
-      "urlTienda": "https://store.steampowered.com/explore/upcoming/"
+      "urlTienda": "https://store.steampowered.com/explore/upcoming/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Meltdown+Crew",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Meltdown+Crew+official+trailer"
     },
     {
+      "id": "prev-hoy-8",
       "titulo": "Border Town",
       "fecha": "10 dic",
       "fecha_iso": "2026-12-10",
@@ -127,12 +135,13 @@
       ],
       "genero": "Aventura / Indie",
       "indie": true,
-      "relevancia": 73,
-      "destacado": false,
-      "resumen": "Estreno independiente que se suma hoy al catálogo digital de Xbox.",
-      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/"
+      "resumen": "Aventura indie de exploración y rol ambientada en una conflictiva y olvidada frontera.",
+      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Border+Town",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Border+Town+official+trailer"
     },
     {
+      "id": "prev-hoy-9",
       "titulo": "Chopper Strike 2",
       "fecha": "10 dic",
       "fecha_iso": "2026-12-10",
@@ -142,12 +151,13 @@
       ],
       "genero": "Acción / Arcade / Indie",
       "indie": true,
-      "relevancia": 71,
-      "destacado": false,
       "resumen": "Secuela arcade de combate aéreo con helicópteros disponible hoy en Xbox.",
-      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/"
+      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Chopper+Strike+2",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Chopper+Strike+2+official+trailer"
     },
     {
+      "id": "prev-hoy-10",
       "titulo": "Deep Beep",
       "fecha": "10 dic",
       "fecha_iso": "2026-12-10",
@@ -157,12 +167,514 @@
       ],
       "genero": "Casual / Indie",
       "indie": true,
-      "relevancia": 70,
-      "destacado": false,
       "resumen": "Título independiente casual que debuta hoy en Steam.",
-      "urlTienda": "https://store.steampowered.com/explore/upcoming/"
+      "urlTienda": "https://store.steampowered.com/explore/upcoming/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Deep+Beep",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Deep+Beep+official+trailer"
     },
     {
+      "id": "rss-hoy-1",
+      "titulo": "Gran Turismo 7: Spec IV (Parte 2)",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PS5"
+      ],
+      "genero": "Simulación de conducción (Actualización gratuita)",
+      "indie": false,
+      "resumen": "Gran actualización gratuita que incorpora circuitos clásicos y ajustes de físicas a Gran Turismo 7.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Gran+Turismo+7%3A+Spec+IV+%28Parte+2%29",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Gran+Turismo+7%3A+Spec+IV+%28Parte+2%29",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Gran+Turismo+7%3A+Spec+IV+%28Parte+2%29+official+trailer"
+    },
+    {
+      "id": "rss-hoy-2",
+      "titulo": "Minecraft: Shrek DLC",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Switch",
+        "Xbox"
+      ],
+      "genero": "Sandbox / Aventura (DLC)",
+      "indie": false,
+      "resumen": "Nuevo contenido temático de Shrek que expande el universo de bloques de Minecraft.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Minecraft%3A+Shrek+DLC",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Minecraft%3A+Shrek+DLC",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Minecraft%3A+Shrek+DLC+official+trailer"
+    },
+    {
+      "id": "rss-hoy-4",
+      "titulo": "Star Trek: Voyager – Across The Unknown: Year of Hell",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Xbox"
+      ],
+      "genero": "Estrategia / Aventura espacial (DLC)",
+      "indie": false,
+      "resumen": "Expansión que traslada la emblemática trama del Año del Infierno al videojuego.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Star+Trek%3A+Voyager+%E2%80%93+Across+The+Unknown%3A+Year+of+Hell",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Star+Trek%3A+Voyager+%E2%80%93+Across+The+Unknown%3A+Year+of+Hell",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Star+Trek%3A+Voyager+%E2%80%93+Across+The+Unknown%3A+Year+of+Hell+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4353380",
+      "titulo": "Planet Jellham",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Aventura",
+      "indie": true,
+      "resumen": "Aventura de acción espacial explorando un exótico planeta repleto de gelatinosas criaturas alienígenas.",
+      "urlTienda": "https://store.steampowered.com/app/4353380/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Planet+Jellham",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Planet+Jellham+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4833750",
+      "titulo": "仙途有约",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Aventura",
+      "indie": false,
+      "resumen": "Aventura de acción y fantasía oriental centrada en el misticismo del cultivo espiritual.",
+      "urlTienda": "https://store.steampowered.com/app/4833750/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=%E4%BB%99%E9%80%94%E6%9C%89%E7%BA%A6",
+      "urlTrailer": "https://www.youtube.com/results?search_query=%E4%BB%99%E9%80%94%E6%9C%89%E7%BA%A6+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5367790",
+      "titulo": "STEEL WING: WEAVEBREAKER",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Aventura",
+      "indie": false,
+      "resumen": "Trepidante juego de naves y acción con combates aéreos y mecánicas rítmicas intensas.",
+      "urlTienda": "https://store.steampowered.com/app/5367790/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=STEEL+WING%3A+WEAVEBREAKER",
+      "urlTrailer": "https://www.youtube.com/results?search_query=STEEL+WING%3A+WEAVEBREAKER+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4427620",
+      "titulo": "Tilelings!",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Casual",
+      "indie": true,
+      "resumen": "Divertido título de puzles y acción donde organizas simpáticas criaturas en cuadrícula.",
+      "urlTienda": "https://store.steampowered.com/app/4427620/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Tilelings%21",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Tilelings%21+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5008820",
+      "titulo": "Glyphos",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Estrategia",
+      "indie": false,
+      "resumen": "Estrategia casual minimalista basada en descifrar jeroglíficos y activar antiguos mecanismos arcanos.",
+      "urlTienda": "https://store.steampowered.com/app/5008820/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Glyphos",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Glyphos+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5549260",
+      "titulo": "Ten Million Ducks",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Experiencia casual e indie donde coleccionas y gestionas millones de curiosos patos virtuales.",
+      "urlTienda": "https://store.steampowered.com/app/5549260/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Ten+Million+Ducks",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Ten+Million+Ducks+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5127840",
+      "titulo": "Replay Rumble",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Indie",
+      "indie": true,
+      "resumen": "Intenso juego de acción indie donde rebobinas el tiempo para superar combates caóticos.",
+      "urlTienda": "https://store.steampowered.com/app/5127840/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Replay+Rumble",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Replay+Rumble+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4932310",
+      "titulo": "SUSPECIES",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Casual",
+      "indie": true,
+      "resumen": "Acción arcade desenfadada enfrentando oleadas de mutantes extraterrestres en escenarios coloridos y dinámicos.",
+      "urlTienda": "https://store.steampowered.com/app/4932310/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=SUSPECIES",
+      "urlTrailer": "https://www.youtube.com/results?search_query=SUSPECIES+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5482550",
+      "titulo": "Natsuno Kanata -PROLOGUE-",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Aventura / Free To Play",
+      "indie": false,
+      "resumen": "Prólogo narrativo gratuito de supervivencia y texto ambientado en un Japón postapocalíptico desolado.",
+      "urlTienda": "https://store.steampowered.com/app/5482550/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Natsuno+Kanata+-PROLOGUE-",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Natsuno+Kanata+-PROLOGUE-+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5580080",
+      "titulo": "Void Drive",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Casual",
+      "indie": true,
+      "resumen": "Conducción arcade a toda velocidad por túneles espaciales esquivando trampas en el vacío.",
+      "urlTienda": "https://store.steampowered.com/app/5580080/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Void+Drive",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Void+Drive+official+trailer"
+    },
+    {
+      "id": "steam-hoy-3771980",
+      "titulo": "Androfoco",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Indie",
+      "indie": true,
+      "resumen": "Aventura retro de acción en vista cenital repleta de calabozos, secretos y peligros.",
+      "urlTienda": "https://store.steampowered.com/app/3771980/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Androfoco",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Androfoco+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5532860",
+      "titulo": "Sortman",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Juego casual y relajante centrado en clasificar objetos a contrarreloj con ingenio.",
+      "urlTienda": "https://store.steampowered.com/app/5532860/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Sortman",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Sortman+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5155170",
+      "titulo": "Not My Dad",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Aventura / Indie",
+      "indie": true,
+      "resumen": "Misteriosa aventura narrativa indie que explora oscuros secretos familiares mediante una atmósfera perturbadora.",
+      "urlTienda": "https://store.steampowered.com/app/5155170/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Not+My+Dad",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Not+My+Dad+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4968700",
+      "titulo": "Hoop Dynasty: Rise of a Legend",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Simulación / Deportes",
+      "indie": false,
+      "resumen": "Simulador de gestión baloncestística donde construyes y lideras tu propia dinastía deportiva legendaria.",
+      "urlTienda": "https://store.steampowered.com/app/4968700/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Hoop+Dynasty%3A+Rise+of+a+Legend",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Hoop+Dynasty%3A+Rise+of+a+Legend+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5046340",
+      "titulo": "Hotel 13",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Aventura / Indie",
+      "indie": true,
+      "resumen": "Aventura gráfica de misterio e investigación ambientada en un enigmático hotel de época.",
+      "urlTienda": "https://store.steampowered.com/app/5046340/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Hotel+13",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Hotel+13+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4214860",
+      "titulo": "rock[et]",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Casual",
+      "indie": true,
+      "resumen": "Propuesta arcade frenética donde pilotas cohetes a través de laberintos de asteroides traicioneros.",
+      "urlTienda": "https://store.steampowered.com/app/4214860/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=rock%5Bet%5D",
+      "urlTrailer": "https://www.youtube.com/results?search_query=rock%5Bet%5D+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4333680",
+      "titulo": "DreeM Ascension",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Aventura",
+      "indie": false,
+      "resumen": "Aventura onírica de plataformas en la que asciendes por paisajes surrealistas llenos de emoción.",
+      "urlTienda": "https://store.steampowered.com/app/4333680/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=DreeM+Ascension",
+      "urlTrailer": "https://www.youtube.com/results?search_query=DreeM+Ascension+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5561620",
+      "titulo": "Icarus: Penned Pals Pack",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Aventura",
+      "indie": false,
+      "resumen": "Pack de contenido para Icarus con adorables compañeros animales y opciones de granja.",
+      "urlTienda": "https://store.steampowered.com/app/5561620/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Icarus%3A+Penned+Pals+Pack",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Icarus%3A+Penned+Pals+Pack+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5476730",
+      "titulo": "Neural Defense Soundtrack",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "PC / Steam",
+      "indie": false,
+      "resumen": "Banda sonora oficial con ritmos electrónicos futuristas para el título de defensa cibernética.",
+      "urlTienda": "https://store.steampowered.com/app/5476730/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Neural+Defense+Soundtrack",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Neural+Defense+Soundtrack+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4623010",
+      "titulo": "PARRALYSIS",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Indie / Simulación",
+      "indie": true,
+      "resumen": "Simulador psicológico indie que experimenta con la percepción y la parálisis del sueño.",
+      "urlTienda": "https://store.steampowered.com/app/4623010/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=PARRALYSIS",
+      "urlTrailer": "https://www.youtube.com/results?search_query=PARRALYSIS+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5046430",
+      "titulo": "My Little Secret",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Aventura / Indie",
+      "indie": true,
+      "resumen": "Aventura interactiva centrada en la toma de decisiones morales y enigmas íntimos cotidianos.",
+      "urlTienda": "https://store.steampowered.com/app/5046430/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=My+Little+Secret",
+      "urlTrailer": "https://www.youtube.com/results?search_query=My+Little+Secret+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5252060",
+      "titulo": "Monster Farm",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Indie / Estrategia",
+      "indie": true,
+      "resumen": "Estrategia indie táctica gestionando y criando monstruos para enviarlos a expediciones peligrosas.",
+      "urlTienda": "https://store.steampowered.com/app/5252060/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Monster+Farm",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Monster+Farm+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5555480",
+      "titulo": "Turn&Boost",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Conducción",
+      "indie": false,
+      "resumen": "Carreras de velocidad pura con mecánicas de derrape y turbo en circuitos desafiantes.",
+      "urlTienda": "https://store.steampowered.com/app/5555480/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Turn%26Boost",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Turn%26Boost+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4232310",
+      "titulo": "StalSide",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Aventura",
+      "indie": true,
+      "resumen": "Aventura de acción y plataformas en dos dimensiones explorando cavernas subterráneas laberínticas.",
+      "urlTienda": "https://store.steampowered.com/app/4232310/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=StalSide",
+      "urlTrailer": "https://www.youtube.com/results?search_query=StalSide+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4466080",
+      "titulo": "Lambda Neros R",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Aventura / RPG",
+      "indie": false,
+      "resumen": "RPG de corte clásico con combates por turnos y exploración de mazmorras fantásticas.",
+      "urlTienda": "https://store.steampowered.com/app/4466080/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Lambda+Neros+R",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Lambda+Neros+R+official+trailer"
+    },
+    {
+      "id": "steam-hoy-2593060",
+      "titulo": "Witches' Grove: The Game Show Autobattler",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Indie / Estrategia",
+      "indie": true,
+      "resumen": "Autobattler estratégico donde brujas compiten en un alocado programa de televisión mágico.",
+      "urlTienda": "https://store.steampowered.com/app/2593060/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Witches%27+Grove%3A+The+Game+Show+Autobattler",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Witches%27+Grove%3A+The+Game+Show+Autobattler+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5027620",
+      "titulo": "Crimson Sanity",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Indie",
+      "indie": true,
+      "resumen": "Intenso título de acción y horror psicológico indie enfrentando abominaciones en entornos claustrofóbicos.",
+      "urlTienda": "https://store.steampowered.com/app/5027620/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Crimson+Sanity",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Crimson+Sanity+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5823510",
+      "titulo": "KickingBottle Demo",
+      "fecha": "10 dic",
+      "fecha_iso": "2026-12-10",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Casual",
+      "indie": true,
+      "resumen": "Demo jugable casual de física disparatada pateando botellas en desafíos de precisión creciente.",
+      "urlTienda": "https://store.steampowered.com/app/5823510/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=KickingBottle+Demo",
+      "urlTrailer": "https://www.youtube.com/results?search_query=KickingBottle+Demo+official+trailer"
+    },
+    {
+      "id": "prev-semana-11",
       "titulo": "Hollow Knight: Silksong — Sea of Sorrow",
       "fecha": "11 dic",
       "fecha_iso": "2026-12-11",
@@ -175,12 +687,13 @@
       ],
       "genero": "Metroidvania (DLC gratis)",
       "indie": true,
-      "relevancia": 98,
-      "destacado": true,
       "resumen": "Primera gran expansión gratuita para Hollow Knight: Silksong.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Hollow+Knight+Silksong"
+      "urlTienda": "https://store.steampowered.com/search/?term=Hollow+Knight+Silksong",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Hollow+Knight%3A+Silksong+%E2%80%94+Sea+of+Sorrow",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Hollow+Knight%3A+Silksong+%E2%80%94+Sea+of+Sorrow+official+trailer"
     },
     {
+      "id": "prev-semana-12",
       "titulo": "Path of Exile 2 (Versión 1.0)",
       "fecha": "11 dic",
       "fecha_iso": "2026-12-11",
@@ -192,12 +705,13 @@
       ],
       "genero": "Action RPG (v1.0)",
       "indie": false,
-      "relevancia": 96,
-      "destacado": true,
       "resumen": "Lanzamiento completo 1.0 con dos actos nuevos, 24 zonas, 18 jefes y dos clases inéditas.",
-      "urlTienda": "https://news.instant-gaming.com/en/articles/23386-new-releases-for-the-week-of-december-7-13-2026"
+      "urlTienda": "https://news.instant-gaming.com/en/articles/23386-new-releases-for-the-week-of-december-7-13-2026",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Path+of+Exile+2+%28Versi%C3%B3n+1.0%29",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Path+of+Exile+2+%28Versi%C3%B3n+1.0%29+official+trailer"
     },
     {
+      "id": "prev-semana-13",
       "titulo": "Alphadia F",
       "fecha": "11 dic",
       "fecha_iso": "2026-12-11",
@@ -207,12 +721,13 @@
       ],
       "genero": "JRPG / Fantasía",
       "indie": false,
-      "relevancia": 77,
-      "destacado": false,
       "resumen": "JRPG clásico de fantasía ambientado en el mundo de Valhalard con Smart Delivery y Play Anywhere.",
-      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/"
+      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Alphadia+F",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Alphadia+F+official+trailer"
     },
     {
+      "id": "prev-semana-14",
       "titulo": "Push & Bloom",
       "fecha": "11 dic",
       "fecha_iso": "2026-12-11",
@@ -222,12 +737,13 @@
       ],
       "genero": "Puzles 3D / Cozy / Indie",
       "indie": true,
-      "relevancia": 74,
-      "destacado": false,
       "resumen": "Aventura relajante de puzles 3D en islas flotantes.",
-      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/"
+      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Push+%26+Bloom",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Push+%26+Bloom+official+trailer"
     },
     {
+      "id": "prev-reciente-15",
       "titulo": "Quest Quest",
       "fecha": "9 dic",
       "fecha_iso": "2026-12-09",
@@ -237,12 +753,13 @@
       ],
       "genero": "Aventura / Dungeon Crawler / Indie",
       "indie": true,
-      "relevancia": 85,
-      "destacado": true,
       "resumen": "Lanzamiento sorpresa en Steam anunciado ayer durante Day of the Devs: incluye tres aventuras cortas.",
-      "urlTienda": "https://www.gamespot.com/articles/day-of-the-devs-the-game-awards-2026-showcase-everything-revealed/"
+      "urlTienda": "https://www.gamespot.com/articles/day-of-the-devs-the-game-awards-2026-showcase-everything-revealed/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Quest+Quest",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Quest+Quest+official+trailer"
     },
     {
+      "id": "prev-reciente-16",
       "titulo": "Riders Republic (Switch 2)",
       "fecha": "9 dic",
       "fecha_iso": "2026-12-09",
@@ -252,12 +769,13 @@
       ],
       "genero": "Deportes extremos / Multijugador",
       "indie": false,
-      "relevancia": 88,
-      "destacado": true,
       "resumen": "El multijugador de deportes extremos de Ubisoft ya está disponible en Nintendo Switch 2.",
-      "urlTienda": "https://news.instant-gaming.com/en/articles/23386-new-releases-for-the-week-of-december-7-13-2026"
+      "urlTienda": "https://news.instant-gaming.com/en/articles/23386-new-releases-for-the-week-of-december-7-13-2026",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Riders+Republic+%28Switch+2%29",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Riders+Republic+%28Switch+2%29+official+trailer"
     },
     {
+      "id": "prev-reciente-17",
       "titulo": "There Are No Ghosts at the Grand",
       "fecha": "9 dic",
       "fecha_iso": "2026-12-09",
@@ -268,363 +786,331 @@
       ],
       "genero": "Aventura musical / Lovecraftiano / Indie",
       "indie": true,
-      "relevancia": 87,
-      "destacado": true,
       "resumen": "Aventura musical lovecraftiana en Game Preview y Día 1 en Game Pass.",
-      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/"
-    }
-  ],
-  "wishlisteados": [
+      "urlTienda": "https://news.xbox.com/en-us/2026/12/04/next-week-on-xbox-new-games-for-december-7-to-11/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=There+Are+No+Ghosts+at+the+Grand",
+      "urlTrailer": "https://www.youtube.com/results?search_query=There+Are+No+Ghosts+at+the+Grand+official+trailer"
+    },
     {
-      "titulo": "Deadlock",
-      "plataforma": "Steam",
-      "fecha": "TBA",
+      "id": "rss-reciente-3",
+      "titulo": "Pokémon Pokopia Expansion Pass: Dazzling Decorations",
+      "fecha": "9 dic",
+      "fecha_iso": "2026-12-09",
+      "categoria": "reciente",
+      "plataformas": [
+        "Switch"
+      ],
+      "genero": "Aventura / Simulación (DLC)",
       "indie": false,
-      "relevancia": 95,
-      "destacado": true,
-      "resumen": "MOBA Shooter de Valve entre los más deseados de Steam.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Deadlock"
+      "resumen": "Segunda parte del pase de expansión con nuevas opciones de personalización y moda.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Pok%C3%A9mon+Pokopia+Expansion+Pass%3A+Dazzling+Decorations",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Pok%C3%A9mon+Pokopia+Expansion+Pass%3A+Dazzling+Decorations",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Pok%C3%A9mon+Pokopia+Expansion+Pass%3A+Dazzling+Decorations+official+trailer"
     },
     {
-      "titulo": "Machinarium 2",
-      "plataforma": "Steam",
-      "fecha": "2027",
-      "indie": true,
-      "relevancia": 93,
-      "destacado": true,
-      "resumen": "Secuela del clásico point-and-click de Amanita Design, recién mostrada en Day of the Devs.",
-      "urlTienda": "https://www.videogameschronicle.com/news/heres-everything-announced-at-day-of-the-devs-the-game-awards-2026-edition/"
+      "id": "rss-reciente-5",
+      "titulo": "MY HERO ACADEMIA: All’s Justice - DLC Nezu",
+      "fecha": "3 dic",
+      "fecha_iso": "2026-12-03",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC",
+        "PS5",
+        "Switch",
+        "Xbox"
+      ],
+      "genero": "Lucha / Acción (DLC)",
+      "indie": false,
+      "resumen": "El director Nezu debuta como luchador seleccionable en el título de peleas anime.",
+      "urlTienda": "https://store.steampowered.com/search/?term=MY+HERO+ACADEMIA%3A+All%E2%80%99s+Justice+-+DLC+Nezu",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=MY+HERO+ACADEMIA%3A+All%E2%80%99s+Justice+-+DLC+Nezu",
+      "urlTrailer": "https://www.youtube.com/results?search_query=MY+HERO+ACADEMIA%3A+All%E2%80%99s+Justice+-+DLC+Nezu+official+trailer"
     },
     {
-      "titulo": "Cassette Beasts 2002",
-      "plataforma": "Steam · PS5 · Xbox · Switch 2",
-      "fecha": "4 mar 2027",
+      "id": "steam-reciente-4150720",
+      "titulo": "Drunken Goddess Reflux",
+      "fecha": "8 dic",
+      "fecha_iso": "2026-12-08",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Aventura / Casual",
       "indie": true,
-      "relevancia": 92,
-      "destacado": true,
-      "resumen": "Nueva entrega de la aclamada saga indie de colección de monstruos de Bytten Studio y Raw Fury.",
-      "urlTienda": "https://www.siliconera.com/all-day-of-the-devs-tga-2026-game-announcements/"
+      "resumen": "Curiosa aventura casual con dosis de humor irreverente y disparatadas deidades mitológicas.",
+      "urlTienda": "https://store.steampowered.com/app/4150720/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Drunken+Goddess+Reflux",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Drunken+Goddess+Reflux+official+trailer"
     },
     {
-      "titulo": "Witchbrook",
-      "plataforma": "Steam · Switch",
-      "fecha": "Ene 2027",
-      "indie": true,
-      "relevancia": 91,
-      "destacado": true,
-      "resumen": "Simulación escolar mágica en pixel art de Chucklefish.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Witchbrook"
+      "id": "steam-reciente-2272360",
+      "titulo": "Warhammer 40,000: Dawn of War IV",
+      "fecha": "3 dic",
+      "fecha_iso": "2026-12-03",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Estrategia",
+      "indie": false,
+      "resumen": "Estrategia en tiempo real a gran escala en el despiadado universo Warhammer 40K.",
+      "urlTienda": "https://store.steampowered.com/app/2272360/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Warhammer+40%2C000%3A+Dawn+of+War+IV",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Warhammer+40%2C000%3A+Dawn+of+War+IV+official+trailer"
     }
   ],
+  "wishlisteados": [],
   "noticias": [
     {
-      "titulo": "PlayStation Wrap-Up 2026 abre hoy en América",
-      "tipo": "Industria",
-      "prioridad": "alta",
-      "relevancia": 96,
-      "cobertura": 3,
-      "resumen": "El resumen anual de PS5 y PS4 se habilita hoy a las 14:00 hs (UY) en wrapup.playstation.com hasta el 8 de enero, con nuevo Top Games Hall of Fame y un avatar gratuito.",
-      "fuente": "Notebookcheck",
-      "url": "https://www.notebookcheck.net/PlayStation-Wrap-Up-2026-rolls-out-Dec-9-and-Dec-10-by-region.1473005.0.html"
-    },
-    {
-      "titulo": "Astro Bot, Mass Effect Legendary Edition y The Alters lideran PS Plus de diciembre",
-      "tipo": "Industria",
-      "prioridad": "alta",
-      "relevancia": 95,
-      "cobertura": 3,
-      "resumen": "Sony anunció el catálogo mensual de PlayStation Plus Extra/Premium, que incluye además Dynasty Warriors: Origins y el sci-fi de supervivencia The Alters.",
-      "fuente": "PlayStation.Blog",
-      "url": "https://blog.playstation.com/2026/12/09/playstation-plus-game-catalog-for-december-astro-bot-mass-effect-legendary-edition-dynasty-warriors-origins-and-more/"
-    },
-    {
-      "titulo": "Day of the Devs TGA 2026 revela Machinarium 2, Twin Peaks: The Game, Salt and Sacrilege y más",
+      "titulo": "Day of the Devs presenta su nueva selección de proyectos independientes",
       "tipo": "Indie",
-      "prioridad": "alta",
-      "relevancia": 94,
-      "cobertura": 4,
-      "resumen": "El showcase indie de ayer dejó 20 anuncios entre los que destacan Cassette Beasts 2002, Hoot de Ustwo Games, Pony Island 2 y el estreno sorpresa de Quest Quest.",
-      "fuente": "VGC / GameSpot",
-      "url": "https://www.videogameschronicle.com/news/heres-everything-announced-at-day-of-the-devs-the-game-awards-2026-edition/"
+      "resumen": "El evento de Double Fine y iam8bit destacó una prometedora tanda de novedades independientes tras The Game Awards.",
+      "fuente": "AnaitGames",
+      "url": "https://www.anaitgames.com/podcast/recarga-activa/day-of-the-devs-vuelve-a-presentar-una-prometedora-seleccion-de-indies",
+      "id": "not-1"
     },
     {
-      "titulo": "Women-Led Games Showcase TGA 2026 presenta 5 estrenos mundiales y 6 lanzamientos en Steam",
+      "titulo": "Los creadores de Chants of Sennaar anuncian The Fall of Sil Myrrha",
       "tipo": "Indie",
-      "prioridad": "media",
-      "relevancia": 84,
-      "cobertura": 2,
-      "resumen": "La transmisión del 9 de diciembre destacó títulos como Kohana: The Northern Cry, Lost & Found: A This Bed We Made Story, HIVESWAP: ACT 3 y Design & Conjure.",
-      "fuente": "Kopodo",
-      "url": "https://kopodo.com/2026/women-led-games-showcase-the-game-awards-edition-2026-presenta-nuevos-videojuegos-y-anuncios/"
+      "resumen": "El estudio Rundisc y Focus Entertainment revelan su próxima obra de acertijos y exploración.",
+      "fuente": "Push Square",
+      "url": "https://www.pushsquare.com/news/2026/12/the-makers-of-the-brilliant-chants-of-sennaar-have-announced-their-next-game",
+      "id": "not-2"
     },
     {
-      "titulo": "Esta noche se celebran The Game Awards 2026",
+      "titulo": "Salt and Sacrilege anunciado: la saga soulslike en 2D llegará a PS5",
+      "tipo": "Indie",
+      "resumen": "Ska Studios confirma la tercera entrega de su desafiante fórmula de combate macabro.",
+      "fuente": "PlayStation Blog ES",
+      "url": "https://blog.es.playstation.com/2026/12/10/salt-and-sacrilege-anunciado-llegara-a-ps5-el-ano-que-viene/",
+      "id": "not-3"
+    },
+    {
+      "titulo": "Dungeons of DUSK convertirá el mítico shooter retro en un dungeon crawler",
+      "tipo": "Indie",
+      "resumen": "La aclamada franquicia de acción sangrienta prepara su llegada al formato roguelike en acceso anticipado.",
+      "fuente": "Rock Paper Shotgun",
+      "url": "https://www.rockpapershotgun.com/boomer-shooter-turned-dungeon-crawler-dungeons-of-dusk-sets-its-bloody-sights-on-an-early-access-release-window",
+      "id": "not-4"
+    },
+    {
+      "titulo": "Camouflaj vuelve a ser un estudio independiente y llevará Lumines Arise a Quest 3",
+      "tipo": "Indie",
+      "resumen": "El equipo retoma su libertad creativa con la adaptación en realidad virtual de la clásica saga musical.",
+      "fuente": "AnaitGames",
+      "url": "https://www.anaitgames.com/podcast/recarga-activa/camouflaj-regresa-como-estudio-independiente",
+      "id": "not-5"
+    },
+    {
+      "titulo": "El diseñador de Big Walk pide cancelar suscripciones de Game Pass en The Game Awards",
+      "tipo": "Indie",
+      "resumen": "Jake Strasser aprovechó la recogida de su estatuilla para emitir un contundente mensaje político y sectorial.",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/jake-strasser-big-walk-palestine-boycott-xbox/",
+      "id": "not-6"
+    },
+    {
+      "titulo": "Wholesome Snack 2026 cierra el año con más de una veintena de juegos relajantes",
+      "tipo": "Indie",
+      "resumen": "La sexta edición del evento alternativo mostró múltiples demos y títulos acogedores para la comunidad.",
+      "fuente": "AnaitGames",
+      "url": "https://www.anaitgames.com/noticias/l5d-del-wholesome-snack-2026",
+      "id": "not-7"
+    },
+    {
+      "titulo": "Sora regresa en Kingdom Hearts 4 explorando nuevos mundos Disney",
       "tipo": "Industria",
-      "prioridad": "alta",
-      "relevancia": 99,
-      "cobertura": 5,
-      "resumen": "La gala anual arranca hoy a las 21:30 hs (UY) por YouTube, Twitch y Disney+ con la entrega del GOTY 2026 y una batería de estrenos mundiales.",
-      "fuente": "IGN",
-      "url": "https://www.ign.com/articles/what-to-expect-from-the-game-awards-2026"
+      "resumen": "Square Enix enseñó un nuevo adelanto de Kingdom Hearts IV con la aparición estelar de Vincent Valentine y Zootrópolis.",
+      "fuente": "3DJuegos",
+      "url": "https://www.3djuegos.com/juegos/kingdom-hearts-4/noticias/mundos-para-kingdom-hearts-4-sora-aparece-the-game-awards-2026-nuevos-destinos-disney-ventana-estreno-acotada",
+      "id": "not-8"
+    },
+    {
+      "titulo": "El remake de The Simpsons: Hit & Run se hace oficial para 2027",
+      "tipo": "Industria",
+      "resumen": "Activision anunció el esperado retorno del clásico sandbox de Springfield con un tráiler cargado de parodia.",
+      "fuente": "Polygon",
+      "url": "https://www.polygon.com/the-simpsons-hit-and-run-remaster-announcement/",
+      "id": "not-9"
+    },
+    {
+      "titulo": "The Witcher 4 sorprende con nuevo tráiler y la participación de Lady Gaga",
+      "tipo": "Industria",
+      "resumen": "CD Projekt Red mostró el imponente aspecto de la nueva saga del brujo con una inesperada colaboración estelar.",
+      "fuente": "3DJuegos",
+      "url": "https://www.3djuegos.com/juegos/the-witcher-4/noticias/the-witcher-4-tiene-nuevo-trailer-no-te-vas-a-creer-como-luce-esa-lady-gaga-hay-muchos-detalles-sorpresas-que-comentar",
+      "id": "not-10"
+    },
+    {
+      "titulo": "BioShock Memento Mori se anuncia oficialmente durante The Game Awards",
+      "tipo": "Industria",
+      "resumen": "Cloud Chamber y 2K Games desvelaron la nueva entrega de la franquicia con un sobrecogedor tráiler.",
+      "fuente": "IGN Latam",
+      "url": "https://latam.ign.com/bioshock-memento-mori/115697/se-anuncia-bioshock-memento-mori-en-un-escalofriante-trailer-durante-the-game-awards",
+      "id": "not-11"
+    },
+    {
+      "titulo": "Resident Evil Requiem estrenará el DLC Echoes of Spencer en marzo de 2027",
+      "tipo": "Industria",
+      "resumen": "Capcom detalló en la gala la primera gran expansión narrativa que profundizará en el trasfondo de la saga.",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/resident-evil-requiem-recibira-el-dlc-echoes-of-spencer-en-marzo-de-2027",
+      "id": "not-12"
+    },
+    {
+      "titulo": "Sony estrena el tráiler de historia de God of War Laufey",
+      "tipo": "Industria",
+      "resumen": "Santa Monica Studio compartió un vistazo en profundidad a la narrativa y mitología de su próximo proyecto.",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/new-god-of-war-laufey-story-trailer-debuts-at-the-game-awards/",
+      "id": "not-13"
+    },
+    {
+      "titulo": "Crystal Dynamics anuncia The Lord of the Rings: Legolas",
+      "tipo": "Industria",
+      "resumen": "El elfo arquero protagonizará su propio juego de acción en tercera persona ambientado en la Tierra Media.",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/the-lord-of-the-rings-legolas-announced-at-the-game-awards-2026/",
+      "id": "not-14"
+    },
+    {
+      "titulo": "The Legend of Zelda: Ocarina of Time Remake gana Mejor Dirección de Arte en TGA",
+      "tipo": "Industria",
+      "resumen": "La reinterpretación para Nintendo Switch 2 fue condecorada por su imponente apartado visual durante la gala anual.",
+      "fuente": "Nintenderos",
+      "url": "https://www.nintenderos.com/nintendo-switch-2/the-legend-of-zelda-ocarina-of-time-remake-gana-el-premio-a-mejor-direccion-de-arte-en-the-game-awards-2026/",
+      "id": "not-15"
+    },
+    {
+      "titulo": "Tomb Raider: Legacy of Atlantis reinventará los orígenes de Lara Croft en PS5",
+      "tipo": "Industria",
+      "resumen": "El proyecto combinará la trama clásica original con una nueva narrativa moderna centrada en Croft Manor.",
+      "fuente": "Push Square",
+      "url": "https://www.pushsquare.com/news/2026/12/tomb-raiders-ps5-remake-is-actually-an-all-new-lara-croft-story-with-an-assassins-creed-twist",
+      "id": "not-16"
+    },
+    {
+      "titulo": "Capcom revive su saga zombi con Dead Rising: Wreckoning",
+      "tipo": "Industria",
+      "resumen": "La compañía japonesa presentó por sorpresa un nuevo episodio de acción y supervivencia en mundo abierto.",
+      "fuente": "3DJuegos",
+      "url": "https://www.3djuegos.com/juegos/dead-rising-wreckoning/noticias/mundo-abierto-zombies-mucha-sangre-capcom-no-se-olvida-su-otra-gran-saga-zombis-anuncia-nuevo-videojuego",
+      "id": "not-17"
+    },
+    {
+      "titulo": "Clutch fija su fecha de lanzamiento para el 8 de marzo de 2027",
+      "tipo": "Industria",
+      "resumen": "El juego de conducción en mundo abierto desarrollado por veteranos de Forza Horizon llegará a PC, PS5 y Xbox Series.",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/clutch-confirma-su-lanzamiento-para-el-8-de-marzo-de-2027",
+      "id": "not-18"
+    },
+    {
+      "titulo": "Vindictus: Defying Fate celebrará una beta abierta gratuita en enero de 2027",
+      "tipo": "Industria",
+      "resumen": "NEXON confirmó que las pruebas públicas de su juego de rol de acción medieval transcurrirán del 6 al 13 de enero.",
+      "fuente": "IGN Latam",
+      "url": "https://latam.ign.com/vindictus-defying-fate/115675/vindictus-defying-fate-beta",
+      "id": "not-19"
+    },
+    {
+      "titulo": "PlayStation aclara el uso de herramientas de inteligencia artificial en sus desarrollos",
+      "tipo": "Industria",
+      "resumen": "El director de tecnología de la marca afirmó que la IA busca elevar la eficiencia técnica sin reemplazar al personal creativo.",
+      "fuente": "GamesIndustry.biz",
+      "url": "https://www.gamesindustry.biz/playstation-using-ai-tools-in-development-workflow-to-improve-efficiency-not-as-a-tool-to-replace-people",
+      "id": "not-20"
+    },
+    {
+      "titulo": "Shinji Mikami revela tres juegos de terror en marcha con su estudio Unbound",
+      "tipo": "Industria",
+      "resumen": "El legendario creador de Resident Evil colaborará con Shift Up en una variada trilogía de experiencias tenebrosas.",
+      "fuente": "Eurogamer",
+      "url": "https://www.eurogamer.net/resident-evil-director-shinji-mikami-project-sanguis",
+      "id": "not-21"
+    },
+    {
+      "titulo": "Bandai Namco anuncia Tales of the Abyss Reprise para consolas modernas y PC",
+      "tipo": "Industria",
+      "resumen": "Veinte años después de su lanzamiento, una de las entregas más queridas de la saga JRPG recibirá un remake completo.",
+      "fuente": "PC Gamer",
+      "url": "https://www.pcgamer.com/games/rpg/one-of-the-best-tales-games-ever-is-getting-a-remake-20-years-later/",
+      "id": "not-22"
     }
   ],
   "rumores": [
     {
-      "titulo": "Posibles anuncios en The Game Awards 2026: The Witcher 4, Resident Evil Veronica e Injustice 3 (No confirmado)",
-      "resumen": "En la previa de la gala de esta noche, reportes y especulaciones de la comunidad apuntan a posibles adelantos de The Witcher 4, un remake de Code: Veronica, Injustice 3 y Kingdom Hearts 4.",
-      "fuente": "IGN / r/GamingLeaksAndRumours",
-      "url": "https://www.ign.com/articles/what-to-expect-from-the-game-awards-2026"
+      "titulo": "Reporte: El fondo saudí PIF buscaría fusionar Electronic Arts con Savvy Games (no confirmado)",
+      "resumen": "Informes de GamesIndustry afirman que el fondo soberano estaría negociando la integración corporativa de ambas entidades.",
+      "fuente": "GamesIndustry.biz",
+      "url": "https://www.gamesindustry.biz/report-saudi-arabias-pif-nearing-deal-to-merge-electronic-arts-and-savvy-games-group",
+      "id": "rum-1"
+    },
+    {
+      "titulo": "Estimación: Más de 350.000 jugadores habrían pasado de PS4 a PS5 por GTA 6 (no confirmado)",
+      "resumen": "Un análisis de mercado de Ampere Analysis reporta una aceleración masiva en la transición de consolas sin confirmación oficial de Sony.",
+      "fuente": "GamesIndustry.biz",
+      "url": "https://www.gamesindustry.biz/ampere-analysis-over-350000-ps4-owners-upgraded-to-ps5-in-two-weeks-following-gta-6-launch",
+      "id": "rum-2"
+    },
+    {
+      "titulo": "Reporte: Bonfire Studios evalúa un intento de rescate de última hora para Arkheron (no confirmado)",
+      "resumen": "Fuentes del sector indican que los desarrolladores buscan fórmulas de viabilidad financiera tras el precipitado aviso de cierre.",
+      "fuente": "Rock Paper Shotgun",
+      "url": "https://www.rockpapershotgun.com/the-numbers-to-keep-arkheron-alive-are-achievable-after-bonfire-studios-announced-the-end-of-their-debut-game-theyre-making-one-last-shot-to-keep-it-going",
+      "id": "rum-3"
+    },
+    {
+      "titulo": "Filtración: Registros previos de organismos reguladores anticipaban la ventana de The Duskbloods (no confirmado)",
+      "resumen": "Clasificaciones por edades adelantaron la llegada del nuevo juego de FromSoftware a Switch 2 antes de su confirmación final.",
+      "fuente": "Nintendo Life",
+      "url": "https://www.nintendolife.com/news/2026/12/the-duskbloods-is-officially-arriving-on-switch-2-in-march-2027",
+      "id": "rum-4"
     }
   ],
   "eventos": [
     {
-      "titulo": "The Game Awards 2026",
-      "fecha": "10 dic · 21:30 hs (UY)",
-      "resumen": "La gala más grande del año: premiación GOTY 2026 y estrenos mundiales en vivo por YouTube, Twitch y Disney+.",
-      "url": "https://www.ign.com/articles/what-to-expect-from-the-game-awards-2026"
+      "id": "ev-1",
+      "titulo": "The Game Awards",
+      "fecha": "Fecha por confirmar",
+      "resumen": "How To Watch The Game Awards 2026 (vía TVLine).",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBORUhweVBnX0xqZWg3V1pLYk9RcHVKM19NdTBjRWVaUnQ1MWhodWVkX0RwbWFpWUhrOW1DcTRtUVVrdkliNTU3czV4Q2pseDJzLV96WS16WWpjSURFNEd6UFk1X0dkMW50TEE?oc=5"
     },
     {
-      "titulo": "Day of the Devs: The Game Awards 2026 Edition",
-      "fecha": "9 dic · Realizado",
-      "resumen": "Escaparate indie organizado por Double Fine e iam8bit con 20 anuncios, World Premieres, fechas y demos.",
-      "url": "https://www.videogameschronicle.com/news/heres-everything-announced-at-day-of-the-devs-the-game-awards-2026-edition/",
-      "anuncios": [
-        {
-          "titulo": "Hoot",
-          "tipo": "World Premiere",
-          "fecha": "TBA (Playtest pronto)",
-          "plataformas": [
-            "PC"
-          ],
-          "resumen": "Lo nuevo de Ustwo Games (creadores de Monument Valley) que abrió la transmisión."
-        },
-        {
-          "titulo": "Twin Peaks: The Game",
-          "tipo": "Anuncio",
-          "fecha": "TBA",
-          "plataformas": [
-            "PC",
-            "PS5",
-            "Xbox",
-            "Switch 2"
-          ],
-          "resumen": "Adaptación oficial de la serie de culto mostrada durante el showcase."
-        },
-        {
-          "titulo": "Machinarium 2",
-          "tipo": "Tráiler",
-          "fecha": "2027",
-          "plataformas": [
-            "PC"
-          ],
-          "resumen": "Secuela del clásico indie de puzles de Amanita Design."
-        },
-        {
-          "titulo": "Cassette Beasts 2002",
-          "tipo": "Fecha",
-          "fecha": "4 mar 2027",
-          "plataformas": [
-            "PC",
-            "PS5",
-            "Xbox",
-            "Switch 2"
-          ],
-          "resumen": "Nueva historia de la aclamada saga de colección de monstruos de Bytten Studio y Raw Fury."
-        },
-        {
-          "titulo": "Salt and Sacrilege",
-          "tipo": "World Premiere",
-          "fecha": "2027",
-          "plataformas": [
-            "PC",
-            "PS5",
-            "Xbox",
-            "Switch 2"
-          ],
-          "resumen": "Nueva entrega de Ska Studios con estética inspirada en The Dishwasher y cooperativo cross-play."
-        },
-        {
-          "titulo": "Quest Quest",
-          "tipo": "World Premiere",
-          "fecha": "Ya disponible",
-          "plataformas": [
-            "PC"
-          ],
-          "resumen": "Estreno sorpresa en Steam de Nap Club y Wings con tres aventuras cortas."
-        },
-        {
-          "titulo": "Chums",
-          "tipo": "World Premiere",
-          "fecha": "Q1 2027",
-          "plataformas": [
-            "PC"
-          ],
-          "resumen": "Juego cooperativo de pesca y combate contra criaturas marinas y kaijus de Outerloop Games."
-        },
-        {
-          "titulo": "Pony Island 2: Panda Circus",
-          "tipo": "Fecha",
-          "fecha": "27 abr 2027",
-          "plataformas": [
-            "PC"
-          ],
-          "resumen": "Lo nuevo de Daniel Mullins Games mostró su sistema de bloques y puzles."
-        },
-        {
-          "titulo": "Demi and the Fractured Dream",
-          "tipo": "Fecha",
-          "fecha": "11 feb 2027",
-          "plataformas": [
-            "PC",
-            "PS5",
-            "Xbox",
-            "Switch",
-            "Switch 2"
-          ],
-          "resumen": "Aventura de acción y puzles publicada por Annapurna Interactive."
-        },
-        {
-          "titulo": "Mouse: P.I. for Hire – The Invincible Trio DLC",
-          "tipo": "Fecha",
-          "fecha": "10 feb 2027",
-          "plataformas": [
-            "PC",
-            "PS5",
-            "Xbox",
-            "Switch 2"
-          ],
-          "resumen": "Expansión protagonizada por Jack Pepper presentada por Troy Baker."
-        },
-        {
-          "titulo": "Bad Magpie",
-          "tipo": "Tráiler",
-          "fecha": "2027 (Día 1 Game Pass)",
-          "plataformas": [
-            "PC",
-            "Xbox"
-          ],
-          "resumen": "Aventura narrativa de Milktooth sobre una urraca con una sola ala."
-        },
-        {
-          "titulo": "Mr. Records",
-          "tipo": "Demo",
-          "fecha": "Mar 2027 (Demo hoy)",
-          "plataformas": [
-            "PC",
-            "PS5",
-            "Xbox",
-            "Switch 2"
-          ],
-          "resumen": "Aventura rítmica donde atendés una disquería y entrás a los discos. Demo gratis en Steam."
-        },
-        {
-          "titulo": "PixelJunk Monsters 3",
-          "tipo": "Demo",
-          "fecha": "Demo 10–28 dic",
-          "plataformas": [
-            "PC"
-          ],
-          "resumen": "Regresa el cooperativo para 2 jugadores con música de Moshimoss y demo en Steam."
-        },
-        {
-          "titulo": "Monster Chef",
-          "tipo": "Tráiler",
-          "fecha": "Q3 2027",
-          "plataformas": [
-            "PC"
-          ],
-          "resumen": "Acción isométrica animada donde cazás ingredientes para cocinar en tu restaurante."
-        }
-      ]
+      "id": "ev-2",
+      "titulo": "Wholesome Snack / Direct",
+      "fecha": "Fecha por confirmar",
+      "resumen": "10 Cozy Indie Gems From Wholesome Snack Showcase 2026 That Deserve Your Wishlist (vía Polygon.com).",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBNTmE5dzdwaVFwX1RRR09VOGpHZW9lcml6cHphSUlkSl90QXp0eDFtZDVJU0daRFI0YjVRRFlZOElHckNnQzZLUVN6SnVOampHeGVQeFRXbGdCa0s4Rzk3STE1ZXh1TEFZNkJMcTlEb2FkYUFnOTg0?oc=5"
     },
     {
-      "titulo": "Women-Led Games Showcase: TGA Edition 2026",
-      "fecha": "9 dic · Realizado",
-      "resumen": "Presentación de estudios liderados por mujeres con 5 estrenos mundiales y 6 lanzamientos en Steam.",
-      "url": "https://kopodo.com/2026/women-led-games-showcase-the-game-awards-edition-2026-presenta-nuevos-videojuegos-y-anuncios/",
-      "anuncios": [
-        {
-          "titulo": "Kohana: The Northern Cry",
-          "tipo": "Anuncio",
-          "fecha": "TBA",
-          "plataformas": [
-            "PC"
-          ],
-          "resumen": "Destacado dentro de la selección oficial del showcase."
-        },
-        {
-          "titulo": "Lost & Found: A This Bed We Made Story",
-          "tipo": "Anuncio",
-          "fecha": "TBA",
-          "plataformas": [
-            "PC"
-          ],
-          "resumen": "Nueva historia ambientada en el universo de This Bed We Made."
-        },
-        {
-          "titulo": "HIVESWAP: ACT 3",
-          "tipo": "Anuncio",
-          "fecha": "TBA",
-          "plataformas": [
-            "PC"
-          ],
-          "resumen": "Regreso de la aventura episódica con novedades en el evento."
-        },
-        {
-          "titulo": "Design & Conjure",
-          "tipo": "Anuncio",
-          "fecha": "TBA",
-          "plataformas": [
-            "PC"
-          ],
-          "resumen": "Propuesta independiente presentada en la edición TGA 2026."
-        },
-        {
-          "titulo": "Koshmar: The Last Reverie",
-          "tipo": "Anuncio",
-          "fecha": "TBA",
-          "plataformas": [
-            "PC"
-          ],
-          "resumen": "Uno de los títulos revelados en el bloque principal."
-        },
-        {
-          "titulo": "Rizz Dungeon: Skeleton Key to My Heart",
-          "tipo": "Anuncio",
-          "fecha": "TBA",
-          "plataformas": [
-            "PC"
-          ],
-          "resumen": "Propuesta indie de mazmorras y comedia mostrada en la transmisión."
-        }
-      ]
+      "id": "ev-3",
+      "titulo": "LAGS / Latin American Games Showcase",
+      "fecha": "Fecha por confirmar",
+      "resumen": "LAGS Awards: Tenebris Somnia Named Game of the Year (vía Inven Global).",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMTBTVUM0Q1BvN2cxb1BCV3ZNbXh1OVZKblFpYUpMOWpSVWVMbHJab2dWM3h5ZHFHWUY3SmE3djVabFBUNlVuMTFDdVNhT190bWpQVnNmQ3RTOUNuMnBJYzNiS29DRWdZaFc1bWZwM1VySXllQkpqcXo0VzBaVFVlNVNOQkttVkQxeVFzZ0hxTnZoSlhIenpBMg?oc=5"
+    },
+    {
+      "id": "ev-4",
+      "titulo": "Day of the Devs",
+      "fecha": "Fecha por confirmar",
+      "resumen": "Day of the Devs vuelve a presentar una prometedora selección de indies (vía AnaitGames).",
+      "url": "https://www.anaitgames.com/podcast/recarga-activa/day-of-the-devs-vuelve-a-presentar-una-prometedora-seleccion-de-indies"
+    },
+    {
+      "id": "ev-5",
+      "titulo": "Devolver Direct",
+      "fecha": "Fecha por confirmar",
+      "resumen": "L5D del Devolver Direct 2026: Volvy’s Game Factory (vía AnaitGames).",
+      "url": "https://www.anaitgames.com/noticias/l5d-del-devolver-direct-2026-volvys-game-factory"
+    },
+    {
+      "id": "ev-6",
+      "titulo": "PC Gaming Show",
+      "fecha": "Fecha por confirmar",
+      "resumen": "L5D del PC Gaming Show: Most Wanted (vía AnaitGames).",
+      "url": "https://www.anaitgames.com/noticias/los-cinco-del-pc-gaming-show-most-wanted"
     }
   ],
-  "aniversarios": [
-    {
-      "anio": 1993,
-      "titulo": "DOOM (PC / MS-DOS)",
-      "resumen": "Estreno original del icónico shooter de id Software que revolucionó el género FPS (33 años)."
-    },
-    {
-      "anio": 2020,
-      "titulo": "Cyberpunk 2077",
-      "resumen": "Lanzamiento original del RPG futurista de CD Projekt Red en PC y consolas (6 años)."
-    },
-    {
-      "anio": 2003,
-      "titulo": "Fatal Frame II: Crimson Butterfly (PS2)",
-      "resumen": "Estreno de uno de los survival horror más recordados de la generación de PS2 (23 años)."
-    },
-    {
-      "anio": 2009,
-      "titulo": "Nine Hours, Nine Persons, Nine Doors (999)",
-      "resumen": "Debut en Nintendo DS en Japón que dio inicio a la saga Zero Escape (17 años)."
-    },
-    {
-      "anio": 2024,
-      "titulo": "Legacy of Kain: Soul Reaver 1 & 2 Remastered",
-      "resumen": "Regreso remasterizado de los clásicos de Raziel en PC y consolas (2 años)."
-    }
-  ]
+  "aniversarios": []
 }
