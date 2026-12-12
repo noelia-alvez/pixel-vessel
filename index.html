@@ -552,7 +552,7 @@
                 <span class="text-xs font-bold text-amber-300">🏆 Placa de Premios / Gala</span>
                 <div class="flex gap-1.5">
                   <button type="button" onclick="setPremioMode('single')" data-pmode="single" class="pmode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">🏆 1 Ganador</button>
-                  <button type="button" onclick="setPremioMode('multi')" data-pmode="multi" class="pmode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">🎖️ Varios (2–6)</button>
+                  <button type="button" onclick="setPremioMode('multi')" data-pmode="multi" class="pmode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">🎖️ Varios (sin límite)</button>
                 </div>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
@@ -793,11 +793,11 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span class="text-xs font-extrabold uppercase tracking-wider text-soul">🎮 Juegos en esta Placa</span>
-                  <span id="vitrina-count-badge" class="ml-1.5 text-[10px] font-bold text-slate-400">(0 / 6)</span>
+                  <span id="vitrina-count-badge" class="ml-1.5 text-[10px] font-bold text-slate-400">(0 juegos)</span>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
-                  <button type="button" onclick="setVitrinaLayout('list')" data-vlay="list" class="vlay-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">☰ Lista (2-4)</button>
-                  <button type="button" onclick="setVitrinaLayout('grid')" data-vlay="grid" class="vlay-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">⊞ Grilla 2 col</button>
+                  <button type="button" onclick="setVitrinaLayout('list')" data-vlay="list" class="vlay-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">☰ Lista</button>
+                  <button type="button" onclick="setVitrinaLayout('grid')" data-vlay="grid" class="vlay-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border">⊞ Grilla auto</button>
                 </div>
               </div>
 
@@ -1959,6 +1959,8 @@
     let activeEventDetailId = null;
     let activeEventTab = 'anuncios';
     let activeEventFilter = '';
+    let activeEventSelAnun = new Set();
+    let activeEventSelGan = new Set();
 
     window.openEventDetail = (evId, tab = null) => {
       const ev = (datos.eventos || []).find(x => x.id === evId);
@@ -1968,6 +1970,8 @@
       const hasGan = Array.isArray(ev.ganadores) && ev.ganadores.length > 0;
       activeEventTab = tab || (hasAnun ? 'anuncios' : (hasGan ? 'ganadores' : 'anuncios'));
       activeEventFilter = '';
+      activeEventSelAnun = new Set();
+      activeEventSelGan = new Set();
       renderEventDetailModal();
       document.getElementById('event-detail-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -1988,7 +1992,61 @@
       renderEventDetailModal(true);
     };
 
-    function renderEventDetailModal(keepFocus = false) {
+    window.toggleEventSelection = (kind, origIdx) => {
+      const set = kind === 'anuncios' ? activeEventSelAnun : activeEventSelGan;
+      if (set.has(origIdx)) set.delete(origIdx);
+      else set.add(origIdx);
+      const scrollBox = document.getElementById('ev-scroll-list');
+      const prevScroll = scrollBox ? scrollBox.scrollTop : 0;
+      renderEventDetailModal(false, prevScroll);
+    };
+
+    window.selectAllEventItems = (kind, selectAll) => {
+      const ev = (datos.eventos || []).find(x => x.id === activeEventDetailId);
+      if (!ev) return;
+      const kw = activeEventFilter.trim().toLowerCase();
+      const set = kind === 'anuncios' ? activeEventSelAnun : activeEventSelGan;
+      if (!selectAll) {
+        set.clear();
+      } else if (kind === 'anuncios') {
+        const anuncios = Array.isArray(ev.anuncios) ? ev.anuncios : [];
+        anuncios.forEach((a, i) => {
+          if (!kw || (`${a.titulo} ${a.tipo || ''} ${a.fecha || ''} ${a.resumen || ''} ${(a.plataformas || []).join(' ')}`).toLowerCase().includes(kw)) {
+            set.add(i);
+          }
+        });
+      } else {
+        const ganadores = Array.isArray(ev.ganadores) ? ev.ganadores : [];
+        ganadores.forEach((g, i) => {
+          if (!kw || (`${g.categoria} ${g.juego}`).toLowerCase().includes(kw)) {
+            set.add(i);
+          }
+        });
+      }
+      const scrollBox = document.getElementById('ev-scroll-list');
+      const prevScroll = scrollBox ? scrollBox.scrollTop : 0;
+      renderEventDetailModal(false, prevScroll);
+    };
+
+    function getTargetEventAnnouncements(ev) {
+      const anuncios = Array.isArray(ev?.anuncios) ? ev.anuncios : [];
+      if (activeEventSelAnun.size > 0) {
+        return [...activeEventSelAnun].sort((a, b) => a - b).map(i => anuncios[i]).filter(Boolean);
+      }
+      const kw = activeEventFilter.trim().toLowerCase();
+      return anuncios.filter(a => !kw || (`${a.titulo} ${a.tipo || ''} ${a.fecha || ''} ${a.resumen || ''} ${(a.plataformas || []).join(' ')}`).toLowerCase().includes(kw));
+    }
+
+    function getTargetEventWinners(ev) {
+      const ganadores = Array.isArray(ev?.ganadores) ? ev.ganadores : [];
+      if (activeEventSelGan.size > 0) {
+        return [...activeEventSelGan].sort((a, b) => a - b).map(i => ganadores[i]).filter(Boolean);
+      }
+      const kw = activeEventFilter.trim().toLowerCase();
+      return ganadores.filter(g => !kw || (`${g.categoria} ${g.juego}`).toLowerCase().includes(kw));
+    }
+
+    function renderEventDetailModal(keepFocus = false, restoreScroll = null) {
       const ev = (datos.eventos || []).find(x => x.id === activeEventDetailId);
       if (!ev) return;
       const anuncios = Array.isArray(ev.anuncios) ? ev.anuncios : [];
@@ -1997,6 +2055,11 @@
 
       const filteredAnun = anuncios.filter(a => !kw || (`${a.titulo} ${a.tipo || ''} ${a.fecha || ''} ${a.resumen || ''} ${(a.plataformas || []).join(' ')}`).toLowerCase().includes(kw));
       const filteredGan = ganadores.filter(g => !kw || (`${g.categoria} ${g.juego}`).toLowerCase().includes(kw));
+
+      const selAnunCount = activeEventSelAnun.size;
+      const selGanCount = activeEventSelGan.size;
+      const targetAnunLabel = selAnunCount > 0 ? `${selAnunCount}` : `todos (${filteredAnun.length})`;
+      const targetGanLabel = selGanCount > 0 ? `${selGanCount}` : `todos (${filteredGan.length})`;
 
       const tipoBadge = (t) => {
         const up = String(t || 'Anuncio').toUpperCase();
@@ -2024,30 +2087,64 @@
             ${anuncios.length ? `<button onclick="switchEventDetailTab('anuncios')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${activeEventTab==='anuncios'?'bg-gradient-to-r from-soul to-violetdeep text-abyss':'text-slate-400 hover:text-white'}">🎬 Anuncios y Tráilers (${anuncios.length})</button>` : ''}
             ${ganadores.length ? `<button onclick="switchEventDetailTab('ganadores')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${activeEventTab==='ganadores'?'bg-gradient-to-r from-amber-400 to-violetpv text-abyss':'text-slate-400 hover:text-white'}">🏆 Ganadores (${ganadores.length})</button>` : ''}
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            ${activeEventTab === 'anuncios' && anuncios.length ? `<button onclick="sendEventAnnouncementsToVitrina('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-soul/15 hover:bg-soul/25 border border-soul/45 text-soul">🎮 Llevar top 6 a Multi-Juegos</button>` : ''}
+          <div class="flex items-center gap-1.5 text-[11px]">
+            ${activeEventTab === 'anuncios' && anuncios.length ? `
+              <button onclick="selectAllEventItems('anuncios', true)" class="px-2.5 py-1 rounded-lg bg-abyss hover:bg-slatehover border border-metal text-soul font-bold">☑️ Todos</button>
+              ${selAnunCount > 0 ? `<button onclick="selectAllEventItems('anuncios', false)" class="px-2.5 py-1 rounded-lg bg-abyss hover:bg-slatehover border border-metal text-slate-300 font-bold">☐ Limpiar (${selAnunCount})</button>` : ''}
+            ` : ''}
             ${activeEventTab === 'ganadores' && ganadores.length ? `
-              <button onclick="sendEventWinnerToPremio('${ev.id}', 0)" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/50 text-amber-200">🏆 Placa Ganador #1</button>
-              <button onclick="sendEventWinnersToRedaccion('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-sky-400/20 hover:bg-sky-400/30 border border-sky-400/50 text-sky-200">📝 Pasar lista a Redacción</button>
+              <button onclick="selectAllEventItems('ganadores', true)" class="px-2.5 py-1 rounded-lg bg-abyss hover:bg-slatehover border border-metal text-amber-300 font-bold">☑️ Todos</button>
+              ${selGanCount > 0 ? `<button onclick="selectAllEventItems('ganadores', false)" class="px-2.5 py-1 rounded-lg bg-abyss hover:bg-slatehover border border-metal text-slate-300 font-bold">☐ Limpiar (${selGanCount})</button>` : ''}
             ` : ''}
           </div>
         </div>
 
+        <!-- Barra de acciones sobre selección (1, varios o todos, sin límite) -->
+        ${activeEventTab === 'anuncios' && anuncios.length ? `
+          <div class="p-2.5 rounded-xl bg-abyss/80 border border-soul/30 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-300">
+              ${selAnunCount > 0 ? `<strong class="text-soul">${selAnunCount}</strong> elegido${selAnunCount === 1 ? '' : 's'} · elegí cómo llevarlos al Estudio:` : `Tildá los juegos que quieras (1, varios o todos) o usá los botones para llevar <strong>todos (${filteredAnun.length})</strong>:`}
+            </span>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="sendEventAnnouncementsToVitrina('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-soul/20 hover:bg-soul/30 border border-soul/50 text-soul">🎮 ${selAnunCount === 1 ? 'Crear 1 Placa' : `En 1 placa Multi-Juegos (${targetAnunLabel})`}</button>
+              <button onclick="sendSelectedAnnouncementsToCarousel('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-violetpv/20 hover:bg-violetpv/30 border border-violetpv/50 text-purple-200">📑 1 placa por juego (${targetAnunLabel})</button>
+              <button onclick="sendSelectedAnnouncementsToRedaccion('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-sky-400/20 hover:bg-sky-400/30 border border-sky-400/50 text-sky-200">📝 Lista en Redacción (${targetAnunLabel})</button>
+            </div>
+          </div>
+        ` : ''}
+
+        ${activeEventTab === 'ganadores' && ganadores.length ? `
+          <div class="p-2.5 rounded-xl bg-abyss/80 border border-amber-400/35 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-300">
+              ${selGanCount > 0 ? `<strong class="text-amber-300">${selGanCount}</strong> ganador${selGanCount === 1 ? '' : 'es'} elegido${selGanCount === 1 ? '' : 's'}:` : `Tildá los ganadores que quieras o llevá <strong>todos (${filteredGan.length})</strong>:`}
+            </span>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="sendSelectedWinnersToPremio('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/50 text-amber-200">🏆 En 1 placa Premio (${targetGanLabel})</button>
+              <button onclick="sendSelectedWinnersToCarousel('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-violetpv/20 hover:bg-violetpv/30 border border-violetpv/50 text-purple-200">📑 1 placa por ganador (${targetGanLabel})</button>
+              <button onclick="sendEventWinnersToRedaccion('${ev.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-sky-400/20 hover:bg-sky-400/30 border border-sky-400/50 text-sky-200">📝 Lista en Redacción (${targetGanLabel})</button>
+            </div>
+          </div>
+        ` : ''}
+
         <input id="ev-search-input" type="text" value="${escHtml(activeEventFilter)}" oninput="filterEventDetailText(this.value)" placeholder="Filtrar juego, categoría o plataforma..." class="w-full px-3.5 py-2 rounded-xl bg-abyss border border-metal text-xs text-white placeholder-slate-500 focus:outline-none focus:border-soul" />
 
         ${activeEventTab === 'anuncios' ? `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[55vh] overflow-y-auto pr-1">
+          <div id="ev-scroll-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[50vh] overflow-y-auto pr-1">
             ${filteredAnun.map(a => {
               const origIdx = anuncios.indexOf(a);
+              const isSel = activeEventSelAnun.has(origIdx);
               const plats = Array.isArray(a.plataformas) ? a.plataformas : (a.plataformas ? String(a.plataformas).split(',').map(x => x.trim()).filter(Boolean) : []);
               return `
-                <article class="p-3.5 rounded-xl bg-abyss border border-metal hover:border-soul/50 flex flex-col justify-between gap-2.5 transition">
+                <article class="p-3.5 rounded-xl ${isSel ? 'bg-soul/10 border-soul' : 'bg-abyss border-metal hover:border-soul/50'} border flex flex-col justify-between gap-2.5 transition">
                   <div class="space-y-1.5">
                     <div class="flex items-center justify-between gap-1.5 flex-wrap">
-                      ${tipoBadge(a.tipo)}
+                      <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <input type="checkbox" ${isSel ? 'checked' : ''} onchange="toggleEventSelection('anuncios', ${origIdx})" class="w-4 h-4 accent-soul rounded cursor-pointer" />
+                        ${tipoBadge(a.tipo)}
+                      </label>
                       ${a.fecha ? `<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-slatecard border border-metal text-soul">📅 ${escHtml(a.fecha)}</span>` : ''}
                     </div>
-                    <h4 class="font-display text-base font-bold text-white leading-snug">${escHtml(a.titulo)}</h4>
+                    <h4 onclick="toggleEventSelection('anuncios', ${origIdx})" class="cursor-pointer font-display text-base font-bold text-white leading-snug hover:text-soul transition">${escHtml(a.titulo)}</h4>
                     ${a.resumen ? `<p class="text-xs text-slate-300 leading-relaxed">${escHtml(a.resumen)}</p>` : ''}
                     ${plats.length ? `<div class="flex flex-wrap gap-1">${plats.map(p => `<span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-slatecard border border-metal text-slate-300">${escHtml(p)}</span>`).join('')}</div>` : ''}
                   </div>
@@ -2066,15 +2163,19 @@
             }).join('') || '<p class="text-xs text-slate-400 col-span-full text-center py-6">Sin anuncios para ese filtro.</p>'}
           </div>
         ` : `
-          <div class="space-y-2 max-h-[55vh] overflow-y-auto pr-1">
+          <div id="ev-scroll-list" class="space-y-2 max-h-[50vh] overflow-y-auto pr-1">
             ${filteredGan.map(g => {
               const origIdx = ganadores.indexOf(g);
+              const isSel = activeEventSelGan.has(origIdx);
               return `
-                <div class="p-3 rounded-xl bg-abyss border border-amber-400/25 flex flex-wrap items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">🏆 ${escHtml(g.categoria)}</p>
-                    <p class="font-display text-base font-bold text-white leading-tight">${escHtml(g.juego)}</p>
-                  </div>
+                <div class="p-3 rounded-xl ${isSel ? 'bg-amber-400/15 border-amber-400' : 'bg-abyss border-amber-400/25 hover:border-amber-400/50'} border flex flex-wrap items-center justify-between gap-2 transition">
+                  <label class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer select-none">
+                    <input type="checkbox" ${isSel ? 'checked' : ''} onchange="toggleEventSelection('ganadores', ${origIdx})" class="w-4 h-4 accent-amber-400 rounded shrink-0 cursor-pointer" />
+                    <div class="min-w-0">
+                      <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">🏆 ${escHtml(g.categoria)}</p>
+                      <p class="font-display text-base font-bold text-white leading-tight">${escHtml(g.juego)}</p>
+                    </div>
+                  </label>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <button onclick="sendEventWinnerToPremio('${ev.id}', ${origIdx})" class="px-2.5 py-1.5 rounded-lg bg-amber-400/15 border border-amber-400/45 text-amber-200 text-[11px] font-bold">🏆 Placa Premio</button>
                   </div>
@@ -2084,6 +2185,10 @@
         `}
       `;
 
+      if (restoreScroll !== null) {
+        const sb = document.getElementById('ev-scroll-list');
+        if (sb) sb.scrollTop = restoreScroll;
+      }
       if (keepFocus) {
         const inp = document.getElementById('ev-search-input');
         if (inp) {
@@ -2137,10 +2242,6 @@
         target.title = ev.titulo;
         target.sub = 'Anuncios destacados del evento.';
         target.vitrinaItems = [];
-      } else if (target.vitrinaItems.length >= 6) {
-        studio.slides.push(makeSlide({ tpl: 'vitrina', badge: 'RESUMEN EVENTO', title: ev.titulo, sub: 'Más anuncios destacados.', vitrinaItems: [] }));
-        studio.idx = studio.slides.length - 1;
-        target = cur();
       }
       target.vitrinaItems.push(makeVitrinaItem({
         title: a.titulo,
@@ -2151,13 +2252,33 @@
       if (target.vitrinaItems.length > 4) target.vitrinaLayout = 'grid';
       closeEventDetail();
       switchMainTab('estudio');
-      showToast(`"${a.titulo}" sumado a Multi-Juegos (${target.vitrinaItems.length}/6)`, '🎮');
+      showToast(`"${a.titulo}" sumado a Multi-Juegos (${target.vitrinaItems.length} en placa)`, '🎮');
     };
 
     window.sendEventAnnouncementsToVitrina = (evId) => {
       const ev = (datos.eventos || []).find(x => x.id === evId);
-      if (!ev || !Array.isArray(ev.anuncios) || !ev.anuncios.length) return;
-      const top6 = ev.anuncios.slice(0, 6);
+      const chosen = getTargetEventAnnouncements(ev);
+      if (!ev || !chosen.length) {
+        showToast('No hay anuncios seleccionados para exportar', '⚠️');
+        return;
+      }
+      if (chosen.length === 1) {
+        const a = chosen[0];
+        const plats = Array.isArray(a.plataformas) ? a.plataformas.join(', ') : (a.plataformas || '');
+        studio.slides[studio.idx] = makeSlide({
+          tpl: 'lanzamiento',
+          badge: (a.tipo || 'ANUNCIO').toUpperCase(),
+          title: a.titulo,
+          sub: a.resumen || `Revelado en ${ev.titulo}.`,
+          date: a.fecha ? `${a.fecha} · ${ev.titulo}` : ev.titulo,
+          tags: plats,
+          stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️'
+        });
+        closeEventDetail();
+        switchMainTab('estudio');
+        showToast(`Placa individual creada para "${a.titulo}"`, '🎨');
+        return;
+      }
       const sl = makeSlide({
         tpl: 'vitrina',
         badge: 'ANUNCIOS DEL EVENTO',
@@ -2166,8 +2287,8 @@
         date: ev.fecha || '',
         tags: '',
         stamp: '',
-        vitrinaLayout: top6.length > 4 ? 'grid' : 'list',
-        vitrinaItems: top6.map(a => makeVitrinaItem({
+        vitrinaLayout: chosen.length > 4 ? 'grid' : 'list',
+        vitrinaItems: chosen.map(a => makeVitrinaItem({
           title: a.titulo,
           desc: (a.resumen || a.tipo || '').slice(0, 90),
           date: a.fecha || a.tipo || 'TBA',
@@ -2177,7 +2298,66 @@
       studio.slides[studio.idx] = sl;
       closeEventDetail();
       switchMainTab('estudio');
-      showToast(`${top6.length} anuncios de "${ev.titulo}" cargados en Multi-Juegos`, '🎮');
+      showToast(`${chosen.length} anuncios de "${ev.titulo}" cargados en 1 placa Multi-Juegos`, '🎮');
+    };
+
+    window.sendSelectedAnnouncementsToCarousel = (evId) => {
+      const ev = (datos.eventos || []).find(x => x.id === evId);
+      const chosen = getTargetEventAnnouncements(ev);
+      if (!ev || !chosen.length) {
+        showToast('No hay anuncios seleccionados', '⚠️');
+        return;
+      }
+      const newSlides = chosen.map(a => {
+        const plats = Array.isArray(a.plataformas) ? a.plataformas.join(', ') : (a.plataformas || '');
+        return makeSlide({
+          tpl: 'lanzamiento',
+          badge: (a.tipo || 'ANUNCIO').toUpperCase(),
+          title: a.titulo,
+          sub: a.resumen || `Revelado en ${ev.titulo}.`,
+          date: a.fecha ? `${a.fecha} · ${ev.titulo}` : ev.titulo,
+          tags: plats,
+          stamp: ''
+        });
+      });
+      const startIdx = studio.slides.length;
+      studio.slides.push(...newSlides);
+      studio.idx = startIdx;
+      closeEventDetail();
+      switchMainTab('estudio');
+      showToast(`Creadas ${newSlides.length} placas individuales en tu carrusel`, '📑');
+    };
+
+    window.sendSelectedAnnouncementsToRedaccion = (evId) => {
+      const ev = (datos.eventos || []).find(x => x.id === evId);
+      const chosen = getTargetEventAnnouncements(ev);
+      if (!ev || !chosen.length) {
+        showToast('No hay anuncios seleccionados', '⚠️');
+        return;
+      }
+      const bodyTxt = chosen.map(a => {
+        const meta = [a.fecha, Array.isArray(a.plataformas) ? a.plataformas.join(', ') : a.plataformas].filter(Boolean).join(' · ');
+        return meta ? `${a.titulo}: ${meta}` : a.titulo;
+      }).join('
+');
+      const sl = makeSlide({
+        tpl: 'redaccion',
+        redaccionStyle: 'neon',
+        redaccionMode: 'list',
+        redaccionSize: chosen.length > 10 ? 18 : 22,
+        badge: 'ANUNCIOS DESTACADOS',
+        title: ev.titulo,
+        sub: 'Resumen de los anuncios elegidos.',
+        date: ev.fecha || '',
+        tags: '',
+        stamp: '',
+        redaccionBody: bodyTxt
+      });
+      studio.slides.push(sl);
+      studio.idx = studio.slides.length - 1;
+      closeEventDetail();
+      switchMainTab('estudio');
+      showToast(`Lista de ${chosen.length} anuncios cargada en Placa de Redacción`, '📝');
     };
 
     window.sendEventWinnerToPremio = (evId, gIdx = 0) => {
@@ -2202,18 +2382,103 @@
       showToast(`Placa de Premio creada para ${g.juego}`, '🏆');
     };
 
+    window.sendSelectedWinnersToPremio = (evId) => {
+      const ev = (datos.eventos || []).find(x => x.id === evId);
+      const chosen = getTargetEventWinners(ev);
+      if (!ev || !chosen.length) {
+        showToast('No hay ganadores seleccionados', '⚠️');
+        return;
+      }
+      if (chosen.length === 1) {
+        const g = chosen[0];
+        studio.slides[studio.idx] = makeSlide({
+          tpl: 'premio',
+          premioMode: 'single',
+          premioStyle: 'gold',
+          badge: 'GANADOR',
+          awardEvent: ev.titulo.toUpperCase(),
+          awardCategory: g.categoria.toUpperCase(),
+          title: g.juego,
+          sub: `Ganador de ${g.categoria} en ${ev.titulo}.`,
+          date: ev.fecha || '2026',
+          tags: '',
+          stamp: ''
+        });
+        closeEventDetail();
+        switchMainTab('estudio');
+        showToast(`Placa de Premio creada para ${g.juego}`, '🏆');
+        return;
+      }
+      const sl = makeSlide({
+        tpl: 'premio',
+        premioMode: 'multi',
+        premioStyle: 'gold',
+        badge: 'GANADORES',
+        awardEvent: ev.titulo.toUpperCase(),
+        title: ev.titulo,
+        sub: 'Ganadores destacados de la gala.',
+        date: ev.fecha || '2026',
+        tags: '',
+        stamp: '',
+        vitrinaLayout: chosen.length > 4 ? 'grid' : 'list',
+        vitrinaItems: chosen.map(g => makeVitrinaItem({
+          title: g.juego,
+          desc: `Ganador en la categoría ${g.categoria}.`,
+          date: g.categoria.toUpperCase(),
+          plats: ''
+        }))
+      });
+      studio.slides[studio.idx] = sl;
+      closeEventDetail();
+      switchMainTab('estudio');
+      showToast(`${chosen.length} ganadores cargados en 1 placa de Premios`, '🏆');
+    };
+
+    window.sendSelectedWinnersToCarousel = (evId) => {
+      const ev = (datos.eventos || []).find(x => x.id === evId);
+      const chosen = getTargetEventWinners(ev);
+      if (!ev || !chosen.length) {
+        showToast('No hay ganadores seleccionados', '⚠️');
+        return;
+      }
+      const newSlides = chosen.map(g => makeSlide({
+        tpl: 'premio',
+        premioMode: 'single',
+        premioStyle: 'gold',
+        badge: 'GANADOR',
+        awardEvent: ev.titulo.toUpperCase(),
+        awardCategory: g.categoria.toUpperCase(),
+        title: g.juego,
+        sub: `Ganador de ${g.categoria} en ${ev.titulo}.`,
+        date: ev.fecha || '2026',
+        tags: '',
+        stamp: ''
+      }));
+      const startIdx = studio.slides.length;
+      studio.slides.push(...newSlides);
+      studio.idx = startIdx;
+      closeEventDetail();
+      switchMainTab('estudio');
+      showToast(`Creadas ${newSlides.length} placas de Premio en tu carrusel`, '📑');
+    };
+
     window.sendEventWinnersToRedaccion = (evId) => {
       const ev = (datos.eventos || []).find(x => x.id === evId);
-      if (!ev || !Array.isArray(ev.ganadores) || !ev.ganadores.length) return;
-      const bodyTxt = ev.ganadores.map(g => `${g.categoria}: ${g.juego}`).join('\n');
+      const chosen = getTargetEventWinners(ev);
+      if (!ev || !chosen.length) {
+        showToast('No hay ganadores seleccionados', '⚠️');
+        return;
+      }
+      const bodyTxt = chosen.map(g => `${g.categoria}: ${g.juego}`).join('
+');
       const sl = makeSlide({
         tpl: 'redaccion',
         redaccionStyle: 'gold',
         redaccionMode: 'list',
-        redaccionSize: ev.ganadores.length > 10 ? 18 : 22,
+        redaccionSize: chosen.length > 14 ? 16 : (chosen.length > 10 ? 18 : 22),
         badge: 'GANADORES',
         title: ev.titulo,
-        sub: 'Resumen completo de premiados.',
+        sub: 'Resumen de premiados.',
         date: ev.fecha || '',
         tags: '',
         stamp: '',
@@ -2223,7 +2488,7 @@
       studio.idx = studio.slides.length - 1;
       closeEventDetail();
       switchMainTab('estudio');
-      showToast(`Lista de ${ev.ganadores.length} ganadores cargada en Placa de Redacción`, '📝');
+      showToast(`Lista de ${chosen.length} ganadores cargada en Placa de Redacción`, '📝');
     };
 
     // =========================================================================
@@ -2556,17 +2821,6 @@
           target.sub = 'Lo mejor revelado en el evento.';
         }
         target.vitrinaItems = [];
-      } else if (target.vitrinaItems.length >= 6) {
-        studio.slides.push(makeSlide({
-          tpl: 'vitrina',
-          badge: target.badge || 'RESUMEN EVENTO',
-          title: target.title || 'Más Anuncios',
-          sub: target.sub || '',
-          vitrinaLayout: target.vitrinaLayout || 'list',
-          vitrinaItems: []
-        }));
-        studio.idx = studio.slides.length - 1;
-        target = cur();
       }
 
       const newItem = makeVitrinaItem({
@@ -2582,7 +2836,7 @@
       closeExpediente();
       switchMainTab('estudio');
       if (imgUrl) loadVitrinaItemImage(target, newItem, imgUrl);
-      showToast(`"${expGame.name}" sumado a Multi-Juegos (${target.vitrinaItems.length}/6)`, '🎮');
+      showToast(`"${expGame.name}" sumado a Multi-Juegos (${target.vitrinaItems.length} en placa)`, '🎮');
     };
 
     // =========================================================================
@@ -3537,10 +3791,6 @@
 
     window.addVitrinaItem = () => {
       const s = cur();
-      if (s.vitrinaItems.length >= 6) {
-        showToast('Máximo 6 juegos por placa. Creá otra placa para seguir el carrusel.', 'ℹ️');
-        return;
-      }
       s.vitrinaItems.push(makeVitrinaItem({ title: `Juego #${s.vitrinaItems.length + 1}` }));
       if (s.vitrinaItems.length > 4) s.vitrinaLayout = 'grid';
       renderVitrinaControls();
@@ -3720,7 +3970,6 @@
       const existingTitles = new Set(s.vitrinaItems.map(x => slugify(x.title)));
       let added = 0;
       for (const it of items) {
-        if (s.vitrinaItems.length >= 6) break;
         if (existingTitles.has(slugify(it.titulo))) continue;
         s.vitrinaItems.push(makeVitrinaItem({
           title: it.titulo,
@@ -3733,7 +3982,7 @@
       }
 
       if (!added) {
-        showToast('La placa ya tiene 6 juegos o ya están todos los de Mi Radar', 'ℹ️');
+        showToast('Ya están todos los juegos de Mi Radar en esta placa', 'ℹ️');
         return;
       }
       if (s.vitrinaItems.length > 4) s.vitrinaLayout = 'grid';
@@ -3752,7 +4001,7 @@
       document.getElementById('ig-gamelogo-wrap')?.classList.toggle('hidden', isV);
       if (!isV) return;
 
-      document.getElementById('vitrina-count-badge').textContent = `(${s.vitrinaItems.length} / 6)`;
+      document.getElementById('vitrina-count-badge').textContent = `(${s.vitrinaItems.length} ${s.vitrinaItems.length === 1 ? 'juego' : 'juegos'})`;
       document.querySelectorAll('.vlay-btn').forEach(b => {
         b.className = `vlay-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
           b.dataset.vlay === s.vitrinaLayout ? 'bg-soul/20 border-soul text-white' : 'bg-slatecard border-metal text-slate-400'
@@ -4272,12 +4521,13 @@
 
     // Dibuja la plantilla Multi-Juegos / Resumen Evento
     function drawVitrinaLayout(ctx, s, w, h, mx, maxW, topY, footY, c1, c2) {
-      const items = (s.vitrinaItems || []).slice(0, 6);
+      const items = s.vitrinaItems || [];
 
       let y = topY + (s.badge ? 68 : 10);
 
-      // Encabezado compacto
-      const hSize = Math.min(62, Math.max(38, Math.round(stPrefs.tsize * 0.8)));
+      // Encabezado compacto (aún más compacto si hay muchos juegos)
+      const dense = items.length > 6;
+      const hSize = Math.min(dense ? 50 : 62, Math.max(34, Math.round(stPrefs.tsize * (dense ? 0.68 : 0.8))));
       ctx.save();
       ctx.textAlign = 'left';
       const vKicker = (s.tpl === 'premio' ? (s.awardEvent || s.date) : s.date) || '';
@@ -4285,63 +4535,65 @@
         ctx.font = '700 20px Inter, sans-serif';
         ctx.fillStyle = c1;
         ctx.fillText(vKicker.toUpperCase(), mx, y + 18);
-        y += 30;
+        y += 28;
       }
       ctx.font = `900 ${hSize}px "${stPrefs.font}", Inter, sans-serif`;
-      const tLines = wrapLines(ctx, s.title || 'Anuncios Destacados', maxW).slice(0, 2);
+      const tLines = wrapLines(ctx, s.title || 'Anuncios Destacados', maxW).slice(0, dense ? 1 : 2);
       ctx.fillStyle = stPrefs.txt;
       ctx.shadowColor = 'rgba(0,0,0,0.85)';
       ctx.shadowBlur = 14;
-      tLines.forEach(l => { y += hSize * 1.08; ctx.fillText(l, mx, y); });
+      tLines.forEach(l => { y += hSize * 1.06; ctx.fillText(l, mx, y); });
       ctx.shadowBlur = 0;
 
       if (s.sub) {
-        const vSubSz = Math.max(16, Math.min(30, Math.round((stPrefs.ssize || 28) * 0.86)));
-        const vSubLh = Math.round(vSubSz * 1.3);
+        const vSubSz = Math.max(15, Math.min(dense ? 23 : 30, Math.round((stPrefs.ssize || 28) * (dense ? 0.76 : 0.86))));
+        const vSubLh = Math.round(vSubSz * 1.28);
         ctx.font = `500 ${vSubSz}px Inter, sans-serif`;
         ctx.fillStyle = '#94a3b8';
-        const subLines = wrapLines(ctx, s.sub, maxW).slice(0, 3);
-        y += 8;
+        const subLines = wrapLines(ctx, s.sub, maxW).slice(0, dense ? 1 : 3);
+        y += 6;
         subLines.forEach(l => { y += vSubLh; ctx.fillText(l, mx, y); });
       }
       ctx.restore();
 
       const vPostLines = getPlatePostLines(ctx, s, maxW);
-      const areaTop = y + 26;
+      const areaTop = y + (dense ? 18 : 26);
       const areaBottom = footY - 54 - (vPostLines.length ? vPostLines.length * 26 + 10 : 0);
       const areaH = Math.max(240, areaBottom - areaTop);
 
       if (!items.length) return;
 
-      const drawCardShell = (x, cy, cw, ch) => {
+      const drawCardShell = (x, cy, cw, ch, rad = 18) => {
         ctx.save();
         ctx.fillStyle = 'rgba(13, 18, 29, 0.90)';
-        roundRect(ctx, x, cy, cw, ch, 18);
+        roundRect(ctx, x, cy, cw, ch, rad);
         ctx.fill();
         const borderG = ctx.createLinearGradient(x, cy, x + cw, cy + ch);
         borderG.addColorStop(0, c1 + '88');
         borderG.addColorStop(1, c2 + '88');
         ctx.strokeStyle = borderG;
-        ctx.lineWidth = 2.2;
+        ctx.lineWidth = rad < 14 ? 1.6 : 2.2;
         ctx.stroke();
         ctx.restore();
       };
 
-      const drawThumbPlaceholder = (x, cy, tw, th) => {
+      const drawThumbPlaceholder = (x, cy, tw, th, rad = 13) => {
         ctx.save();
         const pg = ctx.createLinearGradient(x, cy, x + tw, cy + th);
         pg.addColorStop(0, '#0a1220');
         pg.addColorStop(1, '#19102b');
         ctx.fillStyle = pg;
-        roundRect(ctx, x, cy, tw, th, 13);
+        roundRect(ctx, x, cy, tw, th, rad);
         ctx.fill();
         ctx.strokeStyle = 'rgba(50,224,255,0.28)';
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.4;
         ctx.stroke();
-        ctx.font = '700 18px Inter, sans-serif';
-        ctx.fillStyle = 'rgba(212,225,245,0.45)';
-        ctx.textAlign = 'center';
-        ctx.fillText('SIN FOTO', x + tw / 2, cy + th / 2 + 6);
+        if (th >= 38 && tw >= 70) {
+          ctx.font = `700 ${th < 70 ? 12 : 16}px Inter, sans-serif`;
+          ctx.fillStyle = 'rgba(212,225,245,0.45)';
+          ctx.textAlign = 'center';
+          ctx.fillText('SIN FOTO', x + tw / 2, cy + th / 2 + (th < 70 ? 4 : 6));
+        }
         ctx.restore();
       };
 
@@ -4353,49 +4605,62 @@
         ctx.textAlign = 'left';
         let px = x;
         for (const p of plats) {
-          const pw = ctx.measureText(p).width + 20;
+          const pw = ctx.measureText(p).width + 18;
           if (px + pw > x + maxLineW) break;
           ctx.fillStyle = 'rgba(5, 7, 10, 0.9)';
-          roundRect(ctx, px, py, pw, pillH, 8);
+          roundRect(ctx, px, py, pw, pillH, 7);
           ctx.fill();
           ctx.strokeStyle = 'rgba(212,225,245,0.26)';
-          ctx.lineWidth = 1.5;
+          ctx.lineWidth = 1.4;
           ctx.stroke();
           ctx.fillStyle = '#e2e8f0';
-          ctx.fillText(p, px + 10, py + pillH - 8);
-          px += pw + 8;
+          ctx.fillText(p, px + 9, py + pillH - Math.max(5, Math.round(pillH * 0.28)));
+          px += pw + 6;
         }
         ctx.restore();
       };
 
       if (s.vitrinaLayout === 'grid') {
-        // GRILLA 2 COLUMNAS (ideal 2 a 6 juegos)
-        const cols = 2;
-        const rows = Math.ceil(items.length / cols);
-        const gap = 20;
-        const cardW = (maxW - gap) / cols;
+        // GRILLA ADAPTATIVA SIN LÍMITE (1, 2, 3 o 4 columnas según cantidad de juegos)
+        const count = items.length;
+        const cols = count === 1 ? 1 : (count <= 6 ? 2 : (count <= 12 ? 3 : 4));
+        const rows = Math.ceil(count / cols);
+        const gap = cols >= 4 ? 11 : (cols === 3 ? 14 : 20);
+        const cardW = (maxW - gap * (cols - 1)) / cols;
         const cardH = Math.min(430, (areaH - gap * (rows - 1)) / rows);
         const startY = areaTop + Math.max(0, (areaH - (cardH * rows + gap * (rows - 1))) / 2);
+        const cardRad = cols >= 4 ? 12 : (cols === 3 ? 15 : 18);
+        const lastRowCount = count % cols || cols;
 
         items.forEach((it, idx) => {
           const col = idx % cols;
           const row = Math.floor(idx / cols);
-          const isLastSingle = items.length % 2 === 1 && idx === items.length - 1;
-          const cw = isLastSingle ? maxW : cardW;
-          const cx = mx + (isLastSingle ? 0 : col * (cardW + gap));
+          const isLastRow = row === rows - 1;
+          let cw = cardW;
+          let cx = mx + col * (cardW + gap);
+
+          if (cols === 2 && count % 2 === 1 && idx === count - 1) {
+            cw = maxW;
+            cx = mx;
+          } else if (cols >= 3 && isLastRow && lastRowCount < cols) {
+            const rowTotalW = lastRowCount * cardW + (lastRowCount - 1) * gap;
+            const rowStartX = mx + (maxW - rowTotalW) / 2;
+            cx = rowStartX + col * (cardW + gap);
+          }
           const cy = startY + row * (cardH + gap);
 
-          drawCardShell(cx, cy, cw, cardH);
+          drawCardShell(cx, cy, cw, cardH, cardRad);
 
-          const pad = 14;
-          const imgH = Math.round(cardH * (rows >= 3 ? 0.48 : 0.54));
+          const pad = cols >= 4 ? 8 : (cols === 3 ? 10 : 14);
+          const imgRatio = cardH < 155 ? 0.42 : (rows >= 3 ? 0.46 : 0.54);
+          const imgH = Math.max(36, Math.round(cardH * imgRatio));
           const imgW = cw - pad * 2;
+          const thumbRad = cols >= 4 ? 8 : (cols === 3 ? 10 : 13);
 
           if (it.img) {
-            drawCoverImage(ctx, it.img, cx + pad, cy + pad, imgW, imgH, 13, it);
-            // Degradado sutil inferior en la imagen
+            drawCoverImage(ctx, it.img, cx + pad, cy + pad, imgW, imgH, thumbRad, it);
             ctx.save();
-            roundRect(ctx, cx + pad, cy + pad, imgW, imgH, 13);
+            roundRect(ctx, cx + pad, cy + pad, imgW, imgH, thumbRad);
             ctx.clip();
             const ig = ctx.createLinearGradient(0, cy + pad + imgH * 0.55, 0, cy + pad + imgH);
             ig.addColorStop(0, 'rgba(5,7,10,0)');
@@ -4404,43 +4669,47 @@
             ctx.fillRect(cx + pad, cy + pad, imgW, imgH);
             ctx.restore();
           } else {
-            drawThumbPlaceholder(cx + pad, cy + pad, imgW, imgH);
+            drawThumbPlaceholder(cx + pad, cy + pad, imgW, imgH, thumbRad);
           }
 
-          // Etiqueta de fecha flotante sobre la foto
+          // Etiqueta de fecha / categoría flotante sobre la foto
           if (it.date) {
             ctx.save();
-            ctx.font = '800 17px Inter, sans-serif';
+            const dfz = cols >= 4 ? 11 : (cols === 3 ? 13 : 17);
+            const dh = cols >= 4 ? 20 : (cols === 3 ? 24 : 30);
+            ctx.font = `800 ${dfz}px Inter, sans-serif`;
             const dt = it.date.toUpperCase();
-            const dw = Math.min(imgW - 16, ctx.measureText(dt).width + 22);
-            const dx = cx + pad + imgW - dw - 8;
-            const dy = cy + pad + 8;
+            const dw = Math.min(imgW - 10, ctx.measureText(dt).width + (cols >= 4 ? 12 : 20));
+            const dx = cx + pad + imgW - dw - 6;
+            const dy = cy + pad + 6;
             ctx.fillStyle = 'rgba(5,7,10,0.88)';
-            roundRect(ctx, dx, dy, dw, 30, 8);
+            roundRect(ctx, dx, dy, dw, dh, 6);
             ctx.fill();
             ctx.strokeStyle = c1;
-            ctx.lineWidth = 1.6;
+            ctx.lineWidth = 1.4;
             ctx.stroke();
             ctx.fillStyle = c1;
             ctx.textAlign = 'left';
-            ctx.fillText(dt, dx + 11, dy + 21, dw - 22);
+            ctx.fillText(dt, dx + (cols >= 4 ? 6 : 10), dy + dh - Math.round(dh * 0.28), dw - (cols >= 4 ? 12 : 20));
             ctx.restore();
           }
 
           // Textos debajo de la imagen
-          let ty = cy + pad + imgH + 14;
-          const tx = cx + pad + 4;
-          const tw = cw - (pad + 4) * 2;
-          const titlePx = rows >= 3 ? 25 : 29;
-          const autoDescPx = rows >= 3 ? 17 : 19;
-          const descPx = it.descSize ? Math.max(11, Math.min(28, Number(it.descSize))) : autoDescPx;
-          const descLineH = Math.round(descPx * 1.28);
+          let ty = cy + pad + imgH + (cols >= 4 ? 6 : 12);
+          const tx = cx + pad + 3;
+          const tw = cw - (pad + 3) * 2;
+          const titlePx = cols >= 4 ? 17 : (cols === 3 ? 20 : (rows >= 3 ? 25 : 29));
+          const autoDescPx = cols >= 4 ? 12 : (cols === 3 ? 14 : (rows >= 3 ? 17 : 19));
+          const descPx = it.descSize ? Math.max(10, Math.min(28, Number(it.descSize))) : autoDescPx;
+          const descLineH = Math.round(descPx * 1.24);
+          const showPills = !!(it.plats && cardH >= 195 && cols <= 3);
 
           ctx.save();
           ctx.textAlign = 'left';
           ctx.font = `800 ${titlePx}px "${stPrefs.font}", Inter, sans-serif`;
           ctx.fillStyle = stPrefs.txt;
-          const cardTLines = wrapLines(ctx, it.title, tw).slice(0, rows >= 3 ? 1 : 2);
+          const maxTLines = (cols >= 4 || rows >= 4) ? 2 : (rows >= 3 ? 1 : 2);
+          const cardTLines = wrapLines(ctx, it.title, tw).slice(0, maxTLines);
           cardTLines.forEach(l => {
             ty += titlePx * 1.05;
             ctx.fillText(l, tx, ty, tw);
@@ -4449,7 +4718,7 @@
           if (it.desc) {
             ctx.font = `400 ${descPx}px Inter, sans-serif`;
             ctx.fillStyle = '#cbd5e1';
-            const descBottomLimit = it.plats ? (cy + cardH - 42) : (cy + cardH - 12);
+            const descBottomLimit = showPills ? (cy + cardH - 36) : (cy + cardH - pad);
             const availH = descBottomLimit - (ty + 4);
             const maxDescLines = Math.max(0, Math.min(6, Math.floor(availH / descLineH)));
             if (maxDescLines > 0) {
@@ -4463,60 +4732,64 @@
           }
           ctx.restore();
 
-          if (it.plats) {
-            drawMiniPills(it.plats, tx, cy + cardH - 38, tw, 15, 25);
+          if (showPills) {
+            drawMiniPills(it.plats, tx, cy + cardH - (cols === 3 ? 30 : 38), tw, cols === 3 ? 12 : 15, cols === 3 ? 21 : 25);
           }
         });
       } else {
-        // LISTA HORIZONTAL (ideal 2 a 4 juegos con foto a la izquierda + detalle a la derecha)
+        // LISTA HORIZONTAL ADAPTATIVA SIN LÍMITE
         const count = items.length;
-        const gap = count >= 5 ? 14 : 20;
+        const gap = count >= 9 ? 8 : (count >= 5 ? 12 : 20);
         const cardH = Math.min(255, (areaH - gap * (count - 1)) / count);
         const startY = areaTop + Math.max(0, (areaH - (cardH * count + gap * (count - 1))) / 2);
+        const compactList = cardH < 105;
 
         items.forEach((it, idx) => {
           const cy = startY + idx * (cardH + gap);
-          drawCardShell(mx, cy, maxW, cardH);
+          drawCardShell(mx, cy, maxW, cardH, compactList ? 12 : 18);
 
-          const pad = 14;
-          const thumbH = cardH - pad * 2;
-          const thumbW = Math.min(310, Math.max(150, Math.round(thumbH * 1.45)));
-          const tx = mx + pad + thumbW + 22;
-          const tw = maxW - (pad * 2 + thumbW + 26);
+          const pad = compactList ? 8 : 14;
+          const thumbH = Math.max(24, cardH - pad * 2);
+          const thumbW = Math.min(310, Math.max(64, Math.round(thumbH * 1.45)));
+          const tx = mx + pad + thumbW + (compactList ? 14 : 22);
+          const tw = maxW - (pad * 2 + thumbW + (compactList ? 18 : 26));
 
           if (it.img) {
-            drawCoverImage(ctx, it.img, mx + pad, cy + pad, thumbW, thumbH, 13, it);
+            drawCoverImage(ctx, it.img, mx + pad, cy + pad, thumbW, thumbH, compactList ? 8 : 13, it);
           } else {
-            drawThumbPlaceholder(mx + pad, cy + pad, thumbW, thumbH);
+            drawThumbPlaceholder(mx + pad, cy + pad, thumbW, thumbH, compactList ? 8 : 13);
           }
 
-          // Pastilla de fecha arriba a la derecha de la fila
+          // Pastilla de fecha / categoría arriba a la derecha de la fila
           let dateW = 0;
           if (it.date) {
             ctx.save();
-            ctx.font = '800 18px Inter, sans-serif';
+            const dfz = compactList ? 13 : 18;
+            const dh = compactList ? Math.min(26, cardH - pad * 2) : 34;
+            ctx.font = `800 ${dfz}px Inter, sans-serif`;
             const dt = it.date.toUpperCase();
-            dateW = Math.min(210, ctx.measureText(dt).width + 26);
+            dateW = Math.min(220, ctx.measureText(dt).width + (compactList ? 18 : 26));
             const dx = mx + maxW - pad - dateW;
-            const dy = cy + pad + 2;
+            const dy = compactList ? (cy + (cardH - dh) / 2) : (cy + pad + 2);
             ctx.fillStyle = 'rgba(50,224,255,0.14)';
-            roundRect(ctx, dx, dy, dateW, 34, 10);
+            roundRect(ctx, dx, dy, dateW, dh, 8);
             ctx.fill();
             ctx.strokeStyle = c1;
-            ctx.lineWidth = 1.8;
+            ctx.lineWidth = 1.6;
             ctx.stroke();
             ctx.fillStyle = c1;
             ctx.textAlign = 'center';
-            ctx.fillText(dt, dx + dateW / 2, dy + 23, dateW - 14);
+            ctx.fillText(dt, dx + dateW / 2, dy + dh - Math.round(dh * 0.28), dateW - 10);
             ctx.restore();
           }
 
-          const titlePx = count >= 5 ? 28 : (cardH < 175 ? 31 : 36);
-          const autoDescPx = count >= 5 ? 18 : 21;
-          const descPx = it.descSize ? Math.max(11, Math.min(28, Number(it.descSize))) : autoDescPx;
-          const descLineH = Math.round(descPx * 1.28);
-          const pH = cardH < 160 ? 25 : 30;
-          let ty = cy + pad + 4;
+          const titlePx = cardH < 66 ? 19 : (cardH < 105 ? 23 : (count >= 5 ? 28 : (cardH < 175 ? 31 : 36)));
+          const autoDescPx = cardH < 105 ? 14 : (count >= 5 ? 18 : 21);
+          const descPx = it.descSize ? Math.max(10, Math.min(28, Number(it.descSize))) : autoDescPx;
+          const descLineH = Math.round(descPx * 1.26);
+          const showPills = !!(it.plats && cardH >= 115);
+          const pH = cardH < 160 ? 24 : 30;
+          let ty = cy + pad + (compactList ? 2 : 4);
 
           ctx.save();
           ctx.textAlign = 'left';
@@ -4524,20 +4797,25 @@
           ctx.fillStyle = stPrefs.txt;
           const titleMaxW = dateW ? tw - dateW - 14 : tw;
           const rowTLines = wrapLines(ctx, it.title, titleMaxW).slice(0, cardH < 170 ? 1 : 2);
-          rowTLines.forEach(l => {
-            ty += titlePx * 1.04;
-            ctx.fillText(l, tx, ty, titleMaxW);
-          });
+          if (compactList && !it.desc) {
+            ty = cy + cardH / 2 + titlePx * 0.34;
+            ctx.fillText(rowTLines[0] || '', tx, ty, titleMaxW);
+          } else {
+            rowTLines.forEach(l => {
+              ty += titlePx * 1.04;
+              ctx.fillText(l, tx, ty, titleMaxW);
+            });
+          }
 
-          if (it.desc) {
+          if (it.desc && cardH >= 64) {
             ctx.font = `400 ${descPx}px Inter, sans-serif`;
             ctx.fillStyle = '#cbd5e1';
-            const descBottomLimit = it.plats ? (cy + cardH - pad - pH - 8) : (cy + cardH - pad);
-            const availH = descBottomLimit - (ty + 6);
+            const descBottomLimit = showPills ? (cy + cardH - pad - pH - 8) : (cy + cardH - pad);
+            const availH = descBottomLimit - (ty + 4);
             const maxDescLines = Math.max(0, Math.min(6, Math.floor(availH / descLineH)));
             if (maxDescLines > 0) {
               const dLines = wrapLines(ctx, it.desc, tw).slice(0, maxDescLines);
-              ty += 6;
+              ty += 4;
               dLines.forEach(l => {
                 ty += descLineH;
                 ctx.fillText(l, tx, ty, tw);
@@ -4546,7 +4824,7 @@
           }
           ctx.restore();
 
-          if (it.plats) {
+          if (showPills) {
             drawMiniPills(it.plats, tx, cy + cardH - pad - pH, tw, cardH < 160 ? 15 : 17, pH);
           }
         });
