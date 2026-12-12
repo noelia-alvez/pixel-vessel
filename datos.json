@@ -1,6 +1,6 @@
 {
-  "actualizado": "12/12/2026 09:59 (UY)",
-  "modelo": "RAWG + Steam + RSS + RSS(gemini-3.8-flash)",
+  "actualizado": "12/12/2026 10:16 (UY)",
+  "modelo": "RAWG + Steam + RSS + RSS(gemini-3.5-flash-lite)",
   "lanzamientos": [
     {
       "id": "prev-hoy-1",
@@ -85,6 +85,22 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=Duckload+official+trailer"
     },
     {
+      "id": "steam-hoy-5382880",
+      "titulo": "Zifir: Cards of the Depths",
+      "fecha": "12 dic",
+      "fecha_iso": "2026-12-12",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Aventura",
+      "indie": true,
+      "resumen": "Roguelike de acción y construcción de mazos en profundidades marinas oscuras.",
+      "urlTienda": "https://store.steampowered.com/app/5382880/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Zifir%3A+Cards+of+the+Depths",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Zifir%3A+Cards+of+the+Depths+official+trailer"
+    },
+    {
       "id": "steam-hoy-2971390",
       "titulo": "Roll Five",
       "fecha": "12 dic",
@@ -115,22 +131,6 @@
       "urlTienda": "https://store.steampowered.com/app/4832340/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Batur",
       "urlTrailer": "https://www.youtube.com/results?search_query=Batur+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5382880",
-      "titulo": "Zifir: Cards of the Depths",
-      "fecha": "12 dic",
-      "fecha_iso": "2026-12-12",
-      "categoria": "hoy",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Aventura",
-      "indie": true,
-      "resumen": "Roguelike de acción y construcción de mazos en profundidades marinas oscuras.",
-      "urlTienda": "https://store.steampowered.com/app/5382880/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Zifir%3A+Cards+of+the+Depths",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Zifir%3A+Cards+of+the+Depths+official+trailer"
     },
     {
       "id": "steam-hoy-4596350",
@@ -181,6 +181,22 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=Dune+Mechanic+%3A+Survive+The+Steampunk+Era+official+trailer"
     },
     {
+      "id": "steam-hoy-5615890",
+      "titulo": "Pinsolvent",
+      "fecha": "12 dic",
+      "fecha_iso": "2026-12-12",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Indie",
+      "indie": true,
+      "resumen": "Disparos en vista cenital combinando mecánicas de pinball, precisión y velocidad arcade.",
+      "urlTienda": "https://store.steampowered.com/app/5615890/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Pinsolvent",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Pinsolvent+official+trailer"
+    },
+    {
       "id": "steam-hoy-5493110",
       "titulo": "PewPew Live 2",
       "fecha": "12 dic",
@@ -211,22 +227,6 @@
       "urlTienda": "https://store.steampowered.com/app/5516160/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Sweetheart%2C+We%27re+Infested",
       "urlTrailer": "https://www.youtube.com/results?search_query=Sweetheart%2C+We%27re+Infested+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5615890",
-      "titulo": "Pinsolvent",
-      "fecha": "12 dic",
-      "fecha_iso": "2026-12-12",
-      "categoria": "hoy",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Indie",
-      "indie": true,
-      "resumen": "Disparos en vista cenital combinando mecánicas de pinball, precisión y velocidad arcade.",
-      "urlTienda": "https://store.steampowered.com/app/5615890/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Pinsolvent",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Pinsolvent+official+trailer"
     },
     {
       "id": "prev-semana-5",
@@ -410,22 +410,6 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=Grand+Bonk%3A+Co-op+Horde+Survival+official+trailer"
     },
     {
-      "id": "steam-semana-4946180",
-      "titulo": "EVA Awakening",
-      "fecha": "13 dic",
-      "fecha_iso": "2026-12-13",
-      "categoria": "semana",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Aventura",
-      "indie": false,
-      "resumen": "Misterio y ciencia ficción donde descubres los secretos de una inteligencia artificial.",
-      "urlTienda": "https://store.steampowered.com/app/4946180/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=EVA+Awakening",
-      "urlTrailer": "https://www.youtube.com/results?search_query=EVA+Awakening+official+trailer"
-    },
-    {
       "id": "steam-semana-5456880",
       "titulo": "One Million Shots",
       "fecha": "13 dic",
@@ -440,6 +424,22 @@
       "urlTienda": "https://store.steampowered.com/app/5456880/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=One+Million+Shots",
       "urlTrailer": "https://www.youtube.com/results?search_query=One+Million+Shots+official+trailer"
+    },
+    {
+      "id": "steam-semana-4946180",
+      "titulo": "EVA Awakening",
+      "fecha": "13 dic",
+      "fecha_iso": "2026-12-13",
+      "categoria": "semana",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Aventura",
+      "indie": false,
+      "resumen": "Misterio y ciencia ficción donde descubres los secretos de una inteligencia artificial.",
+      "urlTienda": "https://store.steampowered.com/app/4946180/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=EVA+Awakening",
+      "urlTrailer": "https://www.youtube.com/results?search_query=EVA+Awakening+official+trailer"
     },
     {
       "id": "prev-reciente-3",
@@ -525,6 +525,23 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=Star+Trek%3A+Voyager+%E2%80%93+Across+The+Unknown%3A+Year+of+Hell+official+trailer"
     },
     {
+      "id": "rss-reciente-1",
+      "titulo": "JCC Pokémon Pocket: La Leyenda del Mar Plateado",
+      "fecha": "Fecha por confirmar",
+      "fecha_iso": "",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC",
+        "Switch"
+      ],
+      "genero": "Expansión de cartas",
+      "indie": false,
+      "resumen": "Nueva expansión de contenido para JCC Pokémon Pocket centrada en leyendas marinas.",
+      "urlTienda": "https://store.steampowered.com/search/?term=JCC+Pok%C3%A9mon+Pocket%3A+La+Leyenda+del+Mar+Plateado",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=JCC+Pok%C3%A9mon+Pocket%3A+La+Leyenda+del+Mar+Plateado",
+      "urlTrailer": "https://www.youtube.com/results?search_query=JCC+Pok%C3%A9mon+Pocket%3A+La+Leyenda+del+Mar+Plateado+official+trailer"
+    },
+    {
       "id": "steam-reciente-4150720",
       "titulo": "Drunken Goddess Reflux",
       "fecha": "8 dic",
@@ -557,22 +574,6 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=%E5%A4%A9%E5%B9%B3%E6%B8%B8%E6%88%8F2+Inner+Scales+2+official+trailer"
     },
     {
-      "id": "steam-reciente-4894140",
-      "titulo": "Muhit",
-      "fecha": "11 dic",
-      "fecha_iso": "2026-12-11",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción",
-      "indie": false,
-      "resumen": "Intenso título de acción urbana ambientado en barrios contemporáneos y peligrosos.",
-      "urlTienda": "https://store.steampowered.com/app/4894140/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Muhit",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Muhit+official+trailer"
-    },
-    {
       "id": "steam-reciente-5614760",
       "titulo": "BONKABIND",
       "fecha": "11 dic",
@@ -587,6 +588,22 @@
       "urlTienda": "https://store.steampowered.com/app/5614760/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=BONKABIND",
       "urlTrailer": "https://www.youtube.com/results?search_query=BONKABIND+official+trailer"
+    },
+    {
+      "id": "steam-reciente-4894140",
+      "titulo": "Muhit",
+      "fecha": "11 dic",
+      "fecha_iso": "2026-12-11",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción",
+      "indie": false,
+      "resumen": "Intenso título de acción urbana ambientado en barrios contemporáneos y peligrosos.",
+      "urlTienda": "https://store.steampowered.com/app/4894140/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Muhit",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Muhit+official+trailer"
     },
     {
       "id": "steam-reciente-5362650",
@@ -621,38 +638,6 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=Fishpals+official+trailer"
     },
     {
-      "id": "steam-reciente-5116290",
-      "titulo": "AeonDeck",
-      "fecha": "11 dic",
-      "fecha_iso": "2026-12-11",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Audio Production / Utilities",
-      "indie": false,
-      "resumen": "Herramienta técnica para producción sonora y personalización de atajos para creadores.",
-      "urlTienda": "https://store.steampowered.com/app/5116290/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=AeonDeck",
-      "urlTrailer": "https://www.youtube.com/results?search_query=AeonDeck+official+trailer"
-    },
-    {
-      "id": "steam-reciente-5251640",
-      "titulo": "LiveWallpaper Pro",
-      "fecha": "11 dic",
-      "fecha_iso": "2026-12-11",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Design & Illustration / Utilities",
-      "indie": false,
-      "resumen": "Utilidad de personalización para crear y proyectar fondos interactivos en alta resolución.",
-      "urlTienda": "https://store.steampowered.com/app/5251640/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=LiveWallpaper+Pro",
-      "urlTrailer": "https://www.youtube.com/results?search_query=LiveWallpaper+Pro+official+trailer"
-    },
-    {
       "id": "steam-reciente-4898730",
       "titulo": "General Jeon",
       "fecha": "11 dic",
@@ -669,6 +654,22 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=General+Jeon+official+trailer"
     },
     {
+      "id": "steam-reciente-5116290",
+      "titulo": "AeonDeck",
+      "fecha": "11 dic",
+      "fecha_iso": "2026-12-11",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Audio Production / Utilities",
+      "indie": false,
+      "resumen": "Herramienta técnica para producción sonora y personalización de atajos para creadores.",
+      "urlTienda": "https://store.steampowered.com/app/5116290/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=AeonDeck",
+      "urlTrailer": "https://www.youtube.com/results?search_query=AeonDeck+official+trailer"
+    },
+    {
       "id": "steam-reciente-4988230",
       "titulo": "WWII Commanders",
       "fecha": "11 dic",
@@ -683,6 +684,22 @@
       "urlTienda": "https://store.steampowered.com/app/4988230/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=WWII+Commanders",
       "urlTrailer": "https://www.youtube.com/results?search_query=WWII+Commanders+official+trailer"
+    },
+    {
+      "id": "steam-reciente-5251640",
+      "titulo": "LiveWallpaper Pro",
+      "fecha": "11 dic",
+      "fecha_iso": "2026-12-11",
+      "categoria": "reciente",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Design & Illustration / Utilities",
+      "indie": false,
+      "resumen": "Utilidad de personalización para crear y proyectar fondos interactivos en alta resolución.",
+      "urlTienda": "https://store.steampowered.com/app/5251640/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=LiveWallpaper+Pro",
+      "urlTrailer": "https://www.youtube.com/results?search_query=LiveWallpaper+Pro+official+trailer"
     },
     {
       "id": "steam-reciente-5361240",
@@ -704,232 +721,202 @@
   "wishlisteados": [],
   "noticias": [
     {
-      "titulo": "PlayStation destaca los 26 títulos que llegarán a su consola tras The Game Awards 2026",
+      "titulo": "GTA VI elegido como juego del año en los The Game Awards 2026",
       "tipo": "Industria",
-      "resumen": "Sony recopila los anuncios y adelantos más destacados que debutarán próximamente en PS5.",
-      "fuente": "PlayStation Blog ES",
-      "url": "https://blog.es.playstation.com/2026/12/11/lo-mas-destacado-de-los-the-game-awards-2026-26-juegos-que-llegaran-a-playstation/",
+      "resumen": "El exitoso título de Rockstar arrasó en la gala llevándose el galardón principal.",
+      "fuente": "AnaitGames",
+      "url": "https://www.anaitgames.com/podcast/recarga-activa/gta-vi-fue-elegido-como-mejor-juego-del-ano-en-the-game-awards",
       "id": "not-1"
     },
     {
-      "titulo": "Roger Craig Smith asume la voz de Batman en Injustice 3 tras Kevin Conroy",
+      "titulo": "Anuncian oficialmente Injustice 3 con NetherRealm al frente",
       "tipo": "Industria",
-      "resumen": "El veterano actor toma el relevo del icónico caballero de la noche para la entrega fijada en abril de 2027.",
-      "fuente": "Insider Gaming",
-      "url": "https://insider-gaming.com/roger-craig-smith-batman-injustice-3-april-27/",
+      "resumen": "Se revela la plantilla de personajes y el regreso de la aclamada saga de lucha.",
+      "fuente": "Nintendo Life",
+      "url": "https://www.nintendolife.com/news/2026/12/injustice-3-character-roster-revealed",
       "id": "not-2"
     },
     {
-      "titulo": "Nintendo Today repartirá cartas coleccionables digitales de Zelda: Phantom Hourglass",
+      "titulo": "Capcom anuncia el desarrollo de una nueva entrega de Ace Attorney",
       "tipo": "Industria",
-      "resumen": "La aplicación móvil de Nintendo sumará recompensas e ilustraciones especiales del recordado juego náutico.",
-      "fuente": "Nintenderos",
-      "url": "https://www.nintenderos.com/2026/12/nintendo-today-comenzara-a-distribuir-cartas-coleccionables-de-zelda-phantom-hourglass/",
+      "resumen": "La saga de abogados más famosa regresará próximamente con subtítulos en español.",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/capcom-ha-anunciado-que-hay-un-nuevo-ace-attorney-en-desarrollo",
       "id": "not-3"
     },
     {
-      "titulo": "Crossfire reaparece con un espectacular tráiler militar de cara a su estreno en 2027",
-      "tipo": "Industria",
-      "resumen": "Exdesarrolladores de Naughty Dog y Call of Duty muestran acción cinemática de nueva generación.",
-      "fuente": "3DJuegos",
-      "url": "https://www.3djuegos.com/juegos/crossfire-thats-no-moon/noticias/shooter-graficos-realistas-2027-se-inspira-gears-of-war-tiene-a-estrella-the-boys-nuevo-trailer-crossfire",
+      "titulo": "Day of the Devs presenta una prometedora selección de juegos independientes",
+      "tipo": "Indie",
+      "resumen": "El evento organizado por Double Fine e iam8bit sorprende con nuevos títulos indies.",
+      "fuente": "AnaitGames",
+      "url": "https://www.anaitgames.com/podcast/recarga-activa/day-of-the-devs-vuelve-a-presentar-una-prometedora-seleccion-de-indies",
       "id": "not-4"
     },
     {
-      "titulo": "GTA VI se corona como el Juego del Año en una noche estelar en The Game Awards",
+      "titulo": "Tifa Lockhart de Final Fantasy VII se une al plantel de Street Fighter 6",
       "tipo": "Industria",
-      "resumen": "La obra de Rockstar Games acaparó ocho estatuillas consolidando su arrollador dominio crítico y comercial.",
-      "fuente": "AnaitGames",
-      "url": "https://www.anaitgames.com/podcast/recarga-activa/gta-vi-fue-elegido-como-mejor-juego-del-ano-en-the-game-awards",
+      "resumen": "Capcom sorprende en los Game Awards con la llegada de Tifa al juego de lucha.",
+      "fuente": "GameSpot",
+      "url": "https://www.gamespot.com/articles/god-bless-the-ring-tifa-is-bringing-ehrgeiz-back-in-street-fighter-6/",
       "id": "not-5"
     },
     {
-      "titulo": "Final Fantasy VII Revelation dará recompensas por datos de guardado de entregas previas",
-      "tipo": "Industria",
-      "resumen": "Square Enix incentivará a quienes jugaron Remake y Rebirth con objetos desbloqueables exclusivos.",
-      "fuente": "Nintenderos",
-      "url": "https://www.nintenderos.com/nintendo-switch-2/final-fantasy-vii-revelation-confirma-estos-regalos-por-tener-datos-guardados-de-final-fantasy-vii-remake-intergrade-o-final-fantasy-vii-rebirth/",
+      "titulo": "Camouflaj regresa como estudio independiente y anuncia Lumines Arise para Quest 3",
+      "tipo": "Indie",
+      "resumen": "El estudio retoma su independencia con el lanzamiento del aclamado juego de puzles en VR.",
+      "fuente": "AnaitGames",
+      "url": "https://www.anaitgames.com/podcast/recarga-activa/camouflaj-regresa-como-estudio-independiente",
       "id": "not-6"
     },
     {
-      "titulo": "Until Dawn 2 desvela a su compositor musical y profundiza en su ambientación insular",
+      "titulo": "El shooter Crossfire de Next-Moon se inspira en Gears of War",
       "tipo": "Industria",
-      "resumen": "Supermassive y PlayStation comparten detalles sobre las siniestras melodías que darán vida a Akishima.",
-      "fuente": "PlayStation Blog ES",
-      "url": "https://blog.es.playstation.com/2026/12/12/musica-de-until-dawn-2-desvelamos-al-compositor-y-detalles-de-la-banda-sonora/",
+      "resumen": "Veteranos de la industria muestran un nuevo tráiler de acción realista con rostros conocidos.",
+      "fuente": "3DJuegos",
+      "url": "https://www.3djuegos.com/juegos/crossfire-thats-no-moon/noticias/shooter-graficos-realistas-2027-se-inspira-gears-of-war-tiene-a-estrella-the-boys-nuevo-tráiler-crossfire",
       "id": "not-7"
     },
     {
-      "titulo": "Women-Led Games lanza un fondo de financiamiento para estudios dirigidos por mujeres",
-      "tipo": "Indie",
-      "resumen": "La iniciativa concederá becas de hasta 20.000 dólares para fomentar la creación de proyectos independientes.",
-      "fuente": "GamesIndustry.biz",
-      "url": "https://www.gamesindustry.biz/women-led-games-platform-launches-grant-program-for-women-led-and-majority-women-studios",
+      "titulo": "El estudio de KOTOR Remake explica por qué se retiró la mención a Game Pass",
+      "tipo": "Industria",
+      "resumen": "Aclaran que se debió a un error de gestión de activos en los vídeos filtrados.",
+      "fuente": "Pure Xbox",
+      "url": "https://www.purexbox.com/news/2026/12/star-wars-kotor-remake-dev-explains-why-xbox-game-pass-mention-was-removed",
       "id": "not-8"
     },
     {
-      "titulo": "Fanatical lanza su campaña invernal de rebajas rebajando la saga Ace Attorney",
-      "tipo": "Industria",
-      "resumen": "La tienda digital ofrece importantes descuentos en títulos de Capcom antes del regreso de Phoenix Wright.",
-      "fuente": "VGC",
-      "url": "https://www.videogameschronicle.com/news/fanaticals-winter-sale-has-started-including-big-discounts-on-the-entire-ace-attorney-series/",
+      "titulo": "Women-Led Games lanza un programa de subvenciones para estudios femeninos",
+      "tipo": "Indie",
+      "resumen": "Ofrecerán ayudas económicas de hasta 20.000 dólares para impulsar estudios liderados por mujeres.",
+      "fuente": "GamesIndustry.biz",
+      "url": "https://www.gamesindustry.biz/women-led-games-platform-launches-grant-program-for-women-led-and-majority-women-studios",
       "id": "not-9"
     },
     {
-      "titulo": "Vivid World confirma su llegada a Switch y Switch 2 estas navidades",
-      "tipo": "Indie",
-      "resumen": "El roguelike auto-battler de Asobism debutará a finales de diciembre en las dos plataformas híbridas.",
-      "fuente": "Gematsu",
-      "url": "https://www.gematsu.com/2026/12/vivid-world-coming-to-switch-2-and-switch-on-december-24-in-japan-and-asia-december-28-in-the-west",
+      "titulo": "Revelan detalles de la banda sonora y compositor de Until Dawn 2",
+      "tipo": "Industria",
+      "resumen": "PlayStation profundiza en el apartado musical de la secuela ambientada en la isla de Akishima.",
+      "fuente": "PlayStation Blog ES",
+      "url": "https://blog.es.playstation.com/2026/12/12/musica-de-until-dawn-2-desvelamos-al-compositor-y-detalles-de-la-banda-sonora/",
       "id": "not-10"
     },
     {
-      "titulo": "El responsable de BioShock descarta que la película de Netflix sea una simple maniobra comercial",
+      "titulo": "El tráiler de historia de God of War Laufey muestra la magia de Faye",
       "tipo": "Industria",
-      "resumen": "Rod Fergusson asegura que la producción cinematográfica mantendrá la fidelidad estética y temática original.",
-      "fuente": "GameSpot",
-      "url": "https://www.gamespot.com/articles/bioshock-movie-is-not-a-cash-grab-boss-says/",
+      "resumen": "Sony comparte nuevos vistazos a la aventura protagonizada por Faye en el más allá.",
+      "fuente": "PlayStation Blog ES",
+      "url": "https://blog.es.playstation.com/2026/12/11/el-nuevo-trailer-de-historia-de-god-of-war-laufey-muestra-la-letal-magia-de-faye/",
       "id": "not-11"
     },
     {
-      "titulo": "Ace Attorney 7: Next Chapter incluirá traducción al español de España y Latinoamérica",
+      "titulo": "007 First Light supera los 5 millones de copias vendidas",
       "tipo": "Industria",
-      "resumen": "Capcom confirma que la nueva entrega de tribunales vendrá totalmente localizada para el público hispanohablante.",
-      "fuente": "Eurogamer ES",
-      "url": "https://www.eurogamer.es/ace-attorney-7-next-chapter-tendra-subtitulos-tanto-a-espanol-de-espana-como-a-espanol-latinoamericano",
+      "resumen": "IO Interactive celebra el éxito rotundo del título de espionaje tras su llegada al mercado.",
+      "fuente": "Eurogamer",
+      "url": "https://www.eurogamer.net/007-first-light-5-million-copies-sold",
       "id": "not-12"
     },
     {
-      "titulo": "Day of the Devs deslumbra con una nutrida muestra de videojuegos independientes",
-      "tipo": "Indie",
-      "resumen": "El evento de Double Fine e iam8bit presentó producciones originales y proyectos innovadores para 2027.",
-      "fuente": "AnaitGames",
-      "url": "https://www.anaitgames.com/podcast/recarga-activa/day-of-the-devs-vuelve-a-presentar-una-prometedora-seleccion-de-indies",
+      "titulo": "Fanatical lanza sus rebajas de invierno con descuentos en la saga Ace Attorney",
+      "tipo": "Industria",
+      "resumen": "La plataforma digital arranca ofertas especiales para preparar el terreno a las nuevas entregas.",
+      "fuente": "VGC",
+      "url": "https://www.videogameschronicle.com/news/fanaticals-winter-sale-has-started-including-big-discounts-on-the-entire-ace-attorney-series/",
       "id": "not-13"
     },
     {
-      "titulo": "Wuthering Waves fija el estreno de su actualización 4.0 para el 22 de diciembre",
-      "tipo": "Industria",
-      "resumen": "Kuro Games añadirá zonas inexploradas y personajes en el parche titulado 'Embers of the Everbright'.",
-      "fuente": "Gematsu",
-      "url": "https://www.gematsu.com/2026/12/wuthering-waves-version-4-0-update-embers-of-the-everbright-launches-december-22",
+      "titulo": "Prueba gratis Koshmar: The Last Reverie, sucesor espiritual de Alice Madness Returns",
+      "tipo": "Indie",
+      "resumen": "Veteranos de The Witcher 2 lanzan una demo de este llamativo título de terror psicológico y decisiones.",
+      "fuente": "3DJuegos",
+      "url": "https://www.3djuegos.com/juegos/koshmar-the-last-reverie/noticias/puedes-probar-gratis-nuevo-juego-veteranos-the-witcher-2-sucesor-alice-madness-returns-promete-que-tus-decisiones-importen",
       "id": "not-14"
     },
     {
-      "titulo": "Capcom oficializa que una nueva entrega de Ace Attorney se encuentra en desarrollo",
+      "titulo": "El jefe de BioShock en Netflix asegura que la película no busca ser un mero éxito comercial",
       "tipo": "Industria",
-      "resumen": "La compañía nipona reactiva su aclamada franquicia de investigación y juicios con un nuevo capítulo numerado.",
-      "fuente": "Eurogamer ES",
-      "url": "https://www.eurogamer.es/capcom-ha-anunciado-que-hay-un-nuevo-ace-attorney-en-desarrollo",
+      "resumen": "Rod Fergusson defiende la visión artística del largometraje en desarrollo.",
+      "fuente": "GameSpot",
+      "url": "https://www.gamespot.com/articles/bioshock-movie-is-not-a-cash-grab-boss-says/",
       "id": "not-15"
     },
     {
-      "titulo": "Camouflaj vuelve al desarrollo independiente y prepara Lumines Arise para Quest 3",
-      "tipo": "Indie",
-      "resumen": "El estudio se independiza nuevamente para llevar su experiencia musical en realidad virtual a Meta Quest.",
-      "fuente": "AnaitGames",
-      "url": "https://www.anaitgames.com/podcast/recarga-activa/camouflaj-regresa-como-estudio-independiente",
+      "titulo": "Los desarrolladores de Exodus opinan sobre la situación de BioWare",
+      "tipo": "Industria",
+      "resumen": "Consideran el cierre como una oportunidad para consolidarse como referentes del género RPG.",
+      "fuente": "PC Gamer",
+      "url": "https://www.pcgamer.com/games/rpg/the-developers-of-exodus-are-sad-about-biowares-closure-but-want-to-think-of-it-as-more-of-an-opportunity-we-would-love-someday-to-be-a-titan-in-the-industry/",
       "id": "not-16"
     },
     {
-      "titulo": "God of War Laufey detalla el letal estilo de combate de Faye en un nuevo tráiler",
-      "tipo": "Industria",
-      "resumen": "Santa Monica Studio exhibe las habilidades mágicas y el trasfondo mitológico de la guerrera nórdica.",
-      "fuente": "PlayStation Blog ES",
-      "url": "https://blog.es.playstation.com/2026/12/11/el-nuevo-trailer-de-historia-de-god-of-war-laufey-muestra-la-letal-magia-de-faye/",
+      "titulo": "Fans descubren misteriosos secretos en el nuevo teaser de Clair Obscur: Expedition 33",
+      "tipo": "Indie",
+      "resumen": "La comunidad analiza indicios sobre contenido futuro o secuelas tras el concierto del juego.",
+      "fuente": "Kotaku",
+      "url": "https://kotaku.com/clair-obscur-expedition-33-sequel-dlc-game-awards-concert-teaser-2001007939",
       "id": "not-17"
     },
     {
-      "titulo": "The Duskbloods contará con modelo limitado de Nintendo Switch 2 y amiibo temáticos",
+      "titulo": "Amplitude anuncia la fecha de acceso anticipado para Humankind 2",
       "tipo": "Industria",
-      "resumen": "FromSoftware acompañará su multijugador con hardware conmemorativo y una edición para coleccionistas en marzo.",
-      "fuente": "VGC",
-      "url": "https://www.videogameschronicle.com/news/the-duskbloods-is-getting-a-limited-edition-nintendo-switch-2-console-collectors-edition-and-amiibo/",
+      "resumen": "La estrategia 4X regresará a principios de 2027 con un tráiler protagonizado por la Madre Naturaleza.",
+      "fuente": "Rock Paper Shotgun",
+      "url": "https://www.rockpapershotgun.com/amplitude-reveal-humankind-2s-early-access-release-date-with-a-trailer-about-that-meddling-oaf-mother-nature",
       "id": "not-18"
     },
     {
-      "titulo": "Honkai: Star Rail estrenará su versión 4.8 el próximo 23 de diciembre",
-      "tipo": "Industria",
-      "resumen": "HoYoverse presentará eventos cinematográficos y recompensas en la actualización 'Traveler from the Film Reel'.",
-      "fuente": "Gematsu",
-      "url": "https://www.gematsu.com/2026/12/honkai-star-rail-version-4-8-update-traveler-from-the-film-reel-launches-december-23",
+      "titulo": "Sea of Sorrow impulsa a Hollow Knight: Silksong en Steam con más de 250.000 jugadores",
+      "tipo": "Indie",
+      "resumen": "El estreno del parche gratuito de contenido marítimo catapulta de nuevo el éxito del metroidvania.",
+      "fuente": "PC Gamer",
+      "url": "https://www.pcgamer.com/games/action/sea-of-sorrow-sends-silksong-up-the-steam-charts-with-over-250-000-concurrent-patch-day-players/",
       "id": "not-19"
     },
     {
-      "titulo": "007 First Light supera la barrera de los cinco millones de copias vendidas",
+      "titulo": "Network N, editor de PCGamesN, anuncia despidos masivos en su redacción",
       "tipo": "Industria",
-      "resumen": "IO Interactive celebra el éxito de su aventura de espionaje mientras prepara su llegada a Switch 2.",
-      "fuente": "Eurogamer",
-      "url": "https://www.eurogamer.net/007-first-light-5-million-copies-sold",
+      "resumen": "La compañía multimedia atraviesa una profunda reestructuración que afecta a gran parte de su personal.",
+      "fuente": "GamesIndustry.biz",
+      "url": "https://www.gamesindustry.biz/pcgamesn-and-pocket-tactics-publisher-network-n-laying-off-editorial-staff",
       "id": "not-20"
     },
     {
-      "titulo": "Humankind 2 iniciará su periodo de acceso anticipado a mediados de marzo",
-      "tipo": "Indie",
-      "resumen": "Amplitude Studios avanza la fecha de su simulador histórico 4X acompañado de un tráiler sobre desastres naturales.",
-      "fuente": "Rock Paper Shotgun",
-      "url": "https://www.rockpapershotgun.com/amplitude-reveal-humankind-2s-early-access-release-date-with-a-trailer-about-that-meddling-oaf-mother-nature",
-      "id": "not-21"
-    },
-    {
-      "titulo": "El estreno del DLC Sea of Sorrow devuelve a Silksong a los primeros puestos de Steam",
-      "tipo": "Indie",
-      "resumen": "La expansión gratuita de Team Cherry atrajo a más de 250.000 jugadores simultáneos en su debut.",
+      "titulo": "Develan detalles del remake de BioShock y cómo recreará Rapture",
+      "tipo": "Industria",
+      "resumen": "El estudio afirma que la tecnología actual permitirá plasmar la ambición original sin recortes.",
       "fuente": "PC Gamer",
-      "url": "https://www.pcgamer.com/games/action/sea-of-sorrow-sends-silksong-back-up-the-steam-charts-with-over-250-000-concurrent-patch-day-players/",
-      "id": "not-22"
-    },
-    {
-      "titulo": "Wholesome Snack 2026 despide el año con más de veinte indies apacibles y demos",
-      "tipo": "Indie",
-      "resumen": "El evento recopiló títulos centrados en la relajación y el diseño acogedor con fines solidarios.",
-      "fuente": "AnaitGames",
-      "url": "https://www.anaitgames.com/noticias/l5d-del-wholesome-snack-2026",
-      "id": "not-23"
+      "url": "https://www.pcgamer.com/games/fps/the-bioshock-remake-will-fully-realize-rapture-in-a-way-the-original-game-never-could-there-were-so-many-places-where-we-scaled-back-our-ambitions-now-we-can-bring-that-vision-fully-to-life/",
+      "id": "not-21"
     }
   ],
   "rumores": [
     {
-      "titulo": "Un video viral aseguraba falsamente un método para desbloquear el rumoreado Infinite Token en Fortnite",
-      "resumen": "Epic Games ordenó retirar el contenido tras desmentir la existencia verificada de dicha bonificación.",
-      "fuente": "Eurogamer",
-      "url": "https://www.eurogamer.net/ali-a-fortnite-infinite-token-video-taken-down-epic",
+      "titulo": "Roger Craig Smith sería la nueva voz de Batman en Injustice 3",
+      "resumen": "Un reporte apunta a que tomaría el relevo de Kevin Conroy en el título de lucha.",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/roger-craig-smith-batman-injustice-3-april-27/",
       "id": "rum-1"
     },
     {
-      "titulo": "Filtraciones señalan posibles combatientes no anunciados y personajes DLC para Injustice 3",
-      "resumen": "Listados no confirmados sitúan a varios antihéroes y villanos del universo DC dentro del elenco inicial.",
-      "fuente": "Push Square",
-      "url": "https://www.pushsquare.com/news/2026/12/injustice-3-roster-all-confirmed-characters-and-rumours",
+      "titulo": "Pokémon Viento y Oleaje prepara sorpresas para su llegada a Switch 2",
+      "resumen": "Información filtrada por insiders señala que ya se estarían diseñando trajes y mascotas para Japón.",
+      "fuente": "Nintenderos",
+      "url": "https://www.nintenderos.com/nintendo-switch-2/pokemon-viento-y-oleaje-ya-prepara-los-trajes-de-tamano-humano-de-browt-pombon-y-gecqua-en-japon/",
       "id": "rum-2"
     },
     {
-      "titulo": "Una supuesta encuesta interna filtrada apunta a una caída de confianza en la cúpula de Xbox",
-      "resumen": "Un informe no oficial de clima laboral sugiere descontento entre los empleados con la dirección actual.",
-      "fuente": "Eurogamer",
-      "url": "https://www.eurogamer.net/xbox-internal-signals-survey-belonging-leadership-confidence",
+      "titulo": "Campaña 'Save Mass Effect' gana visibilidad con vallas publicitarias en Los Ángeles",
+      "resumen": "Reportes indican que los fans buscan presionar a EA y BioWare tras su mención en los Game Awards.",
+      "fuente": "IGN Latam",
+      "url": "https://latam.ign.com/mass-effect-next-chapter/115739/la-valla-publicitaria-de-save-mass-effect-recorre-los-angeles-con-motivo-de-los-game-awards",
       "id": "rum-3"
     },
     {
-      "titulo": "El leaker Khu comparte presuntos detalles y ventanas de estreno para Pokémon Viento y Oleaje",
-      "resumen": "Filtradores habituales de la franquicia insinúan preparativos de comercialización para el título de Switch 2.",
-      "fuente": "Nintenderos",
-      "url": "https://www.nintenderos.com/nintendo-switch-2/pokemon-viento-y-oleaje-ya-prepara-los-trajes-de-tamano-humano-de-browt-pombon-y-gecqua-en-japon/",
+      "titulo": "Rudy Mancuso dirigirá la adaptación cinematográfica de ToeJam & Earl",
+      "resumen": "Fuentes cercanas aseguran que Amazon MGM Studios ya cuenta con director y guionista para la película.",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/amazons-toejam-earl-movie-gets-a-writer-director/",
       "id": "rum-4"
-    },
-    {
-      "titulo": "Un tráiler filtrado generó especulaciones sobre la llegada de Star Wars: KOTOR Remake a Xbox Game Pass",
-      "resumen": "Los desarrolladores aclararon que la mención retirada se debió a un error de gestión de materiales promocionales.",
-      "fuente": "Pure Xbox",
-      "url": "https://www.purexbox.com/news/2026/12/star-wars-kotor-remake-dev-explains-why-xbox-game-pass-mention-was-removed",
-      "id": "rum-5"
-    },
-    {
-      "titulo": "Comunidad de Clair Obscur: Expedition 33 teoriza sobre un nuevo proyecto tras pistas en un concierto",
-      "resumen": "Detalles sutiles en un teaser audiovisual suscitaron especulaciones no confirmadas sobre una futura expansión.",
-      "fuente": "Kotaku",
-      "url": "https://kotaku.com/clair-obscur-expedition-33-sequel-dlc-game-awards-concert-teaser-2001007939",
-      "id": "rum-6"
     }
   ],
   "eventos": [
