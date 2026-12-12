@@ -2338,8 +2338,7 @@
       const bodyTxt = chosen.map(a => {
         const meta = [a.fecha, Array.isArray(a.plataformas) ? a.plataformas.join(', ') : a.plataformas].filter(Boolean).join(' · ');
         return meta ? `${a.titulo}: ${meta}` : a.titulo;
-      }).join('
-');
+      }).join('\n');
       const sl = makeSlide({
         tpl: 'redaccion',
         redaccionStyle: 'neon',
@@ -2469,8 +2468,7 @@
         showToast('No hay ganadores seleccionados', '⚠️');
         return;
       }
-      const bodyTxt = chosen.map(g => `${g.categoria}: ${g.juego}`).join('
-');
+      const bodyTxt = chosen.map(g => `${g.categoria}: ${g.juego}`).join('\n');
       const sl = makeSlide({
         tpl: 'redaccion',
         redaccionStyle: 'gold',
