@@ -1,5 +1,5 @@
 {
-  "actualizado": "12/12/2026 09:10 (UY)",
+  "actualizado": "12/12/2026 09:15 (UY)",
   "modelo": "Curado en Gemini",
   "lanzamientos": [
     {
@@ -266,6 +266,284 @@
     }
   ],
   "eventos": [
+    {
+      "titulo": "The Game Awards 2026",
+      "fecha": "10 dic · Reciente (UY)",
+      "resumen": "Gala anual con GTA VI ganando 8 premios (incluido GOTY) y grandes revelaciones como Persona 6, BioShock Memento Mori, Resident Evil Veronica y KOTOR Remake.",
+      "url": "https://thegameawards.com/",
+      "ganadores": [
+        {
+          "categoria": "Juego del Año (GOTY)",
+          "juego": "Grand Theft Auto VI"
+        },
+        {
+          "categoria": "Players' Voice",
+          "juego": "Grand Theft Auto VI"
+        },
+        {
+          "categoria": "Mejor Dirección",
+          "juego": "Grand Theft Auto VI"
+        },
+        {
+          "categoria": "Mejor Narrativa",
+          "juego": "Grand Theft Auto VI"
+        },
+        {
+          "categoria": "Mejor Dirección de Arte",
+          "juego": "The Legend of Zelda: Ocarina of Time"
+        },
+        {
+          "categoria": "Mejor Música y Banda Sonora",
+          "juego": "Grand Theft Auto VI"
+        },
+        {
+          "categoria": "Mejor Diseño de Audio",
+          "juego": "Grand Theft Auto VI"
+        },
+        {
+          "categoria": "Mejor Interpretación",
+          "juego": "Manni L. Perez (Lucia en GTA VI)"
+        },
+        {
+          "categoria": "Mejor Juego Indie",
+          "juego": "Mina the Hollower"
+        },
+        {
+          "categoria": "Mejor Debut Indie",
+          "juego": "Orbitals"
+        },
+        {
+          "categoria": "Juegos de Impacto",
+          "juego": "Big Walk"
+        },
+        {
+          "categoria": "Mejor Multijugador",
+          "juego": "Big Walk"
+        },
+        {
+          "categoria": "Mejor Juego de Acción",
+          "juego": "Phantom Blade Zero"
+        },
+        {
+          "categoria": "Mejor Acción / Aventura",
+          "juego": "Grand Theft Auto VI"
+        },
+        {
+          "categoria": "Mejor RPG",
+          "juego": "The Blood of Dawnwalker"
+        },
+        {
+          "categoria": "Mejor Juego de Pelea",
+          "juego": "Marvel Tōkon: Fighting Souls"
+        },
+        {
+          "categoria": "Mejor Juego Familiar",
+          "juego": "Pokémon Pokopia"
+        },
+        {
+          "categoria": "Mejor Simulación / Estrategia",
+          "juego": "Pokémon Pokopia"
+        },
+        {
+          "categoria": "Mejor Deportes / Carreras",
+          "juego": "Star Wars: Galactic Racer"
+        },
+        {
+          "categoria": "Mejor Juego en Curso",
+          "juego": "The Witcher 3: Wild Hunt"
+        },
+        {
+          "categoria": "Mejor Soporte a la Comunidad",
+          "juego": "Crimson Desert"
+        },
+        {
+          "categoria": "Innovación en Accesibilidad",
+          "juego": "Marvel's Wolverine"
+        },
+        {
+          "categoria": "Mejor Juego Móvil",
+          "juego": "Where Winds Meet"
+        },
+        {
+          "categoria": "Mejor Juego VR / AR",
+          "juego": "Little Nightmares VR: Altered Echoes"
+        },
+        {
+          "categoria": "Mejor Adaptación",
+          "juego": "Resident Evil"
+        },
+        {
+          "categoria": "Juego Más Esperado",
+          "juego": "The Witcher IV"
+        }
+      ],
+      "anuncios": [
+        {
+          "titulo": "Persona 6",
+          "tipo": "World Premiere",
+          "fecha": "TBA",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox",
+            "Switch 2"
+          ],
+          "resumen": "ATLUS reveló oficialmente la sexta entrega principal con su primer teaser tras el tributo del 30° aniversario."
+        },
+        {
+          "titulo": "Star Wars: Knights of the Old Republic Remake",
+          "tipo": "World Premiere",
+          "fecha": "TBA",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "Switch 2",
+            "PC"
+          ],
+          "resumen": "Saber Interactive mostró oficialmente el esperado remake como cierre de la ceremonia."
+        },
+        {
+          "titulo": "BioShock: Memento Mori y BioShock Remake",
+          "tipo": "World Premiere",
+          "fecha": "2028 (Remake)",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox"
+          ],
+          "resumen": "Doble anuncio de 2K: BioShock 4 bajo el título Memento Mori y un remake del primer juego para inicios de 2028."
+        },
+        {
+          "titulo": "Resident Evil Veronica",
+          "tipo": "World Premiere",
+          "fecha": "Otoño 2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "Switch 2",
+            "PC"
+          ],
+          "resumen": "Capcom confirmó el remake de Code: Veronica protagonizado por Claire Redfield."
+        },
+        {
+          "titulo": "Armored Core: Prisoner's Vigil",
+          "tipo": "World Premiere",
+          "fecha": "2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "PC"
+          ],
+          "resumen": "FromSoftware anunció nueva entrega con multijugador crossplay."
+        },
+        {
+          "titulo": "God of War: Laufey",
+          "tipo": "Fecha",
+          "fecha": "20 may 2027",
+          "plataformas": [
+            "PS5"
+          ],
+          "resumen": "PlayStation presentó el juego junto con su tema principal en vivo y fecha confirmada."
+        },
+        {
+          "titulo": "Injustice 3",
+          "tipo": "World Premiere",
+          "fecha": "27 abr 2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "PC"
+          ],
+          "resumen": "NetherRealm Studios presentó el regreso de su saga de pelea de DC con reservas y acceso a beta."
+        },
+        {
+          "titulo": "The Witcher IV",
+          "tipo": "Tráiler",
+          "fecha": "2028",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox"
+          ],
+          "resumen": "Nuevo tráiler cinemático de CD Projekt Red confirmando la presencia de Geralt de Rivia."
+        },
+        {
+          "titulo": "The Duskbloods",
+          "tipo": "Fecha",
+          "fecha": "18 mar 2027",
+          "plataformas": [
+            "Switch 2"
+          ],
+          "resumen": "FromSoftware confirmó la fecha de lanzamiento en Nintendo Switch 2."
+        },
+        {
+          "titulo": "Kingdom Hearts IV",
+          "tipo": "Tráiler",
+          "fecha": "Fines 2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "PC"
+          ],
+          "resumen": "Confirmó nuevos mundos de The Haunted Mansion y Zootopia junto a Vincent Valentine."
+        },
+        {
+          "titulo": "Judas",
+          "tipo": "Tráiler",
+          "fecha": "2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "PC"
+          ],
+          "resumen": "Nuevo adelanto de gameplay del shooter narrativo de Ken Levine."
+        },
+        {
+          "titulo": "Exodus",
+          "tipo": "Demo",
+          "fecha": "Demo ya disponible",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "PC"
+          ],
+          "resumen": "El RPG de ciencia ficción estrenó tráiler y liberó demo jugable inmediata."
+        },
+        {
+          "titulo": "Until Dawn 2",
+          "tipo": "World Premiere",
+          "fecha": "TBA",
+          "plataformas": [
+            "PS5",
+            "PC"
+          ],
+          "resumen": "Primer vistazo oficial a la secuela de terror narrativo."
+        },
+        {
+          "titulo": "Ace Attorney: Next Chapter",
+          "tipo": "World Premiere",
+          "fecha": "TBA",
+          "plataformas": [
+            "Switch 2",
+            "PC",
+            "PS5"
+          ],
+          "resumen": "Teaser oficial del regreso de la saga de abogados de Capcom."
+        }
+      ]
+    },
+    {
+      "titulo": "Day of the Devs: TGA Digital Showcase",
+      "fecha": "9 dic · Reciente (UY)",
+      "resumen": "Presentación dedicada a desarrollos independientes con demos y estrenos curados.",
+      "url": "https://recap.games/conferences"
+    },
+    {
+      "titulo": "LAGS Awards 2026 (Latin American Games Showcase)",
+      "fecha": "8 dic · Reciente (UY)",
+      "resumen": "Primera entrega de premios del gaming latinoamericano con 18 categorías, más de 30 tráilers y 57 anuncios regionales.",
+      "url": "https://recap.games/conferences"
+    },
     {
       "titulo": "The 2026 Indie Game 15 Second Showcase",
       "fecha": "12 dic · Hoy (UY)",
