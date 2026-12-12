@@ -1,5 +1,5 @@
 {
-  "actualizado": "12/12/2026 09:15 (UY)",
+  "actualizado": "12/12/2026 10:32 (UY)",
   "modelo": "Curado en Gemini",
   "lanzamientos": [
     {
@@ -190,10 +190,10 @@
       "fecha": "TBA",
       "indie": true,
       "destacado": true,
-      "resumen": "Lo nuevo de Sabotage Studio presentado tras The Game Awards 2026."
+      "resumen": "World Premiere indie presentada durante The Game Awards 2026."
     },
     {
-      "titulo": "BioShock Memento Mori",
+      "titulo": "BioShock: Memento Mori",
       "plataforma": "PS5",
       "fecha": "TBA",
       "indie": false,
@@ -206,7 +206,7 @@
       "titulo": "Final Fantasy VII Revelation estrena tráiler y colaboraciones con Fortnite, Honkai: Star Rail y Street Fighter 6",
       "tipo": "Industria",
       "prioridad": "alta",
-      "resumen": "Se publicó hoy un nuevo adelanto junto con cruces oficiales confirmados para los tres títulos.",
+      "resumen": "Se publicó un nuevo adelanto junto con cruces oficiales confirmados para los tres títulos.",
       "fuente": "The Magic Rain",
       "url": "https://themagicrain.com/2026/12/final-fantasy-vii-revelation-unveils-new-trailer-and-collaborations-with-fortnite-honkai-star-rail-and-street-fighter-6/"
     },
@@ -222,15 +222,15 @@
       "titulo": "Los indies más comentados tras The Game Awards 2026",
       "tipo": "Indie",
       "prioridad": "media",
-      "resumen": "Destacan The Fall of Sil Myrrha (Rundisc), Ovates of the Wheel (Sabotage Studio), Veera (Visai Games) y Dawnfire.",
+      "resumen": "Destacan The Fall of Sil Myrrha (Rundisc), Ovates of the Wheel, Veera (Visai Games) y Dawnfire.",
       "fuente": "ComicBook",
       "url": "https://comicbook.com/gaming/list/5-exciting-new-game-announcements-from-the-2026-game-awards-you-might-have-missed/"
     },
     {
-      "titulo": "GTA VI arrasa en The Game Awards 2026 con 8 premios, incluido GOTY",
+      "titulo": "GTA VI arrasa en The Game Awards 2026 y se corona Juego del Año",
       "tipo": "Industria",
       "prioridad": "alta",
-      "resumen": "El título de Rockstar Games ganó 8 de sus 9 nominaciones, incluyendo Juego del Año y Mejor Dirección.",
+      "resumen": "El título de Rockstar Games dominó la ceremonia llevándose GOTY, Players' Voice y Mejor Dirección.",
       "fuente": "Explore Disney+",
       "url": "https://www.disneyplus.com/explore/articles/game-awards-2026"
     },
@@ -269,7 +269,7 @@
     {
       "titulo": "The Game Awards 2026",
       "fecha": "10 dic · Reciente (UY)",
-      "resumen": "Gala anual con GTA VI ganando 8 premios (incluido GOTY) y grandes revelaciones como Persona 6, BioShock Memento Mori, Resident Evil Veronica y KOTOR Remake.",
+      "resumen": "Gala anual con GTA VI como Juego del Año, Mina the Hollower como Mejor Indie y más de 60 anuncios entre juegos nuevos, remakes, indies, DLCs y series.",
       "url": "https://thegameawards.com/",
       "ganadores": [
         {
@@ -380,19 +380,211 @@
       "anuncios": [
         {
           "titulo": "Persona 6",
-          "tipo": "World Premiere",
+          "tipo": "Juego nuevo / Estreno",
           "fecha": "TBA",
           "plataformas": [
-            "PC",
             "PS5",
             "Xbox",
             "Switch 2"
           ],
-          "resumen": "ATLUS reveló oficialmente la sexta entrega principal con su primer teaser tras el tributo del 30° aniversario."
+          "resumen": "Primer teaser de ATLUS presentando a su protagonista y música tras el tributo por el 30° aniversario."
+        },
+        {
+          "titulo": "BioShock: Memento Mori",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "TBA",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox"
+          ],
+          "resumen": "Presentación oficial de BioShock 4, ambientado en una ciudad helada."
+        },
+        {
+          "titulo": "Armored Core: Prisoner's Vigil",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "PC"
+          ],
+          "resumen": "Nueva entrega de FromSoftware con multijugador crossplay."
+        },
+        {
+          "titulo": "Injustice 3",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "27 abr 2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "PC"
+          ],
+          "resumen": "NetherRealm presenta el regreso de DC con Superman, Batman, Supergirl, Static, Constantine, Beast Boy y Harley Quinn."
+        },
+        {
+          "titulo": "It Takes Another Two",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "2028",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "PC"
+          ],
+          "resumen": "Secuela directa de It Takes Two por Hazelight Studios, protagonizada por Cody y su hija Rose."
+        },
+        {
+          "titulo": "Dead Rising: Wreckoning",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "2028",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "Switch 2",
+            "PC"
+          ],
+          "resumen": "El regreso de Frank West en una nueva aventura ambientada en un estudio de cine."
+        },
+        {
+          "titulo": "The Lord of the Rings: Legolas",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "TBA",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "PC"
+          ],
+          "resumen": "Nuevo proyecto ambientado en la Tierra Media desarrollado por Crystal Dynamics."
+        },
+        {
+          "titulo": "Ace Attorney: Next Chapter",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "TBA",
+          "plataformas": [
+            "Switch 2",
+            "PS5",
+            "PC"
+          ],
+          "resumen": "Anuncio oficial de Capcom confirmando una nueva entrega principal en desarrollo."
+        },
+        {
+          "titulo": "Back 4 Blood 2",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "27 may 2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "PC"
+          ],
+          "resumen": "Secuela del shooter cooperativo de zombis de Turtle Rock Studios."
+        },
+        {
+          "titulo": "Until Dawn 2",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "28 ene 2027",
+          "plataformas": [
+            "PS5"
+          ],
+          "resumen": "Secuela de terror narrativo con fecha confirmada para inicios de 2027."
+        },
+        {
+          "titulo": "Project Sanguis",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "TBA",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox"
+          ],
+          "resumen": "Nuevo proyecto dirigido por Shinji Mikami presentado por Unbound."
+        },
+        {
+          "titulo": "Codename: Rain",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "TBA",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox"
+          ],
+          "resumen": "Nuevo título revelado dentro de la presentación de Unbound y ShiftUp."
+        },
+        {
+          "titulo": "Lufona: Lior's Nocturne",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "TBA",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox"
+          ],
+          "resumen": "Tercera novedad anunciada junto a los proyectos de Unbound y ShiftUp."
+        },
+        {
+          "titulo": "Warrants: A Ready or Not Story",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "2027",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox"
+          ],
+          "resumen": "Juego de investigación y narrativa policial desarrollado por VOID Interactive."
+        },
+        {
+          "titulo": "Crossfire (That's No Moon)",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "2027",
+          "plataformas": [
+            "PC"
+          ],
+          "resumen": "Aventura para un jugador ambientada en el universo Crossfire."
+        },
+        {
+          "titulo": "Lost Order",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "2027",
+          "plataformas": [
+            "PC",
+            "iOS",
+            "Android"
+          ],
+          "resumen": "RPG free-to-play con dirección de Yasumi Matsuno y arte de Akihiko Yoshida."
+        },
+        {
+          "titulo": "Humankind II",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "TBA",
+          "plataformas": [
+            "PC"
+          ],
+          "resumen": "Secuela del título de estrategia histórica 4X revelada en la gala."
+        },
+        {
+          "titulo": "Sundown",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "TBA",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox"
+          ],
+          "resumen": "Nuevo juego presentado con su primer tráiler durante la transmisión."
+        },
+        {
+          "titulo": "For the Stars",
+          "tipo": "Juego nuevo / Estreno",
+          "fecha": "TBA",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox"
+          ],
+          "resumen": "Aventura espacial revelada durante la ceremonia."
         },
         {
           "titulo": "Star Wars: Knights of the Old Republic Remake",
-          "tipo": "World Premiere",
+          "tipo": "Remake / Remaster",
           "fecha": "TBA",
           "plataformas": [
             "PS5",
@@ -400,23 +592,23 @@
             "Switch 2",
             "PC"
           ],
-          "resumen": "Saber Interactive mostró oficialmente el esperado remake como cierre de la ceremonia."
+          "resumen": "Primer tráiler oficial del esperado remake de Saber Interactive como gran cierre de la gala."
         },
         {
-          "titulo": "BioShock: Memento Mori y BioShock Remake",
-          "tipo": "World Premiere",
-          "fecha": "2028 (Remake)",
+          "titulo": "BioShock Remake",
+          "tipo": "Remake / Remaster",
+          "fecha": "2028",
           "plataformas": [
             "PC",
             "PS5",
             "Xbox"
           ],
-          "resumen": "Doble anuncio de 2K: BioShock 4 bajo el título Memento Mori y un remake del primer juego para inicios de 2028."
+          "resumen": "Remake desde cero del primer BioShock a cargo de Certain Affinity."
         },
         {
           "titulo": "Resident Evil Veronica",
-          "tipo": "World Premiere",
-          "fecha": "Otoño 2027",
+          "tipo": "Remake / Remaster",
+          "fecha": "2027",
           "plataformas": [
             "PS5",
             "Xbox",
@@ -426,109 +618,424 @@
           "resumen": "Capcom confirmó el remake de Code: Veronica protagonizado por Claire Redfield."
         },
         {
-          "titulo": "Armored Core: Prisoner's Vigil",
-          "tipo": "World Premiere",
+          "titulo": "The Simpsons: Hit & Run (Remaster)",
+          "tipo": "Remake / Remaster",
+          "fecha": "Verano boreal 2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "Switch 2",
+            "PC"
+          ],
+          "resumen": "Remasterización oficial del clásico de Springfield desarrollada por Activision y Beenox."
+        },
+        {
+          "titulo": "Tales of the Abyss Reprise",
+          "tipo": "Remake / Remaster",
           "fecha": "2027",
           "plataformas": [
             "PS5",
             "Xbox",
+            "Switch 2",
             "PC"
           ],
-          "resumen": "FromSoftware anunció nueva entrega con multijugador crossplay."
+          "resumen": "Remake moderno del aclamado RPG de PS2 publicado por Bandai Namco."
         },
         {
-          "titulo": "God of War: Laufey",
-          "tipo": "Fecha",
-          "fecha": "20 may 2027",
-          "plataformas": [
-            "PS5"
-          ],
-          "resumen": "PlayStation presentó el juego junto con su tema principal en vivo y fecha confirmada."
-        },
-        {
-          "titulo": "Injustice 3",
-          "tipo": "World Premiere",
-          "fecha": "27 abr 2027",
+          "titulo": "Tomb Raider: Legacy of Atlantis",
+          "tipo": "Remake / Remaster",
+          "fecha": "TBA",
           "plataformas": [
             "PS5",
             "Xbox",
             "PC"
           ],
-          "resumen": "NetherRealm Studios presentó el regreso de su saga de pelea de DC con reservas y acceso a beta."
+          "resumen": "Nuevo tráiler de la reinterpretación moderna de la aventura original de Lara Croft."
+        },
+        {
+          "titulo": "Sword & Fairy: The Twin Blade",
+          "tipo": "Remake / Remaster",
+          "fecha": "28 may 2027",
+          "plataformas": [
+            "PS5",
+            "PC"
+          ],
+          "resumen": "Remake completo pensado para el público global con fecha confirmada."
+        },
+        {
+          "titulo": "C2135",
+          "tipo": "Indie",
+          "fecha": "TBA",
+          "plataformas": [
+            "PC"
+          ],
+          "resumen": "Primer anuncio de la noche: aventura indie de acción y físicas en el Mediterráneo por Arkrep."
+        },
+        {
+          "titulo": "Besiege Together",
+          "tipo": "Indie",
+          "fecha": "TBA",
+          "plataformas": [
+            "PC"
+          ],
+          "resumen": "Nueva entrega cooperativa de construcción de máquinas de asedio por Spiderling Studios."
+        },
+        {
+          "titulo": "The Fall of Sil Myrrha",
+          "tipo": "Indie",
+          "fecha": "TBA",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "Switch 2",
+            "PC"
+          ],
+          "resumen": "Lo nuevo de Rundisc (Chants of Sennaar): aventura de puzles con mecánica de efecto mariposa."
+        },
+        {
+          "titulo": "Veera",
+          "tipo": "Indie",
+          "fecha": "TBA",
+          "plataformas": [
+            "PC"
+          ],
+          "resumen": "Acción 2D dibujada a mano ambientada en la antigua India por Visai Games (Venba)."
+        },
+        {
+          "titulo": "Ovates of the Wheel",
+          "tipo": "Indie",
+          "fecha": "TBA",
+          "plataformas": [
+            "PC"
+          ],
+          "resumen": "World Premiere independiente presentada durante la gala."
+        },
+        {
+          "titulo": "Dawnfire",
+          "tipo": "Indie",
+          "fecha": "2027",
+          "plataformas": [
+            "PC"
+          ],
+          "resumen": "Aventura cooperativa de fantasía desarrollada por Games from Beyond."
+        },
+        {
+          "titulo": "Windblown",
+          "tipo": "Indie",
+          "fecha": "Disponible / Novedades",
+          "plataformas": [
+            "PC"
+          ],
+          "resumen": "Adelanto con novedades del roguelite de acción de Motion Twin."
         },
         {
           "titulo": "The Witcher IV",
-          "tipo": "Tráiler",
+          "tipo": "Tráiler / Fecha",
           "fecha": "2028",
           "plataformas": [
             "PC",
             "PS5",
             "Xbox"
           ],
-          "resumen": "Nuevo tráiler cinemático de CD Projekt Red confirmando la presencia de Geralt de Rivia."
+          "resumen": "Tráiler de historia con Ciri, el regreso de Geralt y elenco con Lady Gaga, Travis Fimmel y Matthew Lewis."
         },
         {
-          "titulo": "The Duskbloods",
-          "tipo": "Fecha",
-          "fecha": "18 mar 2027",
-          "plataformas": [
-            "Switch 2"
-          ],
-          "resumen": "FromSoftware confirmó la fecha de lanzamiento en Nintendo Switch 2."
-        },
-        {
-          "titulo": "Kingdom Hearts IV",
-          "tipo": "Tráiler",
-          "fecha": "Fines 2027",
+          "titulo": "Final Fantasy VII Revelation",
+          "tipo": "Tráiler / Fecha",
+          "fecha": "8 abr 2027",
           "plataformas": [
             "PS5",
             "Xbox",
+            "Switch 2",
             "PC"
           ],
-          "resumen": "Confirmó nuevos mundos de The Haunted Mansion y Zootopia junto a Vincent Valentine."
+          "resumen": "Nuevo vistazo al mundo abierto, fecha confirmada y guiños a Advent Children."
         },
         {
-          "titulo": "Judas",
-          "tipo": "Tráiler",
+          "titulo": "Kingdom Hearts IV",
+          "tipo": "Tráiler / Fecha",
           "fecha": "2027",
           "plataformas": [
             "PS5",
             "Xbox",
             "PC"
           ],
-          "resumen": "Nuevo adelanto de gameplay del shooter narrativo de Ken Levine."
+          "resumen": "Confirmó mundos de The Haunted Mansion y Zootopia junto a Vincent Valentine."
         },
         {
-          "titulo": "Exodus",
-          "tipo": "Demo",
-          "fecha": "Demo ya disponible",
+          "titulo": "God of War: Laufey",
+          "tipo": "Tráiler / Fecha",
+          "fecha": "20 may 2027",
+          "plataformas": [
+            "PS5"
+          ],
+          "resumen": "Nuevo tráiler con fecha confirmada y presentación musical en vivo con Bear McCreary."
+        },
+        {
+          "titulo": "The Duskbloods",
+          "tipo": "Tráiler / Fecha",
+          "fecha": "18 mar 2027",
+          "plataformas": [
+            "Switch 2"
+          ],
+          "resumen": "Nuevo gameplay de FromSoftware y fecha exacta en Nintendo Switch 2."
+        },
+        {
+          "titulo": "Judas",
+          "tipo": "Tráiler / Fecha",
+          "fecha": "2027",
           "plataformas": [
             "PS5",
             "Xbox",
             "PC"
           ],
-          "resumen": "El RPG de ciencia ficción estrenó tráiler y liberó demo jugable inmediata."
+          "resumen": "Nuevo adelanto de gameplay del shooter narrativo dirigido por Ken Levine."
         },
         {
-          "titulo": "Until Dawn 2",
-          "tipo": "World Premiere",
+          "titulo": "Spyro: A Realm Beyond",
+          "tipo": "Tráiler / Fecha",
+          "fecha": "2 abr 2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "Switch 2",
+            "PC"
+          ],
+          "resumen": "Nuevo tráiler con fecha oficial de lanzamiento."
+        },
+        {
+          "titulo": "Lords of the Fallen II",
+          "tipo": "Tráiler / Fecha",
+          "fecha": "27 abr 2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "Switch 2",
+            "PC"
+          ],
+          "resumen": "Nuevo avance del action RPG y fecha confirmada."
+        },
+        {
+          "titulo": "Turok: Origins",
+          "tipo": "Tráiler / Fecha",
+          "fecha": "2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "Switch 2",
+            "PC"
+          ],
+          "resumen": "Nuevo tráiler de acción y ventana de lanzamiento confirmada."
+        },
+        {
+          "titulo": "Atomic Heart: The Cube",
+          "tipo": "Tráiler / Fecha",
           "fecha": "TBA",
           "plataformas": [
             "PS5",
+            "Xbox",
             "PC"
           ],
-          "resumen": "Primer vistazo oficial a la secuela de terror narrativo."
+          "resumen": "Primer gameplay del MMO ambientado en el universo de Atomic Heart."
         },
         {
-          "titulo": "Ace Attorney: Next Chapter",
-          "tipo": "World Premiere",
+          "titulo": "Nakwon: Last Paradise",
+          "tipo": "Tráiler / Fecha",
+          "fecha": "Beta 10 mar 2027",
+          "plataformas": [
+            "PC"
+          ],
+          "resumen": "Survival de zombis de Nexon que confirmó fecha para su próxima beta."
+        },
+        {
+          "titulo": "Clutch",
+          "tipo": "Tráiler / Fecha",
+          "fecha": "8 mar 2027",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox"
+          ],
+          "resumen": "Título de carreras y acción con lanzamiento confirmado para marzo."
+        },
+        {
+          "titulo": "Witchfire",
+          "tipo": "Tráiler / Fecha",
+          "fecha": "16 feb 2027",
+          "plataformas": [
+            "PC"
+          ],
+          "resumen": "Nuevo tráiler y fecha de salida en PC."
+        },
+        {
+          "titulo": "Nekome",
+          "tipo": "Tráiler / Fecha",
+          "fecha": "Principios 2027",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox"
+          ],
+          "resumen": "Nuevo avance del proyecto de ProbablyMonsters."
+        },
+        {
+          "titulo": "Exodus",
+          "tipo": "Demo",
+          "fecha": "Demo hoy / 7 abr 2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "PC"
+          ],
+          "resumen": "El RPG de ciencia ficción estrenó tráiler, fecha de lanzamiento y demo jugable inmediata."
+        },
+        {
+          "titulo": "Monster Hunter Wilds: Ascendance",
+          "tipo": "Demo",
+          "fecha": "Beta hasta 14 dic",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "PC"
+          ],
+          "resumen": "Beta abierta disponible durante el fin de semana para probar la expansión."
+        },
+        {
+          "titulo": "Resident Evil Requiem — Echoes of Spencer",
+          "tipo": "DLC / Colaboración",
+          "fecha": "19 mar 2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "PC"
+          ],
+          "resumen": "Expansión narrativa confirmada con fecha de lanzamiento."
+        },
+        {
+          "titulo": "007 First Light — You Only Live Once y Switch 2",
+          "tipo": "DLC / Colaboración",
+          "fecha": "Feb–Mar 2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "Switch 2",
+            "PC"
+          ],
+          "resumen": "DLC, misiones Crown of Aleph con Doja Cat (feb 2027) y versión Switch 2 (18 mar 2027)."
+        },
+        {
+          "titulo": "Street Fighter 6 × Tifa (FFVII)",
+          "tipo": "DLC / Colaboración",
+          "fecha": "26 ene 2027",
+          "plataformas": [
+            "PS5",
+            "Xbox",
+            "PC"
+          ],
+          "resumen": "Tifa Lockhart se suma como personaje invitado al plantel de Street Fighter 6."
+        },
+        {
+          "titulo": "Fortnite × Final Fantasy VII",
+          "tipo": "DLC / Colaboración",
+          "fecha": "2027",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox",
+            "Switch"
+          ],
+          "resumen": "Colaboración oficial con Cloud, Sephiroth, la Buster Sword y Chocobos."
+        },
+        {
+          "titulo": "Marvel Rivals — Temporada 12",
+          "tipo": "DLC / Colaboración",
+          "fecha": "8 ene 2027",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox"
+          ],
+          "resumen": "Doctor Doom se incorpora como nuevo personaje jugable en enero."
+        },
+        {
+          "titulo": "Arknights: Endfield — Versión 2.0",
+          "tipo": "DLC / Colaboración",
+          "fecha": "Próximamente",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "iOS",
+            "Android"
+          ],
+          "resumen": "Primer adelanto de su próxima gran actualización de contenido."
+        },
+        {
+          "titulo": "Ark: Dragontopia",
+          "tipo": "DLC / Colaboración",
+          "fecha": "Próximamente",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox"
+          ],
+          "resumen": "Nuevo contenido temático anunciado para el universo Ark."
+        },
+        {
+          "titulo": "Hitman World of Assassination",
+          "tipo": "DLC / Colaboración",
+          "fecha": "Próximamente",
+          "plataformas": [
+            "PC",
+            "PS5",
+            "Xbox",
+            "Switch"
+          ],
+          "resumen": "Novedades y contenido adicional presentado durante la ceremonia."
+        },
+        {
+          "titulo": "Cyberpunk: Night City Stories",
+          "tipo": "Serie / Corto",
+          "fecha": "2027 (Netflix)",
+          "plataformas": [
+            "Netflix"
+          ],
+          "resumen": "Nueva serie en el universo Cyberpunk con el regreso de Keanu Reeves como Johnny Silverhand."
+        },
+        {
+          "titulo": "Fallout — Temporada 3",
+          "tipo": "Serie / Corto",
+          "fecha": "Verano boreal 2027",
+          "plataformas": [
+            "Prime Video"
+          ],
+          "resumen": "Primer vistazo y ventana de estreno de la tercera temporada."
+        },
+        {
+          "titulo": "Resident Evil Fragments",
+          "tipo": "Serie / Corto",
           "fecha": "TBA",
           "plataformas": [
-            "Switch 2",
-            "PC",
-            "PS5"
+            "Streaming"
           ],
-          "resumen": "Teaser oficial del regreso de la saga de abogados de Capcom."
+          "resumen": "Nueva producción audiovisual de Resident Evil anunciada en la gala."
+        },
+        {
+          "titulo": "Secret Level — Temporada 2",
+          "tipo": "Serie / Corto",
+          "fecha": "TBA",
+          "plataformas": [
+            "Prime Video"
+          ],
+          "resumen": "Adelanto oficial de la segunda temporada de la antología animada de videojuegos."
+        },
+        {
+          "titulo": "Operation Nightfall",
+          "tipo": "Serie / Corto",
+          "fecha": "TBA",
+          "plataformas": [
+            "Streaming"
+          ],
+          "resumen": "Corto animado presentado durante The Game Awards 2026."
         }
       ]
     },
