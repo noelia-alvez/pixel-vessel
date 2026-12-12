@@ -803,6 +803,7 @@
 
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" onclick="addVitrinaItem()" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-soul/20 hover:bg-soul/30 border border-soul/45 text-soul">＋ Agregar juego</button>
+                <button type="button" onclick="autoFetchVitrinaAllPhotos(cur(), { onlyMissing: false, silent: false })" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200">🖼️ Auto-fotos a todos</button>
                 <button type="button" onclick="importRadarToVitrina()" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-violetpv/20 hover:bg-violetpv/30 border border-violetpv/45 text-purple-200">⚡ Importar desde Mi Radar</button>
                 <button type="button" onclick="switchMainTab('explorador')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-slatecard hover:bg-slatehover border border-metal text-slate-200">🔍 Buscar en RAWG</button>
               </div>
@@ -897,6 +898,10 @@
               <div class="flex gap-1.5">
                 <input id="ig-bg-url" type="url" placeholder="O pegar URL (RAWG / SteamGridDB)..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-slatecard border border-metal text-xs text-white" />
                 <button onclick="loadBgFromUrl()" class="px-3 py-1.5 rounded-lg bg-soul/20 text-soul text-xs font-bold border border-soul/40">Cargar</button>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="autoFetchCurrentSlideBg(false)" class="py-1.5 px-2.5 rounded-lg bg-violetpv/20 hover:bg-violetpv/30 border border-violetpv/45 text-[11px] font-extrabold text-purple-200 transition">🔍 Auto-foto por título</button>
+                <button type="button" onclick="autoFetchCurrentSlideBg(true)" class="py-1.5 px-2.5 rounded-lg bg-slatecard hover:bg-slatehover border border-metal text-[11px] font-bold text-soul transition">🔄 Probar otra foto</button>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] text-slate-400">
                 <label>Zoom <input id="ig-zoom" type="range" min="100" max="220" value="100" class="w-full" /></label>
@@ -2216,7 +2221,7 @@
       const a = ev?.anuncios?.[idx];
       if (!a) return;
       const plats = Array.isArray(a.plataformas) ? a.plataformas.join(', ') : (a.plataformas || '');
-      studio.slides[studio.idx] = makeSlide({
+      const sl = makeSlide({
         tpl: 'lanzamiento',
         badge: (a.tipo || 'ANUNCIO').toUpperCase(),
         title: a.titulo,
@@ -2225,9 +2230,11 @@
         tags: plats,
         stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️'
       });
+      studio.slides[studio.idx] = sl;
       closeEventDetail();
       switchMainTab('estudio');
-      showToast(`Cargado en Estudio IG: ${a.titulo}`, '🎨');
+      autoFetchSlideBg(sl, a.titulo, { silent: true });
+      showToast(`Cargado en Estudio IG: ${a.titulo} (buscando foto...)`, '🎨');
     };
 
     window.addAnnouncementToVitrina = (evId, idx) => {
@@ -2243,15 +2250,17 @@
         target.sub = 'Anuncios destacados del evento.';
         target.vitrinaItems = [];
       }
-      target.vitrinaItems.push(makeVitrinaItem({
+      const item = makeVitrinaItem({
         title: a.titulo,
         desc: (a.resumen || a.tipo || '').slice(0, 95),
         date: a.fecha || a.tipo || 'TBA',
         plats
-      }));
+      });
+      target.vitrinaItems.push(item);
       if (target.vitrinaItems.length > 4) target.vitrinaLayout = 'grid';
       closeEventDetail();
       switchMainTab('estudio');
+      autoFetchSingleVitrinaItem(target, item, { silent: true });
       showToast(`"${a.titulo}" sumado a Multi-Juegos (${target.vitrinaItems.length} en placa)`, '🎮');
     };
 
@@ -2265,7 +2274,7 @@
       if (chosen.length === 1) {
         const a = chosen[0];
         const plats = Array.isArray(a.plataformas) ? a.plataformas.join(', ') : (a.plataformas || '');
-        studio.slides[studio.idx] = makeSlide({
+        const sl = makeSlide({
           tpl: 'lanzamiento',
           badge: (a.tipo || 'ANUNCIO').toUpperCase(),
           title: a.titulo,
@@ -2274,9 +2283,11 @@
           tags: plats,
           stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️'
         });
+        studio.slides[studio.idx] = sl;
         closeEventDetail();
         switchMainTab('estudio');
-        showToast(`Placa individual creada para "${a.titulo}"`, '🎨');
+        autoFetchSlideBg(sl, a.titulo, { silent: true });
+        showToast(`Placa individual creada para "${a.titulo}" (buscando foto...)`, '🎨');
         return;
       }
       const sl = makeSlide({
@@ -2298,7 +2309,8 @@
       studio.slides[studio.idx] = sl;
       closeEventDetail();
       switchMainTab('estudio');
-      showToast(`${chosen.length} anuncios de "${ev.titulo}" cargados en 1 placa Multi-Juegos`, '🎮');
+      autoFetchVitrinaAllPhotos(sl, { onlyMissing: true, silent: true });
+      showToast(`${chosen.length} anuncios cargados en Multi-Juegos (buscando fotos...)`, '🎮');
     };
 
     window.sendSelectedAnnouncementsToCarousel = (evId) => {
@@ -2320,12 +2332,11 @@
           stamp: ''
         });
       });
-      const startIdx = studio.slides.length;
-      studio.slides.push(...newSlides);
-      studio.idx = startIdx;
+      appendOrReplaceBlankSlides(newSlides);
       closeEventDetail();
       switchMainTab('estudio');
-      showToast(`Creadas ${newSlides.length} placas individuales en tu carrusel`, '📑');
+      autoFetchBatchSlides(newSlides.map((sl, i) => ({ slide: sl, query: chosen[i].titulo })));
+      showToast(`Creadas ${newSlides.length} placas en tu carrusel (buscando fotos...)`, '📑');
     };
 
     window.sendSelectedAnnouncementsToRedaccion = (evId) => {
@@ -2352,8 +2363,7 @@
         stamp: '',
         redaccionBody: bodyTxt
       });
-      studio.slides.push(sl);
-      studio.idx = studio.slides.length - 1;
+      appendOrReplaceBlankSlides(sl);
       closeEventDetail();
       switchMainTab('estudio');
       showToast(`Lista de ${chosen.length} anuncios cargada en Placa de Redacción`, '📝');
@@ -2363,7 +2373,7 @@
       const ev = (datos.eventos || []).find(x => x.id === evId);
       const g = ev?.ganadores?.[gIdx];
       if (!g) return;
-      studio.slides[studio.idx] = makeSlide({
+      const sl = makeSlide({
         tpl: 'premio',
         premioMode: 'single',
         premioStyle: 'gold',
@@ -2376,9 +2386,11 @@
         tags: '',
         stamp: ''
       });
+      studio.slides[studio.idx] = sl;
       closeEventDetail();
       switchMainTab('estudio');
-      showToast(`Placa de Premio creada para ${g.juego}`, '🏆');
+      autoFetchSlideBg(sl, g.juego, { silent: true });
+      showToast(`Placa de Premio creada para ${g.juego} (buscando foto...)`, '🏆');
     };
 
     window.sendSelectedWinnersToPremio = (evId) => {
@@ -2390,7 +2402,7 @@
       }
       if (chosen.length === 1) {
         const g = chosen[0];
-        studio.slides[studio.idx] = makeSlide({
+        const sl = makeSlide({
           tpl: 'premio',
           premioMode: 'single',
           premioStyle: 'gold',
@@ -2403,9 +2415,11 @@
           tags: '',
           stamp: ''
         });
+        studio.slides[studio.idx] = sl;
         closeEventDetail();
         switchMainTab('estudio');
-        showToast(`Placa de Premio creada para ${g.juego}`, '🏆');
+        autoFetchSlideBg(sl, g.juego, { silent: true });
+        showToast(`Placa de Premio creada para ${g.juego} (buscando foto...)`, '🏆');
         return;
       }
       const sl = makeSlide({
@@ -2430,7 +2444,8 @@
       studio.slides[studio.idx] = sl;
       closeEventDetail();
       switchMainTab('estudio');
-      showToast(`${chosen.length} ganadores cargados en 1 placa de Premios`, '🏆');
+      autoFetchVitrinaAllPhotos(sl, { onlyMissing: true, silent: true });
+      showToast(`${chosen.length} ganadores cargados en 1 placa (buscando fotos...)`, '🏆');
     };
 
     window.sendSelectedWinnersToCarousel = (evId) => {
@@ -2453,12 +2468,11 @@
         tags: '',
         stamp: ''
       }));
-      const startIdx = studio.slides.length;
-      studio.slides.push(...newSlides);
-      studio.idx = startIdx;
+      appendOrReplaceBlankSlides(newSlides);
       closeEventDetail();
       switchMainTab('estudio');
-      showToast(`Creadas ${newSlides.length} placas de Premio en tu carrusel`, '📑');
+      autoFetchBatchSlides(newSlides.map((sl, i) => ({ slide: sl, query: chosen[i].juego })));
+      showToast(`Creadas ${newSlides.length} placas de Premio en tu carrusel (buscando fotos...)`, '📑');
     };
 
     window.sendEventWinnersToRedaccion = (evId) => {
@@ -2482,8 +2496,7 @@
         stamp: '',
         redaccionBody: bodyTxt
       });
-      studio.slides.push(sl);
-      studio.idx = studio.slides.length - 1;
+      appendOrReplaceBlankSlides(sl);
       closeEventDetail();
       switchMainTab('estudio');
       showToast(`Lista de ${chosen.length} ganadores cargada en Placa de Redacción`, '📝');
@@ -2814,7 +2827,7 @@
       if (target.tpl !== 'vitrina') {
         target.tpl = 'vitrina';
         target.badge = 'RESUMEN EVENTO';
-        if (!target.title || target.title.includes('Hollow Knight: Silksong')) {
+        if (!target.title) {
           target.title = 'Anuncios Destacados';
           target.sub = 'Lo mejor revelado en el evento.';
         }
@@ -3129,18 +3142,49 @@
 
     function makeSlide(o = {}) {
       return {
-        tpl: 'lanzamiento', badge: 'LANZAMIENTO', title: 'Hollow Knight: Silksong — Sea of Sorrow',
-        sub: 'Primera gran actualización gratuita de expansión para Hollow Knight: Silksong.',
-        date: '11 DIC 2026', tags: 'PC, PS5, Switch, Xbox', stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️',
-        rating: 4, anivStyle: 'gold', premioStyle: 'gold', premioMode: 'single', awardEvent: 'THE GAME AWARDS 2026', awardCategory: 'JUEGO DEL AÑO', redaccionStyle: 'gold', redaccionMode: 'list', redaccionSize: 24, redaccionBody: '', tarjetasStyle: 'gold', tarjetasLayout: 'grid', tarjetasSize: 20, tarjetasItems: [], bingoStyle: 'gold', bingoGrid: 3, bingoFreeCenter: true, bingoSize: 0, bingoCells: [], ctaBtn: '', ctaBtnCustom: false,
+        tpl: 'lanzamiento', badge: '', title: '',
+        sub: '',
+        date: '', tags: '', stamp: '',
+        rating: 4, anivStyle: 'gold', premioStyle: 'gold', premioMode: 'single', awardEvent: '', awardCategory: '', redaccionStyle: 'gold', redaccionMode: 'list', redaccionSize: 24, redaccionBody: '', tarjetasStyle: 'gold', tarjetasLayout: 'grid', tarjetasSize: 20, tarjetasItems: [], bingoStyle: 'gold', bingoGrid: 3, bingoFreeCenter: true, bingoSize: 0, bingoCells: [], ctaBtn: '', ctaBtnCustom: false,
         postText: '', showPostText: false, captionManual: false,
         vitrinaLayout: 'list', vitrinaItems: [],
         videoEl: null, videoUrl: '', videoName: '', videoDuration: 0,
         videoStart: 0, videoEnd: 0, videoLayout: 'cinema', videoBlurBg: true,
         videoFadeIn: 1.0, videoFadeOut: 1.0, videoAudioFade: true,
         videoMuted: false, videoVolume: 100, videoAudioGraph: null,
-        bgImg: null, bgUrl: '', bgTainted: false, zoom: 100, panx: 0, pany: 0, blur: 0, dark: 72, gameLogo: null, ...o
+        bgImg: null, bgUrl: '', bgTainted: false, bgPoolIdx: 0, zoom: 100, panx: 0, pany: 0, blur: 0, dark: 72, gameLogo: null, ...o
       };
+    }
+
+    function isBlankSlide(sl) {
+      if (!sl) return true;
+      const hasMedia = !!(sl.bgImg || sl.bgUrl || sl.gameLogo || sl.videoEl || sl.videoUrl);
+      const hasVitrina = Array.isArray(sl.vitrinaItems) && sl.vitrinaItems.length > 0;
+      const hasTarjetas = Array.isArray(sl.tarjetasItems) && sl.tarjetasItems.length > 0;
+      const hasText = !!(
+        (sl.title || '').trim() ||
+        (sl.sub || '').trim() ||
+        (sl.badge || '').trim() ||
+        (sl.date || '').trim() ||
+        (sl.tags || '').trim() ||
+        (sl.stamp || '').trim() ||
+        (sl.redaccionBody || '').trim()
+      );
+      return !hasMedia && !hasVitrina && !hasTarjetas && !hasText;
+    }
+
+    function appendOrReplaceBlankSlides(newSlides) {
+      const arr = Array.isArray(newSlides) ? newSlides : [newSlides];
+      if (!arr.length) return 0;
+      if (studio.slides.length === 1 && isBlankSlide(studio.slides[0])) {
+        studio.slides = [...arr];
+        studio.idx = 0;
+        return 0;
+      }
+      const startIdx = studio.slides.length;
+      studio.slides.push(...arr);
+      studio.idx = startIdx;
+      return startIdx;
     }
 
     const vidRuntime = {
@@ -3452,37 +3496,71 @@
       });
     }
 
+    function shouldAutoFetchImageForSec(sec) {
+      return sec === 'lanzamientos' || sec === 'wishlisteados' || sec === 'aniversarios';
+    }
+
+    function maybeAutoFetchForItemSlide(sl, sec, it) {
+      const directUrl = it?.imagen || it?.image || '';
+      if (directUrl && /^https?:\/\//i.test(directUrl)) {
+        loadBgUrlDirect(directUrl, sl);
+      } else if (shouldAutoFetchImageForSec(sec)) {
+        autoFetchSlideBg(sl, it?.titulo || sl.title, { silent: true });
+      }
+    }
+
     window.sendRadarToIG = (sec, id, append) => {
       const it = (datos[sec] || []).find(x => x.id === id); if (!it) return;
       const sl = itemToSlide(sec, it);
-      if (append) { studio.slides.push(sl); studio.idx = studio.slides.length - 1; renderSlidesStrip(); showToast('Agregado al Carrusel', '➕'); }
-      else { studio.slides[studio.idx] = sl; switchMainTab('estudio'); showToast('Cargado en Estudio IG', '🎨'); }
+      if (append) {
+        appendOrReplaceBlankSlides(sl);
+        renderSlidesStrip();
+        showToast('Agregado al Carrusel', '➕');
+      } else {
+        studio.slides[studio.idx] = sl;
+        switchMainTab('estudio');
+        showToast('Cargado en Estudio IG (buscando imagen...)', '🎨');
+      }
+      maybeAutoFetchForItemSlide(sl, sec, it);
     };
 
     window.sendStoredToIG = (id, append) => {
       const it = radarMap[id] || statusMap[id] || findItemByIdAnywhere(id);
       if (!it) return;
-      const sl = itemToSlide(it.sec || it._sec || 'lanzamientos', it);
-      if (append) { studio.slides.push(sl); studio.idx = studio.slides.length - 1; renderSlidesStrip(); showToast('Agregado al Carrusel', '➕'); }
-      else { studio.slides[studio.idx] = sl; switchMainTab('estudio'); showToast('Cargado en Estudio IG', '🎨'); }
+      const sec = it.sec || it._sec || 'lanzamientos';
+      const sl = itemToSlide(sec, it);
+      if (append) {
+        appendOrReplaceBlankSlides(sl);
+        renderSlidesStrip();
+        showToast('Agregado al Carrusel', '➕');
+      } else {
+        studio.slides[studio.idx] = sl;
+        switchMainTab('estudio');
+        showToast('Cargado en Estudio IG (buscando imagen...)', '🎨');
+      }
+      maybeAutoFetchForItemSlide(sl, sec, it);
     };
 
     window.sendRSSToIG = (idx, append) => {
       const it = rssItems[idx]; if (!it) return;
       const sl = makeSlide({ tpl: 'noticia', badge: 'NOTICIA', title: it.title, sub: it.desc, date: `FUENTE: ${it.source}`, tags: it.source, stamp: '' });
-      if (append) { studio.slides.push(sl); studio.idx = studio.slides.length - 1; renderSlidesStrip(); showToast('Noticia agregada al Carrusel', '➕'); }
+      if (append) { appendOrReplaceBlankSlides(sl); renderSlidesStrip(); showToast('Noticia agregada al Carrusel', '➕'); }
       else { studio.slides[studio.idx] = sl; switchMainTab('estudio'); showToast('Noticia cargada en Estudio IG', '🎨'); }
     };
 
     window.generateWeeklyCarousel = () => {
       const items = Object.values(radarMap);
       if (!items.length) { showToast('Guardá al menos 1 ítem en Mi Radar primero', '⚠️'); return; }
+      const itemSlides = items.map(it => itemToSlide(it.sec || 'lanzamientos', it));
+      const cover = makeSlide({ tpl: 'portada', badge: 'RADAR SEMANAL', title: `${items[0].titulo} y más destacados`, sub: 'Deslizá para ver cada lanzamiento y novedad de la semana.', date: datos.actualizado.split(' ')[0], tags: 'Lanzamientos, Indies', stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️' });
       studio.slides = [
-        makeSlide({ tpl: 'portada', badge: 'RADAR SEMANAL', title: `${items[0].titulo} y más destacados`, sub: 'Deslizá para ver cada lanzamiento y novedad de la semana.', date: datos.actualizado.split(' ')[0], tags: 'Lanzamientos, Indies', stamp: 'DESLIZÁ PARA VER EL TRÁILER ➡️' }),
-        ...items.map(it => itemToSlide(it.sec || 'lanzamientos', it)),
+        cover,
+        ...itemSlides,
         makeSlide({ tpl: 'cta', badge: 'COMUNIDAD', title: '¿Cuál vas a jugar?', sub: 'Guardá este carrusel y seguinos en @pixel.vessel para estar al día.', date: '', tags: 'Guardar, Compartir', stamp: '' })
       ];
-      studio.idx = 0; switchMainTab('estudio'); showToast('Carrusel semanal creado', '🎨');
+      studio.idx = 0; switchMainTab('estudio'); showToast('Carrusel semanal creado (buscando imágenes...)', '🎨');
+      autoFetchSlideBg(cover, items[0].titulo, { silent: true });
+      autoFetchBatchSlides(itemSlides.map((sl, i) => ({ slide: sl, query: items[i].titulo })));
     };
 
     // --- CONTROLES MULTI-JUEGOS / EVENTO ---
@@ -3928,30 +4006,178 @@
       drawCanvas();
     };
 
+    const gameImageCache = new Map();
+
+    function normalizeGameSearchQuery(raw) {
+      let s = String(raw || '').trim();
+      if (!s) return '';
+      // Si es una mención de actor tipo "Manni L. Perez (Lucia en GTA VI)", extraer el juego
+      const inMatch = s.match(/\([^)]*\ben\s+([^)]+)\)/i);
+      if (inMatch && inMatch[1]) s = inMatch[1].trim();
+      // Si menciona dos juegos unidos por " y " (ej: "BioShock: Memento Mori y BioShock Remake"), tomar el primero
+      if (/\s+y\s+/i.test(s) && s.length > 26) s = s.split(/\s+y\s+/i)[0].trim();
+      s = cleanRawgQuery(s) || s;
+      // Expansiones útiles de siglas frecuentes
+      if (/^gta\s*vi$/i.test(s) || /^gta\s*6$/i.test(s)) return 'Grand Theft Auto VI';
+      if (/^kotor\b/i.test(s)) return 'Star Wars: Knights of the Old Republic';
+      return s;
+    }
+
+    async function searchGameImagesPool(rawTitle) {
+      const q = normalizeGameSearchQuery(rawTitle);
+      if (!q || q.length < 2) return [];
+      const cacheKey = q.toLowerCase();
+      if (gameImageCache.has(cacheKey)) return gameImageCache.get(cacheKey);
+
+      const pool = [];
+      const seen = new Set();
+      const pushImg = (url, name, source) => {
+        if (!url || seen.has(url) || !/^https?:\/\//i.test(url)) return;
+        seen.add(url);
+        pool.push({ url, name, source });
+      };
+
+      const scoreMatch = (candName, query) => {
+        const a = slugify(candName || '');
+        const b = slugify(query || '');
+        if (!a || !b) return 0;
+        if (a === b) return 100;
+        if (a.startsWith(b) || b.startsWith(a)) return 80;
+        const words = b.split('-').filter(w => w.length > 1);
+        const hits = words.filter(w => a.includes(w)).length;
+        return Math.round((hits / Math.max(1, words.length)) * 60);
+      };
+
+      // 1. Buscar en RAWG (portada + capturas oficiales)
+      try {
+        const res = await fetch(`https://api.rawg.io/api/games?key=${RAWG_KEY}&search=${encodeURIComponent(q)}&page_size=6`);
+        if (res.ok) {
+          const data = await res.json();
+          const limpios = filtrarJuegosInapropiados(data.results)
+            .filter(g => g.background_image)
+            .sort((a, b) => scoreMatch(b.name, q) - scoreMatch(a.name, q));
+          if (limpios.length && scoreMatch(limpios[0].name, q) >= 30) {
+            const top = limpios[0];
+            pushImg(top.background_image, top.name, 'RAWG');
+            if (Array.isArray(top.short_screenshots)) {
+              top.short_screenshots.forEach(sc => pushImg(sc.image, top.name, 'RAWG'));
+            }
+            limpios.slice(1, 3).forEach(g => {
+              if (scoreMatch(g.name, q) >= 45) pushImg(g.background_image, g.name, 'RAWG');
+            });
+          }
+        }
+      } catch (e) {}
+
+      // 2. Respaldo Wikipedia (útil para anuncios nuevos que aún no están en RAWG)
+      if (pool.length === 0) {
+        try {
+          const wUrl = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q + ' video game')}&gsrlimit=3&prop=pageimages&piprop=original|thumbnail&pithumbsize=1280&format=json&origin=*`;
+          const wRes = await fetch(wUrl);
+          if (wRes.ok) {
+            const wData = await wRes.json();
+            const pages = Object.values(wData?.query?.pages || {})
+              .sort((a, b) => (a.index || 99) - (b.index || 99));
+            pages.forEach(p => {
+              const u = p.thumbnail?.source || p.original?.source;
+              if (u && !/\.svg$/i.test(u)) pushImg(u, p.title || q, 'Wikipedia');
+            });
+          }
+        } catch (e) {}
+      }
+
+      gameImageCache.set(cacheKey, pool);
+      return pool;
+    }
+
+    async function autoFetchSlideBg(targetSlide, customTitle = null, { silent = true, nextOption = false } = {}) {
+      if (!targetSlide) return false;
+      const qRaw = (customTitle || targetSlide.title || '').trim();
+      if (!qRaw) {
+        if (!silent) showToast('Escribí primero el título del juego', '⚠️');
+        return false;
+      }
+      if (!silent) showToast(`Buscando imagen para "${normalizeGameSearchQuery(qRaw)}"...`, '🔍');
+      const pool = await searchGameImagesPool(qRaw);
+      if (!pool.length) {
+        if (!silent) showToast(`No se encontró foto automática para "${qRaw}"`, 'ℹ️');
+        return false;
+      }
+      let idx = 0;
+      if (nextOption && targetSlide.bgUrl) {
+        const curIdx = pool.findIndex(p => p.url === targetSlide.bgUrl);
+        idx = curIdx >= 0 ? (curIdx + 1) % pool.length : ((targetSlide.bgPoolIdx || 0) + 1) % pool.length;
+      }
+      targetSlide.bgPoolIdx = idx;
+      const chosen = pool[idx];
+      await loadBgUrlDirect(chosen.url, targetSlide, silent);
+      if (!silent) {
+        showToast(`Foto ${idx + 1}/${pool.length} cargada (${chosen.source}): ${chosen.name}`, '🖼️');
+      }
+      return true;
+    }
+
+    window.autoFetchCurrentSlideBg = (nextOption = false) => {
+      autoFetchSlideBg(cur(), null, { silent: false, nextOption });
+    };
+
+    async function autoFetchBatchSlides(entries) {
+      const list = (entries || []).filter(e => e && e.slide && e.query);
+      for (let i = 0; i < list.length; i += 2) {
+        const chunk = list.slice(i, i + 2);
+        await Promise.all(chunk.map(e => autoFetchSlideBg(e.slide, e.query, { silent: true })));
+      }
+    }
+
+    async function autoFetchSingleVitrinaItem(targetSlide, it, { silent = true, nextOption = false } = {}) {
+      if (!it || !(it.title || '').trim()) {
+        if (!silent) showToast('Escribí primero el título del juego', '⚠️');
+        return false;
+      }
+      if (!silent) showToast(`Buscando portada de "${normalizeGameSearchQuery(it.title)}"...`, '🔍');
+      const pool = await searchGameImagesPool(it.title);
+      if (!pool.length) {
+        if (!silent) showToast(`No se encontró foto automática para "${it.title}"`, 'ℹ️');
+        return false;
+      }
+      let idx = 0;
+      if (nextOption && it.imgUrl) {
+        const curIdx = pool.findIndex(p => p.url === it.imgUrl);
+        idx = curIdx >= 0 ? (curIdx + 1) % pool.length : ((it._imgPoolIdx || 0) + 1) % pool.length;
+      }
+      it._imgPoolIdx = idx;
+      const chosen = pool[idx];
+      it.imgUrl = chosen.url;
+      await loadVitrinaItemImage(targetSlide, it, chosen.url, silent);
+      if (!silent) {
+        showToast(`Foto ${idx + 1}/${pool.length} (${chosen.source}): ${chosen.name}`, '🖼️');
+      }
+      return true;
+    }
+
     window.autoFetchVitrinaPhoto = async (idx) => {
       const targetSlide = cur();
       const it = targetSlide.vitrinaItems[idx];
-      if (!it || !it.title.trim()) {
-        showToast('Escribí primero el título del juego', '⚠️');
+      const nextOption = !!(it && it.imgUrl);
+      await autoFetchSingleVitrinaItem(targetSlide, it, { silent: false, nextOption });
+    };
+
+    window.autoFetchVitrinaAllPhotos = async (targetSlide = cur(), { onlyMissing = true, silent = false } = {}) => {
+      if (!targetSlide || !Array.isArray(targetSlide.vitrinaItems) || !targetSlide.vitrinaItems.length) return;
+      const targets = targetSlide.vitrinaItems.filter(it => (it.title || '').trim() && (!onlyMissing || !it.img));
+      if (!targets.length) {
+        if (!silent) showToast('Todos los juegos ya tienen foto', 'ℹ️');
         return;
       }
-      const q = cleanRawgQuery(it.title) || it.title.trim();
-      showToast(`Buscando portada de "${q}" en RAWG...`, '🔍');
-      try {
-        const res = await fetch(`https://api.rawg.io/api/games?key=${RAWG_KEY}&search=${encodeURIComponent(q)}&page_size=5`);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        const limpios = filtrarJuegosInapropiados(data.results).filter(g => g.background_image);
-        if (!limpios.length) {
-          showToast(`No se encontró foto en RAWG para "${q}"`, 'ℹ️');
-          return;
-        }
-        const imgUrl = limpios[0].background_image;
-        it.imgUrl = imgUrl;
-        loadVitrinaItemImage(targetSlide, it, imgUrl);
-        showToast(`Foto cargada: ${limpios[0].name}`, '🖼️');
-      } catch (e) {
-        showToast('Error consultando RAWG', '⚠️');
+      if (!silent) showToast(`Buscando fotos para ${targets.length} juegos...`, '🔍');
+      let ok = 0;
+      for (let i = 0; i < targets.length; i += 2) {
+        const chunk = targets.slice(i, i + 2);
+        const res = await Promise.all(chunk.map(it => autoFetchSingleVitrinaItem(targetSlide, it, { silent: true })));
+        ok += res.filter(Boolean).length;
+      }
+      if (!silent) {
+        showToast(ok ? `Listo: ${ok} de ${targets.length} fotos cargadas` : 'No se encontraron fotos automáticas para esos títulos', ok ? '🖼️' : 'ℹ️');
       }
     };
 
@@ -3987,7 +4213,8 @@
       renderVitrinaControls();
       drawCanvas();
       if (!s.captionManual) buildCaption(false);
-      showToast(`Sumados ${added} juegos desde Mi Radar (fotos previas conservadas)`, '⚡');
+      autoFetchVitrinaAllPhotos(s, { onlyMissing: true, silent: true });
+      showToast(`Sumados ${added} juegos desde Mi Radar (buscando fotos...)`, '⚡');
     };
 
     function renderVitrinaControls() {
@@ -4148,7 +4375,7 @@
       document.getElementById('slide-counter').textContent = `Placa ${studio.idx + 1} de ${studio.slides.length}`;
       document.getElementById('slides-strip').innerHTML = studio.slides.map((sl, i) => `
         <button onclick="studio.idx=${i}; syncSlideUI();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border max-w-[185px] truncate ${i===studio.idx?'bg-soul/20 border-soul text-white':'bg-abyss border-metal text-slate-400'}">
-          <span class="text-soul mr-1">#${i+1}</span>${sl.tpl==='vitrina' ? '🎮 ' : (sl.tpl==='video' ? '🎬 ' : (sl.tpl==='premio' ? '🏆 ' : (sl.tpl==='redaccion' ? '📝 ' : (sl.tpl==='tarjetas' ? '🗳️ ' : (sl.tpl==='bingo' ? '🎯 ' : '')))))}${escHtml(sl.title || sl.badge)}
+          <span class="text-soul mr-1">#${i+1}</span>${sl.tpl==='vitrina' ? '🎮 ' : (sl.tpl==='video' ? '🎬 ' : (sl.tpl==='premio' ? '🏆 ' : (sl.tpl==='redaccion' ? '📝 ' : (sl.tpl==='tarjetas' ? '🗳️ ' : (sl.tpl==='bingo' ? '🎯 ' : '')))))}${escHtml(sl.title || sl.badge || 'Placa vacía')}
         </button>`).join('');
     }
 
@@ -4167,7 +4394,7 @@
       drawCanvas();
     };
 
-    window.addSlide = () => { studio.slides.push(makeSlide({ title: 'Nueva Placa' })); studio.idx = studio.slides.length - 1; syncSlideUI(); };
+    window.addSlide = () => { studio.slides.push(makeSlide()); studio.idx = studio.slides.length - 1; syncSlideUI(); };
     window.addVitrinaSlide = () => {
       const sl = makeSlide({
         tpl: 'vitrina',
@@ -4356,10 +4583,10 @@
         .catch(() => tryImg(url, false).then(img => ({ img, tainted: true })));
     }
 
-    function loadBgUrlDirect(url) {
-      const targetSlide = cur();
+    function loadBgUrlDirect(url, targetSlide = cur(), silent = false) {
+      if (!targetSlide) return Promise.resolve();
       targetSlide.bgUrl = url;
-      loadExternalImageCorsSafe(url)
+      return loadExternalImageCorsSafe(url)
         .then(({ img, tainted }) => {
           targetSlide.bgImg = img;
           targetSlide.bgTainted = tainted;
@@ -4369,14 +4596,16 @@
             updateTaintedBanner();
             drawCanvas();
           }
-          if (tainted) showToast('Cargada sin CORS: si falla la descarga, subila local', '⚠️');
+          if (tainted && !silent) showToast('Cargada sin CORS: si falla la descarga, subila local', '⚠️');
         })
-        .catch(() => showToast('No se pudo cargar esa URL de imagen', '⚠️'));
+        .catch(() => {
+          if (!silent) showToast('No se pudo cargar esa URL de imagen', '⚠️');
+        });
     }
     window.loadBgFromUrl = () => { const u = document.getElementById('ig-bg-url').value.trim(); if (u) loadBgUrlDirect(u); };
 
-    function loadVitrinaItemImage(targetSlide, targetItem, url) {
-      loadExternalImageCorsSafe(url)
+    function loadVitrinaItemImage(targetSlide, targetItem, url, silent = false) {
+      return loadExternalImageCorsSafe(url)
         .then(({ img, tainted }) => {
           targetItem.img = img;
           targetItem.tainted = tainted;
@@ -4389,9 +4618,11 @@
             updateTaintedBanner();
             drawCanvas();
           }
-          if (tainted) showToast('Miniatura sin CORS: si falla la descarga, subila local', '⚠️');
+          if (tainted && !silent) showToast('Miniatura sin CORS: si falla la descarga, subila local', '⚠️');
         })
-        .catch(() => showToast('No se pudo cargar la imagen de ese juego', '⚠️'));
+        .catch(() => {
+          if (!silent) showToast('No se pudo cargar la imagen de ese juego', '⚠️');
+        });
     }
 
     function roundRect(ctx, x, y, w, h, r) {
@@ -6137,7 +6368,7 @@
         const tx = stPrefs.align === 'center' ? w / 2 : (stPrefs.align === 'right' ? w - mx : contentX);
 
         // Barra editorial vertical para Noticia / Lanzamiento (cuando alinea a la izquierda)
-        if (hasSideBar) {
+        if (hasSideBar && (tLines.length || sLines.length)) {
           ctx.save();
           const barH = Math.max(80, blockH - (tags.length ? 68 : 0));
           const bgBar = ctx.createLinearGradient(mx, blockStartY, mx, blockStartY + barH);
@@ -6937,6 +7168,11 @@
         cur().captionManual = false;
       }
       const s = cur();
+      if (isBlankSlide(s)) {
+        s.postText = '';
+        document.getElementById('ig-caption').value = '';
+        return;
+      }
       const hashtags = buildDynamicHashtags(s);
       let texto = '';
 
