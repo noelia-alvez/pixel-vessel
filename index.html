@@ -1037,6 +1037,14 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL MODO LECTURA (NOTICIAS, RUMORES Y RSS) ==================== -->
+  <div id="reader-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div id="reader-card" class="max-w-3xl mx-auto bg-slatecard border border-metal rounded-2xl overflow-hidden shadow-2xl my-4 relative">
+      <button onclick="closeReaderModal()" aria-label="Cerrar lector" class="absolute right-4 top-4 z-20 w-9 h-9 rounded-full bg-abyss/85 hover:bg-soul hover:text-abyss text-white font-bold border border-metal transition">✕</button>
+      <div id="reader-body" class="p-5 sm:p-6 space-y-4"></div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL AGREGAR MANUAL ==================== -->
   <div id="manual-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
     <div id="manual-card" class="max-w-lg mx-auto bg-slatecard border border-metal rounded-2xl overflow-hidden shadow-2xl my-8 relative p-5 sm:p-6 space-y-4">
@@ -1739,7 +1747,7 @@
                   </div>
                 </div>
                 <div>
-                  <h3 class="font-display text-lg font-bold text-white leading-tight">${escHtml(g.titulo)}</h3>
+                  <h3 onclick="openGameFichaFromRadar('lanzamientos','${g.id}')" class="cursor-pointer font-display text-lg font-bold text-white hover:text-soul leading-tight transition">${escHtml(g.titulo)}</h3>
                   <p class="text-[11px] font-semibold text-soul/80">${escHtml(g.genero)}</p>
                 </div>
                 <p class="text-xs text-slate-300 leading-relaxed">${escHtml(g.resumen)}</p>
@@ -1747,6 +1755,7 @@
               </div>
               <div class="space-y-2 pt-2.5 border-t border-metal/80">
                 <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                  <button onclick="openGameFichaFromRadar('lanzamientos','${g.id}')" class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-400/45 text-emerald-200 hover:bg-emerald-500/25">📖 Ver ficha</button>
                   <a href="${escHtml(lnk.store(g.titulo, g.urlTienda))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-soul">Tienda ↗</a>
                   <a href="${escHtml(lnk.vandal(g.titulo, g.urlVandal))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-slate-300">Vandal ↗</a>
                   <a href="${escHtml(lnk.trailer(g.titulo, g.urlTrailer))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-rose-300">Tráiler ↗</a>
@@ -1795,11 +1804,12 @@
                   ${w._manual ? `<button onclick="deleteManualItem('${w.id}')" class="px-1.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold">✕</button>` : ''}
                 </div>
               </div>
-              <h3 class="font-display text-lg font-bold text-white">${escHtml(w.titulo)}</h3>
+              <h3 onclick="openGameFichaFromRadar('wishlisteados','${w.id}')" class="cursor-pointer font-display text-lg font-bold text-white hover:text-soul transition">${escHtml(w.titulo)}</h3>
               <p class="text-xs text-slate-300 leading-relaxed">${escHtml(w.resumen)}</p>
             </div>
             <div class="space-y-2 pt-2.5 border-t border-metal/80">
               <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                <button onclick="openGameFichaFromRadar('wishlisteados','${w.id}')" class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-400/45 text-emerald-200 hover:bg-emerald-500/25">📖 Ver ficha</button>
                 <a href="${escHtml(lnk.store(w.titulo, w.urlTienda))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-soul">Tienda ↗</a>
                 <a href="${escHtml(lnk.trailer(w.titulo))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-rose-300">Tráiler ↗</a>
                 <a href="${escHtml(lnk.sgdb(w.titulo))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-purple-300">SteamGridDB ↗</a>
@@ -1847,11 +1857,14 @@
                   ${n._manual ? `<button onclick="deleteManualItem('${n.id}')" class="px-1.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold">✕</button>` : ''}
                 </div>
               </div>
-              <h3 class="font-display text-base font-bold text-white leading-snug">${escHtml(n.titulo)}</h3>
+              <h3 onclick="openReaderModal('${sub}','${n.id}')" class="cursor-pointer font-display text-base font-bold text-white hover:text-soul leading-snug transition">${escHtml(n.titulo)}</h3>
               <p class="text-xs text-slate-300 leading-relaxed">${escHtml(n.resumen)}</p>
             </div>
             <div class="space-y-2 pt-2 border-t border-metal">
-              ${n.url && /^https?:\/\//i.test(n.url) ? `<a href="${escHtml(n.url)}" target="_blank" rel="noopener" class="inline-block text-xs font-semibold ${isRumor ? 'text-amber-300' : 'text-soul'} hover:underline">Fuente: ${escHtml(n.fuente || 'Web')} ↗</a>` : `<span class="text-xs text-slate-400">Fuente: ${escHtml(n.fuente || 'Redacción')}</span>`}
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button onclick="openReaderModal('${sub}','${n.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${isRumor ? 'bg-amber-500/20 border-amber-400/50 text-amber-200 hover:bg-amber-500/30' : 'bg-emerald-500/15 border-emerald-400/45 text-emerald-200 hover:bg-emerald-500/25'} border transition">📖 Leer acá</button>
+                ${n.url && /^https?:\/\//i.test(n.url) ? `<a href="${escHtml(n.url)}" target="_blank" rel="noopener" class="text-[11px] font-semibold ${isRumor ? 'text-amber-300' : 'text-soul'} hover:underline truncate max-w-[180px]">${escHtml(n.fuente || 'Fuente')} ↗</a>` : `<span class="text-[11px] text-slate-400">${escHtml(n.fuente || 'Redacción')}</span>`}
+              </div>
               <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
                 <button onclick="toggleRadar('${sub}','${n.id}')" class="py-1.5 rounded-lg border ${radarMap[n.id] ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-abyss border-metal text-slate-300'}">${radarMap[n.id] ? '★ Radar' : '⭐ Radar'}</button>
                 <button onclick="sendRadarToIG('${sub}','${n.id}',false)" class="py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul">🎨 Placa IG</button>
@@ -1891,7 +1904,11 @@
                 </button>` : ''}
             </div>
             <div class="space-y-2 pt-2 border-t border-metal">
-              ${ev.url && /^https?:\/\//i.test(ev.url) ? `<a href="${escHtml(ev.url)}" target="_blank" rel="noopener" class="inline-block text-xs font-semibold text-soul hover:underline">Sitio / Transmisión oficial ↗</a>` : ''}
+              ${ev.url && /^https?:\/\//i.test(ev.url) ? `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <button onclick="openReaderModal('eventos','${ev.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/45 text-emerald-200 transition">📖 Leer nota acá</button>
+                  <a href="${escHtml(ev.url)}" target="_blank" rel="noopener" class="text-[11px] font-semibold text-soul hover:underline">Sitio oficial ↗</a>
+                </div>` : ''}
               <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
                 <button onclick="toggleRadar('eventos','${ev.id}')" class="py-1.5 rounded-lg border ${radarMap[ev.id] ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-abyss border-metal text-slate-300'}">${radarMap[ev.id] ? '★ Radar' : '⭐ Radar'}</button>
                 <button onclick="sendRadarToIG('eventos','${ev.id}',false)" class="py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul">🎨 Placa IG</button>
@@ -1914,11 +1931,12 @@
                   ${a._manual ? `<button onclick="deleteManualItem('${a.id}')" class="px-1.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold">✕</button>` : ''}
                 </div>
               </div>
-              <h3 class="font-display text-base font-bold text-white">${escHtml(a.titulo)}</h3>
+              <h3 onclick="openGameFichaFromRadar('aniversarios','${a.id}')" class="cursor-pointer font-display text-base font-bold text-white hover:text-soul transition">${escHtml(a.titulo)}</h3>
               <p class="text-xs text-slate-300 leading-relaxed">${escHtml(a.resumen)}</p>
             </div>
             <div class="space-y-2 pt-2 border-t border-metal">
               <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                <button onclick="openGameFichaFromRadar('aniversarios','${a.id}')" class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-400/45 text-emerald-200 hover:bg-emerald-500/25">📖 Ver ficha</button>
                 <button onclick="searchInRAWGFromRadar('aniversarios','${a.id}')" class="px-2 py-1 rounded bg-soul/15 border border-soul/40 text-soul hover:bg-soul/25">🔍 Fotos RAWG</button>
                 <a href="${escHtml(lnk.sgdb(a.titulo))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-abyss border border-metal text-purple-300">SteamGridDB ↗</a>
               </div>
@@ -2155,6 +2173,7 @@
                   </div>
                   <div class="space-y-1.5 pt-2 border-t border-metal/80">
                     <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                      <button onclick="openGameFichaFromEvent('${ev.id}', ${origIdx})" class="px-2 py-1 rounded bg-emerald-500/15 border border-emerald-400/45 text-emerald-200 hover:bg-emerald-500/25">📖 Ficha</button>
                       <a href="${escHtml(lnk.trailer(a.titulo, a.urlTrailer))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-slatecard border border-metal text-rose-300 hover:border-rose-400">▶ Tráiler ↗</a>
                       <a href="${escHtml(lnk.store(a.titulo, a.urlTienda))}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-slatecard border border-metal text-soul hover:border-soul">🛒 Tienda ↗</a>
                       <button onclick="searchAnnouncementInRAWG('${ev.id}', ${origIdx})" class="px-2 py-1 rounded bg-soul/15 border border-soul/40 text-soul">🔍 Fotos RAWG</button>
@@ -2882,13 +2901,22 @@
             okFeeds++;
             collected.push(...data.items.slice(0, 8).map((it) => {
               const date = (it.pubDate || '').split(' ')[0];
+              const rawHtml = it.content || it.description || '';
+              const blocks = extractParagraphsFromHtml(rawHtml);
+              const plain = blocks.join(' ').trim() || rawHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+              const imgMatch = rawHtml.match(/<img[^>]+src=["'](https?:\/\/[^"']+)["']/i);
+              const thumb = (it.thumbnail && /^https?:\/\//i.test(it.thumbnail))
+                ? it.thumbnail
+                : ((it.enclosure?.link && /^https?:\/\//i.test(it.enclosure.link)) ? it.enclosure.link : (imgMatch ? imgMatch[1] : ''));
               return {
                 id: `rss-${slugify(src.name)}-${slugify(it.title)}`,
                 title: it.title || 'Sin título',
                 source: src.name,
                 link: it.link || '#',
                 date,
-                desc: (it.description || '').replace(/<[^>]+>/g, '').trim().slice(0, 150) + '...'
+                thumb,
+                fullBlocks: blocks,
+                desc: plain.slice(0, 160) + (plain.length > 160 ? '...' : '')
               };
             }));
           }
@@ -2921,11 +2949,14 @@
                 <span class="text-[10px] font-extrabold uppercase text-soul">${escHtml(it.source)} · <span class="text-slate-400">${escHtml(it.date)}</span></span>
                 ${statusSelectHTML('rss', it.id)}
               </div>
-              <h3 class="font-display text-base font-bold text-white leading-snug">${escHtml(it.title)}</h3>
+              <h3 onclick="openReaderModal('rss', ${idx})" class="cursor-pointer font-display text-base font-bold text-white hover:text-soul leading-snug transition">${escHtml(it.title)}</h3>
               <p class="text-xs text-slate-300 leading-relaxed">${escHtml(it.desc)}</p>
             </div>
             <div class="space-y-2 pt-2.5 border-t border-metal">
-              <a href="${escHtml(it.link)}" target="_blank" rel="noopener" class="inline-block text-xs font-semibold text-soul hover:underline">Leer nota completa ↗</a>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button onclick="openReaderModal('rss', ${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/45 text-emerald-200 transition">📖 Leer acá</button>
+                <a href="${escHtml(it.link)}" target="_blank" rel="noopener" class="text-[11px] font-semibold text-soul hover:underline">Fuente original ↗</a>
+              </div>
               <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
                 <button onclick="toggleRadar('rss','${it.id}')" class="py-1.5 rounded-lg border ${saved ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-abyss border-metal text-slate-300'}">${saved ? '★ Radar' : '⭐ Radar'}</button>
                 <button onclick="sendRSSToIG(${idx}, false)" class="py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul">🎨 Placa IG</button>
@@ -2936,6 +2967,718 @@
       }).join('') || '<p class="text-sm text-slate-400 col-span-full text-center py-8">Sin noticias para ese filtro.</p>';
       document.getElementById('rss-more-wrap').classList.toggle('hidden', visible.length >= filtered.length);
     }
+
+    // =========================================================================
+    // 6B. MODO LECTURA INTEGRADO (NOTICIAS/RUMORES/RSS) Y FICHA DIRECTA (JUEGOS)
+    // =========================================================================
+    const readerCache = new Map();
+    let activeReaderItem = null;
+    let activeReaderTranslated = false;
+    let activeReaderLoading = false;
+    let activeReaderTranslating = false;
+    let activeLocalFicha = null;
+
+    function extractParagraphsFromHtml(htmlStr) {
+      if (!htmlStr) return [];
+      try {
+        const doc = new DOMParser().parseFromString(String(htmlStr), 'text/html');
+        doc.querySelectorAll('script,style,noscript,iframe,svg,nav,footer').forEach(el => el.remove());
+        const out = [];
+        const seen = new Set();
+        const nodes = doc.querySelectorAll('h2,h3,h4,p,li,blockquote');
+        nodes.forEach(node => {
+          const txt = (node.textContent || '').replace(/\s+/g, ' ').trim();
+          if (txt.length < 22 || seen.has(txt)) return;
+          seen.add(txt);
+          const tag = node.tagName.toLowerCase();
+          if (tag === 'h2' || tag === 'h3' || tag === 'h4') out.push({ type: 'h', text: txt });
+          else if (tag === 'li') out.push({ type: 'li', text: txt });
+          else if (tag === 'blockquote') out.push({ type: 'quote', text: txt });
+          else out.push({ type: 'p', text: txt });
+        });
+        if (!out.length) {
+          const fallback = (doc.body?.textContent || '').replace(/\s+/g, ' ').trim();
+          if (fallback) out.push({ type: 'p', text: fallback });
+        }
+        return out;
+      } catch (e) {
+        const plain = String(htmlStr).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        return plain ? [{ type: 'p', text: plain }] : [];
+      }
+    }
+
+    function parseReaderMarkdown(mdText) {
+      let text = String(mdText || '').replace(/\r\n/g, '\n');
+      const mdMarker = text.indexOf('Markdown Content:');
+      if (mdMarker !== -1) text = text.slice(mdMarker + 'Markdown Content:'.length);
+
+      // Extraer primera imagen útil como banner
+      let heroImg = '';
+      const imgRegex = /!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/g;
+      let m;
+      while ((m = imgRegex.exec(text)) !== null) {
+        const u = m[1];
+        if (!/\.(svg|ico|gif)(\?|$)/i.test(u) && !/avatar|logo|icon|badge|emoji|1x1|pixel|gravatar|doubleclick/i.test(u)) {
+          heroImg = u;
+          break;
+        }
+      }
+
+      // Detectar bloqueos comunes de Cloudflare / captcha / acceso denegado
+      const lowerSample = text.slice(0, 1200).toLowerCase();
+      const blocked = (
+        lowerSample.includes('just a moment...') ||
+        lowerSample.includes('checking if the site connection is secure') ||
+        lowerSample.includes('enable javascript and cookies to continue') ||
+        lowerSample.includes('attention required! | cloudflare') ||
+        lowerSample.includes('access denied') ||
+        lowerSample.includes('please verify you are a human')
+      );
+
+      const cleanInline = (s) => String(s || '')
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '$1')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/__([^_]+)__/g, '$1')
+        .replace(/`([^`]+)`/g, '$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const noisePatterns = [
+        /^(home|menu|search|sign in|log in|login|register|subscribe|newsletter|follow us|share|tweet|pin it|comments?|related|read more|next|previous|privacy policy|terms of service|cookie|advertisement|sponsored)$/i,
+        /^(skip to|jump to|back to top|table of contents|accept all|reject all|manage cookies)/i
+      ];
+
+      const lines = text.split('\n');
+      const blocks = [];
+      const seen = new Set();
+      let buf = [];
+
+      const flushBuf = () => {
+        if (!buf.length) return;
+        const joined = cleanInline(buf.join(' '));
+        buf = [];
+        if (joined.length < 28) return;
+        if (noisePatterns.some(rx => rx.test(joined))) return;
+        if (seen.has(joined)) return;
+        seen.add(joined);
+        blocks.push({ type: 'p', text: joined });
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) { flushBuf(); continue; }
+        if (/^(={3,}|-{3,}|\*{3,})$/.test(line)) { flushBuf(); continue; }
+        if (/^!\[/.test(line)) { flushBuf(); continue; }
+        // Saltar líneas que son solo enlaces de menú/navegación
+        const linkCount = (line.match(/\]\(https?:\/\//g) || []).length;
+        const stripped = cleanInline(line);
+        if (linkCount >= 3 && stripped.length < 90) { flushBuf(); continue; }
+        if (noisePatterns.some(rx => rx.test(stripped))) { flushBuf(); continue; }
+
+        if (/^#{1,4}\s+/.test(line)) {
+          flushBuf();
+          const hTxt = cleanInline(line.replace(/^#{1,4}\s+/, ''));
+          if (hTxt.length >= 6 && hTxt.length <= 160 && !seen.has(hTxt) && !noisePatterns.some(rx => rx.test(hTxt))) {
+            seen.add(hTxt);
+            blocks.push({ type: 'h', text: hTxt });
+          }
+        } else if (/^[-*•]\s+/.test(line)) {
+          flushBuf();
+          const liTxt = cleanInline(line.replace(/^[-*•]\s+/, ''));
+          if (liTxt.length >= 20 && !seen.has(liTxt)) {
+            seen.add(liTxt);
+            blocks.push({ type: 'li', text: liTxt });
+          }
+        } else if (/^>\s+/.test(line)) {
+          flushBuf();
+          const qTxt = cleanInline(line.replace(/^>\s+/, ''));
+          if (qTxt.length >= 20 && !seen.has(qTxt)) {
+            seen.add(qTxt);
+            blocks.push({ type: 'quote', text: qTxt });
+          }
+        } else {
+          buf.push(line);
+        }
+        if (blocks.length >= 45) break;
+      }
+      flushBuf();
+
+      const totalChars = blocks.reduce((acc, b) => acc + b.text.length, 0);
+      return { heroImg, blocks, blocked: blocked || totalChars < 160 };
+    }
+
+    async function translateTextToEs(text) {
+      const clean = String(text || '').trim();
+      if (!clean) return '';
+      const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=es&dt=t&q=${encodeURIComponent(clean)}`);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!Array.isArray(data?.[0])) return clean;
+      return data[0].map(x => x[0]).join('');
+    }
+
+    async function fetchArticleViaJina(url) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 11000);
+      try {
+        const res = await fetch(`https://r.jina.ai/${url}`, {
+          headers: { 'Accept': 'text/plain' },
+          signal: ctrl.signal
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const txt = await res.text();
+        return parseReaderMarkdown(txt);
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    window.openReaderModal = async (sec, idOrIdx, forceWebFetch = false) => {
+      let item = null;
+      if (sec === 'rss') {
+        const r = rssItems[idOrIdx];
+        if (!r) return;
+        item = {
+          id: r.id,
+          sec: 'rss',
+          badge: 'RSS EN VIVO',
+          isRumor: false,
+          titulo: r.title,
+          fuente: r.source,
+          fecha: r.date,
+          resumen: r.desc,
+          url: r.link,
+          rssBlocks: Array.isArray(r.fullBlocks) ? r.fullBlocks : [],
+          heroImg: r.thumb || ''
+        };
+      } else {
+        const found = (datos[sec] || []).find(x => x.id === idOrIdx);
+        if (!found) return;
+        item = {
+          id: found.id,
+          sec,
+          badge: sec === 'rumores' ? 'RUMOR (NO CONFIRMADO)' : (sec === 'eventos' ? 'EVENTO' : (found.tipo || 'NOTICIA').toUpperCase()),
+          isRumor: sec === 'rumores',
+          titulo: found.titulo,
+          fuente: found.fuente || (sec === 'eventos' ? 'Sitio oficial' : 'Redacción'),
+          fecha: found.fecha || '',
+          resumen: found.resumen || '',
+          url: found.url || '',
+          rssBlocks: [],
+          heroImg: ''
+        };
+      }
+
+      activeReaderItem = item;
+      activeReaderTranslated = false;
+      activeReaderTranslating = false;
+      const cacheKey = item.url || item.id;
+
+      document.getElementById('reader-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      // Si es RSS con cuerpo completo ya disponible y no pidieron forzar extracción web
+      const rssTotalLen = (item.rssBlocks || []).reduce((acc, b) => acc + b.text.length, 0);
+      if (!forceWebFetch && sec === 'rss' && rssTotalLen >= 340 && !readerCache.has(cacheKey)) {
+        readerCache.set(cacheKey, {
+          heroImg: item.heroImg || '',
+          blocks: item.rssBlocks,
+          fromRss: true,
+          blocked: false,
+          translatedTitle: null,
+          translatedResumen: null,
+          translatedBlocks: null
+        });
+      }
+
+      if (readerCache.has(cacheKey) && !forceWebFetch) {
+        activeReaderLoading = false;
+        renderReaderModal();
+        return;
+      }
+
+      if (!item.url || !/^https?:\/\//i.test(item.url)) {
+        readerCache.set(cacheKey, {
+          heroImg: '',
+          blocks: [],
+          blocked: false,
+          noUrl: true,
+          translatedTitle: null,
+          translatedResumen: null,
+          translatedBlocks: null
+        });
+        activeReaderLoading = false;
+        renderReaderModal();
+        return;
+      }
+
+      activeReaderLoading = true;
+      renderReaderModal();
+
+      try {
+        const parsed = await fetchArticleViaJina(item.url);
+        const fallbackBlocks = (parsed.blocked && item.rssBlocks.length) ? item.rssBlocks : parsed.blocks;
+        readerCache.set(cacheKey, {
+          heroImg: parsed.heroImg || item.heroImg || '',
+          blocks: fallbackBlocks,
+          fromRss: false,
+          blocked: parsed.blocked && !item.rssBlocks.length,
+          translatedTitle: null,
+          translatedResumen: null,
+          translatedBlocks: null
+        });
+      } catch (e) {
+        readerCache.set(cacheKey, {
+          heroImg: item.heroImg || '',
+          blocks: item.rssBlocks || [],
+          fromRss: item.rssBlocks.length > 0,
+          blocked: item.rssBlocks.length === 0,
+          errorMsg: 'El sitio tardó demasiado o bloqueó el modo lectura externo.',
+          translatedTitle: null,
+          translatedResumen: null,
+          translatedBlocks: null
+        });
+      } finally {
+        activeReaderLoading = false;
+        if (activeReaderItem && (activeReaderItem.url || activeReaderItem.id) === cacheKey) {
+          renderReaderModal();
+        }
+      }
+    };
+
+    window.closeReaderModal = () => {
+      document.getElementById('reader-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    window.retryReaderFetch = () => {
+      if (!activeReaderItem) return;
+      const cacheKey = activeReaderItem.url || activeReaderItem.id;
+      readerCache.delete(cacheKey);
+      if (activeReaderItem.sec === 'rss') {
+        const idx = rssItems.findIndex(x => x.id === activeReaderItem.id);
+        if (idx >= 0) openReaderModal('rss', idx, true);
+      } else {
+        openReaderModal(activeReaderItem.sec, activeReaderItem.id, true);
+      }
+    };
+
+    window.toggleReaderTranslation = async () => {
+      if (!activeReaderItem || activeReaderTranslating) return;
+      const cacheKey = activeReaderItem.url || activeReaderItem.id;
+      const cached = readerCache.get(cacheKey);
+      if (!cached) return;
+
+      if (activeReaderTranslated) {
+        activeReaderTranslated = false;
+        renderReaderModal();
+        return;
+      }
+
+      if (cached.translatedBlocks !== null) {
+        activeReaderTranslated = true;
+        renderReaderModal();
+        return;
+      }
+
+      activeReaderTranslating = true;
+      renderReaderModal();
+      try {
+        const sep = '\n\n<<<PV>>>\n\n';
+        const srcBlocks = (cached.blocks || []).slice(0, 28);
+        const translatedBlocks = [];
+
+        // Traducir título y resumen si hace falta
+        const [trTitle, trRes] = await Promise.all([
+          translateTextToEs(activeReaderItem.titulo).catch(() => activeReaderItem.titulo),
+          activeReaderItem.resumen ? translateTextToEs(activeReaderItem.resumen).catch(() => activeReaderItem.resumen) : Promise.resolve('')
+        ]);
+
+        // Agrupar bloques en lotes de ~1200 caracteres para traducir rápido sin cortar frases
+        let batch = [];
+        let batchLen = 0;
+        const flushBatch = async () => {
+          if (!batch.length) return;
+          const joined = batch.map(b => b.text).join(sep);
+          const trJoined = await translateTextToEs(joined);
+          const parts = trJoined.split(/\s*<<<\s*PV\s*>>>\s*/i);
+          batch.forEach((b, i) => {
+            translatedBlocks.push({ type: b.type, text: (parts[i] || b.text).trim() });
+          });
+          batch = [];
+          batchLen = 0;
+        };
+
+        for (const b of srcBlocks) {
+          if (batchLen + b.text.length > 1150 && batch.length) {
+            await flushBatch();
+          }
+          batch.push(b);
+          batchLen += b.text.length + sep.length;
+        }
+        await flushBatch();
+
+        cached.translatedTitle = trTitle;
+        cached.translatedResumen = trRes;
+        cached.translatedBlocks = translatedBlocks;
+        activeReaderTranslated = true;
+        showToast('Nota traducida al español', '🌐');
+      } catch (e) {
+        showToast('No se pudo traducir en este momento', '⚠️');
+      } finally {
+        activeReaderTranslating = false;
+        renderReaderModal();
+      }
+    };
+
+    window.sendReaderToIG = (mode = 'noticia') => {
+      if (!activeReaderItem) return;
+      const cacheKey = activeReaderItem.url || activeReaderItem.id;
+      const cached = readerCache.get(cacheKey);
+      const useTr = activeReaderTranslated && cached;
+      const title = (useTr && cached.translatedTitle) ? cached.translatedTitle : activeReaderItem.titulo;
+      const resumen = (useTr && cached.translatedResumen) ? cached.translatedResumen : activeReaderItem.resumen;
+      const blocks = (useTr && cached.translatedBlocks) ? cached.translatedBlocks : (cached?.blocks || []);
+      const heroImg = cached?.heroImg || '';
+
+      if (mode === 'redaccion') {
+        const bodyLines = blocks
+          .filter(b => b.type === 'p' || b.type === 'li')
+          .slice(0, 6)
+          .map(b => b.text.slice(0, 180));
+        const bodyTxt = bodyLines.length ? bodyLines.join('\n\n') : resumen;
+        const sl = makeSlide({
+          tpl: 'redaccion',
+          redaccionStyle: activeReaderItem.isRumor ? 'bronze' : 'neon',
+          redaccionMode: 'prose',
+          redaccionSize: 22,
+          badge: activeReaderItem.isRumor ? 'RUMOR' : 'RESUMEN',
+          title,
+          sub: `Fuente: ${activeReaderItem.fuente}`,
+          date: activeReaderItem.fecha || '',
+          tags: '',
+          stamp: activeReaderItem.isRumor ? 'RUMOR' : '',
+          redaccionBody: bodyTxt
+        });
+        appendOrReplaceBlankSlides(sl);
+        closeReaderModal();
+        switchMainTab('estudio');
+        if (heroImg) loadBgUrlDirect(heroImg, sl, true);
+        showToast('Texto pasado a Placa de Redacción', '📝');
+        return;
+      }
+
+      const lead = resumen || (blocks.find(b => b.type === 'p')?.text || '').slice(0, 260);
+      const sl = makeSlide({
+        tpl: 'noticia',
+        badge: activeReaderItem.isRumor ? 'RUMOR' : 'NOTICIA',
+        title,
+        sub: lead,
+        date: `FUENTE: ${activeReaderItem.fuente}${activeReaderItem.fecha ? ' · ' + activeReaderItem.fecha : ''}`,
+        tags: activeReaderItem.fuente,
+        stamp: activeReaderItem.isRumor ? 'RUMOR' : ''
+      });
+      studio.slides[studio.idx] = sl;
+      closeReaderModal();
+      switchMainTab('estudio');
+      if (heroImg) loadBgUrlDirect(heroImg, sl, true);
+      showToast('Noticia cargada en Estudio IG', '🎨');
+    };
+
+    function renderReaderModal() {
+      const body = document.getElementById('reader-body');
+      const it = activeReaderItem;
+      if (!it || !body) return;
+      const cacheKey = it.url || it.id;
+      const cached = readerCache.get(cacheKey);
+      const saved = !!radarMap[it.id];
+
+      const useTr = activeReaderTranslated && cached;
+      const displayTitle = (useTr && cached.translatedTitle) ? cached.translatedTitle : it.titulo;
+      const displayResumen = (useTr && cached.translatedResumen) ? cached.translatedResumen : it.resumen;
+      const displayBlocks = (useTr && cached.translatedBlocks) ? cached.translatedBlocks : (cached?.blocks || []);
+      const heroImg = cached?.heroImg || '';
+
+      const blocksHtml = displayBlocks.map(b => {
+        if (b.type === 'h') return `<h3 class="font-display text-lg font-bold text-soul pt-2">${escHtml(b.text)}</h3>`;
+        if (b.type === 'li') return `<li class="ml-4 list-disc text-sm text-slate-200 leading-relaxed">${escHtml(b.text)}</li>`;
+        if (b.type === 'quote') return `<blockquote class="pl-3.5 border-l-2 border-violetpv text-sm italic text-purple-100/90 leading-relaxed">${escHtml(b.text)}</blockquote>`;
+        return `<p class="text-sm text-slate-200 leading-relaxed">${escHtml(b.text)}</p>`;
+      }).join('');
+
+      body.innerHTML = `
+        <div class="pr-10 space-y-2 border-b border-metal pb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded ${it.isRumor ? 'bg-amber-500/20 text-amber-300 border border-amber-400/45' : 'bg-soul/15 text-soul border border-soul/35'}">${escHtml(it.badge)}</span>
+            <span class="text-xs font-semibold text-slate-400">${escHtml(it.fuente)}${it.fecha ? ' · ' + escHtml(it.fecha) : ''}</span>
+            ${activeReaderTranslated ? '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">🌐 Traducido al español</span>' : ''}
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">${escHtml(displayTitle)}</h2>
+          ${displayResumen ? `<p class="text-xs sm:text-sm text-slate-300 leading-relaxed bg-abyss/80 p-3 rounded-xl border-l-4 ${it.isRumor ? 'border-amber-400' : 'border-soul'}">${escHtml(displayResumen)}</p>` : ''}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="toggleReaderTranslation()" ${activeReaderLoading || activeReaderTranslating ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/45 text-emerald-200 transition disabled:opacity-50">
+            ${activeReaderTranslating ? '⏳ Traduciendo...' : (activeReaderTranslated ? '🔄 Ver original' : '🌐 Traducir al español')}
+          </button>
+          <button onclick="sendReaderToIG('noticia')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-soul/15 hover:bg-soul/25 border border-soul/45 text-soul transition">🎨 Placa Noticia IG</button>
+          <button onclick="sendReaderToIG('redaccion')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-400/15 hover:bg-sky-400/25 border border-sky-400/45 text-sky-200 transition">📝 Pasar a Redacción</button>
+          <button onclick="toggleRadar('${it.sec}','${it.id}'); renderReaderModal();" class="px-3 py-1.5 rounded-xl text-xs font-bold border ${saved ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-abyss border-metal text-slate-300'}">${saved ? '★ En Radar' : '⭐ Radar'}</button>
+          ${it.url && /^https?:\/\//i.test(it.url) ? `<a href="${escHtml(it.url)}" target="_blank" rel="noopener" class="ml-auto px-3 py-1.5 rounded-xl text-xs font-bold bg-abyss hover:bg-slatehover border border-metal text-soul">Abrir fuente ↗</a>` : ''}
+        </div>
+
+        ${heroImg ? `<div class="rounded-xl overflow-hidden border border-metal bg-abyss max-h-72 flex items-center justify-center"><img src="${escHtml(heroImg)}" onerror="this.parentElement.remove()" class="w-full h-full object-cover" /></div>` : ''}
+
+        <div class="max-h-[54vh] overflow-y-auto pr-1 space-y-3">
+          ${activeReaderLoading ? `
+            <div class="py-10 text-center space-y-2">
+              <p class="text-sm font-bold text-soul animate-pulse">📖 Cargando artículo completo en Modo Lectura...</p>
+              <p class="text-[11px] text-slate-400">Extrayendo el texto limpio sin publicidad ni pop-ups.</p>
+            </div>
+          ` : (displayBlocks.length ? `
+            <div class="space-y-3">${blocksHtml}</div>
+            ${cached?.fromRss && it.url && /^https?:\/\//i.test(it.url) ? `
+              <div class="pt-3 border-t border-metal/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="text-slate-400">Mostrando el texto incluido en el feed RSS.</span>
+                <button onclick="retryReaderFetch()" class="px-3 py-1.5 rounded-lg bg-soul/15 hover:bg-soul/25 border border-soul/40 text-soul font-bold">⚡ Cargar artículo completo desde la web</button>
+              </div>
+            ` : ''}
+          ` : `
+            <div class="p-4 rounded-xl bg-amber-950/30 border border-amber-500/45 space-y-2.5 text-xs text-amber-100">
+              <p class="font-bold text-amber-300">⚠️ ${cached?.noUrl ? 'Esta entrada no tiene enlace externo.' : 'Este portal bloqueó la lectura directa (Cloudflare o muro de pago).'}</p>
+              <p class="text-slate-300">Podés leer el resumen arriba o abrir el artículo completo en la fuente original.</p>
+              ${it.url && /^https?:\/\//i.test(it.url) ? `
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <a href="${escHtml(it.url)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-soul text-abyss font-extrabold">Abrir artículo original ↗</a>
+                  <button onclick="retryReaderFetch()" class="px-3.5 py-2 rounded-xl bg-abyss border border-metal text-slate-200 font-bold">🔄 Reintentar lectura</button>
+                </div>
+              ` : ''}
+            </div>
+          `)}
+        </div>
+      `;
+    }
+
+    // --- FICHA DIRECTA DE JUEGOS (EN EL LUGAR, SIN SALIR DEL RADAR) ---
+    function scoreGameTitleMatch(candName, query) {
+      const a = slugify(candName || '');
+      const b = slugify(query || '');
+      if (!a || !b) return 0;
+      if (a === b) return 100;
+      if (a.startsWith(b) || b.startsWith(a)) return 82;
+      const words = b.split('-').filter(w => w.length > 1);
+      if (!words.length) return 0;
+      const hits = words.filter(w => a.includes(w)).length;
+      return Math.round((hits / words.length) * 65);
+    }
+
+    window.openGameFichaFromRadar = (sec, id) => {
+      const it = (datos[sec] || []).find(x => x.id === id);
+      if (!it) return;
+      openGameFichaByData({
+        id: it.id,
+        sec,
+        titulo: it.titulo,
+        fecha: it.fecha || String(it.anio || ''),
+        genero: it.genero || '',
+        plataformas: Array.isArray(it.plataformas) ? it.plataformas : (it.plataforma ? [it.plataforma] : []),
+        indie: !!it.indie,
+        resumen: it.resumen || '',
+        urlTienda: it.urlTienda || it.url || '',
+        urlTrailer: it.urlTrailer || '',
+        urlVandal: it.urlVandal || ''
+      });
+    };
+
+    window.openGameFichaFromEvent = (evId, idx) => {
+      const ev = (datos.eventos || []).find(x => x.id === evId);
+      const a = ev?.anuncios?.[idx];
+      if (!a) return;
+      closeEventDetail();
+      openGameFichaByData({
+        id: `evf-${slugify(a.titulo)}`,
+        sec: 'eventos',
+        titulo: a.titulo,
+        fecha: a.fecha ? `${a.fecha} · ${ev.titulo}` : ev.titulo,
+        genero: a.tipo || 'Anuncio',
+        plataformas: Array.isArray(a.plataformas) ? a.plataformas : (a.plataformas ? String(a.plataformas).split(',').map(x => x.trim()).filter(Boolean) : []),
+        indie: /indie/i.test(a.tipo || ''),
+        resumen: a.resumen || '',
+        urlTienda: a.urlTienda || '',
+        urlTrailer: a.urlTrailer || '',
+        urlVandal: ''
+      });
+    };
+
+    async function fetchWikipediaSummaryForGame(query) {
+      const tryLang = async (lang) => {
+        const suffix = lang === 'es' ? ' videojuego' : ' video game';
+        const url = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query + suffix)}&gsrlimit=3&prop=extracts|pageimages&exintro=1&explaintext=1&exchars=900&piprop=thumbnail&pithumbsize=1280&format=json&origin=*`;
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const pages = Object.values(data?.query?.pages || {}).sort((a, b) => (a.index || 99) - (b.index || 99));
+        for (const p of pages) {
+          if (scoreGameTitleMatch(p.title, query) >= 42 && (p.extract || '').length > 60) {
+            return {
+              title: p.title,
+              extract: p.extract,
+              image: (p.thumbnail?.source && !/\.svg$/i.test(p.thumbnail.source)) ? p.thumbnail.source : '',
+              lang
+            };
+          }
+        }
+        return null;
+      };
+      try {
+        const es = await tryLang('es');
+        if (es) return es;
+        const en = await tryLang('en');
+        if (en) {
+          try { en.extract = await translateTextToEs(en.extract); } catch (e) {}
+          return en;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function openGameFichaByData(item) {
+      const modal = document.getElementById('expediente-modal');
+      const body = document.getElementById('expediente-body');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      body.innerHTML = `<div class="py-16 text-center space-y-2"><p class="text-soul font-bold">📖 Buscando ficha completa de "${escHtml(item.titulo)}"...</p><p class="text-xs text-slate-400">Consultando catálogo RAWG y fuentes oficiales sin salir de tu lista.</p></div>`;
+
+      const q = normalizeGameSearchQuery(item.titulo) || item.titulo;
+      try {
+        const res = await fetch(`https://api.rawg.io/api/games?key=${RAWG_KEY}&search=${encodeURIComponent(q)}&page_size=6`);
+        if (res.ok) {
+          const data = await res.json();
+          const candidates = filtrarJuegosInapropiados(data.results || [])
+            .map(g => ({ g, score: scoreGameTitleMatch(g.name, q) }))
+            .sort((a, b) => b.score - a.score);
+          if (candidates.length && candidates[0].score >= 38) {
+            openExpediente(candidates[0].g.id);
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // Respaldo: Ficha Local Ampliada + Wikipedia (ideal para indies muy nuevos o anuncios recién revelados)
+      const wiki = await fetchWikipediaSummaryForGame(q);
+      activeLocalFicha = { ...item, wiki };
+      renderLocalGameFicha(activeLocalFicha);
+    }
+
+    function renderLocalGameFicha(it) {
+      const body = document.getElementById('expediente-body');
+      if (!body || !it) return;
+      const plats = Array.isArray(it.plataformas) ? it.plataformas : [];
+      const hero = it.wiki?.image || '';
+      const saved = !!radarMap[it.id];
+
+      body.innerHTML = `
+        ${hero ? `
+          <div class="relative h-60 sm:h-72 bg-black overflow-hidden border-b border-metal">
+            <img src="${escHtml(hero)}" onerror="this.parentElement.remove()" class="w-full h-full object-cover" />
+          </div>
+        ` : ''}
+        <div class="p-5 sm:p-6 space-y-5 text-left">
+          <div class="pr-8 space-y-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${it.fecha ? `<span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded bg-soul/15 text-soul border border-soul/35">${escHtml(it.fecha)}</span>` : ''}
+              ${it.indie ? `<span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase rounded bg-violetpv/20 text-purple-200 border border-violetpv/40">INDIE</span>` : ''}
+              <span class="px-2.5 py-0.5 text-[10px] font-bold rounded bg-abyss text-slate-400 border border-metal">Ficha Radar${it.wiki ? ' + Wikipedia' : ''}</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">${escHtml(it.titulo)}</h2>
+            ${it.genero ? `<p class="text-xs font-semibold text-soul/90">${escHtml(it.genero)}</p>` : ''}
+          </div>
+
+          ${plats.length ? `<div class="flex flex-wrap gap-1.5">${plats.map(p => `<span class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-abyss border border-metal text-slate-200">${escHtml(p)}</span>`).join('')}</div>` : ''}
+
+          <div class="p-4 rounded-xl bg-abyss border-l-4 border-soul space-y-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            ${it.resumen ? `<p>${escHtml(it.resumen)}</p>` : ''}
+            ${it.wiki?.extract ? `<p class="text-slate-300 pt-2 border-t border-metal/70">${escHtml(it.wiki.extract)}</p>` : ''}
+          </div>
+
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <a href="${escHtml(lnk.store(it.titulo, it.urlTienda))}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-soul/15 border border-soul/40 text-soul">🛒 Tienda / Steam ↗</a>
+            <a href="${escHtml(lnk.trailer(it.titulo, it.urlTrailer))}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-200">▶ Tráiler YouTube ↗</a>
+            <a href="${escHtml(lnk.vandal(it.titulo, it.urlVandal))}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-abyss border border-metal text-slate-200">Vandal ↗</a>
+            <a href="${escHtml(lnk.sgdb(it.titulo))}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-violetpv/20 border border-violetpv/40 text-purple-200">🎨 SteamGridDB ↗</a>
+            <a href="${escHtml(lnk.igdb(it.titulo))}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-200">IGDB ↗</a>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-metal">
+            <button onclick="createPlateFromLocalFicha()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-soul to-violetpv text-abyss shadow">🎨 Crear Placa IG</button>
+            <button onclick="addLocalFichaToVitrina()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-violetpv/25 hover:bg-violetpv/35 border border-violetpv/50 text-purple-100">➕ Sumar a Multi-Juegos</button>
+            ${it.sec && it.sec !== 'eventos' ? `<button onclick="toggleRadar('${it.sec}','${it.id}'); renderLocalGameFicha(activeLocalFicha);" class="px-3.5 py-2 rounded-xl text-xs font-bold border ${saved ? 'bg-amber-400/20 border-amber-400/50 text-amber-300' : 'bg-abyss border-metal text-slate-200'}">${saved ? '★ En Radar' : '⭐ Radar'}</button>` : ''}
+            <button onclick="searchManualRawgFromLocalFicha()" class="ml-auto px-3.5 py-2 rounded-xl text-xs font-bold bg-abyss hover:bg-slatehover border border-metal text-soul">🔍 Buscar en RAWG</button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.createPlateFromLocalFicha = () => {
+      const it = activeLocalFicha;
+      if (!it) return;
+      const sl = makeSlide({
+        tpl: it.sec === 'aniversarios' ? 'aniversario' : (it.indie ? 'indie' : 'lanzamiento'),
+        badge: it.sec === 'aniversarios' ? 'ANIVERSARIO' : (it.indie ? 'INDIE DESTACADO' : 'LANZAMIENTO'),
+        title: it.titulo,
+        sub: it.resumen || it.wiki?.extract?.slice(0, 260) || '',
+        date: it.fecha || '',
+        tags: (it.plataformas || []).join(', '),
+        stamp: it.indie ? 'INDIE DESTACADO' : 'DESLIZÁ PARA VER EL TRÁILER ➡️'
+      });
+      studio.slides[studio.idx] = sl;
+      closeExpediente();
+      switchMainTab('estudio');
+      if (it.wiki?.image) loadBgUrlDirect(it.wiki.image, sl, true);
+      else autoFetchSlideBg(sl, it.titulo, { silent: true });
+      showToast(`Placa creada para "${it.titulo}"`, '🎨');
+    };
+
+    window.addLocalFichaToVitrina = () => {
+      const it = activeLocalFicha;
+      if (!it) return;
+      let target = cur();
+      if (!isMultiCardSlide(target)) {
+        target.tpl = 'vitrina';
+        target.badge = 'DESTACADOS';
+        if (!target.title) {
+          target.title = 'Juegos Destacados';
+          target.sub = 'Selección curada del radar.';
+        }
+        target.vitrinaItems = [];
+      }
+      const vi = makeVitrinaItem({
+        title: it.titulo,
+        desc: (it.resumen || '').slice(0, 95),
+        date: it.fecha || 'TBA',
+        plats: (it.plataformas || []).join(', ') || 'Multiplataforma',
+        imgUrl: it.wiki?.image || ''
+      });
+      target.vitrinaItems.push(vi);
+      if (target.vitrinaItems.length > 4) target.vitrinaLayout = 'grid';
+      closeExpediente();
+      switchMainTab('estudio');
+      if (vi.imgUrl) loadVitrinaItemImage(target, vi, vi.imgUrl, true);
+      else autoFetchSingleVitrinaItem(target, vi, { silent: true });
+      showToast(`"${it.titulo}" sumado a Multi-Juegos`, '🎮');
+    };
+
+    window.searchManualRawgFromLocalFicha = () => {
+      const it = activeLocalFicha;
+      if (!it) return;
+      closeExpediente();
+      rawgLoadedOnce = true;
+      switchMainTab('explorador');
+      const cleaned = cleanRawgQuery(it.titulo) || it.titulo;
+      document.getElementById('rawg-search').value = cleaned;
+      searchRAWG();
+    };
 
     // =========================================================================
     // 7. MI RADAR, PLANIFICADOR PERSISTENTE, PERFIL Y BACKUP JSON
@@ -7681,12 +8424,16 @@
       document.getElementById('event-detail-modal').addEventListener('click', (e) => {
         if (e.target.id === 'event-detail-modal') closeEventDetail();
       });
+      document.getElementById('reader-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'reader-modal') closeReaderModal();
+      });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (!document.getElementById('expediente-modal').classList.contains('hidden')) closeExpediente();
           if (!document.getElementById('manual-modal').classList.contains('hidden')) closeManualModal();
           if (!document.getElementById('cloud-modal').classList.contains('hidden')) closeCloudModal();
           if (!document.getElementById('event-detail-modal').classList.contains('hidden')) closeEventDetail();
+          if (!document.getElementById('reader-modal').classList.contains('hidden')) closeReaderModal();
         }
       });
 
