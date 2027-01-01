@@ -1,13 +1,496 @@
 {
-  "actualizado": "31/12/2026 22:56 (UY)",
-  "modelo": "RAWG + Steam + RSS + RSS(gemini-3.6-flash)",
+  "actualizado": "01/01/2027 14:23 (UY)",
+  "modelo": "RAWG + Steam + RSS + RSS(gemini-3.8-flash)",
   "lanzamientos": [
+    {
+      "id": "rss-semana-1",
+      "titulo": "Hollow Knight: Silksong - Steelslayer",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC",
+        "Switch",
+        "PS5",
+        "Xbox"
+      ],
+      "genero": "Metroidvania / Expansión",
+      "indie": true,
+      "resumen": "Segunda expansión gratuita que incluye nuevos jefes letales y herramientas para Hornet.",
+      "urlTienda": "https://store.steampowered.com/search/?term=Hollow+Knight%3A+Silksong+-+Steelslayer",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Hollow+Knight%3A+Silksong+-+Steelslayer",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Hollow+Knight%3A+Silksong+-+Steelslayer+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5715370",
+      "titulo": "DEATH ROVER",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción",
+      "indie": false,
+      "resumen": "Estreno destacado en Steam (Acción).",
+      "urlTienda": "https://store.steampowered.com/app/5715370/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=DEATH+ROVER",
+      "urlTrailer": "https://www.youtube.com/results?search_query=DEATH+ROVER+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5818110",
+      "titulo": "Dundustry",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Simulación",
+      "indie": false,
+      "resumen": "Estreno destacado en Steam (Casual / Simulación).",
+      "urlTienda": "https://store.steampowered.com/app/5818110/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Dundustry",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Dundustry+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5305850",
+      "titulo": "ArcMages",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Estrategia",
+      "indie": false,
+      "resumen": "Estreno destacado en Steam (Casual / Estrategia).",
+      "urlTienda": "https://store.steampowered.com/app/5305850/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=ArcMages",
+      "urlTrailer": "https://www.youtube.com/results?search_query=ArcMages+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4440440",
+      "titulo": "FLEETING ESCAPE",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Acción / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/4440440/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=FLEETING+ESCAPE",
+      "urlTrailer": "https://www.youtube.com/results?search_query=FLEETING+ESCAPE+official+trailer"
+    },
+    {
+      "id": "steam-hoy-1656740",
+      "titulo": "Mercenary Operator: Wolves",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Acción / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/1656740/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Mercenary+Operator%3A+Wolves",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Mercenary+Operator%3A+Wolves+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4860520",
+      "titulo": "Night Noodles",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Casual",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Acción / Casual).",
+      "urlTienda": "https://store.steampowered.com/app/4860520/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Night+Noodles",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Night+Noodles+official+trailer"
+    },
+    {
+      "id": "steam-hoy-3089760",
+      "titulo": "Fable Grove",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/3089760/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Fable+Grove",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Fable+Grove+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5733960",
+      "titulo": "Pair Power Party Plot",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/5733960/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Pair+Power+Party+Plot",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Pair+Power+Party+Plot+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5827780",
+      "titulo": "Egguevo Over The Breakfast Tower",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Aventura",
+      "indie": false,
+      "resumen": "Estreno destacado en Steam (Acción / Aventura).",
+      "urlTienda": "https://store.steampowered.com/app/5827780/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Egguevo+Over+The+Breakfast+Tower",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Egguevo+Over+The+Breakfast+Tower+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5040960",
+      "titulo": "Hush Darling",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/5040960/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Hush+Darling",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Hush+Darling+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5268510",
+      "titulo": "Eureka's Puff Kitty",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Indie).",
+      "urlTienda": "https://store.steampowered.com/app/5268510/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Eureka%27s+Puff+Kitty",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Eureka%27s+Puff+Kitty+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5212930",
+      "titulo": "Task Bar Farm",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/5212930/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Task+Bar+Farm",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Task+Bar+Farm+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4713090",
+      "titulo": "ai.ai",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Aventura",
+      "indie": false,
+      "resumen": "Estreno destacado en Steam (Aventura).",
+      "urlTienda": "https://store.steampowered.com/app/4713090/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=ai.ai",
+      "urlTrailer": "https://www.youtube.com/results?search_query=ai.ai+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4845440",
+      "titulo": "Upscale Video Photo Image - Huiyu AI",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Photo Editing / Utilities",
+      "indie": false,
+      "resumen": "Estreno destacado en Steam (Photo Editing / Utilities).",
+      "urlTienda": "https://store.steampowered.com/app/4845440/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Upscale+Video+Photo+Image+-+Huiyu+AI",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Upscale+Video+Photo+Image+-+Huiyu+AI+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5267020",
+      "titulo": "A Moment of Your Time",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Aventura / Casual",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Aventura / Casual).",
+      "urlTienda": "https://store.steampowered.com/app/5267020/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=A+Moment+of+Your+Time",
+      "urlTrailer": "https://www.youtube.com/results?search_query=A+Moment+of+Your+Time+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5705110",
+      "titulo": "Akviyo",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/5705110/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Akviyo",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Akviyo+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5384870",
+      "titulo": "Gods Formation",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Indie / Estrategia",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Indie / Estrategia).",
+      "urlTienda": "https://store.steampowered.com/app/5384870/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Gods+Formation",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Gods+Formation+official+trailer"
+    },
+    {
+      "id": "steam-hoy-2225730",
+      "titulo": "MannyTD",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Estrategia",
+      "indie": false,
+      "resumen": "Estreno destacado en Steam (Acción / Estrategia).",
+      "urlTienda": "https://store.steampowered.com/app/2225730/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=MannyTD",
+      "urlTrailer": "https://www.youtube.com/results?search_query=MannyTD+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4572930",
+      "titulo": "Just More Doors : REFRAMED & REDACTED",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Aventura / Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Aventura / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/4572930/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Just+More+Doors+%3A+REFRAMED+%26+REDACTED",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Just+More+Doors+%3A+REFRAMED+%26+REDACTED+official+trailer"
+    },
+    {
+      "id": "steam-hoy-4298810",
+      "titulo": "Moosio",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Casual",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Acción / Casual).",
+      "urlTienda": "https://store.steampowered.com/app/4298810/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Moosio",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Moosio+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5407450",
+      "titulo": "Serious Losers Arena Paradis",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Aventura",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Acción / Aventura).",
+      "urlTienda": "https://store.steampowered.com/app/5407450/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Serious+Losers+Arena+Paradis",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Serious+Losers+Arena+Paradis+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5820710",
+      "titulo": "Pixel Mania: Jump Rush Demo",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Aventura",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Acción / Aventura).",
+      "urlTienda": "https://store.steampowered.com/app/5820710/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Pixel+Mania%3A+Jump+Rush+Demo",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Pixel+Mania%3A+Jump+Rush+Demo+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5955170",
+      "titulo": "Pair Power Party Plot Demo",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/5955170/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Pair+Power+Party+Plot+Demo",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Pair+Power+Party+Plot+Demo+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5597660",
+      "titulo": "Me is What?",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/5597660/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Me+is+What%3F",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Me+is+What%3F+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5591300",
+      "titulo": "Get Lost",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Casual",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Acción / Casual).",
+      "urlTienda": "https://store.steampowered.com/app/5591300/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Get+Lost",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Get+Lost+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5576280",
+      "titulo": "Blobbardment",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Casual",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Acción / Casual).",
+      "urlTienda": "https://store.steampowered.com/app/5576280/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Blobbardment",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Blobbardment+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5577580",
+      "titulo": "Ghost Trap: Underworld Demo",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Acción / Aventura",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Acción / Aventura).",
+      "urlTienda": "https://store.steampowered.com/app/5577580/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Ghost+Trap%3A+Underworld+Demo",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Ghost+Trap%3A+Underworld+Demo+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5619180",
+      "titulo": "Pixel Sweep",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/5619180/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Pixel+Sweep",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Pixel+Sweep+official+trailer"
+    },
+    {
+      "id": "steam-hoy-5627230",
+      "titulo": "Animunch",
+      "fecha": "1 ene",
+      "fecha_iso": "2027-01-01",
+      "categoria": "hoy",
+      "plataformas": [
+        "PC"
+      ],
+      "genero": "Casual / Indie",
+      "indie": true,
+      "resumen": "Estreno destacado en Steam (Casual / Indie).",
+      "urlTienda": "https://store.steampowered.com/app/5627230/",
+      "urlVandal": "https://vandal.elespanol.com/buscar?q=Animunch",
+      "urlTrailer": "https://www.youtube.com/results?search_query=Animunch+official+trailer"
+    },
     {
       "id": "rss-semana-1",
       "titulo": "Arcade Archives 2 Kung-Fu Taikun",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PS5",
         "Xbox",
@@ -25,7 +508,7 @@
       "titulo": "NetHack (v5.0.1)",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -41,7 +524,7 @@
       "titulo": "Big Hops Together!",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "Switch"
       ],
@@ -57,7 +540,7 @@
       "titulo": "Kittysaurus",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -73,7 +556,7 @@
       "titulo": "Spellbuddies",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -89,7 +572,7 @@
       "titulo": "Nostaltica",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -105,7 +588,7 @@
       "titulo": "Mixo PIX: Wonderful World",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -121,7 +604,7 @@
       "titulo": "Dark Bros",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -137,7 +620,7 @@
       "titulo": "Eternal Versus",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -153,7 +636,7 @@
       "titulo": "Ashenreign",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -169,7 +652,7 @@
       "titulo": "Debbie Debbson - Purrrfect Lies",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -185,7 +668,7 @@
       "titulo": "Breaker Box: Electrician",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -201,7 +684,7 @@
       "titulo": "Rise to Aim",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -217,7 +700,7 @@
       "titulo": "Nimbora Desktop Companions",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -233,7 +716,7 @@
       "titulo": "Desktop Xianxia",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -249,7 +732,7 @@
       "titulo": "Palet",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -265,7 +748,7 @@
       "titulo": "Killing Free",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -281,7 +764,7 @@
       "titulo": "Meka Gakuen",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -297,7 +780,7 @@
       "titulo": "Unburied",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -313,7 +796,7 @@
       "titulo": "Kraken Deck",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -329,7 +812,7 @@
       "titulo": "Stone Gambling Simulator",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -345,7 +828,7 @@
       "titulo": "Movavi Video Editor 2027",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -361,7 +844,7 @@
       "titulo": "Digital Hunger",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -377,7 +860,7 @@
       "titulo": "Execution List Demo",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -393,7 +876,7 @@
       "titulo": "Eat First",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -409,7 +892,7 @@
       "titulo": "Arena 2006",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -425,7 +908,7 @@
       "titulo": "Ragnarök Survivor",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -441,7 +924,7 @@
       "titulo": "Fallow Age: Medieval Survival",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -457,7 +940,7 @@
       "titulo": "Moto City Life",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -473,7 +956,7 @@
       "titulo": "Cozy Cat Gomoku",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -489,7 +972,7 @@
       "titulo": "Desktop Anthill",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -505,7 +988,7 @@
       "titulo": "DeadLoot",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -521,7 +1004,7 @@
       "titulo": "TideBox",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -537,7 +1020,7 @@
       "titulo": "Robot Vacuum Simulator",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -553,7 +1036,7 @@
       "titulo": "Rocket",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -569,7 +1052,7 @@
       "titulo": "Caravans of the Cutting Sands",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -585,7 +1068,7 @@
       "titulo": "The Tower to God",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -601,7 +1084,7 @@
       "titulo": "QUADRATO",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -617,7 +1100,7 @@
       "titulo": "Glaring Flaw",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -633,7 +1116,7 @@
       "titulo": "Lootwake",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -649,7 +1132,7 @@
       "titulo": "TerryRun",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -665,7 +1148,7 @@
       "titulo": "Spear, Sword & Bow",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -681,7 +1164,7 @@
       "titulo": "Frod",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -697,7 +1180,7 @@
       "titulo": "INCORP: GIANT + GNOME DLC",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -713,7 +1196,7 @@
       "titulo": "Kinblade",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -729,7 +1212,7 @@
       "titulo": "Beer Baron: The Brewery Tycoon",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -745,7 +1228,7 @@
       "titulo": "Void Frontier",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -761,7 +1244,7 @@
       "titulo": "Forge Flow",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -777,7 +1260,7 @@
       "titulo": "Bug City: Antlantis",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -793,7 +1276,7 @@
       "titulo": "EVERYONE CHEATS",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -809,7 +1292,7 @@
       "titulo": "Steel Syndicate",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -825,7 +1308,7 @@
       "titulo": "IN",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -841,7 +1324,7 @@
       "titulo": "UNFIT",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -857,7 +1340,7 @@
       "titulo": "LifeNook - Moments in Bloom",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -873,7 +1356,7 @@
       "titulo": "LifeNook",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -889,7 +1372,7 @@
       "titulo": "Soldier 44 Soundtrack",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -905,7 +1388,7 @@
       "titulo": "Suburbia Demo",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -921,7 +1404,7 @@
       "titulo": "The Psyki Files Demo",
       "fecha": "31 dic",
       "fecha_iso": "2026-12-31",
-      "categoria": "hoy",
+      "categoria": "reciente",
       "plataformas": [
         "PC"
       ],
@@ -931,25 +1414,6 @@
       "urlTienda": "https://store.steampowered.com/app/5432010/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=The+Psyki+Files+Demo",
       "urlTrailer": "https://www.youtube.com/results?search_query=The+Psyki+Files+Demo+official+trailer"
-    },
-    {
-      "id": "rss-semana-1",
-      "titulo": "Hollow Knight: Silksong - Steelslayer",
-      "fecha": "1 ene",
-      "fecha_iso": "2027-01-01",
-      "categoria": "semana",
-      "plataformas": [
-        "PC",
-        "Switch",
-        "PS5",
-        "Xbox"
-      ],
-      "genero": "Metroidvania / Expansión",
-      "indie": true,
-      "resumen": "Segunda expansión gratuita que incluye nuevos jefes letales y herramientas para Hornet.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Hollow+Knight%3A+Silksong+-+Steelslayer",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Hollow+Knight%3A+Silksong+-+Steelslayer",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Hollow+Knight%3A+Silksong+-+Steelslayer+official+trailer"
     },
     {
       "id": "steam-semana-5822630",
@@ -4712,904 +5176,6 @@
       "urlTrailer": "https://www.youtube.com/results?search_query=Murmurs+of+Fear+-+A+whisper+of+loneliness+official+trailer"
     },
     {
-      "id": "prev-semana-13",
-      "titulo": "Die in the Dungeon",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "Xbox",
-        "PC"
-      ],
-      "genero": "Roguelite por turnos con dados",
-      "indie": true,
-      "resumen": "Aclamado roguelite indie de construcción de mazos con dados que llega a Xbox Series X/S.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Die+in+the+Dungeon",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Die+in+the+Dungeon",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Die+in+the+Dungeon+official+trailer"
-    },
-    {
-      "id": "prev-semana-14",
-      "titulo": "Just a Stupid Room",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "Xbox"
-      ],
-      "genero": "Puzles / Escape-room",
-      "indie": true,
-      "resumen": "Desafío indie de 30 habitaciones de escape en Xbox Series X/S.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Just+a+Stupid+Room",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Just+a+Stupid+Room",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Just+a+Stupid+Room+official+trailer"
-    },
-    {
-      "id": "rss-semana-1",
-      "titulo": "Console Archives Raiden DX",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PS5",
-        "Switch"
-      ],
-      "genero": "Acción / Arcade",
-      "indie": false,
-      "resumen": "Lanzamiento del clásico matamarcianos arcade adaptado para consolas modernas.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Console+Archives+Raiden+DX",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Console+Archives+Raiden+DX",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Console+Archives+Raiden+DX+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5714680",
-      "titulo": "Autumn in Solmere: A Furry Saga",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Aventura casual e indie centrada en una narrativa antropomórfica y relajante.",
-      "urlTienda": "https://store.steampowered.com/app/5714680/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Autumn+in+Solmere%3A+A+Furry+Saga",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Autumn+in+Solmere%3A+A+Furry+Saga+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5797700",
-      "titulo": "Sigil Wright",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Indie / Simulación",
-      "indie": true,
-      "resumen": "Simulador indie de creación de sellos y forja de artefactos místicos.",
-      "urlTienda": "https://store.steampowered.com/app/5797700/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Sigil+Wright",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Sigil+Wright+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5064830",
-      "titulo": "One More Volley",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Indie",
-      "indie": true,
-      "resumen": "Juego indie de acción deportiva con dinámicas ágiles de voleibol.",
-      "urlTienda": "https://store.steampowered.com/app/5064830/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=One+More+Volley",
-      "urlTrailer": "https://www.youtube.com/results?search_query=One+More+Volley+official+trailer"
-    },
-    {
-      "id": "steam-hoy-3171930",
-      "titulo": "SHOJING",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Casual",
-      "indie": true,
-      "resumen": "Título de acción casual con ritmo frenético y desafíos arcade retro.",
-      "urlTienda": "https://store.steampowered.com/app/3171930/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=SHOJING",
-      "urlTrailer": "https://www.youtube.com/results?search_query=SHOJING+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5672650",
-      "titulo": "Summit's Wrong",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Aventura",
-      "indie": true,
-      "resumen": "Aventura de acción en la montaña repleta de plataformas y peligros.",
-      "urlTienda": "https://store.steampowered.com/app/5672650/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Summit%27s+Wrong",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Summit%27s+Wrong+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5681530",
-      "titulo": "Title 18",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Aventura",
-      "indie": false,
-      "resumen": "Juego de acción y aventura con combate dinámico y exploración profunda.",
-      "urlTienda": "https://store.steampowered.com/app/5681530/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Title+18",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Title+18+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5618090",
-      "titulo": "Barely Roadworthy",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Simulador casual indie sobre conducción de vehículos antiguos poco fiables.",
-      "urlTienda": "https://store.steampowered.com/app/5618090/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Barely+Roadworthy",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Barely+Roadworthy+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5717110",
-      "titulo": "DELO №17",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Misterio detectivesco casual e indie centrado en resolver el expediente número 17.",
-      "urlTienda": "https://store.steampowered.com/app/5717110/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=DELO+%E2%84%9617",
-      "urlTrailer": "https://www.youtube.com/results?search_query=DELO+%E2%84%9617+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5675690",
-      "titulo": "Solarflare - Decks of Destiny",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Indie / Estrategia",
-      "indie": true,
-      "resumen": "Juego indie de estrategia y construcción de barajas con temática espacial.",
-      "urlTienda": "https://store.steampowered.com/app/5675690/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Solarflare+-+Decks+of+Destiny",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Solarflare+-+Decks+of+Destiny+official+trailer"
-    },
-    {
-      "id": "steam-hoy-4942400",
-      "titulo": "RAIDEN FIGHTERS REMIX COLLECTION",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción",
-      "indie": false,
-      "resumen": "Colección remasterizada de clásicos shoot 'em up arcade llenos de acción.",
-      "urlTienda": "https://store.steampowered.com/app/4942400/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=RAIDEN+FIGHTERS+REMIX+COLLECTION",
-      "urlTrailer": "https://www.youtube.com/results?search_query=RAIDEN+FIGHTERS+REMIX+COLLECTION+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5621850",
-      "titulo": "Bubble Boom 2000",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Indie",
-      "indie": true,
-      "resumen": "Juego de acción arcade casual inspirada en los rompecabezas retro del 2000.",
-      "urlTienda": "https://store.steampowered.com/app/5621850/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Bubble+Boom+2000",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Bubble+Boom+2000+official+trailer"
-    },
-    {
-      "id": "steam-hoy-3987140",
-      "titulo": "LOOPR",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Casual",
-      "indie": true,
-      "resumen": "Título casual de acción rápida basado en bucles temporales y habilidad.",
-      "urlTienda": "https://store.steampowered.com/app/3987140/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=LOOPR",
-      "urlTrailer": "https://www.youtube.com/results?search_query=LOOPR+official+trailer"
-    },
-    {
-      "id": "steam-hoy-2607340",
-      "titulo": "VPet - Travel Pet",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Mascota virtual casual para escritorio que te acompaña en tus viajes.",
-      "urlTienda": "https://store.steampowered.com/app/2607340/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=VPet+-+Travel+Pet",
-      "urlTrailer": "https://www.youtube.com/results?search_query=VPet+-+Travel+Pet+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5733720",
-      "titulo": "Mountain Mover",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Rompecabezas casual e indie enfocado en mover montañas y alterar terrenos.",
-      "urlTienda": "https://store.steampowered.com/app/5733720/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Mountain+Mover",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Mountain+Mover+official+trailer"
-    },
-    {
-      "id": "steam-hoy-3382070",
-      "titulo": "Queen of treasure isle",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Indie",
-      "indie": true,
-      "resumen": "Aventura de acción indie sobre exploración de islas tropicales y tesoros.",
-      "urlTienda": "https://store.steampowered.com/app/3382070/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Queen+of+treasure+isle",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Queen+of+treasure+isle+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5736650",
-      "titulo": "Burning Boat",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Aventura / Indie",
-      "indie": true,
-      "resumen": "Aventura narrativa indie a bordo de un barco envuelto en llamas.",
-      "urlTienda": "https://store.steampowered.com/app/5736650/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Burning+Boat",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Burning+Boat+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5770790",
-      "titulo": "Drain The Pool!",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Juego casual indie sobre vaciar una piscina llena de sorpresas.",
-      "urlTienda": "https://store.steampowered.com/app/5770790/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Drain+The+Pool%21",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Drain+The+Pool%21+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5521270",
-      "titulo": "LingoCrew",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Utilities",
-      "indie": false,
-      "resumen": "Herramienta de utilidad interactiva diseñada para el aprendizaje de idiomas.",
-      "urlTienda": "https://store.steampowered.com/app/5521270/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=LingoCrew",
-      "urlTrailer": "https://www.youtube.com/results?search_query=LingoCrew+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5503170",
-      "titulo": "Dungeons by the Book",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Juego casual de mazmorras y estrategia ambientado dentro de libros.",
-      "urlTienda": "https://store.steampowered.com/app/5503170/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Dungeons+by+the+Book",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Dungeons+by+the+Book+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5684430",
-      "titulo": "DeskBud",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Compañero interactivo de escritorio para hacerte compañía mientras trabajas.",
-      "urlTienda": "https://store.steampowered.com/app/5684430/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=DeskBud",
-      "urlTrailer": "https://www.youtube.com/results?search_query=DeskBud+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5148590",
-      "titulo": "PHILSEQUE DIVISION",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Casual",
-      "indie": true,
-      "resumen": "Juego de acción casual enfocado en combate táctico y misiones rápidas.",
-      "urlTienda": "https://store.steampowered.com/app/5148590/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=PHILSEQUE+DIVISION",
-      "urlTrailer": "https://www.youtube.com/results?search_query=PHILSEQUE+DIVISION+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5818610",
-      "titulo": "Piece and Quiet: A New Year's Tale",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Simulación",
-      "indie": false,
-      "resumen": "Simulador casual de rompecabezas ambientado en las celebraciones de Año Nuevo.",
-      "urlTienda": "https://store.steampowered.com/app/5818610/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Piece+and+Quiet%3A+A+New+Year%27s+Tale",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Piece+and+Quiet%3A+A+New+Year%27s+Tale+official+trailer"
-    },
-    {
-      "id": "steam-hoy-3868160",
-      "titulo": "The Mortal",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Experiencia narrativa indie casual que explora la mortalidad humana.",
-      "urlTienda": "https://store.steampowered.com/app/3868160/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=The+Mortal",
-      "urlTrailer": "https://www.youtube.com/results?search_query=The+Mortal+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5790320",
-      "titulo": "Crytter Crawlers Demo",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Casual",
-      "indie": false,
-      "resumen": "Demostración jugable de un título de acción casual con criaturas insectoides.",
-      "urlTienda": "https://store.steampowered.com/app/5790320/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Crytter+Crawlers+Demo",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Crytter+Crawlers+Demo+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5033500",
-      "titulo": "SPINDRIVE",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Indie",
-      "indie": true,
-      "resumen": "Juego de carreras y acción indie con mecánicas de giro extremo.",
-      "urlTienda": "https://store.steampowered.com/app/5033500/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=SPINDRIVE",
-      "urlTrailer": "https://www.youtube.com/results?search_query=SPINDRIVE+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5194380",
-      "titulo": "FLATBED",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Indie / Massively Multiplayer",
-      "indie": true,
-      "resumen": "Juego multijugador masivo indie sobre transporte logístico y camiones.",
-      "urlTienda": "https://store.steampowered.com/app/5194380/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=FLATBED",
-      "urlTrailer": "https://www.youtube.com/results?search_query=FLATBED+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5685340",
-      "titulo": "CVLS: Cosmic Vessel Launch Simulator",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Indie / Simulación",
-      "indie": true,
-      "resumen": "Simulador indie de física y lanzamiento de naves espaciales cósmicas.",
-      "urlTienda": "https://store.steampowered.com/app/5685340/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=CVLS%3A+Cosmic+Vessel+Launch+Simulator",
-      "urlTrailer": "https://www.youtube.com/results?search_query=CVLS%3A+Cosmic+Vessel+Launch+Simulator+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5664190",
-      "titulo": "Garden Toy Guard",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Indie / Estrategia",
-      "indie": true,
-      "resumen": "Juego indie de estrategia defensiva en el que proteges tu jardín de invasores.",
-      "urlTienda": "https://store.steampowered.com/app/5664190/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Garden+Toy+Guard",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Garden+Toy+Guard+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5407410",
-      "titulo": "The Third Day: Resurrected",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Aventura / Indie",
-      "indie": true,
-      "resumen": "Aventura indie remasterizada repleta de acertijos y narrativa mística.",
-      "urlTienda": "https://store.steampowered.com/app/5407410/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=The+Third+Day%3A+Resurrected",
-      "urlTrailer": "https://www.youtube.com/results?search_query=The+Third+Day%3A+Resurrected+official+trailer"
-    },
-    {
-      "id": "steam-hoy-3564380",
-      "titulo": "The Echo of MeMe-For You Adrift in the Sea of Reveries",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Aventura / Indie",
-      "indie": true,
-      "resumen": "Experiencia narrativa indie en un océano surrealista lleno de recuerdos y misterios.",
-      "urlTienda": "https://store.steampowered.com/app/3564380/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=The+Echo+of+MeMe-For+You+Adrift+in+the+Sea+of+Reveries",
-      "urlTrailer": "https://www.youtube.com/results?search_query=The+Echo+of+MeMe-For+You+Adrift+in+the+Sea+of+Reveries+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5686850",
-      "titulo": "Mugen",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Indie / Simulación",
-      "indie": true,
-      "resumen": "Simulador indie de vida virtual con amplias opciones de personalización.",
-      "urlTienda": "https://store.steampowered.com/app/5686850/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Mugen",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Mugen+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5771780",
-      "titulo": "Santa's Plush Sorter",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual",
-      "indie": false,
-      "resumen": "Juego casual navideño donde organizas peluches y juguetes para Papá Noel.",
-      "urlTienda": "https://store.steampowered.com/app/5771780/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Santa%27s+Plush+Sorter",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Santa%27s+Plush+Sorter+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5707090",
-      "titulo": "Techmak Classic Games",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Colección casual de minijuegos retro inspirados en clásicos arcade de antaño.",
-      "urlTienda": "https://store.steampowered.com/app/5707090/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Techmak+Classic+Games",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Techmak+Classic+Games+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5615030",
-      "titulo": "Spare Parts: Episode 3",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual",
-      "indie": false,
-      "resumen": "Tercera entrega casual de rompecabezas con nuevas piezas y mecánicas divertidas.",
-      "urlTienda": "https://store.steampowered.com/app/5615030/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Spare+Parts%3A+Episode+3",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Spare+Parts%3A+Episode+3+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5416430",
-      "titulo": "The Hero's Legacy",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Indie",
-      "indie": true,
-      "resumen": "Juego de acción indie donde encarnas a un héroe salvando su reino.",
-      "urlTienda": "https://store.steampowered.com/app/5416430/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=The+Hero%27s+Legacy",
-      "urlTrailer": "https://www.youtube.com/results?search_query=The+Hero%27s+Legacy+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5765180",
-      "titulo": "The Ancients",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Indie / Simulación",
-      "indie": true,
-      "resumen": "Simulador indie de gestión de civilizaciones antiguas en mundos vírgenes.",
-      "urlTienda": "https://store.steampowered.com/app/5765180/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=The+Ancients",
-      "urlTrailer": "https://www.youtube.com/results?search_query=The+Ancients+official+trailer"
-    },
-    {
-      "id": "steam-hoy-4979060",
-      "titulo": "END_LINE_65",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Casual",
-      "indie": true,
-      "resumen": "Título de acción arcade frenético con estéticas retro y niveles desafiantes.",
-      "urlTienda": "https://store.steampowered.com/app/4979060/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=END_LINE_65",
-      "urlTrailer": "https://www.youtube.com/results?search_query=END_LINE_65+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5564230",
-      "titulo": "MouseJailer",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Utilities",
-      "indie": false,
-      "resumen": "Utilidad para escritorio con herramientas interactivas de ratón y personalización visual.",
-      "urlTienda": "https://store.steampowered.com/app/5564230/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=MouseJailer",
-      "urlTrailer": "https://www.youtube.com/results?search_query=MouseJailer+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5676930",
-      "titulo": "Deflection Dancer",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Indie",
-      "indie": true,
-      "resumen": "Juego de acción indie enfocado en reflejos y desvío de proyectiles enemigos.",
-      "urlTienda": "https://store.steampowered.com/app/5676930/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Deflection+Dancer",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Deflection+Dancer+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5670360",
-      "titulo": "Dominoes at Home",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Experiencia casual indie para disfrutar partidas de dominó desde casa.",
-      "urlTienda": "https://store.steampowered.com/app/5670360/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Dominoes+at+Home",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Dominoes+at+Home+official+trailer"
-    },
-    {
-      "id": "steam-hoy-4600910",
-      "titulo": "Dendron 64",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Aventura / Indie",
-      "indie": true,
-      "resumen": "Aventura de plataformas indie con gráficos retro inspirados en la era de 64 bits.",
-      "urlTienda": "https://store.steampowered.com/app/4600910/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Dendron+64",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Dendron+64+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5769260",
-      "titulo": "Thralls of Gauntmere",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Aventura",
-      "indie": true,
-      "resumen": "Juego de acción y aventura ambientado en un oscuro mundo de fantasía.",
-      "urlTienda": "https://store.steampowered.com/app/5769260/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Thralls+of+Gauntmere",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Thralls+of+Gauntmere+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5534330",
-      "titulo": "MIRROR MANNEQUINS",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Casual",
-      "indie": true,
-      "resumen": "Desafío de acción casual navegando entre espejos y maniquíes misteriosos.",
-      "urlTienda": "https://store.steampowered.com/app/5534330/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=MIRROR+MANNEQUINS",
-      "urlTrailer": "https://www.youtube.com/results?search_query=MIRROR+MANNEQUINS+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5562400",
-      "titulo": "SCRAPSODY",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Aventura",
-      "indie": true,
-      "resumen": "Aventura de acción entre chatarra espacial y peligros galácticos inminentes.",
-      "urlTienda": "https://store.steampowered.com/app/5562400/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=SCRAPSODY",
-      "urlTrailer": "https://www.youtube.com/results?search_query=SCRAPSODY+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5499710",
-      "titulo": "Doodles Quiz Game",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Indie",
-      "indie": true,
-      "resumen": "Juego casual de preguntas y respuestas con divertidos garabatos animados.",
-      "urlTienda": "https://store.steampowered.com/app/5499710/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Doodles+Quiz+Game",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Doodles+Quiz+Game+official+trailer"
-    },
-    {
-      "id": "steam-hoy-4741510",
-      "titulo": "DANJIRI RAMPAGE",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Acción / Casual",
-      "indie": true,
-      "resumen": "Título casual de acción rápida esquivando obstáculos en festivales tradicionales.",
-      "urlTienda": "https://store.steampowered.com/app/4741510/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=DANJIRI+RAMPAGE",
-      "urlTrailer": "https://www.youtube.com/results?search_query=DANJIRI+RAMPAGE+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5659450",
-      "titulo": "The Lighthouse at High Tide",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Aventura / Indie",
-      "indie": true,
-      "resumen": "Aventura indie de exploración y puzles en un faro rodeado por la marea.",
-      "urlTienda": "https://store.steampowered.com/app/5659450/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=The+Lighthouse+at+High+Tide",
-      "urlTrailer": "https://www.youtube.com/results?search_query=The+Lighthouse+at+High+Tide+official+trailer"
-    },
-    {
-      "id": "steam-hoy-4732750",
-      "titulo": "Rose Guns Days -Season 3-",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Aventura / Indie",
-      "indie": true,
-      "resumen": "Tercera temporada de la novela visual indie llena de acción y drama criminal.",
-      "urlTienda": "https://store.steampowered.com/app/4732750/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Rose+Guns+Days+-Season+3-",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Rose+Guns+Days+-Season+3-+official+trailer"
-    },
-    {
-      "id": "steam-hoy-4644550",
-      "titulo": "Treug Dispute: Tabletop Interpretation",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Indie / Estrategia",
-      "indie": true,
-      "resumen": "Estrategia indie que simula duelos de mesa tácticos con ambientación histórica.",
-      "urlTienda": "https://store.steampowered.com/app/4644550/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Treug+Dispute%3A+Tabletop+Interpretation",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Treug+Dispute%3A+Tabletop+Interpretation+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5000120",
-      "titulo": "Window Sitters",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Animation & Modeling / Design & Illustration",
-      "indie": false,
-      "resumen": "Software interactivo de diseño y animación para relajarse observando la ventana.",
-      "urlTienda": "https://store.steampowered.com/app/5000120/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Window+Sitters",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Window+Sitters+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5719610",
-      "titulo": "Battle Hanafuda - Original Sound Track",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "PC / Steam",
-      "indie": false,
-      "resumen": "Banda sonora oficial con temas tradicionales y adaptaciones del juego de Hanafuda.",
-      "urlTienda": "https://store.steampowered.com/app/5719610/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Battle+Hanafuda+-+Original+Sound+Track",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Battle+Hanafuda+-+Original+Sound+Track+official+trailer"
-    },
-    {
-      "id": "steam-hoy-5871310",
-      "titulo": "Jigsaw Wonderhall Demo",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Casual / Indie",
-      "indie": true,
-      "resumen": "Demostración gratuita de un relajante juego de puzles y rompecabezas temáticos.",
-      "urlTienda": "https://store.steampowered.com/app/5871310/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Jigsaw+Wonderhall+Demo",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Jigsaw+Wonderhall+Demo+official+trailer"
-    },
-    {
-      "id": "steam-hoy-4172060",
-      "titulo": "DRAMAtical Murder re:code NITRO ARCHIVE",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Aventura",
-      "indie": false,
-      "resumen": "Edición especial de la aclamada novela visual futurista con contenido extra.",
-      "urlTienda": "https://store.steampowered.com/app/4172060/",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=DRAMAtical+Murder+re%3Acode+NITRO+ARCHIVE",
-      "urlTrailer": "https://www.youtube.com/results?search_query=DRAMAtical+Murder+re%3Acode+NITRO+ARCHIVE+official+trailer"
-    },
-    {
       "id": "steam-reciente-3686020",
       "titulo": "Cozy Trails",
       "fecha": "25 dic",
@@ -5688,22 +5254,6 @@
       "urlTienda": "https://store.steampowered.com/app/4074240/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Combo+Smith",
       "urlTrailer": "https://www.youtube.com/results?search_query=Combo+Smith+official+trailer"
-    },
-    {
-      "id": "rss-reciente-1",
-      "titulo": "Piece and Quiet: New Year's DLC",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Simulación / Puzles (DLC)",
-      "indie": true,
-      "resumen": "Contenido temático de Año Nuevo para restaurar vidrieras artesanales en un entorno relajante.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Piece+and+Quiet%3A+New+Year%27s+DLC",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Piece+and+Quiet%3A+New+Year%27s+DLC",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Piece+and+Quiet%3A+New+Year%27s+DLC+official+trailer"
     },
     {
       "id": "steam-reciente-5445570",
@@ -6217,223 +5767,275 @@
       "urlTienda": "https://store.steampowered.com/app/5796290/",
       "urlVandal": "https://vandal.elespanol.com/buscar?q=Handle+With+Karma",
       "urlTrailer": "https://www.youtube.com/results?search_query=Handle+With+Karma+official+trailer"
-    },
-    {
-      "id": "rss-reciente-3",
-      "titulo": "Pokémon TCG Pocket: La leyenda del mar plateado",
-      "fecha": "24 dic",
-      "fecha_iso": "2026-12-24",
-      "categoria": "reciente",
-      "plataformas": [
-        "PC"
-      ],
-      "genero": "Cartas / Estrategia (Expansión)",
-      "indie": false,
-      "resumen": "Nueva expansión centrada en el legendario Lugia y criaturas del océano.",
-      "urlTienda": "https://store.steampowered.com/search/?term=Pok%C3%A9mon+TCG+Pocket%3A+La+leyenda+del+mar+plateado",
-      "urlVandal": "https://vandal.elespanol.com/buscar?q=Pok%C3%A9mon+TCG+Pocket%3A+La+leyenda+del+mar+plateado",
-      "urlTrailer": "https://www.youtube.com/results?search_query=Pok%C3%A9mon+TCG+Pocket%3A+La+leyenda+del+mar+plateado+official+trailer"
     }
   ],
   "wishlisteados": [],
   "noticias": [
     {
-      "titulo": "Grand Theft Auto VI habría superado las 65 millones de copias vendidas según analistas",
+      "id": "not-fb-1",
+      "titulo": "Es uno de los mejores RPG de Star Wars y tuvo un éxito enorme, pero su diseñador aún recuerda uno de los momentos más \"deprimentes\" de KOTOR 2",
       "tipo": "Industria",
-      "resumen": "Estimaciones del sector señalan que GTA VI ya alcanzó cifras astronómicas de ventas desde su lanzamiento.",
-      "fuente": "Eurogamer",
-      "url": "https://www.eurogamer.net/gta-6-sales-estimate-65-million-alinea",
-      "id": "not-1"
-    },
-    {
-      "titulo": "Un sistema antipiratería transforma el simulador Antopolis en un juego de terror",
-      "tipo": "Indie",
-      "resumen": "Las copias piratas del simulador de hormigas incluyen una medida de seguridad que altera la partida por completo.",
-      "fuente": "Kotaku",
-      "url": "https://kotaku.com/anti-piracy-measure-reportedly-morphs-cutesy-new-ant-colony-sim-into-a-horror-game-with-multiple-endings-2001015289",
-      "id": "not-2"
-    },
-    {
-      "titulo": "Slitterhead y Dead Island 2 reciben clasificación por edades para Nintendo Switch 2",
-      "tipo": "Industria",
-      "resumen": "Los registros de calificación en Taiwán sugieren la llegada inminente de ambos títulos a la nueva consola de Nintendo.",
-      "fuente": "Nintendo Life",
-      "url": "https://www.nintendolife.com/news/2026/12/silent-hill-creators-body-swapping-horror-has-been-rated-for-switch-2",
-      "id": "not-3"
-    },
-    {
-      "titulo": "Los desafíos reales del uso de inteligencia artificial en la preservación de videojuegos",
-      "tipo": "Industria",
-      "resumen": "Pese al avance tecnológico para descompilar código, los problemas legales y artísticos dificultan restaurar obras clásicas.",
-      "fuente": "IGN Latam",
-      "url": "https://latam.ign.com/ign-misc/115961/ia-preservacion-videojuegos-licencias-derechos-autor",
-      "id": "not-4"
-    },
-    {
-      "titulo": "El director de Pragmata revela que Logan y Green Book inspiraron su narrativa",
-      "tipo": "Industria",
-      "resumen": "Cho Yonghee explicó cómo influyeron las dos aclamadas películas en la dinámica entre Hugh y Diana.",
-      "fuente": "Nintenderos",
-      "url": "https://www.nintenderos.com/2027/01/el-director-de-pragmata-revela-que-logan-y-green-book-inspiraron-la-relacion-entre-hugh-y-diana/",
-      "id": "not-5"
-    },
-    {
-      "titulo": "PlayStation Plus anuncia sus juegos mensuales sin coste adicional para enero de 2027",
-      "tipo": "Industria",
-      "resumen": "Ghost of Yōtei Legends, Kena: Bridge of Spirits, Party Animals y Tails of Iron 2 encabezan la alineación de enero.",
-      "fuente": "PlayStation Blog ES",
-      "url": "https://blog.es.playstation.com/2026/12/30/juegos-mensuales-de-playstation-plus-de-enero-ghost-of-yotei-legends-kena-bridge-of-spirits-party-animals-y-tails-of-iron-2/",
-      "id": "not-6"
-    },
-    {
-      "titulo": "Mother 3 celebrará su 20.° aniversario con un concierto en transmisión en vivo",
-      "tipo": "Industria",
-      "resumen": "Un evento musical oficial repasará las melodías más emblemáticas de la saga para conmemorar el aniversario.",
-      "fuente": "Nintendo Life",
-      "url": "https://www.nintendolife.com/news/2026/12/the-music-of-mother-will-celebrate-mother-3s-20th-anniversary-with-concert-livestream",
-      "id": "not-7"
-    },
-    {
-      "titulo": "GameSir revela el mando Project Tarantula 2 con disposición de botones intercambiable",
-      "tipo": "Industria",
-      "resumen": "El nuevo controlador permite alternar fácilmente entre la distribución de botones de Xbox y PlayStation.",
-      "fuente": "Pure Xbox",
-      "url": "https://www.purexbox.com/news/2026/12/gamesir-reveals-project-tarantula-2-a-controller-than-can-swap-between-xbox-and-playstation-layouts",
-      "id": "not-8"
-    },
-    {
-      "titulo": "Fuse Games explica cómo desarrollaron Star Wars: Galactic Racer mediante trabajo distribuido",
-      "tipo": "Industria",
-      "resumen": "El estudio detalla las estrategias de producción remota coordinadas para llevar a cabo el proyecto.",
-      "fuente": "GamesIndustry.biz",
-      "url": "https://www.gamesindustry.biz/fuse-games-head-matt-webster-on-how-star-wars-galactic-racer-was-made-using-distributed-development-best-of-2026",
-      "id": "not-9"
-    },
-    {
-      "titulo": "Mega Man: Dual Override busca devolver a la franquicia a sus raíces clásicas",
-      "tipo": "Industria",
-      "resumen": "El nuevo proyecto promete recuperar la jugabilidad de la saga que los fans pedían desde hace años.",
-      "fuente": "VGC",
-      "url": "https://www.videogameschronicle.com/features/mega-man-dual-override-is-giving-fans-what-they-wanted-but-is-it-one-and-done/",
-      "id": "not-10"
-    },
-    {
-      "titulo": "El prototipo del juego de sigilo cancelado de Warren Spector pasa a ser de código abierto",
-      "tipo": "Indie",
-      "resumen": "Thick as Thieves mantendrá su desarrollo vivo gracias a los aportes de la comunidad de código abierto.",
-      "fuente": "PC Gamer",
-      "url": "https://www.pcgamer.com/games/sim/warren-spectors-cancelled-stealth-game-goes-open-source-as-fate-of-studio-remains-unknown/",
-      "id": "not-11"
-    },
-    {
-      "titulo": "Shawn Layden destaca la influencia imborrable de Shigeru Miyamoto en la industria",
-      "tipo": "Industria",
-      "resumen": "El exjefe de PlayStation asegura que casi todos los caminos en los videojuegos provienen del genio japonés.",
+      "resumen": "Obsidian Entertainment ha demostrado en múltiples ocasiones que es capaz de hacer magia. El estudio hizo gala de su rápida capacidad para desarrollar videojuegos en 2025 lanzando Avowed , The Outer World 2 y el 'early access' de Grounded 2 con una velocidad en",
       "fuente": "3DJuegos",
-      "url": "https://www.3djuegos.com/ps5/noticias/shawn-layden-65-anos-exjefe-playstation-videojuegos-todos-caminos-conducen-emanan-miyamoto",
-      "id": "not-12"
+      "url": "https://www.3djuegos.com/juegos/star-wars-knights-of-the-old-republic-ii-the-sith-lords/noticias/uno-mejores-rpg-star-wars-tuvo-exito-enorme-su-disenador-recuerda-uno-momentos-deprimentes-kotor-2"
     },
     {
-      "titulo": "Sony presenta una demanda al gobierno estadounidense solicitando el reembolso de aranceles",
+      "id": "not-fb-2",
+      "titulo": "Lanzamientos de videojuegos en enero de 2027",
       "tipo": "Industria",
-      "resumen": "La compañía busca recuperar los impuestos declarados inconstitucionales tras el ajuste de precios de PS5.",
-      "fuente": "IGN Latam",
-      "url": "https://latam.ign.com/playstation-5-1/115960/sony-demanda-al-gobierno-de-estados-unidos-para-exigir-el-reembolso-total-e-inmediato-de-los-arancel",
-      "id": "not-13"
+      "resumen": "El nuevo año comienza con una buena cantidad de videojuegos, en un mes en el que destacan cosas como Metroid Ravenous, Until Dawn 2, Stranger than Heaven o la llegada de Forza Horizon 6 a PlayStation 5. Leer más",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/lanzamientos-de-videojuegos-en-enero-de-2027"
     },
     {
-      "titulo": "Cómo los desarrolladores indies actuales rinden homenaje a la época de la primera PlayStation",
+      "id": "not-fb-3",
+      "titulo": "Lo mejor de 2026",
       "tipo": "Indie",
-      "resumen": "Diversos creadores independientes explican su fascinación estética por el estilo visual de los años 90.",
-      "fuente": "PlayStation Blog ES",
-      "url": "https://blog.es.playstation.com/2026/12/28/asi-recuperan-los-indies-actuales-la-esencia-de-la-epoca-de-la-playstation-original/",
-      "id": "not-14"
+      "resumen": "Lo mejor de 2026 🕹️ 2026 ha sido el Año del Videojuego, y nosotros nos proponemos destacar los mejores en lo suyo, desde las mecánicas o el diseño de niveles hasta la creación de personajes o la banda sonora. 📝 Léelo en AnaitGames :",
+      "fuente": "AnaitGames",
+      "url": "https://www.anaitgames.com/articulos/2026-mejores-juegos"
     },
     {
-      "titulo": "Melty Blood: Twi-Lumina presenta el tráiler de combate de Satsuki Yumizuka",
-      "tipo": "Indie",
-      "resumen": "El juego de lucha de French-Bread revela la escena de apertura y los movimientos de su nueva luchadora.",
-      "fuente": "Gematsu",
-      "url": "https://www.gematsu.com/2026/12/melty-blood-twi-lumina-satsuki-yumizuka-battle-trailer-opening-animation",
-      "id": "not-15"
-    },
-    {
-      "titulo": "Rusia clasifica al estudio 4A Games como organización indeseable",
+      "id": "not-fb-4",
+      "titulo": "\"Esto es una basura\": cuando Rockstar se mofó sin filtros de DRIV3R por intentar competir contra GTA: San Andreas",
       "tipo": "Industria",
-      "resumen": "Las autoridades rusas imponen restricciones a los desarrolladores de la saga Metro poco antes de su nuevo juego.",
-      "fuente": "Eurogamer",
-      "url": "https://www.eurogamer.net/metro-2039-4a-games-russia-undesirable-organisation",
-      "id": "not-16"
+      "resumen": "Aunque actualmente está de capa caída, lo cierto es que la saga Driver vivió una era de esplendor a finales de los 90 y principios de los 2000. Los títulos de acción y conducción desarrollados por Reflections Interactive eran espectaculares, pero fueron rápida",
+      "fuente": "VidaExtra",
+      "url": "https://www.vidaextra.com/accion/esto-basura-cuando-rockstar-se-mofo-filtros-driv3r-intentar-competir-gta-san-andreas"
     },
     {
-      "titulo": "Rock Paper Shotgun selecciona sus juegos independientes destacados del año",
-      "tipo": "Indie",
-      "resumen": "El medio británico destaca títulos indies innovadores y originales lanzados durante 2026.",
-      "fuente": "Rock Paper Shotgun",
-      "url": "https://www.rockpapershotgun.com/the-rps-selection-box-edwins-bonus-games-of-the-year-2026",
-      "id": "not-17"
-    },
-    {
-      "titulo": "Los creadores de Queen's Domain descartan secuelas para enfocar un nuevo título de acción y supervivencia",
-      "tipo": "Indie",
-      "resumen": "El equipo prefiere explorar mecánicas de survival horror inspiradas en Resident Evil en lugar de una continuación.",
-      "fuente": "PC Gamer",
-      "url": "https://www.pcgamer.com/games/rpg/queens-domain-devs-agreed-on-no-sequels-but-want-to-make-a-resident-evil-style-game-next/",
-      "id": "not-18"
-    },
-    {
-      "titulo": "Tetsuya Nomura inició un remake de Final Fantasy VII mucho antes de la trilogía actual",
+      "id": "not-fb-5",
+      "titulo": "Los 106 juegos más esperados de 2027: los lanzamientos más potentes con fecha confirmada",
       "tipo": "Industria",
-      "resumen": "Se revela que existieron prototipos y planes previos para la reinvención del clásico RPG de Square.",
+      "resumen": "Estos son los videojuegos más esperados de 2027 para PS5, Xbox Series X|S, Nintendo Switch 2 y PC.",
       "fuente": "HobbyConsolas",
-      "url": "https://www.hobbyconsolas.com/videojuegos/mucho-antes-trilogia-remakes-final-fantasy-vii-rpg-square-tuvo-marcha-una-nueva-version-cargo-tetsuya-nomura_7079484_0.html",
-      "id": "not-19"
+      "url": "https://www.hobbyconsolas.com/videojuegos/los-106-juegos-mas-esperados-2027-los-lanzamientos-mas-potentes-con-fecha-confirmada_7074145_0.html"
     },
     {
-      "titulo": "Zenless Zone Zero muestra un adelanto de sus nuevos personajes para 2027",
+      "id": "not-fb-6",
+      "titulo": "“No vemos cómo la IA podría ayudarnos a resolver el rompecabezas más grande” - la IA ofrece una solución mágica para la preservación de videojuegos, pero la realidad es mucho más complicada",
       "tipo": "Industria",
-      "resumen": "HoYoverse presenta parte de la alineación de luchadores que llegarán al gacha durante el nuevo año.",
+      "resumen": "Ahora los juegos se pueden descompilar en tiempo récord, pero restaurar el arte perdido implica mucho más que velocidad. Probablemente hay un juego de tu infancia que quizá nunca vuelvas a jugar. Es casi seguro que el código fuente de ese clásico poco conocido",
+      "fuente": "IGN Latam",
+      "url": "https://latam.ign.com/ign-misc/115961/ia-preservacion-videojuegos-licencias-derechos-autor"
+    },
+    {
+      "id": "not-fb-7",
+      "titulo": "¡Zelda: Ocarina of Time se corona como Mejor juego de Nintendo en los Nintenderos Awards 2026! Top completo",
+      "tipo": "Industria",
+      "resumen": "¡Ya os traemos los primeros resultados de la primera categoría de los Nintenderos Awards que hemos celebrado un año más! En los últimos días, habéis tenido la oportunidad de votar por los 5 candidatos de esta categoría, y ahora ya hemos podido conocer cuál ha ",
+      "fuente": "Nintenderos",
+      "url": "https://www.nintenderos.com/2027/01/zelda-ocarina-of-time-se-corona-como-mejor-juego-de-nintendo-en-los-nintenderos-awards-2026-top-completo/"
+    },
+    {
+      "id": "not-fb-8",
+      "titulo": "Los catorce juegos más esperados de principios de 2027",
+      "tipo": "Industria",
+      "resumen": "En 2026 tuvimos una auténtica avalancha de juegos sensacionales. El inmenso y extraño mundo de Control: Resonant, el espeluznante terror narrativo de Silent Hill: Townfall, los cielos abiertos de Ace Combat 8: Wings of Theve, las frenéticas carreras de Star Wa",
+      "fuente": "PlayStation Blog ES",
+      "url": "https://blog.es.playstation.com/2027/01/01/los-catorce-juegos-mas-esperados-de-principios-de-2027/"
+    },
+    {
+      "id": "not-fb-9",
+      "titulo": "Sony Sues US Government Over Tariff Refunds, After Judge Ruled It Doesn't Need to Share Windfall with Consumers",
+      "tipo": "Industria",
+      "resumen": "Ace attorney. Sony wants its refund on US President Donald Trump’s illegal tariffs, and has sued the government in an attempt to speed up the process. The lawsuit – filed on 28th December, according to Kotaku – follows a court ruling in December , which said t",
       "fuente": "Push Square",
-      "url": "https://www.pushsquare.com/news/2026/12/zenless-zone-zero-teases-its-new-cast-of-characters-as-competition-hots-up-in-2027",
-      "id": "not-20"
+      "url": "https://www.pushsquare.com/news/2027/01/sony-sues-us-government-over-tariff-refunds-after-judge-ruled-it-doesnt-need-to-share-windfall-with-consumers"
     },
     {
-      "titulo": "Ken Levine confirma su escasa participación en el desarrollo del remake de BioShock",
+      "id": "not-fb-10",
+      "titulo": "Feature: The Master Of Multiplayer - Finally Playing N64's Only 8-Player Game",
       "tipo": "Industria",
-      "resumen": "El creador original aclaró que no forma parte activa del equipo que está rehaciendo el juego clásico.",
+      "resumen": "Nintendo's friend machine. Over the holiday season, we're republishing some of the best articles from Nintendo Life writers and contributors from 2026 . This article was originally published in June. Enjoy! Read the full article on nintendolife.com",
+      "fuente": "Nintendo Life",
+      "url": "https://www.nintendolife.com/features/the-master-of-multiplayer-finally-playing-n64s-only-8-player-game"
+    },
+    {
+      "id": "not-fb-11",
+      "titulo": "Eight Announcements We're Expecting To See From Xbox This Year",
+      "tipo": "Industria",
+      "resumen": "From hardware to games. Welcome to a new year! With 2027 kicking off today, we thought it might be a good chance to highlight a few announcements were expecting to see from Xbox over the course of the next 12 months. Some of this stuff is quite predictable, su",
+      "fuente": "Pure Xbox",
+      "url": "https://www.purexbox.com/news/2027/01/eight-announcements-were-expecting-to-see-from-xbox-this-year"
+    },
+    {
+      "id": "not-fb-12",
+      "titulo": "Fuse Games head Matt Webster on how Star Wars: Galactic Racer was made using distributed development | Best of 2026",
+      "tipo": "Industria",
+      "resumen": "GamesIndustry.biz spoke to some of the industry's most high profile figures in 2026, so to end the year, we're spotlighting some of the best features published on the site. Read more",
+      "fuente": "GamesIndustry.biz",
+      "url": "https://www.gamesindustry.biz/fuse-games-head-matt-webster-on-how-star-wars-galactic-racer-was-made-using-distributed-development-best-of-2026"
+    },
+    {
+      "id": "not-fb-13",
+      "titulo": "‘I’m doing fine’: Toshihiro Nagoshi breaks silence on studio closure, vows to return to his roots",
+      "tipo": "Industria",
+      "resumen": "The Like A Dragon series creator apologizes for not being able to deliver Gang of Dragon",
+      "fuente": "VGC",
+      "url": "https://www.videogameschronicle.com/news/toshihiro-nagoshi-breaks-silence-after-seeing-his-studio-closed/"
+    },
+    {
+      "id": "not-fb-14",
+      "titulo": "Games industry New Year 2027 cards and messages",
+      "tipo": "Industria",
+      "resumen": "As 2027 arrives around the globe, game publishers, developers, and creators have begun to share …",
+      "fuente": "Gematsu",
+      "url": "https://www.gematsu.com/2026/12/games-industry-new-year-2027-cards-and-messages"
+    },
+    {
+      "id": "not-fb-15",
+      "titulo": "The Biggest New Game Releases Of January 2027",
+      "tipo": "Industria",
+      "resumen": "It's the start of a new year, and typically, January is a sparse month when it comes to new releases. With the festive dust settling and a number of big games lined up for February and March releases, this is the month for smaller titles to shine before things",
       "fuente": "GameSpot",
-      "url": "https://www.gamespot.com/articles/bioshock-creator-was-asked-about-things-hed-fix-in-remake-but-hes-not-very-involved/",
-      "id": "not-21"
+      "url": "https://www.gamespot.com/articles/the-biggest-new-game-releases-of-january-2027/"
+    },
+    {
+      "id": "not-fb-16",
+      "titulo": "Eurogamer readers' top 50 games of 2026 - \"I really didn't want to be this basic\"",
+      "tipo": "Industria",
+      "resumen": "That's it, the year is done, and another new one begins. Happy New Year! May 2027 bring you many pleasant surprises and the time you need to clear your gaming backlogs. Read more",
+      "fuente": "Eurogamer",
+      "url": "https://www.eurogamer.net/eurogamer-readers-top-50-best-games-of-2026"
+    },
+    {
+      "id": "not-fb-17",
+      "titulo": "‘Dracula,’ ‘Frankenstein,’ and More Classics Officially Enter the Public Domain in 2027",
+      "tipo": "Industria",
+      "resumen": "Discover the movies, books, and characters entering the U.S. public domain in 2027, including the 1931 films Dracula and Frankenstein.",
+      "fuente": "Polygon",
+      "url": "https://www.polygon.com/public-domain-list-2027/"
+    },
+    {
+      "id": "not-fb-18",
+      "titulo": "The final RPS Christmas Cracker 2026",
+      "tipo": "Indie",
+      "resumen": "In this strange twilight. 'twixt Yuletide and the next star voyage, the RPS treehouse hurriedly conspires. Quills scratch and parchments spill as its panicked denizens roll up their explosive-laced gambits: Christmas Crackers. This year's last, desperate chanc",
+      "fuente": "Rock Paper Shotgun",
+      "url": "https://www.rockpapershotgun.com/the-final-rps-christmas-cracker-2026"
+    },
+    {
+      "id": "not-fb-19",
+      "titulo": "PC Gamer crusty RPG obsessive Ted Litchfield's top 10 games of the year",
+      "tipo": "Industria",
+      "resumen": "Number six will ASTONISH you. Just kidding, it's Bloodborne.",
+      "fuente": "https://cdn.mos.cms.futurecdn.net/8DyQVBz7FCynDY9QiJyH9D-320-70.png",
+      "url": "https://www.pcgamer.com/games/pc-gamer-crusty-rpg-obsessive-ted-litchfields-top-10-games-of-the-year/"
+    },
+    {
+      "id": "not-fb-20",
+      "titulo": "Una icónica saga RPG de ciencia ficción está en pausa \"por culpa\" de una persona. El padre de Deus Ex reconoce lo que hizo mal con System Shock 3",
+      "tipo": "Industria",
+      "resumen": "Han pasado más de 27 años desde que System Shock 2 dejó a los jugadores impresionados con su final. Tras desarrollar una historia de ciencia ficción a lo largo de dos videojuegos, la saga iniciada por Looking Glass Studios se prestaba para una culminación defi",
+      "fuente": "3DJuegos",
+      "url": "https://www.3djuegos.com/juegos/system-shock-3/noticias/iconica-saga-rpg-ciencia-ficcion-esta-pausa-culpa-persona-padre-deus-ex-reconoce-que-hizo-mal-system-shock-3"
+    },
+    {
+      "id": "not-fb-21",
+      "titulo": "Eurogamer: Lo mejor de 2026",
+      "tipo": "Industria",
+      "resumen": "Como ya es tradición vamos a terminar el año echando la vista atrás para escoger lo que más nos ha gustado de 2026, otros memorables doce meses en los que hemos jugado a montones de fantásticos videojuegos, abarcando desde grandes producciones triple A hasta i",
+      "fuente": "Eurogamer ES",
+      "url": "https://www.eurogamer.es/eurogamer-lo-mejor-de-2026"
+    },
+    {
+      "id": "not-fb-22",
+      "titulo": "Podcast Reload: S18E16 – Los mejores juegos de 2012",
+      "tipo": "Indie",
+      "resumen": "Podcast Reload: S18E16 – Los mejores juegos de 2012 🕹️ Podemos considerar ya una bonita tradición navideña esto de echar la vista atrás para repasar qué pasó en años anteriores, y esta vez toca hacerlo con 2012. 📝 Léelo en AnaitGames :",
+      "fuente": "AnaitGames",
+      "url": "https://www.anaitgames.com/podcast/reload/podcast-reload-s18e16-los-mejores-juegos-de-2012"
+    },
+    {
+      "id": "not-fb-23",
+      "titulo": "Richard Harris aceptó el papel de Dumbledore en las películas de Harry Potter tras de recibir \"amenazas\" de su propia nieta: \"No te volveré a hablar nunca\"",
+      "tipo": "Industria",
+      "resumen": "Si bien la saga Harry Potter nos ha dejado una buena cantidad de personajes icónicos, pocos han tenido el impacto de Albus Dumbledore en el mundo mágico. Richard Harris fue la primera persona en encarnar al director de Hogwarts en la gran pantalla, un trabajo ",
+      "fuente": "VidaExtra",
+      "url": "https://www.vidaextra.com/cine/richard-harris-acepto-papel-dumbledore-peliculas-harry-potter-recibir-amenazas-su-propia-nieta-no-te-volvere-a-hablar-nunca"
+    },
+    {
+      "id": "not-fb-24",
+      "titulo": "Películas y series de estreno en Netflix, HBO Max, SkyShowtime, Prime Video y Disney+ en el fin de semana de Año Nuevo",
+      "tipo": "Industria",
+      "resumen": "Repasamos las mejores películas y series de estreno en Netflix, HBO Max, SkyShowtime, Prime Video y Disney+ para ver durante el fin de semana del Año Nuevo 2027.",
+      "fuente": "HobbyConsolas",
+      "url": "https://www.hobbyconsolas.com/hobbycine/peliculas-series-estreno-netflix-hbo-max-skyshowtime-prime-video-disney-fin-semana-ano-nuevo_7079104_0.html"
+    },
+    {
+      "id": "not-fb-25",
+      "titulo": "Sony demanda al gobierno de Estados Unidos para exigir el reembolso total e inmediato de los aranceles declarados inconstitucionales",
+      "tipo": "Industria",
+      "resumen": "La compañía busca evitar posibles lagunas legales en la devolución de impuestos tras haber subido el precio de PS5 en 2025, aunque ya confirmó que no regresará dinero a los jugadores. Sony ha iniciado una batalla legal contra el gobierno de Estados Unidos para",
+      "fuente": "IGN Latam",
+      "url": "https://latam.ign.com/playstation-5-1/115960/sony-demanda-al-gobierno-de-estados-unidos-para-exigir-el-reembolso-total-e-inmediato-de-los-arancel"
+    },
+    {
+      "id": "not-fb-26",
+      "titulo": "Sköll y Haati protagonizan los fondos de pantalla de enero de 2027 de Fire Emblem Heroes",
+      "tipo": "Industria",
+      "resumen": "Después de ofreceros las últimas novedades así como el inesperado anuncio de Fire Emblem Shadows también para móviles, traemos un pequeño recopilatorio de las novedades que se han confirmado hoy mismo esta aplicación para móviles. Se trata de los eventos que s",
+      "fuente": "Nintenderos",
+      "url": "https://www.nintenderos.com/2027/01/skoll-y-haati-protagonizan-los-fondos-de-pantalla-de-enero-de-2027-de-fire-emblem-heroes/"
     }
   ],
   "rumores": [
     {
-      "titulo": "GSC Game World anticipa un nuevo capítulo para STALKER 2 en 2027 (No confirmado)",
-      "resumen": "Un breve vídeo publicado por los desarrolladores sugiere la llegada de una nueva historia o DLC.",
+      "id": "rum-fb-1",
+      "titulo": "Elder Scrolls Fans Rejoice as Skyblivion Release Date Finally Revealed (No confirmado)",
+      "resumen": "In a new 30-minute video, the Skyblivion team has revealed a release date for the game-sized mod after many years of development. The post Elder Scrolls Fans Rejoice as Skyblivion Release Date Finally Revealed appeared first on Insider Gaming .",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/skyblivion-release-date-revealed-new-video/"
+    },
+    {
+      "id": "rum-fb-2",
+      "titulo": "Anti-Piracy Measure Reportedly Morphs Cutesy New Ant Colony Sim Into A Horror Game With Multiple Endings (No confirmado)",
+      "resumen": "The pirated version of the Steam indie game Antopolis: The Ant Colony Simulator sounds like something straight out of a creepypasta",
+      "fuente": "Kotaku",
+      "url": "https://kotaku.com/anti-piracy-measure-reportedly-morphs-cutesy-new-ant-colony-sim-into-a-horror-game-with-multiple-endings-2001015289"
+    },
+    {
+      "id": "rum-fb-3",
+      "titulo": "How To Find Nudist Yachts In GTA 6—Topless Party Boat Location (No confirmado)",
+      "resumen": "If you're looking for a nudist location in GTA 6, you should check out the yacht party just off the coast of Vice Beach. The post How To Find Nudist Yachts In GTA 6—Topless Party Boat Location appeared first on Insider Gaming .",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/nudist-yachts-gta-6-topless-party-boat/"
+    },
+    {
+      "id": "rum-fb-4",
+      "titulo": "GTA 6 has sold over 65 million copies, according to new analyst estimates (No confirmado)",
+      "resumen": "GTA 6 has reportedly sold more than 65 million copies since launch. Read more",
       "fuente": "Eurogamer",
-      "url": "https://www.eurogamer.net/stalker-2-next-chapter-teaser-2027-monolith",
-      "id": "rum-1"
+      "url": "https://www.eurogamer.net/gta-6-sales-estimate-65-million-alinea"
     },
     {
-      "titulo": "FromSoftware estaría desarrollando un título exclusivo para Switch 2 titulado The Duskbloods (No confirmado)",
-      "resumen": "Reportes del sector señalan que la desarrolladora se encontraría trabajando en una nueva propiedad intelectual.",
-      "fuente": "VGC",
-      "url": "https://www.videogameschronicle.com/features/there-might-never-be-another-nintendo-switch-2-game-like-the-duskbloods/",
-      "id": "rum-2"
+      "id": "rum-fb-5",
+      "titulo": "PlayStation Plus Monthly Games for January Include Standalone Ghost of Yotei Legends (No confirmado)",
+      "resumen": "Sony has revealed the slate of PlayStation Plus free games coming in January, including a Ghost of Yotei multiplayer offering. The post PlayStation Plus Monthly Games for January Include Standalone Ghost of Yotei Legends appeared first on Insider Gaming .",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/playstation-plus-january-games-revealed/"
     },
     {
-      "titulo": "El reboot de Crazy Taxi se desarrollaría en un mundo abierto masivo (No confirmado)",
-      "resumen": "Primeros reportes indican que SEGA prepara un reinicio titulado Crazy Taxi World Tour.",
-      "fuente": "VGC",
-      "url": "https://www.videogameschronicle.com/features/crazy-taxi-world-tour-2027/",
-      "id": "rum-3"
+      "id": "rum-fb-6",
+      "titulo": "STALZONE Promo Codes for January 2027—STALCRAFT Codes, Explained (No confirmado)",
+      "resumen": "STALZONE is a lootfest at heart, and when that loot arrives for free, it's extra sweet. Here are the latest STALZONE promo codes you need. The post STALZONE Promo Codes for January 2027—STALCRAFT Codes, Explained appeared first on Insider Gaming .",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/stalzone-promo-codes-stalcraft-codes/"
     },
     {
-      "titulo": "ScottGames insinúa el desarrollo de nuevos proyectos de Five Nights at Freddy’s (No confirmado)",
-      "resumen": "Una imagen promocional de fin de año incluye pistas que los fans interpretan como futuros juegos de la saga.",
-      "fuente": "Nintenderos",
-      "url": "https://www.nintenderos.com/2027/01/five-nights-at-freddys-publica-una-misteriosa-felicitacion-de-ano-nuevo-con-posibles-pistas-sobre-el-futuro-de-la-saga/",
-      "id": "rum-4"
+      "id": "rum-fb-7",
+      "titulo": "Does gaming finally have its own D.B. Cooper? After 4 months and numerous brazen leaks, Cyberleek remains anonymous and at large (No confirmado)",
+      "resumen": "I didn't think Cyberleek would elude capture this long, and now I'm wondering if they're actually going to get away with it.",
+      "fuente": "https://cdn.mos.cms.futurecdn.net/hkTeZoDeGrvhQZtrNGPkbB-320-70.png",
+      "url": "https://www.pcgamer.com/games/grand-theft-auto/does-gaming-finally-have-its-own-d-b-cooper-after-4-months-and-numerous-brazen-leaks-cyberleek-remains-anonymous-and-at-large/"
+    },
+    {
+      "id": "rum-fb-8",
+      "titulo": "Free Diamonds in Free Fire—All Free Fire Redeem Codes (January 2027) (No confirmado)",
+      "resumen": "With this handy guide, learn how to get free Diamonds in Free Fire. What's the best method to get Free Fire Diamonds without paying? The post Free Diamonds in Free Fire—All Free Fire Redeem Codes (January 2027) appeared first on Insider Gaming .",
+      "fuente": "Insider Gaming",
+      "url": "https://insider-gaming.com/how-to-get-free-diamonds-in-free-fire-guide/"
     }
   ],
   "eventos": [
@@ -6441,8 +6043,8 @@
       "id": "ev-1",
       "titulo": "Nintendo Direct",
       "fecha": "Fecha por confirmar",
-      "resumen": "Anunciado Nintendo Direct de ‘The Legend of Zelda’, la película de la saga: fecha, hora y cómo ver (vía Diario AS).",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPTWRKTkZOZGI1SEFmZ3BqbVdKOTJ0TFB3ZXBJbWVLUW5LUVQ0NHFEYktzSl9zNk9obV9uQWd3VFFFcHpnUnA5X0FZYm9xUDVTeFBpZjUwWEdHVW1OUmhQV2NWYUh2c3d0VXZwMm9oaGxpLWN0Ujh5eWFfNDhaVzZZNy03cmRzdU9SX2U1UTZGcFVyU2w4OEdoMlRWTWFUa182cV9uUnBXZmVlNHJXTk1acnY1U3BlWGhWRUQ5emVpVGIwZU90WGw1ZEl0dGpELWNLaWNjU3o3d9IB6wFBVV95cUxPcG1feU1sNWlrQXNLM0V0X3hFSk9JZG5qdHlyN1FKV1hFYWdxeDhFZXVyTnFIWDRKdkhPM2xVd1E0UlF5cmNWZHYzXzMwVFd0eTJoUndkYTNONjRNbkxzYmtmektPcTZIX0kyX1BxR3RmRFlDQ01KUDJqRHNHaWpYRXNGdzRERG9Kd2U2aVZpTm1MeUpRcnR5dVhkT04yVGpUS2laaXpjWGpqM0xUTlI1OUdudzNUUWVQS0x2NE5RbjhyMEdCVXFiTzYtcnlvNTI1dDU3YnJNZ3NLM2ZIQ3l4dWJ6QzV3X2gxSWVJ?oc=5"
+      "resumen": "Nintendo Direct Zelda Movie – Start Time and How to Watch the First Look (vía VICE).",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPZ3JiblhkV3FscXpCNTF1bkRhdVRWYXMzZ0F5NmtJZEJKNHBTekE3eDk2M3E4X21tekZYWGp3c2l2Q2xlVklvblFRQ2RXVUJ5R0I1MVhvRzVxc2MwMmdabTlrRng2X2lMYVByMXZnUk1rWmJJcUdIa19BVWhVWlQ1VGp2Y1JNSmQwNm1NYQ?oc=5"
     },
     {
       "id": "ev-2",
@@ -6453,24 +6055,31 @@
     },
     {
       "id": "ev-3",
-      "titulo": "The Game Awards",
-      "fecha": "Fecha por confirmar",
-      "resumen": "La ceremonia de The Game Awards 2026 se convirtió en la más popular de la historia. Se conocen los resultados (vía iXBT.games).",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPcjNMZTlUUEplTjU3dzRNUEttSld0Z0toX29jTTFjRHZtSmFreTJaaml1cFB5UnR6MmlRSFhVMTBUX0x2TmtCN0dheF9iaUJ5Z2JiazFWc2tKem5QaWs5dUZkQ0NrOXJMZjJZSUVTSlBaRzhjY2R1ZkJSVU9yX2NYa2h6aE9QNklCTlVIb001N3oyOXA3YlpJZng1WTc5RHktSW9FcnF0Y1JadmJETk01azZqbHh5TmNHOW05WTFmQ0JIMllDZmYzQk1FdFVXWFlMV3NsSUh3WnNpMUFUQ21EMDJoak04d9IB6wFBVV95cUxQUDhhcnhnek94UVRjRGNFbVhmMlFWa2FQR1RVSWIxN0RsQ2RtbXl6NWhfWVlSSGY3TXF2a094LXRMZDJNTGltMkZlY1I4ZG41dU43aldCWkhpZmxnYVVHYnV6ajFBbXVEUnhBdjZPVnRKaW80bTBtRVNGcG04UmpmZE9BSTFUOUlZRHVYYWdnb2lFcXYyWV9pU21uOXNHZmllY2hBMWVIVDZjY1JHOUY0cjhTUXBLOW0tZDVwMVplNG5PaDc3aktHUW9WNHFQamdQX3hSVm1rZnE0dE9jdEQydXhzR2JyOGZqTjBz?oc=5"
-    },
-    {
-      "id": "ev-4",
       "titulo": "Women-Led Games Showcase",
       "fecha": "Fecha por confirmar",
       "resumen": "Women-Led Games platform launches grant program for women-led and majority-women studios (vía GamesIndustry.biz).",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPME1nUlZETWJGZXFybjd2WDc5UVRFV2lSNkJQNl9rWEtzRk5MVWJUZFVjRFNaUmtpOUdLWmstbTFFcmhvZzJsLWxzc2pWZWZHZDF5MWRFNk9GdFR3RnlmMENZdkRiSXJmSzh6X19rRV9VT202d05UWGNGS1AtWGtjdXpwSnB6eEM1aUVnejZ1eW9WN0hUVmJhSFAxMkl6ekJFQlpTSXhGUEtFUWVqQzluUEZIU0VfMzRHWGc?oc=5"
     },
     {
-      "id": "ev-5",
+      "id": "ev-4",
       "titulo": "PC Gaming Show",
       "fecha": "Fecha por confirmar",
       "resumen": "Wardens of Avalon: A New Action RPG Hybrid on PC Gaming Show (vía Yahoo Tech).",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWUF1YkhFbXBKaVBkRTQwd01nOHpjYzNJcVVFdEo3ZjBaZE9XU0gwSVVDOGJSTFJ6TkhZMTVNMlZVNjFBS2ZONjF6dlFKWXhlUW5rUDBXcDhJd1paLXlkQXVScmgyeWczeWF6UGJzakJaSEY5UEtOWmFsVTdHb2RSNnd0STFsd1hIU1dxWWsxcXNYcXR1?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPTHNlOFJTMlN0aldNcUVXb2hKX3VfMmdBdktENUdtYmxPdWd4MF9wX0VHTmRRbWoydWVhclhWeW5pYmwtaEdsVG1waHpRdHlPQVdqVGpVN2JtMHJKb1FnQms2UDhsTjg1Zm9aVUJwaWh2TnBPOVEtQ0RiREV4YW8xSFQwVQ?oc=5"
+    },
+    {
+      "id": "ev-5",
+      "titulo": "The Game Awards",
+      "fecha": "Fecha por confirmar",
+      "resumen": "The Game Awards 2026 Winners: Full List and Trailers (vía Digital Boom).",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeXh2TUdQempab2tuaE93R0hTejljQ01oOVdXZlVfWmdmQmVfWE84d3hrQjFLVnMtVnpjQVNzTmllYTR3LXE5bC0zbmdBNE12Z1VZSElpdEJXY2M5Y2RfY1lOZGZXY0pjRFp1TTVvUV9fM3JSRlBoMTJYWjZiV2h3NVlzTzRCdjQ?oc=5"
+    },
+    {
+      "id": "ev-6",
+      "titulo": "PlayStation State of Play",
+      "fecha": "Fecha por confirmar",
+      "resumen": "State of play as European football enters winter break (vía Yahoo Sports).",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPSnRSb3ZFUmw4cS15YnRrZ3ZXVWJNVVg2dE10Zl8zOGFuUklyYWdnTHRPZVItdnJOQmd1cTV4c0pKU2tsUnQwMzNpbHQ5c0JuS1dFVjdUVWU1TkE1YzNfbndiTjFxdjF0NG80NXdxaE52bmZwbUVNREpzSFlWaFgzbkJnbTc3NFhTbllhMUNOUEZ6YWZ4REE?oc=5"
     }
   ],
   "aniversarios": []
